@@ -1,8 +1,9 @@
 import SwiftUI
 import SwiftData
 
-/// Zentraler Hub (Spec Screen 2): vertikaler Lernpfad nach Niveau und Einheit,
-/// Freischalt-Status, Fortschritt pro Niveau, Einstieg in fällige Wiederholungen.
+/// Zentraler Hub (Spec Screen 2): der Lernpfad als Straße. Filou fährt im Auto
+/// von Lektion zu Lektion; man wischt nach links, um weiter in die Strecke zu sehen.
+/// Freischaltung, Fortschritt und Prüfungen folgen unverändert `ProgressSnapshot`.
 struct HomePathView: View {
     @Query private var progress: [LessonProgress]
     @Query private var reviewStates: [ReviewState]
@@ -10,11 +11,15 @@ struct HomePathView: View {
     @Query private var certificates: [EarnedCertificate]
     @Query private var challengeProgress: [ChallengeProgress]
 
+    @Environment(\.modelContext) private var modelContext
+
     @State private var activeLesson: CourseLesson?
     @State private var activeExam: ExamDefinition?
     @State private var activeChallenge: ChallengeChapter?
     @State private var showReview = false
     @State private var showGrammarPractice = false
+    @State private var selectedStopID: String?
+    @State private var jumpToCar = 0
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
@@ -28,371 +33,323 @@ struct HomePathView: View {
         return SRSService.dueCount(states: mine, settings: settings)
     }
 
-    var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    if dueCount > 0 {
-                        reviewBanner
-                    }
-
-                    if !unlockedGrammarRules.isEmpty {
-                        grammarPracticeBanner
-                    }
-
-                    ForEach(content.levels) { level in
-                        levelSection(level)
-                    }
-
-                    examOnlySection
-
-                    phase2Teaser
-                }
-                .padding(.horizontal)
-                .padding(.bottom, 24)
-            }
-            .background(Color(.systemGroupedBackground))
-            .navigationTitle(content.direction == .german ? "Allemand" : "Français")
-            .fullScreenCover(item: $activeLesson) { lesson in
-                LessonSessionView(mode: .lesson(lesson), content: content)
-            }
-            .fullScreenCover(item: $activeExam) { exam in
-                ExamSessionView(exam: exam, content: content)
-            }
-            .fullScreenCover(item: $activeChallenge) { chapter in
-                ChallengeSessionView(chapter: chapter, content: content)
-            }
-            .fullScreenCover(isPresented: $showReview) {
-                ReviewSessionView()
-            }
-            .fullScreenCover(isPresented: $showGrammarPractice) {
-                GrammarPracticeView(rules: unlockedGrammarRules, content: content)
-            }
-        }
-    }
-
-    // MARK: - Bausteine
-
-    private var reviewBanner: some View {
-        Button {
-            showReview = true
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "clock.arrow.circlepath")
-                    .font(.title2)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Fällige Wiederholungen")
-                        .font(.headline)
-                    Text("\(dueCount) \(dueCount == 1 ? "Karte wartet" : "Karten warten") auf dich")
-                        .font(.subheadline)
-                        .opacity(0.85)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-            }
-            .foregroundStyle(.white)
-            .padding(16)
-            .background(Theme.accent, in: RoundedRectangle(cornerRadius: 16))
-        }
-        .buttonStyle(.plain)
-    }
-
-    private func levelSection(_ level: CEFRLevel) -> some View {
-        let (done, total) = snapshot.levelProgress(level)
-        return VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                LevelBadge(level: level)
-                Text(level.subtitle)
-                    .font(.headline)
-                Spacer()
-                Text("\(done)/\(total)")
-                    .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
-            }
-            ProgressView(value: total > 0 ? Double(done) / Double(total) : 0)
-                .tint(Theme.levelColor(level))
-
-            ForEach(content.units.filter { $0.level == level }) { unit in
-                unitCard(unit)
-            }
-
-            if let chapter = content.challengeByLevel[level] {
-                challengeCard(chapter)
-            }
-            if let exam = content.examByLevel[level] {
-                examCard(exam)
-            }
-        }
-    }
-
-    // MARK: - Vertiefung (optionale Komplex-Übungen)
-
-    private func challengeCard(_ chapter: ChallengeChapter) -> some View {
-        let unlocked = snapshot.isExamUnlocked(chapter.level, earnedLevels: earnedLevels)
-        let progress = challengeProgress.first { $0.chapterID == chapter.id }
-        let color = Theme.levelColor(chapter.level)
-
-        return Button {
-            if unlocked {
-                activeChallenge = chapter
-            }
-        } label: {
-            HStack(spacing: 12) {
-                ZStack {
-                    Circle()
-                        .fill(progress != nil ? Theme.success : (unlocked ? color.opacity(0.85) : Color(.systemFill)))
-                        .frame(width: 40, height: 40)
-                    Image(systemName: progress != nil
-                          ? "star.fill"
-                          : (unlocked ? "puzzlepiece.extension.fill" : "lock.fill"))
-                        .font(.subheadline)
-                        .foregroundStyle(unlocked || progress != nil ? .white : .secondary)
-                }
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 6) {
-                        Text(chapter.title)
-                            .font(.body.weight(.semibold))
-                            .foregroundStyle(unlocked ? Color.primary : Color.secondary)
-                        Text("optional")
-                            .font(.caption2.bold())
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Color(.systemFill), in: Capsule())
-                    }
-                    Text(challengeSubtitle(chapter, progress: progress, unlocked: unlocked))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                if progress != nil {
-                    Text("Wiederholen")
-                        .font(.caption)
-                        .foregroundStyle(color)
-                } else if unlocked {
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
-            }
-            .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
-        }
-        .buttonStyle(.plain)
-        .disabled(!unlocked)
-    }
-
-    private func challengeSubtitle(_ chapter: ChallengeChapter, progress: ChallengeProgress?, unlocked: Bool) -> String {
-        if let progress {
-            return "Bester Lauf: \(Int((progress.bestScore * 100).rounded())) % · \(chapter.questionCount) Aufgaben"
-        }
-        if unlocked {
-            return "Komplexe Übungen: Grammatik + Wortschatz kombiniert · \(chapter.questionCount) Aufgaben"
-        }
-        return "Schließe zuerst alle Lektionen von \(chapter.level.rawValue) ab"
-    }
-
-    // MARK: - Grammatik-Training
-
-    private var unlockedGrammarRules: [GrammarRule] {
-        content.grammarRules.filter { snapshot.isGrammarCovered($0.id) }
-    }
-
-    /// Gemischte Grammatik-Übungen aus allen bereits gelernten Themen.
-    private var grammarPracticeBanner: some View {
-        Button {
-            showGrammarPractice = true
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "dumbbell.fill")
-                    .font(.title3)
-                    .foregroundStyle(Theme.accent)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Grammatik-Training")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.primary)
-                    Text("\(unlockedGrammarRules.count) \(unlockedGrammarRules.count == 1 ? "Thema" : "Themen") freigeschaltet — gemischt üben")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
-        }
-        .buttonStyle(.plain)
-    }
-
-    // MARK: - Niveau-Prüfung
-
     private var earnedLevels: Set<CEFRLevel> {
         // Zertifikate zählen nur innerhalb der eigenen Kursrichtung.
         Set(certificates.filter { $0.direction == content.direction }.compactMap(\.level))
     }
 
-    /// Prüfungen für Niveaus ohne Lektionen (C1) — am Ende des Pfads.
-    private var examOnlySection: some View {
-        let examOnly = content.exams
-            .filter { !content.levels.contains($0.level) }
-            .sorted { $0.level < $1.level }
-        return VStack(alignment: .leading, spacing: 12) {
-            ForEach(examOnly) { exam in
-                HStack {
-                    LevelBadge(level: exam.level)
-                    Text(exam.level.subtitle)
-                        .font(.headline)
+    /// Solange eine Session im Vordergrund liegt, wartet das Auto mit der Abfahrt.
+    private var isCovered: Bool {
+        activeLesson != nil || activeExam != nil || activeChallenge != nil
+            || showReview || showGrammarPractice
+    }
+
+    private func makeMap(_ snapshot: ProgressSnapshot) -> RoadMap {
+        RoadMap(
+            content: content,
+            snapshot: snapshot,
+            earnedLevels: earnedLevels,
+            lessonScores: Dictionary(progress.map { ($0.lessonID, $0.bestScore) }, uniquingKeysWith: max),
+            challengeScores: Dictionary(
+                challengeProgress.map { ($0.chapterID, $0.bestScore) },
+                uniquingKeysWith: max
+            )
+        )
+    }
+
+    var body: some View {
+        let snapshot = snapshot
+        let map = makeMap(snapshot)
+        let grammarRules = content.grammarRules.filter { snapshot.isGrammarCovered($0.id) }
+
+        VStack(spacing: 0) {
+            header(map: map, snapshot: snapshot, grammarRules: grammarRules)
+
+            RoadMapView(
+                map: map,
+                direction: content.direction,
+                isCovered: isCovered,
+                jumpToCar: jumpToCar,
+                selectedStopID: selectedStopID
+            ) { stop in
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                    selectedStopID = selectedStopID == stop.id ? nil : stop.id
+                }
+            }
+            // Andere Kursrichtung = andere Strecke: Karte samt Autoposition neu aufbauen.
+            .id(content.direction)
+            .overlay(alignment: .bottom) {
+                if let stop = map.stops.first(where: { $0.id == selectedStopID }) {
+                    stopCard(stop, snapshot: snapshot)
+                        .padding(.horizontal, 14)
+                        .padding(.bottom, 10)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+        }
+        .background(Theme.background)
+        .task { await runDemoFlags(map) }
+        .fullScreenCover(item: $activeLesson) { lesson in
+            LessonSessionView(mode: .lesson(lesson), content: content)
+        }
+        .fullScreenCover(item: $activeExam) { exam in
+            ExamSessionView(exam: exam, content: content)
+        }
+        .fullScreenCover(item: $activeChallenge) { chapter in
+            ChallengeSessionView(chapter: chapter, content: content)
+        }
+        .fullScreenCover(isPresented: $showReview) {
+            ReviewSessionView()
+        }
+        .fullScreenCover(isPresented: $showGrammarPractice) {
+            GrammarPracticeView(rules: grammarRules, content: content)
+        }
+    }
+
+    /// Dev-Flags für Screenshots: `--demo-drive` schließt nach kurzer Wartezeit die
+    /// nächste Lektion ab (das Auto fährt los), `--demo-card` öffnet die Halt-Karte.
+    private func runDemoFlags(_ map: RoadMap) async {
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--demo-card"), let index = map.currentStopIndex {
+            try? await Task.sleep(for: .seconds(1))
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                selectedStopID = map.stops[index].id
+            }
+        }
+        if arguments.contains("--demo-lesson") {
+            try? await Task.sleep(for: .seconds(1))
+            let index = arguments.firstIndex(of: "--demo-lesson").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil } ?? 0
+            let lessons = content.orderedLessons
+            activeLesson = lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson
+        }
+        if arguments.contains("--demo-review") {
+            try? await Task.sleep(for: .seconds(1))
+            showReview = true
+        }
+        if arguments.contains("--demo-exam") {
+            try? await Task.sleep(for: .seconds(1))
+            activeExam = content.exams.min { $0.level < $1.level }
+        }
+        if arguments.contains("--demo-challenge") {
+            try? await Task.sleep(for: .seconds(1))
+            activeChallenge = content.challengeByLevel[.a1]
+        }
+        if arguments.contains("--demo-drive"), let lesson = snapshot.nextLesson {
+            try? await Task.sleep(for: .seconds(2.5))
+            modelContext.insert(LessonProgress(lessonID: lesson.id, bestScore: 0.9))
+        }
+    }
+
+    // MARK: - Kopfleiste
+
+    private func header(map: RoadMap, snapshot: ProgressSnapshot, grammarRules: [GrammarRule]) -> some View {
+        let level = map.level(atSlot: map.carSlot + RoadMap.parkingOffset)
+        let (done, total) = snapshot.levelProgress(level)
+        let color = Theme.levelColor(level)
+
+        return VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                FlagBadge(direction: content.direction, height: 26)
+                Text(content.direction == .german ? "Allemand" : "Français")
+                    .font(.system(.title, design: .rounded, weight: .black))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 4)
+
+                if dueCount > 0 {
+                    HUDButton(
+                        systemName: "clock.arrow.circlepath",
+                        color: Theme.warning,
+                        badge: dueCount,
+                        label: String(localized: "Fällige Wiederholungen")
+                    ) { showReview = true }
+                }
+                if !grammarRules.isEmpty {
+                    HUDButton(
+                        systemName: "dumbbell.fill",
+                        color: Theme.success,
+                        label: String(localized: "Grammatik-Training")
+                    ) { showGrammarPractice = true }
+                }
+                HUDButton(
+                    systemName: "car.fill",
+                    color: Theme.fox,
+                    label: String(localized: "Zum Auto")
+                ) {
+                    selectedStopID = nil
+                    jumpToCar += 1
+                }
+            }
+
+            HStack(spacing: 10) {
+                LevelBadge(level: level)
+                Text(level.subtitle)
+                    .font(.subheadline.weight(.heavy))
+                    .lineLimit(1)
+                if total > 0 {
+                    ChunkyProgressBar(value: Double(done) / Double(total), color: color, height: 14)
+                    Text("\(done)/\(total)")
+                        .font(.footnote.weight(.heavy).monospacedDigit())
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText())
+                } else {
                     Spacer()
                 }
-                examCard(exam)
             }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 6)
+        .padding(.bottom, 12)
+        .background(Theme.background)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Theme.surfaceEdge).frame(height: 2)
         }
     }
 
-    private func examCard(_ exam: ExamDefinition) -> some View {
-        let passed = earnedLevels.contains(exam.level)
-        let unlocked = snapshot.isExamUnlocked(exam.level, earnedLevels: earnedLevels)
-        let color = Theme.levelColor(exam.level)
+    // MARK: - Karte zum angetippten Halt
 
-        return Button {
-            if unlocked {
-                activeExam = exam
-            }
-        } label: {
-            HStack(spacing: 12) {
-                ZStack {
-                    Circle()
-                        .fill(passed ? Theme.success : (unlocked ? color : Color(.systemFill)))
-                        .frame(width: 40, height: 40)
-                    Image(systemName: passed
-                          ? "checkmark.seal.fill"
-                          : (unlocked ? "seal.fill" : "lock.fill"))
-                        .font(.subheadline)
-                        .foregroundStyle(unlocked || passed ? .white : .secondary)
-                }
+    private func stopCard(_ stop: RoadStop, snapshot: ProgressSnapshot) -> some View {
+        let info = stopInfo(stop, snapshot: snapshot)
+        let locked = stop.state == .locked
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .top, spacing: 12) {
+                IconBadge(systemName: info.icon, color: locked ? Theme.locked : info.color)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Niveau-Prüfung \(exam.level.rawValue)")
-                        .font(.body.weight(.semibold))
-                        .foregroundStyle(unlocked ? Color.primary : Color.secondary)
-                    Text(examSubtitle(exam, passed: passed, unlocked: unlocked))
-                        .font(.caption)
+                    Text(info.overline)
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(locked ? Color.secondary : info.color)
+                        .lineLimit(1)
+                    Text(info.title)
+                        .font(.headline.weight(.heavy))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(info.subtitle)
+                        .font(.subheadline)
                         .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                Spacer()
-                if passed {
-                    Text("Wiederholen")
-                        .font(.caption)
-                        .foregroundStyle(color)
-                } else if unlocked {
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
+                Spacer(minLength: 0)
+                Button {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selectedStopID = nil }
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.footnote.weight(.black))
+                        .foregroundStyle(.secondary)
+                        .frame(width: 30, height: 30)
+                        .background(Theme.surfaceEdge.opacity(0.5), in: Circle())
                 }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Schließen")
             }
-            .padding(14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
-            .overlay(
-                RoundedRectangle(cornerRadius: 16)
-                    .strokeBorder(unlocked && !passed ? color.opacity(0.45) : .clear, lineWidth: 1.5)
-            )
-        }
-        .buttonStyle(.plain)
-        .disabled(!unlocked)
-    }
 
-    private func examSubtitle(_ exam: ExamDefinition, passed: Bool, unlocked: Bool) -> String {
-        if passed {
-            return "Bestanden — Zertifikat in deiner Galerie"
-        }
-        if unlocked {
-            return "\(content.direction.examBrand(for: exam.level))-Stil · 4 Teile · \(exam.durationMinutes) Minuten"
-        }
-        let (_, total) = snapshot.levelProgress(exam.level)
-        if total == 0, let previous = CEFRLevel.allCases.filter({ $0 < exam.level }).max() {
-            return "Bestehe zuerst die Niveau-Prüfung \(previous.rawValue)"
-        }
-        return "Schließe zuerst alle Lektionen von \(exam.level.rawValue) ab"
-    }
-
-    private func unitCard(_ unit: CourseUnit) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            HStack(spacing: 8) {
-                Image(systemName: unit.icon ?? "folder")
-                    .foregroundStyle(Theme.levelColor(unit.level))
-                Text(unit.title)
-                    .font(.subheadline.bold())
-                    .foregroundStyle(.secondary)
-            }
-            .padding(.bottom, 4)
-
-            ForEach(Array(unit.lessons.enumerated()), id: \.element.id) { index, lesson in
-                lessonRow(lesson, number: index + 1)
+            if !locked {
+                Button {
+                    selectedStopID = nil
+                    start(stop)
+                } label: {
+                    Text(info.action)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 5)
+                }
+                .buttonStyle(.chunky(info.color))
             }
         }
         .card()
+        .background(alignment: .topTrailing) {
+            // Filou schaut über den Kartenrand.
+            FoxView(mood: locked ? .thinking : .wave, size: 64)
+                .offset(x: -48, y: -56)
+        }
     }
 
-    private func lessonRow(_ lesson: CourseLesson, number: Int) -> some View {
-        let unlocked = snapshot.isUnlocked(lesson)
-        let completed = snapshot.isCompleted(lesson.id)
+    private struct StopInfo {
+        var icon: String
+        var color: Color
+        var overline: String
+        var title: String
+        var subtitle: String
+        var action: String
+    }
 
-        return Button {
-            if unlocked {
-                activeLesson = lesson
-            }
-        } label: {
-            HStack(spacing: 12) {
-                ZStack {
-                    Circle()
-                        .fill(completed ? Theme.success : (unlocked ? Theme.accent : Color(.systemFill)))
-                        .frame(width: 40, height: 40)
-                    if completed {
-                        Image(systemName: "checkmark")
-                            .font(.subheadline.bold())
-                            .foregroundStyle(.white)
-                    } else if unlocked {
-                        Image(systemName: "play.fill")
-                            .font(.subheadline)
-                            .foregroundStyle(.white)
-                    } else {
-                        Image(systemName: "lock.fill")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                    }
-                }
+    private func stopInfo(_ stop: RoadStop, snapshot: ProgressSnapshot) -> StopInfo {
+        let color = Theme.levelColor(stop.level)
+        let done = stop.state == .completed
+        switch stop.kind {
+        case .lesson(let lesson):
+            let unit = content.unitByLessonID[lesson.id]
+            return StopInfo(
+                icon: unit?.icon ?? "book.fill",
+                color: color,
+                overline: unit?.title ?? stop.level.rawValue,
+                title: lesson.title,
+                subtitle: stop.state == .locked
+                    ? String(localized: "Schließe zuerst die Lektion davor ab")
+                    : lessonSubtitle(lesson),
+                action: done ? String(localized: "Wiederholen") : String(localized: "Starten")
+            )
 
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(lesson.title)
-                        .font(.body.weight(.medium))
-                        .foregroundStyle(unlocked ? Color.primary : Color.secondary)
-                        .multilineTextAlignment(.leading)
-                    Text(lessonSubtitle(lesson))
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                if unlocked && !completed {
-                    Image(systemName: "chevron.right")
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                } else if completed {
-                    Text("Wiederholen")
-                        .font(.caption)
-                        .foregroundStyle(Theme.accent)
-                }
+        case .challenge(let chapter):
+            let best = challengeProgress.first { $0.chapterID == chapter.id }
+            let subtitle: String
+            if let best {
+                subtitle = String(localized: "Bester Lauf: \(Int((best.bestScore * 100).rounded())) % · \(chapter.questionCount) Aufgaben")
+            } else if stop.state == .locked {
+                subtitle = String(localized: "Schließe zuerst alle Lektionen von \(chapter.level.rawValue) ab")
+            } else {
+                subtitle = String(localized: "Komplexe Übungen: Grammatik + Wortschatz kombiniert · \(chapter.questionCount) Aufgaben")
             }
-            .padding(.vertical, 6)
+            return StopInfo(
+                icon: "puzzlepiece.extension.fill",
+                color: color,
+                overline: String(localized: "Vertiefung · optional"),
+                title: chapter.title,
+                subtitle: subtitle,
+                action: done ? String(localized: "Wiederholen") : String(localized: "Starten")
+            )
+
+        case .exam(let exam):
+            return StopInfo(
+                icon: done ? "checkmark.seal.fill" : "seal.fill",
+                color: done ? Theme.success : color,
+                overline: content.direction.examBrand(for: exam.level),
+                title: String(localized: "Niveau-Prüfung \(exam.level.rawValue)"),
+                subtitle: examSubtitle(exam, passed: done, unlocked: stop.state != .locked, snapshot: snapshot),
+                action: done ? String(localized: "Wiederholen") : String(localized: "Prüfung starten")
+            )
         }
-        .buttonStyle(.plain)
-        .disabled(!unlocked)
+    }
+
+    private func start(_ stop: RoadStop) {
+        switch stop.kind {
+        case .lesson(let lesson): activeLesson = lesson
+        case .challenge(let chapter): activeChallenge = chapter
+        case .exam(let exam): activeExam = exam
+        }
+    }
+
+    private func examSubtitle(
+        _ exam: ExamDefinition,
+        passed: Bool,
+        unlocked: Bool,
+        snapshot: ProgressSnapshot
+    ) -> String {
+        if passed {
+            return String(localized: "Bestanden — Zertifikat in deiner Galerie")
+        }
+        if unlocked {
+            return String(localized: "\(content.direction.examBrand(for: exam.level))-Stil · 4 Teile · \(exam.durationMinutes) Minuten")
+        }
+        let (_, total) = snapshot.levelProgress(exam.level)
+        if total == 0, let previous = CEFRLevel.allCases.filter({ $0 < exam.level }).max() {
+            return String(localized: "Bestehe zuerst die Niveau-Prüfung \(previous.rawValue)")
+        }
+        return String(localized: "Schließe zuerst alle Lektionen von \(exam.level.rawValue) ab")
     }
 
     private func lessonSubtitle(_ lesson: CourseLesson) -> String {
         var parts: [String] = []
         if !lesson.newVocab.isEmpty {
-            parts.append("\(lesson.newVocab.count) neue Wörter")
+            parts.append(String(localized: "\(lesson.newVocab.count) neue Wörter"))
         }
         if let grammarIDs = lesson.grammar, !grammarIDs.isEmpty {
             let titles = grammarIDs.compactMap { content.grammarByID[$0]?.title }
@@ -402,18 +359,54 @@ struct HomePathView: View {
         }
         return parts.joined(separator: " · ")
     }
+}
 
-    private var phase2Teaser: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "flag.checkered")
-                .foregroundStyle(.secondary)
-            Text(content.direction == .german
-                 ? "Der Deutsch-Pfad wächst — weitere Niveaus folgen. Gute Reise !"
-                 : "Der komplette Pfad von A1 bis B2 — bonne route !")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+/// Runder Knopf in der Kopfleiste, optional mit Zähler.
+private struct HUDButton: View {
+    let systemName: String
+    let color: Color
+    var badge: Int?
+    let label: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: systemName)
+                .font(.system(size: 17, weight: .black))
+                .foregroundStyle(.white)
+                .frame(width: 42, height: 42)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 8)
+        .buttonStyle(HUDButtonStyle(color: color))
+        .overlay(alignment: .topTrailing) {
+            if let badge, badge > 0 {
+                Text(badge > 99 ? "99+" : "\(badge)")
+                    .font(.system(size: 11, weight: .black, design: .rounded).monospacedDigit())
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 5)
+                    .frame(minWidth: 19, minHeight: 19)
+                    .background(Theme.danger, in: Capsule())
+                    .overlay { Capsule().strokeBorder(Theme.background, lineWidth: 2) }
+                    .offset(x: 6, y: -5)
+                    .pop(trigger: badge)
+            }
+        }
+        .accessibilityLabel(Text(label))
+        .accessibilityValue(badge.map { Text("\($0)") } ?? Text(""))
+    }
+}
+
+private struct HUDButtonStyle: ButtonStyle {
+    let color: Color
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(color, in: Circle())
+            .offset(y: configuration.isPressed ? 4 : 0)
+            .background(color.edge, in: Circle().offset(y: 4))
+            .padding(.bottom, 4)
+            .animation(.spring(response: 0.16, dampingFraction: 0.6), value: configuration.isPressed)
+            .onChange(of: configuration.isPressed) { _, pressed in
+                if pressed { Haptics.tap() }
+            }
     }
 }

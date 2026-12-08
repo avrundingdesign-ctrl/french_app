@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "de",
   "strings" : {
+    "" : {
+
+    },
     "%@ — %@" : {
       "localizations" : {
         "de" : {
@@ -79,6 +82,36 @@
     "%@ schreibt …" : {
 
     },
+    "%@-Stil · 4 Teile · %lld Minuten" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Style %1$@ · 4 parties · %2$lld minutes"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld"
+          }
+        }
+      }
+    },
     "%lld" : {
 
     },
@@ -88,16 +121,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld %2$@ — die nächsten Termine sind geplant."
-          }
-        }
-      }
-    },
-    "%lld %@ auf dich" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld %2$@ auf dich"
           }
         }
       }
@@ -112,21 +135,13 @@
         }
       }
     },
-    "%lld %@ freigeschaltet — gemischt üben" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$lld %2$@ freigeschaltet — gemischt üben"
-          }
-        }
-      }
+    "%lld %%" : {
+
     },
     "%lld %% Übereinstimmung" : {
 
     },
     "%lld neue Wörter" : {
-      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -202,7 +217,20 @@
         }
       }
     },
+    "%lld%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld%2$@"
+          }
+        }
+      }
+    },
     "%lld%%" : {
+
+    },
+    "99+" : {
 
     },
     "a réussi l'examen de niveau %@ (CECRL)" : {
@@ -227,6 +255,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rendre"
+          }
+        }
+      }
+    },
+    "abgeschlossen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "terminé"
           }
         }
       }
@@ -292,7 +330,28 @@
     "Als Bild teilen" : {
 
     },
+    "als Nächstes" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "à suivre"
+          }
+        }
+      }
+    },
+    "Ambitioniert" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambitieux"
+          }
+        }
+      }
+    },
     "Ambitioniert · 20" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -312,7 +371,14 @@
 
     },
     "Antwort" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse"
+          }
+        }
+      }
     },
     "Antwort gespeichert — die Auswertung siehst du am Ende." : {
       "localizations" : {
@@ -334,9 +400,6 @@
         }
       }
     },
-    "API-Key entfernen" : {
-
-    },
     "Auf %@ schreiben …" : {
 
     },
@@ -347,6 +410,9 @@
 
     },
     "Aufnehmen" : {
+
+    },
+    "Aus" : {
 
     },
     "Ausgezeichnet!" : {
@@ -372,7 +438,14 @@
 
     },
     "Beenden" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter"
+          }
+        }
+      }
     },
     "Behandelt in" : {
       "localizations" : {
@@ -417,7 +490,6 @@
 
     },
     "Bestanden — Zertifikat in deiner Galerie" : {
-      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -429,6 +501,26 @@
     },
     "Bestehe die Niveau-Prüfung %@, um es freizuschalten." : {
 
+    },
+    "Bestehe zuerst die Niveau-Prüfung %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réussis d'abord l'examen de niveau %@"
+          }
+        }
+      }
+    },
+    "Bester Lauf: %lld %% · %lld Aufgaben" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meilleur essai : %1$lld %% · %2$lld exercices"
+          }
+        }
+      }
     },
     "Bestimmt, wie viele neue Wörter pro Tag zusätzlich zu den fälligen Wiederholungen ins Training kommen." : {
 
@@ -459,6 +551,9 @@
     "Blockieren …" : {
 
     },
+    "Bonne route !" : {
+
+    },
     "CERTIFICAT D'ALLEMAND" : {
 
     },
@@ -469,6 +564,9 @@
 
     },
     "Certificat de français — Niveau %@" : {
+
+    },
+    "Comic-Karte" : {
 
     },
     "Danke für deine Meldung" : {
@@ -486,6 +584,9 @@
     "Daten" : {
 
     },
+    "Datenschutz" : {
+
+    },
     "Datenschutzerklärung" : {
 
     },
@@ -501,16 +602,27 @@
       }
     },
     "Dein Fortschritt in dieser Lektion geht verloren." : {
-
-    },
-    "Dein Key wird nur auf diesem Gerät im Schlüsselbund gespeichert — nie in iCloud, nie an uns." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta progression dans cette leçon sera perdue."
+          }
+        }
+      }
     },
     "Dein Name" : {
 
     },
     "Dein Satz:" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta phrase :"
+          }
+        }
+      }
     },
     "Dein Tagespensum" : {
       "localizations" : {
@@ -543,19 +655,7 @@
     "Der bisherige Verlauf wird gelöscht." : {
 
     },
-    "Der Deutsch-Pfad wächst — weitere Niveaus folgen. Gute Reise !" : {
-
-    },
-    "Der Key konnte nicht gespeichert werden." : {
-
-    },
-    "Der KI-Partner ist jederzeit zum Üben da — auch wenn gerade kein Tandem-Partner online ist." : {
-
-    },
     "Der komplette Lernpfad, alle Prüfungen und Vertiefungen sind kostenlos — Premium schaltet zusätzlich die B2-Wortschatz-Pakete frei." : {
-
-    },
-    "Der komplette Pfad von A1 bis B2 — bonne route !" : {
 
     },
     "Der Nachrichtenverlauf wird für beide Seiten gelöscht." : {
@@ -604,14 +704,18 @@
         }
       }
     },
-    "Die Nutzung wird über deinen eigenen Anthropic-Zugang abgerechnet." : {
-
-    },
     "Die Spracherkennung für %@ ist auf diesem Gerät gerade nicht verfügbar. Prüfe, ob Siri & Diktat aktiviert sind, und versuche es später erneut." : {
 
     },
     "Diese Übungen sind nicht mehr verfügbar." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ces exercices ne sont plus disponibles."
+          }
+        }
+      }
     },
     "Dieser Satz enthält einen Fehler. Wähle die richtige Version:" : {
       "localizations" : {
@@ -672,6 +776,9 @@
     "Du hast die Niveau-Prüfung %@ bestanden." : {
 
     },
+    "Du kannst jederzeit Profile melden und blockieren. Gemeldete Inhalte prüfen wir und entfernen sie bei Verstößen; die betroffenen Konten werden gesperrt." : {
+
+    },
     "Du schreibst auf %@ — %@ liest alles auf %@." : {
       "localizations" : {
         "de" : {
@@ -704,9 +811,6 @@
           }
         }
       }
-    },
-    "Eigenen API-Key hinterlegen" : {
-
     },
     "Einfach" : {
       "localizations" : {
@@ -747,6 +851,9 @@
     "Endgültig löschen" : {
 
     },
+    "Erneut prüfen" : {
+
+    },
     "Erscheint auf deinen Zertifikaten nach bestandener Niveau-Prüfung. Ohne Namen steht dort «Apprenant·e de français»." : {
 
     },
@@ -766,6 +873,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autonome"
+          }
+        }
+      }
+    },
+    "Frage" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
           }
         }
       }
@@ -791,6 +908,9 @@
         }
       }
     },
+    "Falsch" : {
+
+    },
     "Falsch beantwortete Übungen aus Lektionen landen automatisch hier." : {
 
     },
@@ -805,7 +925,14 @@
       }
     },
     "Fehler geübt!" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erreurs révisées !"
+          }
+        }
+      }
     },
     "Fehler üben" : {
       "localizations" : {
@@ -940,6 +1067,16 @@
     "Gesamten Fortschritt löschen?" : {
 
     },
+    "gesperrt" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verrouillé"
+          }
+        }
+      }
+    },
     "Gespräch neu starten" : {
 
     },
@@ -1014,6 +1151,9 @@
       }
     },
     "Gut verständlich" : {
+
+    },
+    "Gute Reise !" : {
 
     },
     "Hallo! So klingt deine deutsche Stimme." : {
@@ -1108,7 +1248,13 @@
         }
       }
     },
+    "Ich bin mindestens %lld Jahre alt." : {
+
+    },
     "Ihr seht euch nicht mehr in den Vorschlägen; ein bestehendes Tandem wird beendet." : {
+
+    },
+    "Im Tandem schreibst du mit echten Menschen. Damit das für alle angenehm bleibt, gelten diese Regeln." : {
 
     },
     "Immer verfügbar · %@ üben" : {
@@ -1175,13 +1321,20 @@
     "Keine offenen Fehler. Falsch beantwortete Übungen landen hier zum gezielten Üben." : {
 
     },
-    "Key bei Anthropic erstellen" : {
-
-    },
-    "Key speichern" : {
-
-    },
     "KI-Gesprächspartner" : {
+
+    },
+    "Komplexe Übungen: Grammatik + Wortschatz kombiniert · %lld Aufgaben" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exercices complexes : grammaire + vocabulaire · %lld exercices"
+          }
+        }
+      }
+    },
+    "Konfetti" : {
 
     },
     "Konjugation" : {
@@ -1270,14 +1423,41 @@
         }
       }
     },
+    "le chat" : {
+
+    },
+    "Leider falsch" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas tout à fait"
+          }
+        }
+      }
+    },
     "Leider nicht bestanden" : {
 
     },
     "Lektion abgeschlossen!" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leçon terminée !"
+          }
+        }
+      }
     },
     "Lektion beenden?" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitter la leçon ?"
+          }
+        }
+      }
     },
     "Lektionen abgeschlossen" : {
       "extractionState" : "stale",
@@ -1313,7 +1493,18 @@
         }
       }
     },
+    "Locker" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tranquille"
+          }
+        }
+      }
+    },
     "Locker · 5" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1390,6 +1581,26 @@
     "Nachricht nicht gesendet" : {
 
     },
+    "Nächste um %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant à %@"
+          }
+        }
+      }
+    },
+    "Nächste Vokabel um %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prochain mot à %@"
+          }
+        }
+      }
+    },
     "Nächste Wiederholung: %@" : {
 
     },
@@ -1437,7 +1648,14 @@
 
     },
     "Nichts zu üben" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien à réviser"
+          }
+        }
+      }
     },
     "Niveau" : {
 
@@ -1528,8 +1746,18 @@
         }
       }
     },
-    "offen" : {
+    "Nutzungsbedingungen" : {
 
+    },
+    "offen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ouvert"
+          }
+        }
+      }
     },
     "Offen (%lld)" : {
 
@@ -1548,6 +1776,7 @@
 
     },
     "optional" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -1658,7 +1887,24 @@
       }
     },
     "Prüfen" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifier"
+          }
+        }
+      }
+    },
+    "Prüfung %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Examen %@"
+          }
+        }
+      }
     },
     "Prüfung abbrechen?" : {
       "localizations" : {
@@ -1671,7 +1917,14 @@
       }
     },
     "Prüfung starten" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer l'examen"
+          }
+        }
+      }
     },
     "Rechtliches & Support" : {
 
@@ -1686,17 +1939,63 @@
         }
       }
     },
+    "Regeln akzeptieren" : {
+
+    },
+    "Regeln fürs Tandem" : {
+
+    },
     "Restliche %lld Wörter aufnehmen" : {
 
     },
     "richtig" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "correct"
+          }
+        }
+      }
+    },
+    "Richtig" : {
 
+    },
+    "Richtig — achte auf die Akzente!" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct — attention aux accents !"
+          }
+        }
+      }
+    },
+    "Richtig!" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct !"
+          }
+        }
+      }
     },
     "Richtige Antwort: **%@**" : {
 
     },
     "Sag einfach Hallo" : {
 
+    },
+    "Später" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        }
+      }
     },
     "Sätze nachsprechen" : {
 
@@ -1714,11 +2013,38 @@
         }
       }
     },
+    "Schließe zuerst alle Lektionen von %@ ab" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine d'abord toutes les leçons du niveau %@"
+          }
+        }
+      }
+    },
+    "Schließe zuerst die Lektion davor ab" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termine d'abord la leçon précédente"
+          }
+        }
+      }
+    },
     "Schließe zuerst eine Lektion ab, um Grammatikthemen freizuschalten." : {
 
     },
     "Schließen" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
     },
     "Schreibe ganze Sätze nach Gehör — der Klassiker des Sprachunterrichts." : {
       "localizations" : {
@@ -1783,18 +2109,39 @@
         }
       }
     },
-    "sk-ant-…" : {
-
-    },
     "So funktioniert's" : {
 
     },
+    "Solange kannst du im Tab «Partner finden» ein Tandem mit einem echten Menschen anfragen — das funktioniert auf jedem Gerät." : {
+
+    },
+    "Solide" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Régulier"
+          }
+        }
+      }
+    },
     "Solide · 10" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Solide · 10"
+          }
+        }
+      }
+    },
+    "Soundeffekte" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effets sonores"
           }
         }
       }
@@ -1833,6 +2180,16 @@
     "Stark — du kombinierst Grammatik und Wortschatz sicher. Bereit für die Niveau-Prüfung?" : {
 
     },
+    "Starten" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commencer"
+          }
+        }
+      }
+    },
     "Stimme (%@)" : {
 
     },
@@ -1856,11 +2213,22 @@
       }
     },
     "Tagespensum" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rythme quotidien"
+          }
+        }
+      }
+    },
+    "Tippe die richtige Übersetzung an. 10 Minuten später wartet die nächste Vokabel." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche la bonne traduction. 10 minutes plus tard, un nouveau mot t'attend."
           }
         }
       }
@@ -1974,6 +2342,46 @@
         }
       }
     },
+    "Vokabel beantworten" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondre au mot"
+          }
+        }
+      }
+    },
+    "Vokabel-Quiz" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz de vocabulaire"
+          }
+        }
+      }
+    },
+    "Was heißt …?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que veut dire … ?"
+          }
+        }
+      }
+    },
+    "Öffne die App, um loszulegen." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l'app pour commencer."
+          }
+        }
+      }
+    },
     "Üb solange mit dem KI-Gesprächspartner — jederzeit verfügbar, antwortet sofort auf %@." : {
 
     },
@@ -2050,6 +2458,26 @@
     "Verstanden: „%@“" : {
 
     },
+    "Vertiefung · optional" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Approfondissement · facultatif"
+          }
+        }
+      }
+    },
+    "Vibration" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrations"
+          }
+        }
+      }
+    },
     "Vokabeltraining" : {
       "localizations" : {
         "fr" : {
@@ -2102,9 +2530,6 @@
         }
       }
     },
-    "Was du dem KI-Partner schreibst, wird zur Beantwortung an Anthropic übertragen. Schreib dort nichts Vertrauliches." : {
-
-    },
     "Was gehört in die Lücke?" : {
       "localizations" : {
         "fr" : {
@@ -2128,6 +2553,9 @@
         }
       }
     },
+    "Weiße Fläche, Kontur, harte Unterkante." : {
+
+    },
     "Weiter" : {
       "localizations" : {
         "fr" : {
@@ -2138,8 +2566,25 @@
         }
       }
     },
+    "Weiterfahren" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre la route"
+          }
+        }
+      }
+    },
     "Weiterlernen" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        }
+      }
     },
     "Weitermachen" : {
       "localizations" : {
@@ -2295,10 +2740,23 @@
         }
       }
     },
+    "Zum Auto" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vers la voiture"
+          }
+        }
+      }
+    },
     "Zurücksetzen" : {
 
     },
     "Zusätzliche B2-Wortschatz-Pakete" : {
+
+    },
+    "Zweit" : {
 
     }
   },

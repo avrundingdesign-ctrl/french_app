@@ -17,7 +17,7 @@ struct PaywallView: View {
                                 "10 fortgeschrittene Themenpakete — Politik, Wirtschaft, Kultur, Wissenschaft und mehr — mit hunderten zusätzlichen Wörtern fürs Training.")
                     }
                     .padding(18)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+                    .panelBackground(radius: 16)
 
                     VStack(spacing: 12) {
                         purchaseButton
@@ -39,13 +39,17 @@ struct PaywallView: View {
                             .multilineTextAlignment(.center)
                     }
 
-                    Link("Datenschutzerklärung", destination: URL(string: "https://trin.studio/datenschutz.html")!)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
+                    // Apple erwartet beide Links direkt an der Kaufoption.
+                    HStack(spacing: 16) {
+                        Link("Datenschutz", destination: URL(string: "https://trin.studio/datenschutz.html")!)
+                        Link("Nutzungsbedingungen", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Theme.background)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
@@ -67,9 +71,7 @@ struct PaywallView: View {
 
     private var header: some View {
         VStack(spacing: 10) {
-            Image(systemName: "crown.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(Theme.accent)
+            FoxHero(mood: .cheer, size: 120)
             Text("Premium freischalten")
                 .font(.title2.bold())
             Text("Der komplette Lernpfad, alle Prüfungen und Vertiefungen sind kostenlos — Premium schaltet zusätzlich die B2-Wortschatz-Pakete frei.")
@@ -114,7 +116,7 @@ struct PaywallView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.chunky())
         .disabled(premium.product == nil || premium.isPurchasing)
     }
 }

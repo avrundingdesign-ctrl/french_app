@@ -37,7 +37,7 @@ struct ChallengeSessionView: View {
                 finishedView
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(SessionBackdrop())
         .interactiveDismissDisabled()
         .onAppear(perform: build)
         .onDisappear { SpeechService.shared.stop() }
@@ -119,11 +119,10 @@ struct ChallengeSessionView: View {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(Color.secondary)
             }
-            ProgressView(value: questions.isEmpty ? 0 : Double(index) / Double(questions.count))
-                .tint(Theme.levelColor(chapter.level))
+            ChunkyProgressBar(value: questions.isEmpty ? 0 : Double(index) / Double(questions.count), color: Theme.levelColor(chapter.level))
             Text("\(index + 1)/\(questions.count)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -153,7 +152,7 @@ struct ChallengeSessionView: View {
             Spacer()
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
     }
 
     private func play(_ question: Question) {
@@ -275,8 +274,7 @@ struct ChallengeSessionView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.levelColor(chapter.level))
+                .buttonStyle(.chunky(Theme.levelColor(chapter.level)))
                 .padding(.horizontal, 24)
             }
             .frame(maxWidth: .infinity)

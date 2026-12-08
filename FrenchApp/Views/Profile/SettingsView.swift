@@ -14,6 +14,8 @@ struct SettingsView: View {
     @Query private var reviewLog: [ReviewLogEntry]
 
     @AppStorage("appearance") private var appearance = "system"
+    @AppStorage(SoundFX.settingsKey) private var soundEffects = true
+    @AppStorage(Haptics.settingsKey) private var haptics = true
     /// Erzwingt das Neuzeichnen des Stimmen-Pickers nach einer Auswahl
     /// (der Wert liegt in UserDefaults, nicht in einem @State).
     @State private var voiceRefresh = 0
@@ -38,6 +40,8 @@ struct SettingsView: View {
                     Text("Hell").tag("light")
                     Text("Dunkel").tag("dark")
                 }
+                Toggle("Soundeffekte", isOn: $soundEffects)
+                Toggle("Vibration", isOn: $haptics)
             }
 
             Section("Daten") {
@@ -82,6 +86,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .themedList()
         .navigationTitle("Einstellungen")
         .sheet(isPresented: $showPaywall) {
             PaywallView()

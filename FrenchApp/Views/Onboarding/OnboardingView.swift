@@ -5,7 +5,12 @@ import SwiftData
 /// automatisch bei A1. Abgefragt werden nur Kursrichtung und Tagespensum.
 struct OnboardingView: View {
     @Bindable var settings: UserSettings
-    @State private var page = 0
+    /// Dev-Flag `--onboarding-page <0…3>` für Screenshots.
+    @State private var page: Int = {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: "--onboarding-page"), arguments.indices.contains(index + 1) else { return 0 }
+        return Int(arguments[index + 1]) ?? 0
+    }()
     @State private var pensum = 10
     /// Vorbelegt aus der Systemsprache: Frankophone lernen Deutsch.
     @State private var direction: CourseDirection =
@@ -26,11 +31,15 @@ struct OnboardingView: View {
 
             Button {
                 if page < lastPage {
-                    withAnimation { page += 1 }
+                    withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { page += 1 }
                 } else {
                     settings.courseDirection = direction
                     settings.newCardsPerDay = pensum
-                    settings.onboardingDone = true
+                    SoundFX.play(.unlock)
+                    Haptics.celebrate()
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        settings.onboardingDone = true
+                    }
                 }
             } label: {
                 Text(page < lastPage ? String(localized: "Weiter") : String(localized: "Los geht's!"))
@@ -38,11 +47,11 @@ struct OnboardingView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky(page < lastPage ? Theme.accent : Theme.success))
             .padding(.horizontal, 24)
             .padding(.bottom, 16)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
     }
 
     // MARK: - Kursrichtung
@@ -50,11 +59,11 @@ struct OnboardingView: View {
     private var directionPage: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image(systemName: "globe.europe.africa")
-                .font(.system(size: 56))
-                .foregroundStyle(Theme.accent)
+            FoxView(mood: .wave, size: 150)
+                .bounceIn()
             Text("Was möchtest du lernen?")
-                .font(.title.bold())
+                .font(.title.weight(.black))
+                .multilineTextAlignment(.center)
             Text("Wähle deine Lernsprache — die Erklärungen kommen in deiner Muttersprache.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
@@ -83,35 +92,33 @@ struct OnboardingView: View {
             direction = candidate
         } label: {
             HStack(spacing: 14) {
-                Text(candidate.flag)
-                    .font(.system(size: 34))
+                FlagBadge(direction: candidate, height: 30)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(.headline)
+                        .font(.headline.weight(.heavy))
+                        .foregroundStyle(Color.primary)
                     Text(subtitle)
-                        .font(.caption)
+                        .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
                 Image(systemName: direction == candidate ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(direction == candidate ? Theme.accent : Color.secondary)
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(direction == candidate ? Theme.accent : Theme.surfaceEdge)
+                    .contentTransition(.symbolEffect(.replace))
             }
-            .padding(14)
-            .background(
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color(.secondarySystemGroupedBackground))
-                    .stroke(direction == candidate ? Theme.accent : .clear, lineWidth: 2)
-            )
+            .padding(16)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(OptionTileStyle(state: direction == candidate ? .selected : .idle))
+        .pop(trigger: direction == candidate, scale: 1.03)
     }
 
     // MARK: - Info-Seiten
 
     private var welcomePage: some View {
         OnboardingPage(
-            symbol: "book.fill",
+            mood: .happy,
+            inCar: true,
             title: direction == .german ? "Willkommen ! Bienvenue !" : "Bienvenue !",
             text: direction == .german
                 ? String(localized: "Deutsch lernen — Schritt für Schritt, komplett offline.\n\nDu startest ganz vorne: keine Vorkenntnisse nötig.")
@@ -121,7 +128,7 @@ struct OnboardingView: View {
 
     private var methodPage: some View {
         OnboardingPage(
-            symbol: "brain.head.profile",
+            mood: .thinking,
             title: String(localized: "Ohne Druck, mit System"),
             text: String(localized: "Kurze Lektionen führen dich durch Vokabeln und Grammatik — mit Erklärungen in deiner Muttersprache.\n\nGelernte Wörter wiederholst du genau dann, wenn du sie zu vergessen drohst (Spaced Repetition).\n\nKeine Streaks, keine Ligen, keine Leben — nur dein Fortschritt zählt.")
         )
@@ -130,42 +137,64 @@ struct OnboardingView: View {
     private var pensumPage: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image(systemName: "slider.horizontal.3")
-                .font(.system(size: 56))
-                .foregroundStyle(Theme.accent)
+            FoxView(mood: .cheer, size: 150)
             Text("Dein Tagespensum")
-                .font(.title.bold())
+                .font(.title.weight(.black))
             Text("Wie viele neue Wörter möchtest du pro Tag im Training dazunehmen? Du kannst das jederzeit in den Einstellungen ändern.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .padding(.horizontal, 32)
 
-            Picker("Tagespensum", selection: $pensum) {
-                Text("Locker · 5").tag(5)
-                Text("Solide · 10").tag(10)
-                Text("Ambitioniert · 20").tag(20)
+            HStack(spacing: 10) {
+                pensumTile(5, label: String(localized: "Locker"))
+                pensumTile(10, label: String(localized: "Solide"))
+                pensumTile(20, label: String(localized: "Ambitioniert"))
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 32)
+            .padding(.horizontal, 24)
             Spacer()
             Spacer()
         }
     }
+
+    private func pensumTile(_ value: Int, label: String) -> some View {
+        Button {
+            pensum = value
+        } label: {
+            VStack(spacing: 2) {
+                Text("\(value)")
+                    .font(.system(.title, design: .rounded, weight: .black))
+                Text(label)
+                    .font(.caption.weight(.heavy))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .padding(.horizontal, 4)
+        }
+        .buttonStyle(OptionTileStyle(state: pensum == value ? .selected : .idle))
+        .pop(trigger: pensum == value, scale: 1.06)
+        .accessibilityLabel(Text("\(label), \(value)"))
+    }
 }
 
 private struct OnboardingPage: View {
-    let symbol: String
+    let mood: FoxMood
+    var inCar = false
     let title: String
     let text: String
 
     var body: some View {
         VStack(spacing: 24) {
             Spacer()
-            Image(systemName: symbol)
-                .font(.system(size: 56))
-                .foregroundStyle(Theme.accent)
+            if inCar {
+                FoxCarView(mood: mood, isDriving: true, size: 220)
+            } else {
+                FoxView(mood: mood, size: 150)
+            }
             Text(title)
-                .font(.title.bold())
+                .font(.title.weight(.black))
+                .multilineTextAlignment(.center)
             Text(text)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)

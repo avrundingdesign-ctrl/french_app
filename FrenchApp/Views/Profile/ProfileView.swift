@@ -39,7 +39,7 @@ struct ProfileView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Theme.background)
             .navigationTitle("Profil")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -143,7 +143,7 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Niveau-Fortschritt")
                 .font(.headline)
-            HStack(spacing: 16) {
+            HStack(spacing: 8) {
                 ForEach(CEFRLevel.allCases) { level in
                     let (done, total) = snapshot.levelProgress(level)
                     VStack(spacing: 8) {
@@ -153,7 +153,9 @@ struct ProfileView: View {
                                 color: Theme.levelColor(level),
                                 lineWidth: 7
                             )
-                            .frame(width: 62, height: 62)
+                            .frame(maxWidth: 62)
+                            .aspectRatio(1, contentMode: .fit)
+                            .padding(3.5)
                             Text(level.rawValue)
                                 .font(.subheadline.bold())
                                 .foregroundStyle(Theme.levelColor(level))
@@ -185,7 +187,7 @@ struct ProfileView: View {
                 }
                 .font(.subheadline)
             }
-            HStack(spacing: 16) {
+            HStack(spacing: 6) {
                 ForEach(examLevels) { level in
                     VStack(spacing: 6) {
                         ZStack {
@@ -194,7 +196,7 @@ struct ProfileView: View {
                                 .foregroundStyle(
                                     earned.contains(level)
                                         ? AnyShapeStyle(Theme.levelColor(level).gradient)
-                                        : AnyShapeStyle(Color(.systemFill))
+                                        : AnyShapeStyle(Theme.locked)
                                 )
                             Text(level.rawValue)
                                 .font(.caption.bold())
@@ -292,7 +294,7 @@ struct ProfileView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(10)
-                    .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 10))
+                    .background(Theme.background, in: RoundedRectangle(cornerRadius: 10))
                 }
             }
         }
@@ -309,16 +311,17 @@ struct StatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: symbol)
-                .font(.body)
+                .font(.body.weight(.bold))
                 .foregroundStyle(color)
             Text(value)
-                .font(.title2.bold().monospacedDigit())
+                .font(.title2.weight(.black).monospacedDigit())
+                .contentTransition(.numericText())
             Text(label)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
     }
 }

@@ -20,28 +20,66 @@ struct LessonSessionView: View {
                 switch session.phase {
                 case .active:
                     activeView
+                        .transition(.opacity)
                 case .finished:
                     LessonResultView(session: session) { dismiss() }
+                        .transition(.opacity.combined(with: .scale(scale: 0.96)))
                 }
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(SessionBackdrop())
         .interactiveDismissDisabled()
+        #if DEBUG
+        .task { await runDemoFlags() }
+        #endif
     }
+
+    #if DEBUG
+    /// Dev-Flags für Screenshots: `--demo-answer` / `--demo-wrong` beantwortet die
+    /// erste Übung, `--demo-result` spielt die Lektion bis zum Ergebnis durch.
+    private func runDemoFlags() async {
+        let arguments = ProcessInfo.processInfo.arguments
+        if arguments.contains("--demo-result") {
+            try? await Task.sleep(for: .seconds(1))
+            while session.phase == .active {
+                session.record(AnswerOutcome(correct: session.index % 5 != 3))
+                withAnimation { session.advance(context: context) }
+            }
+        } else if let index = arguments.firstIndex(of: "--demo-skip"), arguments.indices.contains(index + 1),
+                  let count = Int(arguments[index + 1]) {
+            // Überspringt die ersten Übungen, um einen bestimmten Übungstyp zu zeigen.
+            try? await Task.sleep(for: .seconds(0.8))
+            for _ in 0..<count where session.phase == .active {
+                session.record(AnswerOutcome(correct: true))
+                session.advance(context: context)
+            }
+        } else if arguments.contains("--demo-answer") || arguments.contains("--demo-wrong") {
+            try? await Task.sleep(for: .seconds(1.5))
+            session.record(AnswerOutcome(correct: arguments.contains("--demo-answer")))
+        }
+    }
+    #endif
 
     // MARK: - Aktive Übung
 
     private var activeView: some View {
         VStack(spacing: 0) {
-            header
-                .padding(.horizontal)
-                .padding(.top, 12)
+            SessionHeader(
+                progress: session.progress,
+                counter: "\(session.index + 1)/\(session.exercises.count)"
+            ) {
+                showQuitConfirm = true
+            }
+            .padding(.horizontal)
+            .padding(.top, 12)
 
             ScrollView {
                 if let exercise = session.current {
                     exerciseView(exercise)
                         .id(exercise.id)
                         .padding()
+                        .transition(.exerciseSlide)
                 }
             }
             .scrollDismissesKeyboard(.interactively)
@@ -49,10 +87,14 @@ struct LessonSessionView: View {
         .safeAreaInset(edge: .bottom) {
             if let feedback = session.feedback {
                 FeedbackBanner(feedback: feedback) {
-                    withAnimation { session.advance(context: context) }
+                    withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                        session.advance(context: context)
+                    }
                 }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
+        .animation(.spring(response: 0.38, dampingFraction: 0.78), value: session.feedback != nil)
         .confirmationDialog(
             "Lektion beenden?",
             isPresented: $showQuitConfirm,
@@ -62,23 +104,6 @@ struct LessonSessionView: View {
             Button("Weiterlernen", role: .cancel) {}
         } message: {
             Text("Dein Fortschritt in dieser Lektion geht verloren.")
-        }
-    }
-
-    private var header: some View {
-        HStack(spacing: 12) {
-            Button {
-                showQuitConfirm = true
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
-            }
-            ProgressView(value: session.progress)
-                .tint(Theme.accent)
-            Text("\(session.index + 1)/\(session.exercises.count)")
-                .font(.caption.monospacedDigit())
-                .foregroundStyle(.secondary)
         }
     }
 
@@ -98,18 +123,26 @@ struct LessonSessionView: View {
 
     private var emptyState: some View {
         VStack(spacing: 16) {
-            Image(systemName: "checkmark.circle")
-                .font(.system(size: 48))
-                .foregroundStyle(Theme.success)
+            FoxView(mood: .happy, size: 120)
             Text("Nichts zu üben")
-                .font(.headline)
+                .font(.title3.weight(.heavy))
             Text("Diese Übungen sind nicht mehr verfügbar.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             Button("Schließen") { dismiss() }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.chunky())
         }
         .padding()
+    }
+}
+
+extension AnyTransition {
+    /// Übungswechsel: neue Aufgabe gleitet von rechts herein, alte nach links hinaus.
+    static var exerciseSlide: AnyTransition {
+        .asymmetric(
+            insertion: .move(edge: .trailing).combined(with: .opacity),
+            removal: .move(edge: .leading).combined(with: .opacity)
+        )
     }
 }
 
@@ -128,48 +161,91 @@ struct FeedbackBanner: View {
 
     private var title: String {
         if feedback.correct {
-            return feedback.accentHint ? "Richtig — achte auf die Akzente!" : "Richtig!"
+            return feedback.accentHint
+                ? String(localized: "Richtig — achte auf die Akzente!")
+                : String(localized: "Richtig!")
         }
-        return "Leider falsch"
+        return String(localized: "Leider falsch")
+    }
+
+    private var mood: FoxMood {
+        if feedback.correct {
+            return feedback.accentHint ? .thinking : .happy
+        }
+        return .oops
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
-                Label(title, systemImage: feedback.correct ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    .font(.headline)
+                Image(systemName: feedback.correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.title2.weight(.black))
                     .foregroundStyle(color)
+                    .bounceIn()
+                Text(title)
+                    .font(.title3.weight(.black))
+                    .foregroundStyle(color.edge)
                 Spacer()
                 if let audio = feedback.audio {
                     SpeakerButton(speech: audio)
                 }
             }
+            .padding(.trailing, 74)
 
             if !feedback.correct || feedback.accentHint {
                 Text("Richtige Antwort: **\(feedback.correctAnswer)**")
                     .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             if let explanation = feedback.explanation, !explanation.isEmpty {
                 Text(explanation)
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
 
             Button(action: onContinue) {
                 Text("Weiter")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 5)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(color)
+            .buttonStyle(.chunky(color))
+            .padding(.top, 2)
         }
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 16)
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.regularMaterial)
-        .overlay(alignment: .top) {
-            Rectangle().fill(color).frame(height: 3)
+        .background {
+            UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous)
+                .fill(Theme.surface)
+                .overlay {
+                    UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous)
+                        .fill(color.opacity(0.16))
+                }
+                .overlay(alignment: .top) {
+                    UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous)
+                        .stroke(color, lineWidth: 3)
+                        .mask(alignment: .top) { Rectangle().frame(height: 26) }
+                }
+                .ignoresSafeArea(edges: .bottom)
+        }
+        .background(alignment: .topTrailing) {
+            // Filou schaut über den Rand des Banners.
+            FoxView(mood: mood, size: 72)
+                .offset(x: -14, y: -60)
+                .bounceIn(delay: 0.08)
+        }
+        .onAppear {
+            if feedback.correct {
+                Haptics.correct()
+                SoundFX.play(.correct)
+            } else {
+                Haptics.wrong()
+                SoundFX.play(.wrong)
+            }
         }
     }
 }
@@ -180,30 +256,39 @@ struct LessonResultView: View {
     let session: LessonSession
     let onDone: () -> Void
 
+    @State private var shownScore = 0.0
+    @State private var confetti = 0
+
     private var summary: LessonSession.Summary { session.summary }
+
+    private var scoreColor: Color {
+        summary.score >= 0.8 ? Theme.success : Theme.warning
+    }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: 20) {
+                FoxCarView(mood: .cheer, isDriving: true, size: 190)
+                    .padding(.top, 28)
+                    .bounceIn()
+
+                Text(session.isLessonMode ? "Lektion abgeschlossen!" : "Fehler geübt!")
+                    .font(.title.weight(.black))
+                    .multilineTextAlignment(.center)
+                    .bounceIn(delay: 0.1)
+
                 ZStack {
-                    ProgressRing(
-                        progress: summary.score,
-                        color: summary.score >= 0.8 ? Theme.success : Theme.warning,
-                        lineWidth: 12
-                    )
-                    .frame(width: 120, height: 120)
-                    VStack {
-                        Text("\(Int((summary.score * 100).rounded()))%")
-                            .font(.title.bold().monospacedDigit())
+                    ProgressRing(progress: shownScore, color: scoreColor, lineWidth: 14)
+                        .frame(width: 124, height: 124)
+                    VStack(spacing: 0) {
+                        CountUpText(value: shownScore * 100, suffix: "%")
+                            .font(.system(.title, design: .rounded, weight: .black).monospacedDigit())
                         Text("richtig")
-                            .font(.caption)
+                            .font(.caption.weight(.heavy))
                             .foregroundStyle(.secondary)
                     }
                 }
-                .padding(.top, 32)
-
-                Text(session.isLessonMode ? "Lektion abgeschlossen!" : "Fehler geübt!")
-                    .font(.title2.bold())
+                .bounceIn(delay: 0.2)
 
                 VStack(alignment: .leading, spacing: 12) {
                     resultRow(
@@ -225,48 +310,81 @@ struct LessonResultView: View {
                             text: "\(summary.newWordsEnrolled.count) neue Wörter im Vokabeltraining"
                         )
                         FlowLayout(spacing: 6) {
-                            ForEach(summary.newWordsEnrolled) { item in
+                            ForEach(Array(summary.newWordsEnrolled.enumerated()), id: \.element.id) { index, item in
                                 Text(item.fr)
-                                    .font(.footnote)
+                                    .font(.footnote.weight(.bold))
                                     .padding(.horizontal, 10)
-                                    .padding(.vertical, 4)
-                                    .background(Theme.accent.opacity(0.12), in: Capsule())
+                                    .padding(.vertical, 5)
+                                    .background(Theme.accent.opacity(0.14), in: Capsule())
+                                    .bounceIn(delay: 0.5 + Double(index) * 0.04)
                             }
                         }
                     }
                     if let next = summary.nextLessonTitle {
                         resultRow(
                             icon: "lock.open.fill",
-                            color: Theme.accent,
+                            color: Theme.fox,
                             text: "Freigeschaltet: \(next)"
                         )
                     }
                 }
                 .card()
                 .padding(.horizontal)
-
-                Button {
-                    onDone()
-                } label: {
-                    Text("Fertig")
-                        .font(.headline)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
-                .buttonStyle(.borderedProminent)
-                .padding(.horizontal, 24)
+                .bounceIn(delay: 0.3)
             }
             .frame(maxWidth: .infinity)
+            .padding(.bottom, 12)
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                onDone()
+            } label: {
+                Text(session.isLessonMode ? "Weiterfahren" : "Fertig")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.chunky(Theme.success))
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+            .background(Theme.background)
+        }
+        .overlay { ConfettiView(trigger: confetti) }
+        .onAppear {
+            withAnimation(.easeOut(duration: 1.1).delay(0.35)) {
+                shownScore = summary.score
+            }
+            if summary.score >= 0.5 {
+                confetti += 1
+            }
+            SoundFX.play(.complete)
+            Haptics.celebrate()
         }
     }
 
     private func resultRow(icon: String, color: Color, text: String) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Image(systemName: icon)
+                .font(.body.weight(.bold))
                 .foregroundStyle(color)
             Text(text)
-                .font(.subheadline)
+                .font(.subheadline.weight(.semibold))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// Zahl, die beim Animieren sichtbar hochzählt.
+struct CountUpText: View, Animatable {
+    var value: Double
+    var suffix = ""
+
+    var animatableData: Double {
+        get { value }
+        set { value = newValue }
+    }
+
+    var body: some View {
+        Text("\(Int(value.rounded()))\(suffix)")
     }
 }

@@ -37,7 +37,8 @@ struct ExamSessionView: View {
                 }
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(SessionBackdrop())
+        .environment(\.exerciseReactions, false)
         .interactiveDismissDisabled()
         .onReceive(timer) { _ in
             guard session.phase == .active else { return }
@@ -107,11 +108,10 @@ struct ExamSessionView: View {
                 showQuitConfirm = true
             } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(Color.secondary)
             }
-            ProgressView(value: session.progress)
-                .tint(Theme.levelColor(session.exam.level))
+            ChunkyProgressBar(value: session.progress, color: Theme.levelColor(session.exam.level))
             Text("\(session.index + 1)/\(session.questions.count)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -174,8 +174,7 @@ struct ExamSessionView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.levelColor(session.exam.level))
+            .buttonStyle(.chunky(Theme.levelColor(session.exam.level)))
 
             Text("Antwort gespeichert — die Auswertung siehst du am Ende.")
                 .font(.caption2)
@@ -219,7 +218,7 @@ struct AudioPlayerCard: View {
             Spacer()
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
         .onDisappear { SpeechService.shared.stop() }
     }
 
@@ -261,7 +260,7 @@ struct PassageCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
         .overlay(alignment: .leading) {
             RoundedRectangle(cornerRadius: 2)
                 .fill(Theme.accent.opacity(0.5))
@@ -336,8 +335,7 @@ struct ExamIntroView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Theme.levelColor(exam.level))
+                .buttonStyle(.chunky(Theme.levelColor(exam.level)))
                 .padding(.horizontal, 24)
 
                 Button("Noch nicht bereit", action: onCancel)
@@ -424,7 +422,7 @@ struct ExamResultView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.chunky())
                 .padding(.horizontal, 24)
                 .padding(.bottom, 24)
             }
@@ -461,8 +459,7 @@ struct ExamResultView: View {
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(section.passedMinimum ? Color.primary : Theme.danger)
             }
-            ProgressView(value: section.points, total: 25)
-                .tint(section.passedMinimum ? Theme.levelColor(exam.level) : Theme.danger)
+            ChunkyProgressBar(value: section.points / 25, color: section.passedMinimum ? Theme.levelColor(exam.level) : Theme.danger, height: 12)
             if !section.passedMinimum {
                 Text("Unter der Mindestpunktzahl von 5")
                     .font(.caption2)
@@ -492,7 +489,7 @@ struct ExamResultView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(10)
-                .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 10))
+                .background(Theme.background, in: RoundedRectangle(cornerRadius: 10))
             }
         }
         .card()

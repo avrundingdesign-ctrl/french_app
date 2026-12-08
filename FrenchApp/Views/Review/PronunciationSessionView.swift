@@ -37,7 +37,7 @@ struct PronunciationSessionView: View {
                 finishedView
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(SessionBackdrop())
         .interactiveDismissDisabled()
         .task {
             guard !built else { return }
@@ -88,11 +88,10 @@ struct PronunciationSessionView: View {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(Color.secondary)
             }
-            ProgressView(value: items.isEmpty ? 0 : Double(index) / Double(items.count))
-                .tint(Theme.accent)
+            ChunkyProgressBar(value: items.isEmpty ? 0 : Double(index) / Double(items.count), color: Theme.accent)
             Text("\(index + 1)/\(items.count)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -124,7 +123,7 @@ struct PronunciationSessionView: View {
         }
         .padding(20)
         .frame(maxWidth: .infinity)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .panelBackground(radius: 16)
     }
 
     // MARK: - Bewertung
@@ -178,7 +177,7 @@ struct PronunciationSessionView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .panelBackground(radius: 16)
     }
 
     // MARK: - Aufnahme-Steuerung
@@ -217,7 +216,7 @@ struct PronunciationSessionView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.chunky())
                 }
             }
         }
@@ -240,8 +239,7 @@ struct PronunciationSessionView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 14)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(service.status == .recording ? Theme.danger : Theme.accent)
+        .buttonStyle(.chunky(service.status == .recording ? Theme.danger : Theme.accent))
         .disabled(service.status == .processing || accessGranted != true)
     }
 
@@ -310,9 +308,7 @@ struct PronunciationSessionView: View {
     ) -> some View {
         VStack(spacing: 16) {
             Spacer()
-            Image(systemName: symbol)
-                .font(.system(size: 56))
-                .foregroundStyle(Theme.warning)
+            FoxHero(mood: .oops)
             Text(title)
                 .font(.title2.bold())
             Text(message)
@@ -333,9 +329,7 @@ struct PronunciationSessionView: View {
         let passed = items.filter { (bestScores[$0.id] ?? 0) >= 0.6 }.count
         return VStack(spacing: 16) {
             Spacer()
-            Image(systemName: items.isEmpty ? "moon.zzz.fill" : "checkmark.seal.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(items.isEmpty ? Theme.accent : Theme.success)
+            FoxHero(celebrate: !items.isEmpty)
             Text(items.isEmpty ? "Noch kein Material" : "Sprechtraining beendet!")
                 .font(.title2.bold())
             Text(items.isEmpty
@@ -353,7 +347,7 @@ struct PronunciationSessionView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .padding(.horizontal, 24)
             Spacer()
         }

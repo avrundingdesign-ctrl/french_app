@@ -48,7 +48,7 @@ struct ReviewHubView: View {
                 }
                 .padding()
             }
-            .background(Color(.systemGroupedBackground))
+            .background(Theme.background)
             .navigationTitle("Training")
             .fullScreenCover(isPresented: $showSession) {
                 ReviewSessionView()
@@ -94,7 +94,7 @@ struct ReviewHubView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.chunky())
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -122,8 +122,7 @@ struct ReviewHubView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.bordered)
-                .tint(Theme.warning)
+                .buttonStyle(.chunkyOutlined(Theme.warning))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -159,7 +158,7 @@ struct ReviewHubView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.chunkyOutlined())
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
@@ -215,7 +214,7 @@ struct ReviewHubView: View {
                             .foregroundStyle(.tertiary)
                     }
                     .padding(10)
-                    .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+                    .background(Theme.background, in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
             }
@@ -269,7 +268,7 @@ struct ReviewHubView: View {
                             .foregroundStyle(.tertiary)
                     }
                     .padding(10)
-                    .background(Color(.tertiarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+                    .background(Theme.background, in: RoundedRectangle(cornerRadius: 12))
                 }
                 .buttonStyle(.plain)
             }

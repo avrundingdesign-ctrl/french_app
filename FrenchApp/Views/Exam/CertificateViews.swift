@@ -34,7 +34,7 @@ struct CertificateGalleryView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .navigationTitle("Zertifikate")
     }
 
@@ -56,7 +56,7 @@ struct CertificateGalleryView: View {
         HStack(spacing: 14) {
             ZStack {
                 Circle()
-                    .fill(Color(.systemFill))
+                    .fill(Theme.locked)
                     .frame(width: 52, height: 52)
                 Image(systemName: "lock.fill")
                     .foregroundStyle(.secondary)
@@ -73,7 +73,7 @@ struct CertificateGalleryView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .panelBackground(radius: 16)
         .opacity(0.75)
     }
 }
@@ -113,8 +113,7 @@ struct CertificateDetailView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.levelColor(level))
+                    .buttonStyle(.chunky(Theme.levelColor(level)))
                     .padding(.horizontal, 24)
 
                     Text("Hinweis: Dieses Zertifikat bestätigt deinen Lernfortschritt in der App. Es ist kein offizielles \(certificate.direction.examBrand(for: level))-Diplom.")
@@ -125,7 +124,7 @@ struct CertificateDetailView: View {
                 }
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .navigationTitle("Zertifikat \(certificate.level?.rawValue ?? "")")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -211,7 +210,7 @@ struct CertificateCardView: View {
         .padding(.vertical, 22)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        .panelBackground(radius: 18)
         .overlay(
             RoundedRectangle(cornerRadius: 18)
                 .strokeBorder(Theme.levelColor(level).opacity(0.5), lineWidth: 1.5)

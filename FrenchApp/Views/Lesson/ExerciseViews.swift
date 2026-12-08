@@ -16,37 +16,41 @@ struct MCExerciseView: View {
                 instruction: exercise.instruction,
                 prompt: exercise.prompt,
                 detail: exercise.promptDetail,
-                audio: exercise.promptAudio
+                audio: exercise.promptAudio,
+                mood: reactionMood
             )
 
-            VStack(spacing: 10) {
+            VStack(spacing: 12) {
                 ForEach(exercise.options.indices, id: \.self) { index in
+                    let state = tileState(index)
                     Button {
                         select(index)
                     } label: {
-                        HStack {
+                        HStack(spacing: 10) {
                             Text(exercise.options[index])
-                                .font(.body.weight(.medium))
+                                .font(.body.weight(.bold))
                                 .multilineTextAlignment(.leading)
-                            Spacer()
-                            if revealsSolution, selectedIndex != nil, index == exercise.correctIndex {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(Theme.success)
-                            } else if selectedIndex == index {
-                                Image(systemName: revealsSolution ? "xmark.circle.fill" : "checkmark.circle.fill")
-                                    .foregroundStyle(revealsSolution ? Theme.danger : Theme.accent)
+                            Spacer(minLength: 0)
+                            switch state {
+                            case .correct:
+                                Image(systemName: "checkmark.circle.fill").bounceIn()
+                            case .wrong:
+                                Image(systemName: "xmark.circle.fill").bounceIn()
+                            case .selected:
+                                Image(systemName: "checkmark.circle.fill").bounceIn()
+                            default:
+                                EmptyView()
                             }
                         }
-                        .padding(14)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 15)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(optionBackground(index), in: RoundedRectangle(cornerRadius: 12))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .strokeBorder(optionBorder(index), lineWidth: 1.5)
-                        )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(OptionTileStyle(state: state))
                     .disabled(selectedIndex != nil)
+                    .pop(trigger: state == .correct, scale: 1.05)
+                    .shake(trigger: state == .wrong ? 1 : 0)
+                    .bounceIn(delay: Double(index) * 0.06)
                 }
             }
         }
@@ -61,26 +65,19 @@ struct MCExerciseView: View {
         ))
     }
 
-    private func optionBackground(_ index: Int) -> Color {
-        guard let selected = selectedIndex else {
-            return Color(.secondarySystemGroupedBackground)
-        }
-        if !revealsSolution {
-            return index == selected ? Theme.accent.opacity(0.12) : Color(.secondarySystemGroupedBackground)
-        }
-        if index == exercise.correctIndex { return Theme.success.opacity(0.12) }
-        if index == selected { return Theme.danger.opacity(0.12) }
-        return Color(.secondarySystemGroupedBackground)
+    private var reactionMood: FoxMood {
+        guard revealsSolution, let selected = selectedIndex else { return .idle }
+        return selected == exercise.correctIndex ? .happy : .oops
     }
 
-    private func optionBorder(_ index: Int) -> Color {
-        guard let selected = selectedIndex else { return .clear }
+    private func tileState(_ index: Int) -> TileState {
+        guard let selected = selectedIndex else { return .idle }
         if !revealsSolution {
-            return index == selected ? Theme.accent : .clear
+            return index == selected ? .selected : .idle
         }
-        if index == exercise.correctIndex { return Theme.success }
-        if index == selected { return Theme.danger }
-        return .clear
+        if index == exercise.correctIndex { return .correct }
+        if index == selected { return .wrong }
+        return .dimmed
     }
 }
 
@@ -102,6 +99,7 @@ struct MatchingExerciseView: View {
     @State private var selectedLeft: Item?
     @State private var selectedRight: Item?
     @State private var wrongPair: (String, String)?
+    @State private var shakes: [String: Int] = [:]
     @State private var hadMistake = false
     @State private var finished = false
 
@@ -110,18 +108,21 @@ struct MatchingExerciseView: View {
             ExerciseHeader(
                 instruction: exercise.instruction,
                 prompt: "Französisch ↔ Deutsch",
-                detail: nil
+                detail: nil,
+                mood: finished ? .cheer : (wrongPair != nil ? .oops : .idle)
             )
 
             HStack(alignment: .top, spacing: 12) {
-                VStack(spacing: 10) {
-                    ForEach(leftItems) { item in
+                VStack(spacing: 12) {
+                    ForEach(Array(leftItems.enumerated()), id: \.element.id) { index, item in
                         matchButton(item, isLeft: true)
+                            .bounceIn(delay: Double(index) * 0.05)
                     }
                 }
-                VStack(spacing: 10) {
-                    ForEach(rightItems) { item in
+                VStack(spacing: 12) {
+                    ForEach(Array(rightItems.enumerated()), id: \.element.id) { index, item in
                         matchButton(item, isLeft: false)
+                            .bounceIn(delay: 0.03 + Double(index) * 0.05)
                     }
                 }
             }
@@ -143,36 +144,23 @@ struct MatchingExerciseView: View {
         let isMatched = matched.contains(item.pairID)
         let isSelected = (isLeft ? selectedLeft : selectedRight)?.id == item.id
         let isWrong = wrongPair.map { isLeft ? $0.0 == item.id : $0.1 == item.id } ?? false
+        let state: TileState = isMatched ? .correct : isWrong ? .wrong : isSelected ? .selected : .idle
 
         return Button {
             select(item, isLeft: isLeft)
         } label: {
             Text(item.text)
-                .font(.callout.weight(.medium))
+                .font(.callout.weight(.bold))
                 .multilineTextAlignment(.center)
-                .padding(.vertical, 12)
+                .padding(.vertical, 13)
                 .padding(.horizontal, 8)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(
-                    isMatched ? Theme.success.opacity(0.12)
-                        : isWrong ? Theme.danger.opacity(0.15)
-                        : isSelected ? Theme.accent.opacity(0.15)
-                        : Color(.secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 12)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(
-                            isMatched ? Theme.success
-                                : isWrong ? Theme.danger
-                                : isSelected ? Theme.accent
-                                : .clear,
-                            lineWidth: 1.5
-                        )
-                )
-                .opacity(isMatched ? 0.55 : 1)
+                .frame(maxWidth: .infinity, minHeight: 52)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(OptionTileStyle(state: state))
+        .opacity(isMatched ? 0.5 : 1)
+        .animation(.easeOut(duration: 0.3).delay(0.25), value: isMatched)
+        .pop(trigger: isMatched, scale: 1.1)
+        .shake(trigger: shakes[item.id, default: 0])
         .disabled(isMatched || finished)
     }
 
@@ -192,10 +180,13 @@ struct MatchingExerciseView: View {
             matched.insert(left.pairID)
             selectedLeft = nil
             selectedRight = nil
+            Haptics.thump()
             // Gefundenes Paar vorlesen — passives Hörtraining beim Zuordnen.
             if let pair = exercise.pairs.first(where: { $0.id == left.pairID }),
                let speech = exercise.speech(for: pair) {
                 SpeechService.shared.speak(speech)
+            } else {
+                SoundFX.play(.pop)
             }
             if matched.count == exercise.pairs.count {
                 finished = true
@@ -204,6 +195,9 @@ struct MatchingExerciseView: View {
         } else {
             hadMistake = true
             wrongPair = (left.id, right.id)
+            shakes[left.id, default: 0] += 1
+            shakes[right.id, default: 0] += 1
+            Haptics.wrong()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
                 wrongPair = nil
                 selectedLeft = nil
@@ -221,6 +215,7 @@ struct TextInputExerciseView: View {
 
     @State private var text = ""
     @State private var answered = false
+    @State private var wasCorrect: Bool?
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -228,18 +223,24 @@ struct TextInputExerciseView: View {
             ExerciseHeader(
                 instruction: exercise.instruction,
                 prompt: promptLine,
-                detail: exercise.translation
+                detail: exercise.translation,
+                mood: wasCorrect.map { $0 ? .happy : .oops } ?? (focused ? .thinking : .idle),
+                character: .plume
             )
 
             if let hint = exercise.hint {
-                Label(hint, systemImage: "lightbulb")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Label(hint, systemImage: "lightbulb.fill")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(Theme.warning.edge)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Theme.sun.opacity(0.22), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .bounceIn(delay: 0.05)
             }
 
             TextField("Antwort", text: $text)
-                .textFieldStyle(.roundedBorder)
-                .font(.title3)
+                .textFieldStyle(ChunkyFieldStyle(isFocused: focused))
+                .font(.title3.weight(.semibold))
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .keyboardType(.default)
@@ -248,14 +249,15 @@ struct TextInputExerciseView: View {
                 .onSubmit(submit)
                 .disabled(answered)
                 .accentBar(text: $text, isActive: focused && !answered)
+                .bounceIn(delay: 0.1)
 
             Button(action: submit) {
                 Text("Prüfen")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 5)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .disabled(answered || text.trimmingCharacters(in: .whitespaces).isEmpty)
         }
         .onAppear { focused = true }
@@ -270,6 +272,7 @@ struct TextInputExerciseView: View {
         answered = true
         focused = false
         let result = exercise.check(text)
+        wasCorrect = result != .wrong
         switch result {
         case .correct:
             onAnswered(AnswerOutcome(correct: true, userAnswer: text))
@@ -295,27 +298,35 @@ struct WordOrderExerciseView: View {
     @State private var pool: [Token] = []
     @State private var chosen: [Token] = []
     @State private var answered = false
+    @State private var wasCorrect: Bool?
+    @Namespace private var chips
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             ExerciseHeader(
                 instruction: exercise.instruction,
                 prompt: "„\(exercise.de)“",
-                detail: nil
+                detail: nil,
+                mood: wasCorrect.map { $0 ? .happy : .oops } ?? .idle
             )
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Dein Satz:")
-                    .font(.caption)
+                    .font(.caption.weight(.heavy))
                     .foregroundStyle(.secondary)
                 FlowLayout(spacing: 8) {
                     ForEach(chosen) { token in
                         tokenChip(token, filled: true)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 52, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: 56, alignment: .topLeading)
                 .padding(10)
-                .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
+                .background {
+                    RoundedRectangle(cornerRadius: Theme.tileRadius, style: .continuous)
+                        .fill(Theme.surface.opacity(0.6))
+                    RoundedRectangle(cornerRadius: Theme.tileRadius, style: .continuous)
+                        .strokeBorder(Theme.surfaceEdge, style: StrokeStyle(lineWidth: 2, dash: [7, 5]))
+                }
             }
 
             FlowLayout(spacing: 8) {
@@ -323,15 +334,15 @@ struct WordOrderExerciseView: View {
                     tokenChip(token, filled: false)
                 }
             }
-            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 56, alignment: .topLeading)
 
             Button(action: submit) {
                 Text("Prüfen")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 5)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .disabled(answered || !pool.isEmpty || chosen.isEmpty)
         }
         .onAppear(perform: setup)
@@ -354,29 +365,25 @@ struct WordOrderExerciseView: View {
             move(token, toChosen: !filled)
         } label: {
             Text(token.text)
-                .font(.body.weight(.medium))
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(
-                    filled ? Theme.accent.opacity(0.14) : Color(.secondarySystemGroupedBackground),
-                    in: RoundedRectangle(cornerRadius: 10)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .strokeBorder(filled ? Theme.accent.opacity(0.4) : Color(.separator), lineWidth: 1)
-                )
+                .font(.body.weight(.bold))
+                .padding(.horizontal, 13)
+                .padding(.vertical, 9)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(OptionTileStyle(state: filled ? .selected : .idle, radius: 12))
+        // Derselbe Chip in Vorrat und Satz: er fliegt beim Antippen hinüber.
+        .matchedGeometryEffect(id: token.id, in: chips)
         .disabled(answered)
     }
 
     private func move(_ token: Token, toChosen: Bool) {
-        if toChosen {
-            pool.removeAll { $0.id == token.id }
-            chosen.append(token)
-        } else {
-            chosen.removeAll { $0.id == token.id }
-            pool.append(token)
+        withAnimation(.spring(response: 0.34, dampingFraction: 0.74)) {
+            if toChosen {
+                pool.removeAll { $0.id == token.id }
+                chosen.append(token)
+            } else {
+                chosen.removeAll { $0.id == token.id }
+                pool.append(token)
+            }
         }
     }
 
@@ -386,6 +393,7 @@ struct WordOrderExerciseView: View {
         let built = chosen.map(\.text).joined(separator: " ")
         let target = exercise.tokens.joined(separator: " ")
         let result = AnswerChecker.check(input: built, answer: target)
+        wasCorrect = result != .wrong
         onAnswered(AnswerOutcome(
             correct: result != .wrong,
             accentHint: result == .correctWithAccentHint,
@@ -402,27 +410,104 @@ struct ExerciseHeader: View {
     let detail: String?
     /// Lautsprecher neben dem Prompt, wenn er in der Lernsprache steht.
     var audio: SpeechText?
+    /// Reaktion der Figur auf die Antwort.
+    var mood: FoxMood = .idle
+    /// Feste Figur; ohne Angabe wechseln sie sich je nach Aufgabe ab.
+    var character: CastMember?
+
+    @Environment(\.exerciseReactions) private var reactions
+    @State private var speaking = false
+
+    /// Die Figur „sagt" Aufgaben in der Lernsprache kurz an und reagiert dann
+    /// auf die Antwort — in Prüfungen bleibt sie neutral.
+    private var shownMood: FoxMood {
+        if reactions, mood != .idle { return mood }
+        return speaking ? .talking : .idle
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 10) {
             Text(instruction)
-                .font(.subheadline)
+                .font(.subheadline.weight(.heavy))
                 .foregroundStyle(.secondary)
-            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(prompt)
-                    .font(.title2.bold())
-                    .fixedSize(horizontal: false, vertical: true)
-                if let audio {
-                    SpeakerButton(speech: audio)
+
+            HStack(alignment: .bottom, spacing: 0) {
+                CharacterView(member: character ?? CastMember.pick(for: prompt), mood: shownMood, size: 84)
+                    .bounceIn()
+
+                VStack(alignment: .leading, spacing: 5) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(prompt)
+                            .font(.title3.weight(.black))
+                            .fixedSize(horizontal: false, vertical: true)
+                        if let audio {
+                            SpeakerButton(speech: audio)
+                        }
+                    }
+                    if let detail, !detail.isEmpty {
+                        Text(detail)
+                            .font(.subheadline.weight(.medium))
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
-            }
-            if let detail, !detail.isEmpty {
-                Text(detail)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                .padding(.vertical, 13)
+                .padding(.trailing, 14)
+                .padding(.leading, 14 + SpeechBubbleShape.tailWidth)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background {
+                    ZStack {
+                        SpeechBubbleShape().fill(Theme.surfaceEdge).offset(y: 3)
+                        SpeechBubbleShape().fill(Theme.surface)
+                        SpeechBubbleShape().stroke(Theme.surfaceEdge, style: StrokeStyle(lineWidth: 2, lineJoin: .round))
+                    }
+                }
+                .padding(.bottom, 16)
+                .bounceIn(delay: 0.08)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .onAppear {
+            guard audio != nil else { return }
+            speaking = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { speaking = false }
+        }
+    }
+}
+
+/// Sprechblase mit Zipfel nach links unten — zeigt auf die Figur daneben.
+struct SpeechBubbleShape: Shape {
+    static let tailWidth: CGFloat = 12
+    var radius: CGFloat = 18
+
+    func path(in rect: CGRect) -> Path {
+        let body = CGRect(
+            x: rect.minX + Self.tailWidth, y: rect.minY,
+            width: rect.width - Self.tailWidth, height: rect.height
+        )
+        var path = Path(roundedRect: body, cornerRadius: min(radius, body.height / 2), style: .continuous)
+        // Zipfel auf Mundhöhe der Figur
+        let y = max(body.minY + 14, body.maxY - 26)
+        var tail = Path()
+        tail.move(to: CGPoint(x: body.minX + 1, y: y - 9))
+        tail.addLine(to: CGPoint(x: rect.minX, y: y + 3))
+        tail.addLine(to: CGPoint(x: body.minX + 1, y: y + 7))
+        tail.closeSubpath()
+        path = path.union(tail)
+        return path
+    }
+}
+
+private struct ExerciseReactionsKey: EnvironmentKey {
+    static let defaultValue = true
+}
+
+extension EnvironmentValues {
+    /// Ob die Figuren in den Übungen zeigen, ob eine Antwort stimmt.
+    /// In Prüfungen aus — dort gibt es bis zum Ende kein Feedback.
+    var exerciseReactions: Bool {
+        get { self[ExerciseReactionsKey.self] }
+        set { self[ExerciseReactionsKey.self] = newValue }
     }
 }
 

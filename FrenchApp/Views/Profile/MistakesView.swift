@@ -57,6 +57,7 @@ struct MistakesView: View {
                 }
             }
         }
+        .themedList()
         .navigationTitle("Fehler")
         .safeAreaInset(edge: .bottom) {
             if !unresolved.isEmpty {
@@ -68,7 +69,7 @@ struct MistakesView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.chunky())
                 .padding()
                 .background(.regularMaterial)
             }

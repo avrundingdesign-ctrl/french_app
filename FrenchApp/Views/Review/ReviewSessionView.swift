@@ -28,7 +28,7 @@ struct ReviewSessionView: View {
                 finishedView
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(SessionBackdrop())
         .onAppear(perform: build)
     }
 
@@ -50,8 +50,8 @@ struct ReviewSessionView: View {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(Color.secondary)
             }
             Spacer()
             if !queue.isEmpty {
@@ -82,17 +82,17 @@ struct ReviewSessionView: View {
                     Spacer()
                     if state.isNew {
                         Text("NEU")
-                            .font(.caption2.bold())
+                            .font(.caption2.weight(.black))
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.accent, in: Capsule())
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Theme.fox, in: Capsule())
                     }
                 }
 
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                     Text(production ? pair.native(item) : pair.target(item))
-                        .font(.largeTitle.bold())
+                        .font(.largeTitle.weight(.black))
                         .multilineTextAlignment(.center)
                     if !production {
                         SpeakerButton(speech: SpeechText(
@@ -146,7 +146,8 @@ struct ReviewSessionView: View {
             }
             .padding(24)
             .frame(maxWidth: .infinity)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 20))
+            .panelBackground(radius: 20)
+            .pop(trigger: revealed, scale: 1.04)
             .padding(.horizontal)
 
             Spacer()
@@ -173,14 +174,15 @@ struct ReviewSessionView: View {
             }
         } else {
             Button {
-                withAnimation(.easeInOut(duration: 0.15)) { revealed = true }
+                Haptics.thump()
+                withAnimation(.spring(response: 0.36, dampingFraction: 0.72)) { revealed = true }
             } label: {
                 Text("Antwort zeigen")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
         }
     }
 
@@ -199,8 +201,7 @@ struct ReviewSessionView: View {
             .frame(maxWidth: .infinity)
             .padding(.vertical, 8)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(gradeColor(grade))
+        .buttonStyle(.chunky(gradeColor(grade)))
     }
 
     private func gradeColor(_ grade: ReviewGrade) -> Color {
@@ -229,9 +230,7 @@ struct ReviewSessionView: View {
     private var finishedView: some View {
         VStack(spacing: 16) {
             Spacer()
-            Image(systemName: reviewedCount > 0 ? "checkmark.seal.fill" : "moon.zzz.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(reviewedCount > 0 ? Theme.success : Theme.accent)
+            FoxHero(celebrate: reviewedCount > 0)
             Text(reviewedCount > 0 ? "Session beendet!" : "Keine Karten fällig")
                 .font(.title2.bold())
             Text(reviewedCount > 0
@@ -249,7 +248,7 @@ struct ReviewSessionView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .padding(.horizontal, 24)
             Spacer()
         }

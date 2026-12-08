@@ -7,6 +7,8 @@ struct FrenchAppApp: App {
     @StateObject private var premium = PremiumStore()
 
     init() {
+        Theme.applyNavigationAppearance()
+        SoundFX.prepare()
         let schema = Schema([
             ReviewState.self,
             ReviewLogEntry.self,

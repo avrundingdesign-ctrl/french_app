@@ -58,7 +58,7 @@ struct VocabPacksView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .navigationTitle("Wortschatz-Pakete")
         .sheet(isPresented: $showPaywall) {
             PaywallView()
@@ -114,7 +114,7 @@ struct VocabPacksView: View {
             }
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
     }
 }
 
@@ -165,8 +165,7 @@ struct VocabPackDetailView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 6)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.accent)
+                    .buttonStyle(.chunky(Theme.accent))
                 } else if missing.isEmpty {
                     Label("Alle \(pack.vocab.count) Wörter sind in deinem Training", systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.semibold))
@@ -185,8 +184,7 @@ struct VocabPackDetailView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Theme.levelColor(pack.level))
+                    .buttonStyle(.chunky(Theme.levelColor(pack.level)))
                 }
 
                 VStack(alignment: .leading, spacing: 0) {
@@ -201,7 +199,7 @@ struct VocabPackDetailView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .navigationTitle(pack.title)
         .navigationBarTitleDisplayMode(.inline)
         .sheet(isPresented: $showPaywall) {

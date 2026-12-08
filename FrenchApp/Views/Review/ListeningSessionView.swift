@@ -30,7 +30,7 @@ struct ListeningSessionView: View {
                 finishedView
             }
         }
-        .background(Color(.systemGroupedBackground))
+        .background(SessionBackdrop())
         .interactiveDismissDisabled()
         .onAppear(perform: build)
         .onDisappear { SpeechService.shared.stop() }
@@ -81,11 +81,10 @@ struct ListeningSessionView: View {
                 dismiss()
             } label: {
                 Image(systemName: "xmark")
-                    .font(.body.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.body.weight(.heavy))
+                    .foregroundStyle(Color.secondary)
             }
-            ProgressView(value: exercises.isEmpty ? 0 : Double(index) / Double(exercises.count))
-                .tint(Theme.accent)
+            ChunkyProgressBar(value: exercises.isEmpty ? 0 : Double(index) / Double(exercises.count), color: Theme.accent)
             Text("\(index + 1)/\(exercises.count)")
                 .font(.caption.monospacedDigit())
                 .foregroundStyle(.secondary)
@@ -112,10 +111,11 @@ struct ListeningSessionView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
-            Spacer()
+            Spacer(minLength: 0)
+            CharacterView(member: .gaston, mood: isPlaying ? .talking : .idle, size: 58)
         }
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+        .panelBackground(radius: 14)
     }
 
     private func play(_ exercise: ListeningTrainer.Exercise) {
@@ -176,9 +176,7 @@ struct ListeningSessionView: View {
     private var finishedView: some View {
         VStack(spacing: 16) {
             Spacer()
-            Image(systemName: exercises.isEmpty ? "moon.zzz.fill" : "checkmark.seal.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(exercises.isEmpty ? Theme.accent : Theme.success)
+            FoxHero(celebrate: !exercises.isEmpty)
             Text(exercises.isEmpty ? "Noch kein Material" : "Hörtraining beendet!")
                 .font(.title2.bold())
             Text(exercises.isEmpty
@@ -196,7 +194,7 @@ struct ListeningSessionView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .padding(.horizontal, 24)
             Spacer()
         }

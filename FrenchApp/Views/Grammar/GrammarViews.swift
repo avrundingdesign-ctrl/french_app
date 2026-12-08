@@ -82,6 +82,7 @@ struct GrammarListView: View {
                     }
                 }
             }
+            .themedList()
             .navigationTitle("Grammatik")
             .navigationDestination(for: GrammarRule.self) { rule in
                 GrammarDetailView(rule: rule)
@@ -144,7 +145,7 @@ struct GrammarDetailView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(12)
-                            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 10))
+                            .panelBackground(radius: 10)
                         }
                     }
                 }
@@ -175,7 +176,7 @@ struct GrammarDetailView: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .navigationTitle(rule.title)
         .navigationBarTitleDisplayMode(.large)
         .fullScreenCover(isPresented: $showPractice) {
@@ -192,7 +193,7 @@ struct GrammarDetailView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
         }
-        .buttonStyle(.borderedProminent)
+        .buttonStyle(.chunky())
     }
 
     // MARK: - Konjugationstabellen
@@ -230,7 +231,7 @@ struct GrammarDetailView: View {
                             Spacer()
                         }
                         .padding(10)
-                        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 10))
+                        .panelBackground(radius: 10)
                     }
                 }
             }
