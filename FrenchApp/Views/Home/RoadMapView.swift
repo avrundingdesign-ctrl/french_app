@@ -643,6 +643,12 @@ private struct StopView: View {
     /// Bis das Auto ankommt, zeigt sich der neue Halt noch verschlossen.
     private var state: RoadStop.State { isPending ? .locked : stop.state }
 
+    /// Lektion erledigt, aber nicht zu 100 % — gelb, bis sie fehlerfrei gelingt.
+    private var needsPolish: Bool {
+        if case .lesson = stop.kind, state == .completed, !stop.perfect { return true }
+        return false
+    }
+
     private var size: CGFloat {
         switch stop.kind {
         case .lesson: return 64
@@ -658,6 +664,7 @@ private struct StopView: View {
         case .completed:
             if case .exam = stop.kind { return Theme.success }
             if case .grammar = stop.kind { return Theme.grammar }
+            if needsPolish { return Theme.sun }
             return Theme.levelColor(stop.level)
         case .current, .open:
             if case .exam = stop.kind { return Theme.sun }
@@ -669,7 +676,7 @@ private struct StopView: View {
     private var icon: String {
         switch (stop.kind, state) {
         case (_, .locked): return "lock.fill"
-        case (.lesson, .completed): return "checkmark"
+        case (.lesson, .completed): return stop.perfect ? "checkmark" : "arrow.counterclockwise"
         case (.lesson, _): return "play.fill"
         case (.challenge, .completed): return "star.fill"
         case (.challenge, _): return "puzzlepiece.extension.fill"
@@ -690,6 +697,7 @@ private struct StopView: View {
     }
 
     private var accessibilityState: String {
+        if needsPolish { return String(localized: "abgeschlossen, noch nicht fehlerfrei") }
         switch state {
         case .completed: return String(localized: "abgeschlossen")
         case .current: return String(localized: "als Nächstes")
@@ -710,7 +718,7 @@ private struct StopView: View {
         } label: {
             Image(systemName: icon)
                 .font(.system(size: size * 0.4, weight: .black))
-                .foregroundStyle(state == .locked ? Color.secondary : .white)
+                .foregroundStyle(state == .locked ? Color.secondary : (needsPolish ? Theme.ink : .white))
                 .contentTransition(.symbolEffect(.replace))
         }
         .buttonStyle(StopButtonStyle(
@@ -732,9 +740,13 @@ private struct StopView: View {
         .pop(trigger: state, scale: 1.3)
         .shake(trigger: shakes)
         .overlay(alignment: .bottom) {
+            // Lektionen ohne Infofeld — Titel und Stand zeigt die Karte beim Antippen.
+            // (Ausblenden statt `if`: sonst greift die Ausrichtung unter dem Kreis nicht.)
             label
                 .fixedSize()
                 .alignmentGuide(.bottom) { $0[.top] - 8 }
+                .opacity(stop.isLesson ? 0 : 1)
+                .allowsHitTesting(false)
         }
         .overlay(alignment: .top) {
             topDecoration

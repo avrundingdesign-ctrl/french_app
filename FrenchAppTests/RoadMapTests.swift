@@ -195,6 +195,17 @@ final class RoadMapTests: XCTestCase {
         XCTAssertGreaterThan(together.pigSlot, goal.slot)
     }
 
+    /// Abgehakt (blau) wird eine Lektion erst bei 100 %, darunter bleibt sie gelb.
+    func testOnlyPerfectLessonsGetTheCheckmark() throws {
+        let content = ContentStore.shared
+        let lessons = Array(content.orderedLessons.prefix(3))
+        let map = makeMap(content, completed: lessons, scores: [lessons[0].id: 1.0, lessons[1].id: 0.9, lessons[2].id: 0.999])
+        let stops = lessons.map { lesson in map.stops.first { $0.id == "lesson:\(lesson.id)" } }
+        XCTAssertEqual(stops.map { $0?.state }, [.completed, .completed, .completed], "Freischalten bleibt wie bisher")
+        XCTAssertEqual(stops.map { $0?.perfect }, [true, false, false])
+        XCTAssertFalse(try XCTUnwrap(map.stops.first { $0.state == .current }).perfect)
+    }
+
     func testSpreadKeepsGapAndLimit() {
         XCTAssertEqual(RoadMap.spread([1, 1, 1, 5], gap: 0.5, limit: 10), [1, 1.5, 2, 5])
         XCTAssertEqual(RoadMap.spread([8, 9, 9], gap: 0.5, limit: 9), [8, 8.5, 9])

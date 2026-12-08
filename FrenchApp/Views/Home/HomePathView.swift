@@ -121,8 +121,9 @@ struct HomePathView: View {
         // (die ersten N Lektionen bzw. die ersten N freigeschalteten Stationen).
         if let count = number(after: "--demo-lessons") {
             let done = Set(progress.map(\.lessonID))
-            for lesson in content.orderedLessons.prefix(count) where !done.contains(lesson.id) {
-                modelContext.insert(LessonProgress(lessonID: lesson.id, bestScore: 0.96))
+            // Gemischt: jede dritte Lektion nur 80 % (gelb), der Rest fehlerfrei (abgehakt).
+            for (index, lesson) in content.orderedLessons.prefix(count).enumerated() where !done.contains(lesson.id) {
+                modelContext.insert(LessonProgress(lessonID: lesson.id, bestScore: index % 3 == 1 ? 0.8 : 1.0))
             }
             try? modelContext.save()
         }
@@ -350,14 +351,23 @@ struct HomePathView: View {
         switch stop.kind {
         case .lesson(let lesson):
             let unit = content.unitByLessonID[lesson.id]
+            let best = progress.filter { $0.lessonID == lesson.id }.map(\.bestScore).max()
+            let subtitle: String
+            if stop.state == .locked {
+                subtitle = lockedLessonSubtitle(lesson, snapshot: snapshot)
+            } else if done, let best, !stop.perfect {
+                subtitle = String(localized: "Bester Lauf \(Int((best * 100).rounded())) % · erst bei 100 % gibt's den Haken")
+            } else if done {
+                subtitle = String(localized: "Fehlerfrei gelöst · \(lessonSubtitle(lesson))")
+            } else {
+                subtitle = lessonSubtitle(lesson)
+            }
             return StopInfo(
                 icon: unit?.icon ?? "book.fill",
-                color: color,
+                color: done && !stop.perfect ? Theme.warning : color,
                 overline: unit?.title ?? stop.level.rawValue,
                 title: lesson.title,
-                subtitle: stop.state == .locked
-                    ? lockedLessonSubtitle(lesson, snapshot: snapshot)
-                    : lessonSubtitle(lesson),
+                subtitle: subtitle,
                 action: done ? String(localized: "Wiederholen") : String(localized: "Starten")
             )
 

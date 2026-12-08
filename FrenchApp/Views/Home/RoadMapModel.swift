@@ -36,6 +36,8 @@ struct RoadStop: Identifiable, Equatable {
     let stars: Int
     /// Bei der ersten Lektion einer Einheit: die Einheit für den Wegweiser.
     let unitStart: CourseUnit?
+    /// Lektion mindestens einmal zu 100 % gelöst — erst dann gibt es den Haken.
+    var perfect = false
 
     var isLesson: Bool {
         if case .lesson = kind { return true }
@@ -50,6 +52,7 @@ struct RoadStop: Identifiable, Equatable {
     /// Bewusst ohne den Inhalt: Der hängt an der ID und ist teuer zu vergleichen.
     static func == (lhs: RoadStop, rhs: RoadStop) -> Bool {
         lhs.id == rhs.id && lhs.state == rhs.state && lhs.stars == rhs.stars && lhs.slot == rhs.slot
+            && lhs.perfect == rhs.perfect
     }
 }
 
@@ -148,7 +151,8 @@ struct RoadMap: Equatable {
                         slot: slot,
                         state: state,
                         stars: state == .completed ? Self.stars(for: lessonScores[lesson.id]) : 0,
-                        unitStart: index == 0 ? unit : nil
+                        unitStart: index == 0 ? unit : nil,
+                        perfect: state == .completed && Self.isPerfect(lessonScores[lesson.id])
                     ))
                     slot += 1
                 }
@@ -291,6 +295,12 @@ struct RoadMap: Equatable {
     /// Ein Halt auf einer der beiden Straßen.
     func stop(id: String) -> RoadStop? {
         stops.first { $0.id == id } ?? grammarStops.first { $0.id == id }
+    }
+
+    /// 100 % richtig (mit Toleranz gegen Rundungsfehler).
+    static func isPerfect(_ score: Double?) -> Bool {
+        guard let score else { return false }
+        return score >= 1 - 1e-9
     }
 
     static func stars(for score: Double?) -> Int {
