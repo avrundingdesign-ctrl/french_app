@@ -17,8 +17,10 @@ settings:
     # Ohne Team fragt Xcode nach jedem `xcodegen generate` wieder nach,
     # weil die .xcodeproj generiert und gitignored ist.
     DEVELOPMENT_TEAM: 8698DN5A64
+    # Werden über $(MARKETING_VERSION)/$(CURRENT_PROJECT_VERSION) in die
+    # Info.plist eingesetzt — nur hier hochzählen, nicht in der Plist.
     CURRENT_PROJECT_VERSION: "1"
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.0"
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
 
@@ -28,17 +30,27 @@ targets:
     platform: iOS
     sources:
       - path: FrenchApp
+      # Vokabel-Quiz-Logik, die App und Widget teilen.
+      - path: Shared
+    dependencies:
+      - target: VocabWidget
     info:
       path: FrenchApp/Info.plist
       properties:
         CFBundleDisplayName: Français
+        # frenchapp://vokabel-quiz — Tipp aufs Vokabel-Quiz-Widget öffnet die Frage in der App.
+        CFBundleURLTypes:
+          - CFBundleURLName: design.avrunding.frenchapp
+            CFBundleURLSchemes:
+              - frenchapp
+        # Version kommt aus den Build-Settings, damit sie an genau einer
+        # Stelle steht (die Info.plist wird von XcodeGen generiert).
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
-        # Adresse des KI-Proxys (server/). Leer = kein Proxy-Pfad; dann läuft
-        # der KI-Partner nur über Apple Intelligence oder einen eigenen Key.
-        AIProxyBaseURL: $(AI_PROXY_BASE_URL)
         # Aussprache-Training: Aufnahme + Spracherkennung (bevorzugt auf dem Gerät).
         NSMicrophoneUsageDescription: "Das Mikrofon wird für die Sprechübungen gebraucht, um deine Aussprache zu bewerten."
         NSSpeechRecognitionUsageDescription: "Die Spracherkennung wandelt deine Sprechübungen in Text um, damit die App deine Aussprache bewerten kann — wenn möglich direkt auf dem Gerät."
@@ -46,19 +58,51 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: design.avrunding.frenchapp
         CODE_SIGN_ENTITLEMENTS: FrenchApp/FrenchApp.entitlements
-        # Nach dem Deploy des Workers hier die Adresse eintragen, z. B.
-        # https://frenchapp-ai-proxy.<dein-subdomain>.workers.dev
-        # Leer lassen heißt: kein Proxy-Pfad (siehe server/README.md).
-        AI_PROXY_BASE_URL: ""
         ENABLE_PREVIEWS: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+
+  # Vokabel-Quiz-Widget für Sperrbildschirm, Home-Bildschirm und StandBy.
+  # Teilt Pool und Zustand mit der App über die App Group.
+  VocabWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: VocabWidget
+      - path: Shared
+      - path: FrenchApp/Resources/Localizable.xcstrings
+    info:
+      path: VocabWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Vokabel-Quiz
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: design.avrunding.frenchapp.vocabwidget
+        CODE_SIGN_ENTITLEMENTS: VocabWidget/VocabWidget.entitlements
+        SKIP_INSTALL: YES
 
   FrenchAppTests:
     type: bundle.unit-test
     platform: iOS
     sources:
       - path: FrenchAppTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: FrenchApp
+
+  # Nur für die Store-Screenshots — bewusst nicht im FrenchApp-Schema, damit
+  # `xcodebuild test` weiter in Sekunden durchläuft.
+  FrenchAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: FrenchAppUITests
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
@@ -80,3 +124,14 @@ schemes:
       gatherCoverageData: false
       targets:
         - FrenchAppTests
+
+  Screenshots:
+    build:
+      targets:
+        FrenchApp: all
+        FrenchAppUITests: [test]
+    test:
+      config: Debug
+      gatherCoverageData: false
+      targets:
+        - FrenchAppUITests
