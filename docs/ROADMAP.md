@@ -13,8 +13,15 @@ auf Branch `v2_Online` inkl. Moderation store-reif.
       auf trin.studio/datenschutz.html um FrenchApp-Abschnitt erweitert,
       Privacy-Label-Mapping in `docs/APP_PRIVACY.md`, Support-/Rechtliches-
       Links in SettingsView (Datenschutz, Impressum, Support-Mail).
-      Noch offen: Screenshots, Altersfreigabe-Fragebogen final ausfüllen
-      (Vorlage in APP_PRIVACY.md)
+- [x] App-Store-Vorbereitung (Teil 2, 2026-07-28): Privacy-Manifest
+      (`PrivacyInfo.xcprivacy`), App-Attest-Entitlement auf `production`,
+      Version nur noch aus den Build-Settings, Einwilligung vor der
+      Übertragung an Anthropic, Verhaltensregeln + Altersbestätigung vor
+      dem ersten Community-Profil, StoreKit-Text an das echte Gating
+      angeglichen, Nutzungsbedingungen-Link in der Paywall,
+      Datenschutzerklärung um KI/Mikrofon/IAP ergänzt, UI-Test-Target
+      `Screenshots`. **Der Rest sind Portal-Schritte — Anleitung in
+      `docs/RELEASE.md`.**
 - [ ] `v2_Online` → `main` mergen (nach Gerätetest)
 - [ ] Optional: FSRS-Opt-in, XCUITests, weitere Wortschatz-Runden
       (Ziel ~2500 Wörter für belastbares B2), Unblock-UI
@@ -170,10 +177,13 @@ Partner-Nachrichten, eine auf Anfrage für die Gegenrichtung.
   Tageslimit oder Premium-Gating (`PremiumStore.isPremium`) sind
   nachrüstbar.
 
-**Noch offen:** Datenschutzerklärung auf `trin.studio` um Anthropic als
-Empfänger ergänzen (Details in `APP_PRIVACY.md`), und den Flow einmal auf
-echtem Gerät mit echtem Key durchspielen — im Container gibt es keinen
-Swift-Compiler, der Code ist ungebaut geschrieben.
+**Stand 2026-07-28:** Datenschutzerklärung ist ergänzt (Anthropic,
+CloudFlare, Mikrofon/Spracherkennung, In-App-Kauf), und vor der ersten
+Übertragung fragt die App ausdrücklich um Einwilligung
+(`AIRemoteConsentView`, Widerruf in den Einstellungen) — Guideline
+5.1.2(i). **Überholt:** Die Einwilligung ist mitsamt dem Fernzugang entfernt — es
+gibt keinen Empfänger mehr, dem zugestimmt werden müsste (siehe Nachtrag
+unten).
 
 ### Nachtrag — Apple Intelligence zuerst, Proxy für den Rest
 
@@ -226,7 +236,16 @@ Eingabeprüfung. **Nicht** abgedeckt: die Attestation bei der Registrierung
 (braucht ein echtes, von Apple signiertes Blob) und die Swift-Seite
 (kein Compiler im Container).
 
-**Noch offen:** Worker deployen und `AI_PROXY_BASE_URL` in `project.yml`
-eintragen (Anleitung in `server/README.md`); Entitlement für
-App-Store-Builds auf `production` stellen; auf echtem Gerät durchspielen —
-App Attest gibt es im Simulator nicht.
+### Entscheidung 2026-08-01 — nur noch Apple Intelligence
+
+Der Proxy-Weg ist **nicht** ausgeliefert worden, und der eigene API-Key
+ebenfalls nicht: Beides aus der App entfernt. Der KI-Partner läuft
+ausschließlich on-device über Apple Intelligence; wo das Gerät das nicht
+kann, erscheint die Funktion gar nicht erst
+(`Availability.isPossibleOnThisDevice`). Tandem mit echten Menschen ist
+davon unberührt und auf jedem unterstützten Gerät vollständig nutzbar.
+
+Was das erspart: Anthropic- und CloudFlare-Kosten, App Attest, den
+Einwilligungs-Screen nach Guideline 5.1.2(i) und zwei Drittanbieter in der
+Datenschutzerklärung. Der Worker unter `server/` bleibt im Repo liegen,
+falls das später doch kommen soll — deployt ist er nicht.

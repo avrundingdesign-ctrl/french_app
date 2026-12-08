@@ -9,7 +9,7 @@ import Foundation
 /// außer dem Gerät etwas angeht.
 actor AIChatStore {
     /// Obergrenze der abgelegten Nachrichten, damit die Datei nicht unbegrenzt
-    /// wächst. Deutlich über `ClaudeAIPartnerService.historyLimit` — der Nutzer
+    /// wächst. Deutlich über `AppleAIPartnerService.historyLimit` — der Nutzer
     /// darf weiter zurückscrollen, als die KI sich erinnert.
     static let storageLimit = 200
 

@@ -2,33 +2,26 @@ import SwiftUI
 
 /// Chat mit dem KI-Gesprächspartner.
 ///
-/// Welcher Dienst antwortet, entscheidet `AIPartnerResolver` — bevorzugt
-/// Apples On-Device-Modell, weil es kostenlos, offline und ohne Einrichtung
-/// läuft. Die KI schreibt durchgehend in der **Lernsprache** des Nutzers; das
+/// Antworten kommen ausschließlich von Apples On-Device-Modell — kostenlos,
+/// offline, ohne Einrichtung und ohne dass ein Zeichen das Gerät verlässt.
+/// Die KI schreibt durchgehend in der **Lernsprache** des Nutzers; das
 /// Verständnis sichert das Antippen einer Nachricht ab.
 struct AIChatView: View {
     let profile: CommunityProfile
     let isDemo: Bool
-    let keyStore: AIKeyStoring
-    let proxy: AIProxyConfig?
     /// Nur für Tests und Previews — überspringt die Dienstauswahl.
     let serviceOverride: AIPartnerService?
 
     init(
         profile: CommunityProfile,
         isDemo: Bool = false,
-        keyStore: AIKeyStoring = KeychainAIKeyStore(),
-        proxy: AIProxyConfig? = AIProxyConfig.fromBundle(),
         serviceOverride: AIPartnerService? = nil
     ) {
         self.profile = profile
         self.isDemo = isDemo
-        self.keyStore = keyStore
-        self.proxy = proxy
         self.serviceOverride = serviceOverride
     }
 
-    @EnvironmentObject private var premium: PremiumStore
     @AppStorage("ai.level") private var levelRaw = CEFRLevel.a1.rawValue
 
     @State private var routing: AIPartnerRouting?
@@ -57,27 +50,19 @@ struct AIChatView: View {
 
     var body: some View {
         Group {
-            if let service = routing?.service {
+            if let routing, let service = routing.service {
                 chat(service: service)
             } else {
-                AIChatSetupView(
-                    keyStore: keyStore,
-                    hint: unavailableHint,
-                    onSaved: refreshRouting
-                )
+                AIChatUnavailableView(hint: unavailableHint, onRetry: refreshRouting)
             }
         }
         .navigationTitle(persona.displayName)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { if routing?.service != nil { chatMenu } }
+        .toolbar { if isChatting { chatMenu } }
         .task {
             refreshRouting()
             messages = await store.load()
         }
-        // Das Niveau steuert die Modellwahl mit — ab B1 lieber Claude, wenn
-        // erreichbar. Also bei Änderung neu entscheiden.
-        .onChange(of: levelRaw) { refreshRouting() }
-        .onChange(of: premium.isPremium) { refreshRouting() }
         .confirmationDialog(
             "Gespräch neu starten?",
             isPresented: $confirmReset,
@@ -102,18 +87,18 @@ struct AIChatView: View {
         return ""
     }
 
+    /// Chat läuft wirklich — nicht der Hinweis-Screen. Steuert das Menü, damit
+    /// dort nichts steht, was noch gar nicht greift.
+    private var isChatting: Bool {
+        routing?.service != nil
+    }
+
     private func refreshRouting() {
         if let serviceOverride {
-            routing = AIPartnerRouting(source: .ownKey, service: serviceOverride)
+            routing = AIPartnerRouting(source: .apple, service: serviceOverride)
             return
         }
-        routing = AIPartnerResolver.resolve(
-            isDemo: isDemo,
-            level: level,
-            keyStore: keyStore,
-            proxy: proxy,
-            isPremium: premium.isPremium
-        )
+        routing = AIPartnerResolver.resolve(isDemo: isDemo)
     }
 
     // MARK: - Chat
@@ -143,7 +128,7 @@ struct AIChatView: View {
 
             inputBar(service: service)
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.background)
         .background { translationBridge(service: service) }
     }
 
@@ -183,9 +168,7 @@ struct AIChatView: View {
     /// Für A1-Lernende ist das leere Eingabefeld die größte Hürde.
     private func starters(service: AIPartnerService) -> some View {
         VStack(spacing: 12) {
-            Image(systemName: "bubble.left.and.sparkles.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(Theme.accent)
+            FoxView(mood: .wave, size: 96)
             Text("Sag einfach Hallo")
                 .font(.headline)
             Text("\(persona.name) antwortet auf \(persona.language.label) — passend zu Niveau \(persona.level.rawValue).")
@@ -204,7 +187,7 @@ struct AIChatView: View {
                             .padding(.horizontal, 14)
                             .padding(.vertical, 10)
                             .background(
-                                Color(.secondarySystemGroupedBackground),
+                                Theme.surface,
                                 in: RoundedRectangle(cornerRadius: 12)
                             )
                     }
@@ -244,7 +227,7 @@ struct AIChatView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .background(
-                isMine ? Theme.accent : Color(.secondarySystemGroupedBackground),
+                isMine ? Theme.accent : Theme.surface,
                 in: RoundedRectangle(cornerRadius: 16)
             )
             .foregroundStyle(isMine ? .white : .primary)
@@ -437,14 +420,6 @@ struct AIChatView: View {
                 } label: {
                     Label("Gespräch neu starten", systemImage: "arrow.counterclockwise")
                 }
-                if keyStore.hasKey {
-                    Button(role: .destructive) {
-                        keyStore.clear()
-                        refreshRouting()
-                    } label: {
-                        Label("API-Key entfernen", systemImage: "key.slash")
-                    }
-                }
             } label: {
                 Image(systemName: "ellipsis.circle")
             }
@@ -461,39 +436,28 @@ struct AIChatView: View {
     }
 }
 
-// MARK: - Einrichtung
+// MARK: - Nicht verfügbar
 
-/// Zu sehen, wenn gerade kein Dienst verfügbar ist. Nennt zuerst den Weg, der
-/// nichts kostet (Apple Intelligence bzw. Premium) und bietet erst danach den
-/// eigenen API-Key an.
-struct AIChatSetupView: View {
-    let keyStore: AIKeyStoring
+/// Zu sehen, wenn Apple Intelligence auf diesem Gerät gerade nicht antwortet.
+///
+/// Nur zwei Fälle landen hier: Apple Intelligence ist ausgeschaltet, oder das
+/// Modell lädt noch. Beides geht vorbei. Geräte, die Apple Intelligence
+/// grundsätzlich nicht können, sehen den KI-Partner überhaupt nicht — die
+/// Zeile in der Chat-Liste erscheint dort erst gar nicht, statt in einen
+/// dauerhaft gesperrten Screen zu führen.
+struct AIChatUnavailableView: View {
     let hint: String
-    let onSaved: () -> Void
-
-    @State private var key = ""
-    @State private var showKeyField = false
-    @State private var showInvalid = false
+    let onRetry: () -> Void
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Image(systemName: "sparkles")
-                    .font(.system(size: 52))
-                    .foregroundStyle(Theme.accent)
+                FoxView(mood: .thinking, size: 110)
                     .padding(.top, 32)
 
                 Text("KI-Gesprächspartner")
                     .font(.title3.bold())
                     .multilineTextAlignment(.center)
-
-                Text("""
-                Der KI-Partner ist jederzeit zum Üben da — auch wenn gerade kein \
-                Tandem-Partner online ist.
-                """)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
 
                 if !hint.isEmpty {
                     Text(hint)
@@ -502,83 +466,25 @@ struct AIChatSetupView: View {
                         .padding(14)
                         .frame(maxWidth: .infinity)
                         .background(
-                            Color(.secondarySystemGroupedBackground),
+                            Theme.surface,
                             in: RoundedRectangle(cornerRadius: 12)
                         )
                 }
 
-                if showKeyField {
-                    keyEntry
-                } else {
-                    Button("Eigenen API-Key hinterlegen") {
-                        showKeyField = true
-                    }
-                    .font(.subheadline)
-                    .padding(.top, 4)
+                Button(action: onRetry) {
+                    Text("Erneut prüfen")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
                 }
+                .buttonStyle(.chunky())
+
+                Text("Solange kannst du im Tab «Partner finden» ein Tandem mit einem echten Menschen anfragen — das funktioniert auf jedem Gerät.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
             }
             .padding(24)
         }
-    }
-
-    private var keyEntry: some View {
-        VStack(spacing: 12) {
-            SecureField("sk-ant-…", text: $key)
-                .textFieldStyle(.roundedBorder)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-
-            Button {
-                save()
-            } label: {
-                Text("Key speichern")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(key.trimmingCharacters(in: .whitespaces).isEmpty)
-
-            if showInvalid {
-                Text("Der Key konnte nicht gespeichert werden.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.danger)
-            }
-
-            Link(destination: URL(string: "https://console.anthropic.com/settings/keys")!) {
-                Label("Key bei Anthropic erstellen", systemImage: "arrow.up.right.square")
-                    .font(.subheadline)
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Label {
-                    Text("Dein Key wird nur auf diesem Gerät im Schlüsselbund gespeichert — nie in iCloud, nie an uns.")
-                } icon: {
-                    Image(systemName: "lock.fill")
-                }
-                Label {
-                    Text("Was du dem KI-Partner schreibst, wird zur Beantwortung an Anthropic übertragen. Schreib dort nichts Vertrauliches.")
-                } icon: {
-                    Image(systemName: "info.circle.fill")
-                }
-                Label {
-                    Text("Die Nutzung wird über deinen eigenen Anthropic-Zugang abgerechnet.")
-                } icon: {
-                    Image(systemName: "eurosign.circle.fill")
-                }
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .padding(.top, 8)
-        }
-    }
-
-    private func save() {
-        guard keyStore.save(key) else {
-            showInvalid = true
-            return
-        }
-        key = ""
-        onSaved()
     }
 }

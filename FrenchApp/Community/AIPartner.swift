@@ -104,30 +104,18 @@ struct AIPersona: Equatable {
 
 // MARK: - Fehler
 
-/// Fehler werden früh in deutschen Klartext übersetzt — im Chat soll nie ein
-/// roher HTTP-Code stehen.
+/// Fehler werden früh in deutschen Klartext übersetzt — im Chat soll nie eine
+/// rohe Framework-Meldung stehen.
+///
+/// Kurz, weil der KI-Partner ausschließlich on-device läuft: Es gibt keinen
+/// Zugang, der fehlen kann, kein Limit und keine Verbindung, die abreißt.
 enum AIPartnerError: LocalizedError, Equatable {
-    case missingKey
-    case invalidKey
-    case rateLimited
-    case overloaded
-    case offline
     case refused
     case emptyResponse
     case server(String)
 
     var errorDescription: String? {
         switch self {
-        case .missingKey:
-            return "Für den KI-Partner fehlt noch ein API-Key."
-        case .invalidKey:
-            return "Der API-Key wird nicht akzeptiert. Bitte prüf ihn noch einmal."
-        case .rateLimited:
-            return "Zu viele Anfragen kurz hintereinander. Warte einen Moment."
-        case .overloaded:
-            return "Der Dienst ist gerade überlastet. Versuch es gleich nochmal."
-        case .offline:
-            return "Keine Internetverbindung — der KI-Partner braucht eine."
         case .refused:
             return "Darauf antworte ich lieber nicht. Lass uns über etwas anderes reden."
         case .emptyResponse:
@@ -153,258 +141,16 @@ protocol AIPartnerService: Sendable {
     ) async throws -> String
 }
 
-// MARK: - Anthropic Messages API
-
-/// Anbindung an `POST https://api.anthropic.com/v1/messages`.
-/// Für Swift gibt es kein offizielles Anthropic-SDK — daher direkt über
-/// `URLSession`.
-struct ClaudeAIPartnerService: AIPartnerService {
-    /// A1/A2: günstig, und für Small Talk auf diesem Niveau völlig ausreichend.
-    static let entryModel = "claude-haiku-4-5"
-    /// Ab B1: Hier wird das beiläufige Korrigieren anspruchsvoll, und ein
-    /// falsch „korrigierter" Satz schadet mehr als gar keine Korrektur —
-    /// deshalb ist Sparen an dieser Stelle teurer als das Modell.
-    static let advancedModel = "claude-opus-4-8"
-
-    static func model(for level: CEFRLevel) -> String {
-        level >= .b1 ? advancedModel : entryModel
-    }
-
-    /// `output_config.effort` gibt es erst ab der Opus-4.x-/Sonnet-5-Reihe.
-    /// Haiku 4.5 beantwortet den Parameter mit 400, also darf er dort fehlen.
-    static func supportsEffort(_ model: String) -> Bool {
-        model != entryModel
-    }
-    /// Chat-Antworten sind ein bis drei Sätze; mehr Budget kostet nur.
-    static let maxTokens = 512
-    /// So viele Nachrichten gehen maximal als Verlauf mit. Die API ist
-    /// zustandslos, der Verlauf also Teil jeder Anfrage — die Deckelung hält
-    /// die Kosten pro Nachricht konstant statt stetig steigend.
-    static let historyLimit = 20
-
-    private let keyStore: AIKeyStoring
-    private let session: URLSession
-    private let endpoint = URL(string: "https://api.anthropic.com/v1/messages")!
-
-    init(keyStore: AIKeyStoring = KeychainAIKeyStore(), session: URLSession = .shared) {
-        self.keyStore = keyStore
-        self.session = session
-    }
-
-    func reply(to history: [ChatMessage], as persona: AIPersona) async throws -> String {
-        var turns = history.suffix(Self.historyLimit).map { message in
-            Payload.Turn(
-                role: message.senderProfileID == AIPartnerIdentity.profileID ? "assistant" : "user",
-                content: message.text
-            )
-        }
-        // Die API verlangt, dass der Verlauf mit einer Nutzer-Nachricht
-        // beginnt — durch die Deckelung kann vorn eine KI-Antwort stehen.
-        while turns.first?.role == "assistant" { turns.removeFirst() }
-        guard !turns.isEmpty else { throw AIPartnerError.emptyResponse }
-
-        return try await send(
-            model: Self.model(for: persona.level),
-            system: persona.systemPrompt,
-            turns: turns
-        )
-    }
-
-    func translate(
-        _ text: String,
-        from source: TandemLanguage,
-        to target: TandemLanguage
-    ) async throws -> String {
-        let system = """
-        Du bist ein Übersetzer. Übersetze den Text der nutzenden Person von \
-        \(source.label) nach \(target.label).
-
-        Gib ausschließlich die Übersetzung aus — keine Anführungszeichen, keine \
-        Erklärung, keine Alternativen, kein Markdown. Behalte den Ton des \
-        Originals bei; Umgangssprache bleibt Umgangssprache.
-        """
-        // Übersetzen ist die einfachere Aufgabe — dafür reicht immer das
-        // günstige Modell, unabhängig vom Niveau.
-        return try await send(
-            model: Self.entryModel,
-            system: system,
-            turns: [Payload.Turn(role: "user", content: text)]
-        )
-    }
-
-    // MARK: Transport
-
-    private func send(model: String, system: String, turns: [Payload.Turn]) async throws -> String {
-        guard let key = keyStore.load() else { throw AIPartnerError.missingKey }
-
-        var request = URLRequest(url: endpoint)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "content-type")
-        request.setValue(key, forHTTPHeaderField: "x-api-key")
-        request.setValue("2023-06-01", forHTTPHeaderField: "anthropic-version")
-        request.timeoutInterval = 60
-        request.httpBody = try JSONEncoder().encode(
-            Payload(
-                model: model,
-                maxTokens: Self.maxTokens,
-                system: system,
-                // Kurze Turns, Latenz zählt mehr als Tiefe. Haiku kennt `effort`
-                // nicht und quittiert es mit 400 — dort bleibt das Feld weg.
-                outputConfig: Self.supportsEffort(model) ? Payload.OutputConfig(effort: "low") : nil,
-                messages: turns
-            )
-        )
-
-        let data: Data
-        let response: URLResponse
-        do {
-            (data, response) = try await session.data(for: request)
-        } catch let error as URLError {
-            switch error.code {
-            case .notConnectedToInternet, .networkConnectionLost,
-                 .cannotConnectToHost, .cannotFindHost, .timedOut:
-                throw AIPartnerError.offline
-            default:
-                throw AIPartnerError.server(error.localizedDescription)
-            }
-        }
-
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        guard status == 200 else { throw Self.error(for: status, body: data) }
-
-        return try Self.text(fromBody: data)
-    }
-
-    /// Antwort auswerten. `stop_reason` zuerst prüfen: Bei `refusal` steht in
-    /// `content` nichts Brauchbares.
-    static func text(fromBody data: Data) throws -> String {
-        let decoded: Reply
-        do {
-            decoded = try JSONDecoder().decode(Reply.self, from: data)
-        } catch {
-            throw AIPartnerError.server("Unerwartete Antwort vom Dienst.")
-        }
-
-        if decoded.stopReason == "refusal" { throw AIPartnerError.refused }
-
-        let text = decoded.content
-            .filter { $0.type == "text" }
-            .compactMap(\.text)
-            .joined()
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw AIPartnerError.emptyResponse }
-        return text
-    }
-
-    static func error(for status: Int, body: Data) -> AIPartnerError {
-        switch status {
-        case 401, 403:
-            return .invalidKey
-        case 429:
-            return .rateLimited
-        case 500...599:
-            // Schließt Anthropics 529 „overloaded" mit ein.
-            return .overloaded
-        default:
-            if let envelope = try? JSONDecoder().decode(ErrorEnvelope.self, from: body) {
-                return .server(envelope.error.message)
-            }
-            return .server("Unerwartete Antwort vom Dienst (HTTP \(status)).")
-        }
-    }
-
-    // MARK: Wire-Format
-
-    struct Payload: Encodable {
-        let model: String
-        let maxTokens: Int
-        let system: String
-        // Nur Modelle setzen, die `effort` kennen — Haiku 4.5 lehnt es mit 400 ab.
-        let outputConfig: OutputConfig?
-        let messages: [Turn]
-
-        enum CodingKeys: String, CodingKey {
-            case model, system, messages
-            case maxTokens = "max_tokens"
-            case outputConfig = "output_config"
-        }
-
-        struct OutputConfig: Encodable {
-            let effort: String
-        }
-
-        struct Turn: Encodable, Equatable {
-            let role: String
-            let content: String
-        }
-    }
-
-    struct Reply: Decodable {
-        let content: [Block]
-        let stopReason: String?
-
-        enum CodingKeys: String, CodingKey {
-            case content
-            case stopReason = "stop_reason"
-        }
-
-        struct Block: Decodable {
-            let type: String
-            let text: String?
-        }
-    }
-
-    struct ErrorEnvelope: Decodable {
-        let error: Detail
-
-        struct Detail: Decodable {
-            let type: String
-            let message: String
-        }
-    }
-}
-
-// MARK: - Proxy-Zugang
-
-/// Adresse des eigenen Proxys (CloudFlare Worker unter `server/`).
-///
-/// Der Anthropic-Key liegt **dort**, nicht in der App: Ein eingebauter Key
-/// wäre aus dem App-Binary auslesbar und stünde außerdem im Klartext im
-/// `x-api-key`-Header — jeder mit einem Debug-Proxy könnte auf fremde
-/// Rechnung chatten.
-struct AIProxyConfig: Sendable, Equatable {
-    let baseURL: URL
-
-    /// Aus der `Info.plist` (`AIProxyBaseURL`), damit die Adresse pro Build
-    /// gesetzt werden kann, ohne Code zu ändern. Fehlt der Eintrag, gibt es
-    /// schlicht keinen Proxy-Pfad.
-    static func fromBundle(_ bundle: Bundle = .main) -> AIProxyConfig? {
-        from(rawValue: bundle.object(forInfoDictionaryKey: "AIProxyBaseURL") as? String)
-    }
-
-    /// Ohne Bundle prüfbar. **Nur HTTPS** — der Nachweis über App Attest
-    /// schützt nichts, wenn die Verbindung unverschlüsselt ist.
-    static func from(rawValue: String?) -> AIProxyConfig? {
-        guard
-            let trimmed = rawValue?.trimmingCharacters(in: .whitespaces),
-            !trimmed.isEmpty,
-            let url = URL(string: trimmed),
-            url.scheme == "https"
-        else { return nil }
-        return AIProxyConfig(baseURL: url)
-    }
-}
-
 // MARK: - Dienstauswahl
 
 /// Woher die Antworten kommen — steuert Hinweistext und Einrichtungs-Screen.
+///
+/// Es gibt genau einen echten Weg: Apples On-Device-Modell. Kein eigener
+/// API-Key, kein Proxy — damit verlässt für diese Funktion kein Zeichen das
+/// Gerät, und eine Einwilligung nach Guideline 5.1.2(i) braucht es nicht.
 enum AIPartnerSource: Equatable {
     /// Apples On-Device-Modell: kostenlos, offline, ohne Einrichtung.
     case apple
-    /// Eigener Anthropic-Key des Nutzers.
-    case ownKey
-    /// Über den eigenen Proxy — Premium, Key liegt serverseitig.
-    case proxy
     case demo
     case unavailable(hint: String)
 
@@ -416,10 +162,8 @@ enum AIPartnerSource: Equatable {
     /// Kurzer Hinweis unter dem Chat, damit erkennbar ist, was gerade läuft.
     var label: String {
         switch self {
-        case .apple:  return "Apple Intelligence · auf dem Gerät, kostenlos"
-        case .ownKey: return "Claude · über deinen eigenen API-Key"
-        case .proxy:  return "Claude · über Premium"
-        case .demo:   return "Demo-Modus · feste Antworten"
+        case .apple: return "Apple Intelligence · auf dem Gerät, kostenlos"
+        case .demo:  return "Demo-Modus · feste Antworten"
         case .unavailable: return ""
         }
     }
@@ -430,64 +174,28 @@ struct AIPartnerRouting {
     let service: AIPartnerService?
 }
 
-/// Entscheidet, welcher Dienst den KI-Partner bedient.
+/// Entscheidet, ob der KI-Partner bedient werden kann.
 ///
-/// Grundregel: **Apples Modell hat Vorrang**, weil es kostenlos, offline und
-/// ohne jede Einrichtung läuft. Ausnahme ist B1/B2 — dort wird das beiläufige
-/// Korrigieren anspruchsvoll, und ein kleines Modell, das einen richtigen Satz
-/// „korrigiert", bringt der lernenden Person aktiv etwas Falsches bei.
+/// Das Niveau spielt hier keine Rolle mehr: Es gibt nur ein Modell, und das
+/// steht entweder bereit oder nicht. Auf Geräten, die Apple Intelligence
+/// grundsätzlich nicht können, taucht die Funktion gar nicht erst auf
+/// (`Availability.isPossibleOnThisDevice`) — Tandem mit echten Menschen
+/// bleibt davon vollständig unberührt.
 enum AIPartnerResolver {
     static func resolve(
         isDemo: Bool,
-        level: CEFRLevel,
-        keyStore: AIKeyStoring,
-        proxy: AIProxyConfig?,
-        isPremium: Bool,
         appleAvailability: AppleAIPartnerService.Availability = AppleAIPartnerService.availability
     ) -> AIPartnerRouting {
         if isDemo {
             return AIPartnerRouting(source: .demo, service: MockAIPartnerService())
         }
-
-        let claude: AIPartnerRouting? = {
-            if keyStore.hasKey {
-                return AIPartnerRouting(
-                    source: .ownKey,
-                    service: ClaudeAIPartnerService(keyStore: keyStore)
-                )
-            }
-            if let proxy, isPremium {
-                return AIPartnerRouting(
-                    source: .proxy,
-                    service: ProxyAIPartnerService(config: proxy)
-                )
-            }
-            return nil
-        }()
-
-        if level >= .b1, let claude { return claude }
         if appleAvailability.isAvailable {
             return AIPartnerRouting(source: .apple, service: AppleAIPartnerService())
         }
-        if let claude { return claude }
-
         return AIPartnerRouting(
-            source: .unavailable(hint: hint(for: appleAvailability, hasProxy: proxy != nil)),
+            source: .unavailable(hint: appleAvailability.hint),
             service: nil
         )
-    }
-
-    /// Erklärt, was fehlt — und nennt zuerst den Weg, der nichts kostet.
-    private static func hint(
-        for availability: AppleAIPartnerService.Availability,
-        hasProxy: Bool
-    ) -> String {
-        var lines = [availability.hint]
-        if hasProxy {
-            lines.append("Mit Premium schaltest du den KI-Partner auf jedem Gerät frei.")
-        }
-        lines.append("Alternativ kannst du unten einen eigenen Anthropic-API-Key hinterlegen.")
-        return lines.filter { !$0.isEmpty }.joined(separator: "\n\n")
     }
 }
 

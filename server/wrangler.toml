@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 
 [vars]
 # Aus dem Apple Developer Portal (Membership Details).
-APPLE_TEAM_ID = "DEINE_TEAM_ID"
+APPLE_TEAM_ID = "8698DN5A64"
 APPLE_BUNDLE_ID = "design.avrunding.frenchapp"
 # Nur für Builds aus Xcode auf "true" setzen — im App Store MUSS das "false"
 # sein, sonst kommen Development-Attestations durch.

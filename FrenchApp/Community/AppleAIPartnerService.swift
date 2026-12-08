@@ -32,6 +32,18 @@ struct AppleAIPartnerService: AIPartnerService {
 
         var isAvailable: Bool { self == .available }
 
+        /// Kann dieses Gerät Apple Intelligence überhaupt? Daran hängt, ob der
+        /// KI-Partner sichtbar ist: Ein ausgeschaltetes oder noch ladendes
+        /// Modell ist eine Frage von Minuten — ein zu altes iPhone bleibt zu
+        /// alt. Dort taucht die Funktion gar nicht erst auf, statt als
+        /// dauerhaft gesperrter Eintrag herumzustehen.
+        var isPossibleOnThisDevice: Bool {
+            switch self {
+            case .available, .notEnabled, .modelNotReady: return true
+            case .deviceNotEligible, .needsNewerOS: return false
+            }
+        }
+
         /// Nur `.notEnabled` kann der Nutzer selbst beheben.
         var hint: String {
             switch self {

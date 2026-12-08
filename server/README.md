@@ -1,5 +1,13 @@
 # KI-Proxy (CloudFlare Worker)
 
+> **Stand 2026-08-01: nicht im Einsatz.** Die App nutzt für den KI-Partner
+> ausschließlich Apple Intelligence on-device; der Proxy-Pfad ist aus dem
+> Swift-Code entfernt. Dieser Ordner bleibt als Ausgangspunkt liegen, falls
+> die Funktion später auch auf älteren Geräten angeboten werden soll. Zum
+> Reaktivieren braucht es wieder `AIProxyBaseURL` in der Info.plist, einen
+> `ProxyAIPartnerService` und das App-Attest-Entitlement — alles in der
+> Git-Historie vor dem Umbau.
+
 Hält den Anthropic-API-Key **serverseitig** und lässt nur echte, unveränderte
 Instanzen der App durch (Apple App Attest).
 

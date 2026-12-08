@@ -26,6 +26,8 @@ const LEVEL_HINTS = {
 /// Korrigieren anspruchsvoll, und ein falsch „korrigierter" Satz bringt der
 /// lernenden Person aktiv etwas Falsches bei.
 export const ENTRY_MODEL = 'claude-haiku-4-5'
+// Noch nicht claude-opus-5: dort denkt das Modell per Default mit, und
+// max_tokens deckelt Denken und Antwort gemeinsam (siehe AIPartner.swift).
 export const ADVANCED_MODEL = 'claude-opus-4-8'
 
 export function modelFor(level) {
