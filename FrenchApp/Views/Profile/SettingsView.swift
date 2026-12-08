@@ -181,12 +181,19 @@ struct SettingsView: View {
 
     /// Stimme der Sprachausgabe für die aktuelle Lernsprache — gespeichert
     /// pro Sprache (Geräte-Einstellung, Stimmen sind lokal installiert).
+    /// Liegen Aufnahmen bei, ist die natürliche Stimme der Standard; die
+    /// iOS-Stimmen bleiben wählbar.
     private func voiceSection(_ settings: UserSettings) -> some View {
         let language = settings.courseDirection.targetLocaleID
         let key = SpeechService.voiceDefaultsKey(for: language)
         let voices = SpeechService.availableVoices(for: language)
+        let hasRecordings = SpeechClipLibrary.shared.hasClips(for: language)
         let selection = Binding(
-            get: { UserDefaults.standard.string(forKey: key) ?? "" },
+            get: {
+                let stored = UserDefaults.standard.string(forKey: key) ?? ""
+                // Ohne Aufnahmen gibt es die Option „iOS-Stimme“ nicht — sie ist dann „Automatisch“.
+                return !hasRecordings && stored == SpeechService.appleVoiceSetting ? "" : stored
+            },
             set: { newValue in
                 UserDefaults.standard.set(newValue, forKey: key)
                 voiceRefresh += 1
@@ -195,7 +202,12 @@ struct SettingsView: View {
 
         return Section {
             Picker(selection: selection) {
-                Text("Automatisch (beste Qualität)").tag("")
+                if hasRecordings {
+                    Text("Natürliche Stimme (empfohlen)").tag("")
+                    Text("iOS-Stimme (beste installierte)").tag(SpeechService.appleVoiceSetting)
+                } else {
+                    Text("Automatisch (beste Qualität)").tag("")
+                }
                 ForEach(voices, id: \.identifier) { voice in
                     Text(voiceLabel(voice)).tag(voice.identifier)
                 }
@@ -206,9 +218,7 @@ struct SettingsView: View {
 
             Button {
                 SpeechService.shared.speak(
-                    settings.courseDirection == .german
-                        ? String(localized: "Hallo! So klingt deine deutsche Stimme.")
-                        : "Bonjour ! Voici ta voix française.",
+                    SpeechService.previewText(for: settings.courseDirection),
                     level: .a1,
                     language: language
                 )
@@ -218,7 +228,11 @@ struct SettingsView: View {
         } header: {
             Text("Sprachausgabe")
         } footer: {
-            Text("Natürlichere Stimmen kannst du in den iOS-Einstellungen laden: Bedienungshilfen → Gesprochene Inhalte → Stimmen → \(settings.courseDirection.targetLanguageName). Neu geladene Stimmen erscheinen hier nach einem App-Neustart.")
+            if hasRecordings {
+                Text("Die natürliche Stimme ist in der App enthalten und funktioniert offline. Wenige Texte ohne Aufnahme liest die iOS-Stimme vor.")
+            } else {
+                Text("Natürlichere Stimmen kannst du in den iOS-Einstellungen laden: Bedienungshilfen → Gesprochene Inhalte → Stimmen → \(settings.courseDirection.targetLanguageName). Neu geladene Stimmen erscheinen hier nach einem App-Neustart.")
+            }
         }
     }
 

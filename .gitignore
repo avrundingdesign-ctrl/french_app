@@ -19,3 +19,7 @@ build/
 server/node_modules/
 server/.wrangler/
 server/.dev.vars
+
+# Natürliche Stimme (tools/vertonen.sh): Katalog-Export und beiseitegelegte Clips
+tools/speech/.catalog.json
+tools/speech/review/

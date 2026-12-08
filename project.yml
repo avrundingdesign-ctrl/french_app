@@ -30,6 +30,14 @@ targets:
     platform: iOS
     sources:
       - path: FrenchApp
+        excludes:
+          - "Resources/Audio"
+          - "Resources/Audio/**"
+      # Mitgelieferte Sprachaufnahmen (tools/vertonen.sh) als Ordner-Referenz,
+      # damit Audio/fr/… und Audio/de/… im Bundle getrennt bleiben.
+      - path: FrenchApp/Resources/Audio
+        type: folder
+        buildPhase: resources
       # Vokabel-Quiz-Logik, die App und Widget teilen.
       - path: Shared
     dependencies:
