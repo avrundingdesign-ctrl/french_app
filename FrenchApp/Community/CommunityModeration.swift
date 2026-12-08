@@ -49,6 +49,36 @@ enum ContentFilter {
     }
 }
 
+// MARK: - Verhaltensregeln (Guideline 1.2)
+
+/// Zustimmung zu den Verhaltensregeln plus Altersbestätigung, bevor jemand
+/// die Community betreten kann. Apple verlangt bei nutzergenerierten Inhalten
+/// neben Filter, Melden und Blockieren, dass Nutzer den Regeln zustimmen und
+/// keine Toleranz gegenüber anstößigen Inhalten besteht.
+///
+/// Versioniert, damit spätere Änderungen erneut abgefragt werden können —
+/// alte Zustimmungen greifen dann nicht mehr.
+enum CommunityRules {
+    static let currentVersion = 1
+    static let storageKey = "community.rulesAcceptedVersion"
+    /// Untergrenze der Alterserklärung. Deckt die DSGVO-Einwilligungsfähigkeit
+    /// in Deutschland und Frankreich (jeweils 15/16) mit ab.
+    static let minimumAge = 16
+
+    /// Reine Entscheidung, damit sie ohne View testbar ist.
+    static func mustAccept(acceptedVersion: Int) -> Bool {
+        acceptedVersion < currentVersion
+    }
+
+    static let points: [(icon: String, text: String)] = [
+        ("hand.raised.fill", "Keine Beleidigungen, keine Belästigung, keine Diskriminierung — hier lernen Menschen eine Sprache."),
+        ("nosign", "Keine sexuellen, gewaltverherrlichenden oder werblichen Inhalte, weder im Chat noch im Profil."),
+        ("person.fill.checkmark", "Gib dich nicht als jemand anderes aus und teile keine Kontaktdaten Fremder."),
+        ("flag.fill", "Melde, was gegen diese Regeln verstößt. Wir prüfen Meldungen und sperren Profile, die auffallen."),
+        ("hand.thumbsdown.fill", "Verstöße führen zur Entfernung von Inhalten und zur Sperrung des Kontos — ohne Toleranz."),
+    ]
+}
+
 // MARK: - Gelesen-Status (lokal)
 
 /// Merkt sich pro Match, bis zu welchem Zeitpunkt der Chat gelesen wurde —

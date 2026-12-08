@@ -10,12 +10,12 @@
       "internalID" : "C0FFEE00-0000-4000-8000-000000000002",
       "localizations" : [
         {
-          "description" : "Lernpfad bis B2, alle Wortschatz-Pakete, Vertiefungen, Prüfungen B2/C1.",
+          "description" : "Schaltet die 10 B2-Wortschatz-Pakete im Training frei — Politik, Wirtschaft, Kultur, Wissenschaft und mehr. Einmalkauf, kein Abo.",
           "displayName" : "Premium freischalten",
           "locale" : "de_DE"
         },
         {
-          "description" : "Parcours complet jusqu'à B2, tous les packs de vocabulaire, chapitres d'approfondissement, examens B2/C1.",
+          "description" : "Débloque les 10 packs de vocabulaire B2 dans l'entraînement — politique, économie, culture, sciences et plus. Achat unique, sans abonnement.",
           "displayName" : "Débloquer Premium",
           "locale" : "fr_FR"
         }
