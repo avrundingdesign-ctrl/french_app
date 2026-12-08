@@ -145,8 +145,10 @@ final class PronunciationTests: XCTestCase {
         for exercise in exercises {
             switch exercise.kind {
             case .multipleChoice(let mc):
+                // Verständnisfragen zu Lese-/Hörtexten: hörbar ist der Text selbst.
+                let contextAudio = exercise.context?.listen ?? exercise.context?.passageSpeech
                 XCTAssertTrue(
-                    mc.promptAudio != nil || mc.solutionAudio != nil,
+                    mc.promptAudio != nil || mc.solutionAudio != nil || contextAudio != nil,
                     "\(exercise.id): MC ohne jedes Audio"
                 )
                 if let audio = mc.promptAudio {

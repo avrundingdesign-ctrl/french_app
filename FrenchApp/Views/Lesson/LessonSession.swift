@@ -127,7 +127,7 @@ final class LessonSession {
         let explanation: String?
         switch exercise.kind {
         case .multipleChoice(let mc): explanation = mc.explanation
-        case .textInput(let input): explanation = input.translation ?? input.hint
+        case .textInput(let input): explanation = input.feedbackNote ?? input.translation ?? input.hint
         case .wordOrder(let order): explanation = order.de
         case .matching: explanation = nil
         }

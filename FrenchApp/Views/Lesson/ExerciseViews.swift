@@ -211,6 +211,8 @@ struct MatchingExerciseView: View {
 
 struct TextInputExerciseView: View {
     let exercise: TextInputExercise
+    /// Bei Lesetexten aus: die Tastatur würde sonst sofort den Text verdecken.
+    var autoFocus = true
     let onAnswered: (AnswerOutcome) -> Void
 
     @State private var text = ""
@@ -260,11 +262,11 @@ struct TextInputExerciseView: View {
             .buttonStyle(.chunky())
             .disabled(answered || text.trimmingCharacters(in: .whitespaces).isEmpty)
         }
-        .onAppear { focused = true }
+        .onAppear { if autoFocus { focused = true } }
     }
 
     private var promptLine: String {
-        exercise.prefix + "___" + exercise.suffix
+        exercise.promptText ?? (exercise.prefix + "___" + exercise.suffix)
     }
 
     private func submit() {

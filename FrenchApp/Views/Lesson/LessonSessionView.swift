@@ -76,10 +76,19 @@ struct LessonSessionView: View {
 
             ScrollView {
                 if let exercise = session.current {
-                    exerciseView(exercise)
-                        .id(exercise.id)
-                        .padding()
-                        .transition(.exerciseSlide)
+                    VStack(alignment: .leading, spacing: 16) {
+                        // Lese-/Hörtext bleibt beim Wechsel zwischen seinen Fragen
+                        // stehen; nur die Frage darunter gleitet weiter.
+                        if let context = exercise.context {
+                            contextView(context)
+                                .id(context.key)
+                                .transition(.opacity)
+                        }
+                        exerciseView(exercise)
+                            .id(exercise.id)
+                            .transition(.exerciseSlide)
+                    }
+                    .padding()
                 }
             }
             .scrollDismissesKeyboard(.interactively)
@@ -115,9 +124,32 @@ struct LessonSessionView: View {
         case .matching(let matching):
             MatchingExerciseView(exercise: matching) { session.record($0) }
         case .textInput(let input):
-            TextInputExerciseView(exercise: input) { session.record($0) }
+            TextInputExerciseView(exercise: input, autoFocus: exercise.context?.passage == nil) { session.record($0) }
         case .wordOrder(let order):
             WordOrderExerciseView(exercise: order) { session.record($0) }
+        }
+    }
+
+    @ViewBuilder
+    private func contextView(_ context: ExerciseContext) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let intro = context.intro, !intro.isEmpty {
+                Text(intro)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let listen = context.listen {
+                ListenCard(speech: listen, level: context.level)
+            }
+            if let passage = context.passage {
+                PassageCard(
+                    title: context.passageTitle,
+                    passage: passage,
+                    speech: context.passageSpeech,
+                    level: context.level
+                )
+            }
         }
     }
 

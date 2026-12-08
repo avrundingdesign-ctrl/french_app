@@ -232,4 +232,20 @@ final class GermanCourseTests: XCTestCase {
         XCTAssertEqual(settings.courseDirectionRaw, "de")
         XCTAssertEqual(settings.content.direction, .german)
     }
+
+    /// Wie im FR-Kurs: Freitext-Antworten müssen tippbar sein (inkl. ä/ö/ü/ß).
+    func testGermanTextInputAnswersAreTypeable() {
+        let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyz0123456789 äöüßéèêàç'-")
+        let factory = ExerciseFactory(content: german)
+        for lesson in german.orderedLessons {
+            for exercise in factory.exercises(for: lesson) {
+                guard case .textInput(let input) = exercise.kind else { continue }
+                let normalized = AnswerChecker.normalize(input.answer)
+                XCTAssertTrue(
+                    normalized.unicodeScalars.allSatisfy { allowed.contains($0) },
+                    "\(exercise.id): Antwort «\(normalized)» enthält untippbare Zeichen"
+                )
+            }
+        }
+    }
 }

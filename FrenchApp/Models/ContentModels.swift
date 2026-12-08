@@ -378,6 +378,15 @@ enum ExerciseSpecType: String, Codable {
     /// Fehlerkorrektur: `text` = fehlerhafter Satz, `answer` = korrigierte Version,
     /// `distractors` = weitere falsche Korrekturen, optional `translation`.
     case errorCorrection
+    /// Leseverstehen: `passage` (+ optional `passageTitle`, `context`) bleibt sichtbar,
+    /// `questions` = 2–4 Fragen (mcSentence, cloze, translate). Nur in Lektionen.
+    case reading
+    /// Hörverstehen: `audioScript` wird vorgelesen (+ optional `context`),
+    /// `questions` = Fragen dazu (mcSentence, cloze, translate, dictation). Nur in Lektionen.
+    case listening
+    /// Diktat: der Satz (`fr`/`de`, Zielsprache je Kurs) wird vorgelesen und getippt;
+    /// die Übersetzung erscheint erst im Feedback. Meist als Frage in `listening`.
+    case dictation
 }
 
 struct ExerciseSpec: Codable, Hashable {
@@ -397,6 +406,15 @@ struct ExerciseSpec: Codable, Hashable {
     let de: String?
     /// Zusätzlich akzeptierte Antworten (z. B. Angleichungsvarianten, Synonyme).
     let altAnswers: [String]?
+    /// Lese-/Höraufgaben: Situation in der Muttersprache („Du hörst eine Nachricht …").
+    let context: String?
+    /// Leseaufgabe: der Text, der bei jeder Frage sichtbar bleibt.
+    let passage: String?
+    let passageTitle: String?
+    /// Höraufgabe: der vorgelesene Text (Zielsprache).
+    let audioScript: String?
+    /// Lese-/Höraufgabe: die Fragen zum Text.
+    let questions: [ExerciseSpec]?
 
     init(
         type: ExerciseSpecType,
@@ -413,7 +431,12 @@ struct ExerciseSpec: Codable, Hashable {
         distractors: [String]? = nil,
         fr: String? = nil,
         de: String? = nil,
-        altAnswers: [String]? = nil
+        altAnswers: [String]? = nil,
+        context: String? = nil,
+        passage: String? = nil,
+        passageTitle: String? = nil,
+        audioScript: String? = nil,
+        questions: [ExerciseSpec]? = nil
     ) {
         self.type = type
         self.vocab = vocab
@@ -430,5 +453,10 @@ struct ExerciseSpec: Codable, Hashable {
         self.fr = fr
         self.de = de
         self.altAnswers = altAnswers
+        self.context = context
+        self.passage = passage
+        self.passageTitle = passageTitle
+        self.audioScript = audioScript
+        self.questions = questions
     }
 }

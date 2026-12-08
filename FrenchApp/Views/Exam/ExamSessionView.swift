@@ -247,12 +247,23 @@ struct AudioPlayerCard: View {
 struct PassageCard: View {
     let title: String?
     let passage: String
+    /// In Lektionen: Lautsprecher zum Nachhören (in Prüfungen nil).
+    var speech: SpeechText?
+    var level: CEFRLevel = .a2
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let title {
-                Text(title)
-                    .font(.subheadline.bold())
+            if title != nil || speech != nil {
+                HStack(alignment: .firstTextBaseline) {
+                    if let title {
+                        Text(title)
+                            .font(.subheadline.bold())
+                    }
+                    Spacer(minLength: 0)
+                    if let speech {
+                        SpeakerButton(speech: speech, level: level, font: .body)
+                    }
+                }
             }
             Text(passage)
                 .font(.callout)

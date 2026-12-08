@@ -17,7 +17,9 @@
             {"type": "cloze", "text": "___, madame !", "answer": "Bonjour", "choices": ["Bonjour", "Au revoir", "Non"], "translation": "Guten Tag!", "vocab": ["v_bonjour"]},
             {"type": "mcSentence", "question": "Du verlässt eine Bäckerei. Was sagst du?", "answer": "Au revoir !", "distractors": ["Bonjour !", "Oui !"], "translation": "Auf Wiedersehen!", "vocab": ["v_au_revoir"]},
             {"type": "vocabProd", "vocab": ["v_oui", "v_non", "v_merci"]},
-            {"type": "mcSentence", "question": "Wie bedankst du dich auf Französisch?", "answer": "Merci !", "distractors": ["Pardon !", "Salut !"], "translation": "Danke!", "vocab": ["v_merci"]}
+            {"type": "mcSentence", "question": "Wie bedankst du dich auf Französisch?", "answer": "Merci !", "distractors": ["Pardon !", "Salut !"], "translation": "Danke!", "vocab": ["v_merci"]},
+            {"type": "reading", "context": "Paul kauft ein Croissant in der Bäckerei.", "passageTitle": "À la boulangerie", "passage": "Paul : Bonjour, madame !\nLa boulangère : Bonjour ! Un croissant ?\nPaul : Oui, s'il vous plaît.\nLa boulangère : Voilà !\nPaul : Merci ! Au revoir !", "questions": [{"type": "mcSentence", "question": "Wie begrüßt Paul die Verkäuferin?", "answer": "Bonjour, madame !", "distractors": ["Salut !", "Bonsoir !"]}, {"type": "mcSentence", "question": "Möchte Paul ein Croissant?", "answer": "Ja, bitte.", "distractors": ["Nein, danke.", "Er weiß es nicht."]}, {"type": "cloze", "text": "Paul : Merci ! Au ___ !", "answer": "revoir", "translation": "Danke! Auf Wiedersehen!", "hint": "Schau in den Text."}]},
+            {"type": "listening", "context": "Du triffst deine Nachbarin im Treppenhaus.", "audioScript": "Bonsoir, madame Martin !", "questions": [{"type": "mcSentence", "question": "Welche Tageszeit ist es wahrscheinlich?", "answer": "Abend", "distractors": ["Morgen", "Mittag"]}, {"type": "dictation", "fr": "Merci, au revoir !", "de": "Danke, auf Wiedersehen!"}, {"type": "dictation", "fr": "Oui, s'il vous plaît.", "de": "Ja, bitte."}]}
           ]
         },
         {

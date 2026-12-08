@@ -4,6 +4,12 @@
     "" : {
 
     },
+    "· %@" : {
+
+    },
+    "„%@“" : {
+
+    },
     "%@ — %@" : {
       "localizations" : {
         "de" : {
@@ -66,21 +72,30 @@
     "%@ blockieren?" : {
 
     },
+    "%@ hat dir geschrieben" : {
+
+    },
+    "%@ ist weiter hinten" : {
+
+    },
+    "%@ ist weiter vorne" : {
+
+    },
     "%@ melden" : {
 
     },
-    "%@ Muttersprache %@ · lernt %@" : {
+    "%@ schreibt …" : {
+
+    },
+    "%@ zur Anfrage: „%@“" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "%1$@ Muttersprache %2$@ · lernt %3$@"
+            "value" : "%1$@ zur Anfrage: „%2$@“"
           }
         }
       }
-    },
-    "%@ schreibt …" : {
-
     },
     "%@-Stil · 4 Teile · %lld Minuten" : {
       "localizations" : {
@@ -138,8 +153,44 @@
     "%lld %%" : {
 
     },
+    "%lld %% · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %% · %2$@"
+          }
+        }
+      }
+    },
     "%lld %% Übereinstimmung" : {
 
+    },
+    "%lld ♥︎" : {
+
+    },
+    "%lld Aufgaben · ab %lld %% fährt Praline weiter" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Aufgaben · ab %2$lld %% fährt Praline weiter"
+          }
+        }
+      }
+    },
+    "%lld gemeinsam" : {
+
+    },
+    "%lld Nachrichten an %lld %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld Nachrichten an %2$lld %3$@"
+          }
+        }
+      }
     },
     "%lld neue Wörter" : {
       "localizations" : {
@@ -151,7 +202,16 @@
         }
       }
     },
+    "%lld Personen möchten ein Tandem mit dir" : {
+
+    },
+    "%lld Stationen zurück" : {
+
+    },
     "%lld T" : {
+
+    },
+    "%lld übersprungene Profile wieder zeigen" : {
 
     },
     "%lld von %lld gut verständlich ausgesprochen — dranbleiben, dein Akzent wird immer besser." : {
@@ -170,6 +230,16 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$lld von %2$lld richtig — dein Ohr wird immer schärfer."
+          }
+        }
+      }
+    },
+    "%lld von %lld richtig · nötig: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld von %2$lld richtig · nötig: %3$lld"
           }
         }
       }
@@ -217,6 +287,26 @@
         }
       }
     },
+    "%lld/%lld gemeistert" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld gemeistert"
+          }
+        }
+      }
+    },
+    "%lld/%lld gewählt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld gewählt"
+          }
+        }
+      }
+    },
     "%lld%@" : {
       "localizations" : {
         "de" : {
@@ -230,10 +320,41 @@
     "%lld%%" : {
 
     },
+    "• %@ (+%lld %%)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "• %1$@ (+%2$lld %%)"
+          }
+        }
+      }
+    },
+    "+%lld %%" : {
+
+    },
+    "1 Person möchte ein Tandem mit dir" : {
+
+    },
+    "1 Station zurück" : {
+
+    },
+    "9+" : {
+
+    },
     "99+" : {
 
     },
+    "A" : {
+
+    },
     "a réussi l'examen de niveau %@ (CECRL)" : {
+
+    },
+    "ab" : {
+
+    },
+    "Ab %lld %% ist die Station geschafft. Jede Runde wird neu gemischt." : {
 
     },
     "Ab 50 Punkten (und 5 je Teil) ist die Prüfung bestanden — du kannst sie jederzeit wiederholen." : {
@@ -269,6 +390,15 @@
         }
       }
     },
+    "Ablehnen" : {
+
+    },
+    "Abschluss" : {
+
+    },
+    "Achtung: Mit der Muttersprache wechselt auch, wen du beim Entdecken siehst." : {
+
+    },
     "Adjektiv" : {
       "localizations" : {
         "fr" : {
@@ -288,6 +418,9 @@
           }
         }
       }
+    },
+    "Alle" : {
+
     },
     "Alle %lld Wörter im Training" : {
 
@@ -314,6 +447,9 @@
     "Allemand" : {
 
     },
+    "Alles drin — dein Profil ist komplett!" : {
+
+    },
     "Alles erledigt! Zurzeit ist keine Karte fällig." : {
       "localizations" : {
         "fr" : {
@@ -330,12 +466,28 @@
     "Als Bild teilen" : {
 
     },
+    "Als Hauptfoto" : {
+
+    },
     "als Nächstes" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "à suivre"
+          }
+        }
+      }
+    },
+    "Alter" : {
+
+    },
+    "Alter: %lld – %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Alter: %1$lld – %2$@"
           }
         }
       }
@@ -361,7 +513,34 @@
         }
       }
     },
-    "Angefragt ✓" : {
+    "Ändern" : {
+
+    },
+    "Änderungen verwerfen?" : {
+
+    },
+    "Anfrage an %@" : {
+
+    },
+    "Anfrage gesendet" : {
+
+    },
+    "Anfrage mit Nachricht" : {
+
+    },
+    "Anfrage senden" : {
+
+    },
+    "Anfrage zurückziehen" : {
+
+    },
+    "Angefragt" : {
+
+    },
+    "Angefragt %@" : {
+
+    },
+    "Angezeigt wird nur dein Alter: %lld." : {
 
     },
     "Anmeldung über iCloud" : {
@@ -400,11 +579,30 @@
         }
       }
     },
+    "Antworten" : {
+
+    },
+    "Anwenden" : {
+
+    },
+    "Arbeitgeber" : {
+
+    },
+    "Auch Profile ohne Altersangabe" : {
+
+    },
     "Auf %@ schreiben …" : {
 
     },
     "Aufnahme abspielen" : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écouter l'enregistrement"
+          }
+        }
+      }
     },
     "Aufnahme läuft — tippe zum Beenden" : {
 
@@ -437,6 +635,9 @@
     "bald" : {
 
     },
+    "Bearbeiten" : {
+
+    },
     "Beenden" : {
       "localizations" : {
         "fr" : {
@@ -453,6 +654,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Traité dans"
+          }
+        }
+      }
+    },
+    "Beide müssen ins Ziel: noch %lld Lektionen und %lld Grammatik-Stationen von %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Beide müssen ins Ziel: noch %1$lld Lektionen und %2$lld Grammatik-Stationen von %3$@"
           }
         }
       }
@@ -478,9 +689,16 @@
       }
     },
     "Beliebig oft abspielbar." : {
-
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réécoute illimitée."
+          }
+        }
+      }
     },
-    "Bereich" : {
+    "Beruf" : {
 
     },
     "bestanden" : {
@@ -508,6 +726,19 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réussis d'abord l'examen de niveau %@"
+          }
+        }
+      }
+    },
+    "Bester Lauf %lld %%" : {
+
+    },
+    "Bester Lauf %lld %% · ab %lld %% geschafft" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bester Lauf %1$lld %% · ab %2$lld %% geschafft"
           }
         }
       }
@@ -545,10 +776,25 @@
         }
       }
     },
+    "bis" : {
+
+    },
+    "Bis zu %lld Fotos. Profile mit mehreren Fotos bekommen deutlich mehr Tandem-Anfragen." : {
+
+    },
+    "Bitte formuliere das freundlicher." : {
+
+    },
+    "Bitte ohne beleidigende Wörter." : {
+
+    },
     "Blockieren" : {
 
     },
     "Blockieren …" : {
+
+    },
+    "Blockierte Profile" : {
 
     },
     "Bonne route !" : {
@@ -569,13 +815,19 @@
     "Comic-Karte" : {
 
     },
+    "Dabei seit %@" : {
+
+    },
+    "Damit endet auch eure Freundschaft, und der Verlauf wird für beide gelöscht." : {
+
+    },
     "Danke für deine Meldung" : {
 
     },
     "Das kann nicht rückgängig gemacht werden." : {
 
     },
-    "Das Tandem wird beendet, der Verlauf gelöscht und ihr seht euch nicht mehr in den Vorschlägen." : {
+    "Das Tandem wird beendet, der Verlauf gelöscht und ihr seht euch nicht mehr." : {
 
     },
     "Das war falsch (%lld)" : {
@@ -614,6 +866,9 @@
     "Dein Name" : {
 
     },
+    "Dein Profil ist komplett — so wirst du am ehesten gefunden." : {
+
+    },
     "Dein Satz:" : {
       "localizations" : {
         "fr" : {
@@ -634,13 +889,22 @@
         }
       }
     },
-    "Dein Tandem-Konto läuft über deine Apple-ID — ohne extra Passwort. Melde dich in den iOS-Einstellungen bei iCloud an und komm zurück.\n\nOder probiere die Community im Demo-Modus mit simulierten Partnern aus." : {
+    "Dein Tandem-Konto läuft über deine Apple-ID — ohne extra Passwort. Melde dich in den iOS-Einstellungen bei iCloud an und komm zurück.\n\nOder probiere die Community im Demo-Modus mit simulierten Partnern aus — dein Demo-Profil, deine Chats und Freundschaften bleiben gespeichert." : {
+
+    },
+    "Deine Antwort …" : {
 
     },
     "Deine Antwort: %@" : {
 
     },
+    "Deine Fehler" : {
+
+    },
     "Deine Meldung geht an das FrenchApp-Team und wird zeitnah geprüft. %@ erfährt nichts davon." : {
+
+    },
+    "Deine Nachricht …" : {
 
     },
     "Deine Nachricht enthält Wörter, die hier nicht erlaubt sind. Bitte formuliere sie um." : {
@@ -659,6 +923,9 @@
 
     },
     "Der Nachrichtenverlauf wird für beide Seiten gelöscht." : {
+
+    },
+    "Der Verlauf wird für beide Seiten gelöscht — auch eine Freundschaft endet damit." : {
 
     },
     "Der Wechsel ist verlustfrei: Lernstand, Lektionen und Zertifikate des anderen Kurses bleiben gespeichert und erscheinen wieder, sobald du zurückwechselst." : {
@@ -738,6 +1005,7 @@
       }
     },
     "Dieses Thema üben" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -776,8 +1044,21 @@
     "Du hast die Niveau-Prüfung %@ bestanden." : {
 
     },
+    "Du hast niemanden blockiert." : {
+
+    },
     "Du kannst jederzeit Profile melden und blockieren. Gemeldete Inhalte prüfen wir und entfernen sie bei Verstößen; die betroffenen Konten werden gesperrt." : {
 
+    },
+    "Du lernst %@ und triffst %@-Muttersprachler." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Du lernst %1$@ und triffst %2$@-Muttersprachler."
+          }
+        }
+      }
     },
     "Du schreibst auf %@ — %@ liest alles auf %@." : {
       "localizations" : {
@@ -789,18 +1070,28 @@
         }
       }
     },
-    "Du suchst Partner mit Muttersprache %@ — im Chat liest und schreibst du auf %@." : {
+    "Du und %@ habt gemeinsam" : {
+
+    },
+    "Du und %@ wollt miteinander üben. Schreib die erste Nachricht — auf %@!" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Du suchst Partner mit Muttersprache %1$@ — im Chat liest und schreibst du auf %2$@."
+            "value" : "Du und %1$@ wollt miteinander üben. Schreib die erste Nachricht — auf %2$@!"
           }
         }
       }
     },
-    "Du suchst Partner mit Muttersprache %@." : {
-
+    "Du: %lld · %@: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Du: %1$lld · %2$@: %3$lld"
+          }
+        }
+      }
     },
     "Dunkel" : {
       "localizations" : {
@@ -811,6 +1102,9 @@
           }
         }
       }
+    },
+    "Egal" : {
+
     },
     "Einfach" : {
       "localizations" : {
@@ -851,6 +1145,12 @@
     "Endgültig löschen" : {
 
     },
+    "Entblocken" : {
+
+    },
+    "Entfernen" : {
+
+    },
     "Erneut prüfen" : {
 
     },
@@ -867,22 +1167,15 @@
         }
       }
     },
+    "Erzähl, wer du bist und warum du lernst …" : {
+
+    },
     "Fachkundig" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autonome"
-          }
-        }
-      }
-    },
-    "Frage" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Question"
           }
         }
       }
@@ -912,6 +1205,9 @@
 
     },
     "Falsch beantwortete Übungen aus Lektionen landen automatisch hier." : {
+
+    },
+    "Fast! Noch eine Runde?" : {
 
     },
     "Fehler" : {
@@ -977,6 +1273,51 @@
         }
       }
     },
+    "Filou fehlt noch" : {
+
+    },
+    "Filou ist da" : {
+
+    },
+    "Filou ist im Ziel — Praline fehlen noch %lld Grammatik-Stationen: %@%@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Filou ist im Ziel — Praline fehlen noch %1$lld Grammatik-Stationen: %2$@%3$@"
+          }
+        }
+      }
+    },
+    "Filou muss noch %lld Lektionen von %@ fahren" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Filou muss noch %1$lld Lektionen von %2$@ fahren"
+          }
+        }
+      }
+    },
+    "Filou wartet am Ziel von %@ auf Praline: noch %lld Grammatik-Stationen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Filou wartet am Ziel von %1$@ auf Praline: noch %2$lld Grammatik-Stationen"
+          }
+        }
+      }
+    },
+    "Filter" : {
+
+    },
+    "Filter anpassen" : {
+
+    },
+    "Filter zurücksetzen" : {
+
+    },
     "Fortgeschritten" : {
       "localizations" : {
         "fr" : {
@@ -989,6 +1330,22 @@
     },
     "Fortschritt exportieren (JSON)" : {
 
+    },
+    "Fotos" : {
+
+    },
+    "Fotos werden vorbereitet …" : {
+
+    },
+    "Frage" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question"
+          }
+        }
+      }
     },
     "Français" : {
 
@@ -1010,6 +1367,39 @@
 
     },
     "Freischalten für %@" : {
+
+    },
+    "Freund werden" : {
+
+    },
+    "Freunde" : {
+
+    },
+    "Freunde seit %@" : {
+
+    },
+    "Freundschaft anfragen" : {
+
+    },
+    "Freundschaft angefragt" : {
+
+    },
+    "Freundschaft annehmen" : {
+
+    },
+    "Freundschaft beenden" : {
+
+    },
+    "Freundschaft beenden …" : {
+
+    },
+    "Freundschaft mit %@ beenden?" : {
+
+    },
+    "Freundschaftsanfrage gesendet — %@ entscheidet noch" : {
+
+    },
+    "Freundschaftsanfrage zurückziehen" : {
 
     },
     "Für das Sprechtraining braucht die App Zugriff auf Mikrofon und Spracherkennung. Beides kannst du in den iOS-Einstellungen erlauben." : {
@@ -1037,6 +1427,15 @@
     "Ganze Sätze flüssig aussprechen — die Königsdisziplin." : {
 
     },
+    "Geburtstag" : {
+
+    },
+    "Geburtstag angeben" : {
+
+    },
+    "Geburtstag entfernen" : {
+
+    },
     "gefestigt (21+ Tage)" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1047,6 +1446,15 @@
           }
         }
       }
+    },
+    "Gemeistert" : {
+
+    },
+    "Gemeistert · bester Lauf %lld %%" : {
+
+    },
+    "Gemeistert, %lld Sterne" : {
+
     },
     "gemischt" : {
       "localizations" : {
@@ -1067,6 +1475,9 @@
     "Gesamten Fortschritt löschen?" : {
 
     },
+    "Geschlecht" : {
+
+    },
     "gesperrt" : {
       "localizations" : {
         "fr" : {
@@ -1081,6 +1492,9 @@
 
     },
     "Gespräch neu starten?" : {
+
+    },
+    "Gesprächsstarter" : {
 
     },
     "Geübt (%lld)" : {
@@ -1102,6 +1516,19 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Structures de la langue"
+          }
+        }
+      }
+    },
+    "Grammatik-Station · %@" : {
+
+    },
+    "Grammatik-Stationen %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Grammatik-Stationen %1$lld von %2$lld"
           }
         }
       }
@@ -1159,6 +1586,9 @@
     "Hallo! So klingt deine deutsche Stimme." : {
 
     },
+    "Hauptfoto" : {
+
+    },
     "Hell" : {
       "localizations" : {
         "fr" : {
@@ -1168,6 +1598,9 @@
           }
         }
       }
+    },
+    "Herkunft" : {
+
     },
     "heute fällig" : {
       "extractionState" : "stale",
@@ -1186,10 +1619,7 @@
     "Hinweis: Dieses Zertifikat bestätigt deinen Lernfortschritt in der App. Es ist kein offizielles %@-Diplom." : {
 
     },
-    "Hobby hinzufügen" : {
-
-    },
-    "Hobbys" : {
+    "Höchstens" : {
 
     },
     "Hohe Qualität" : {
@@ -1251,13 +1681,28 @@
     "Ich bin mindestens %lld Jahre alt." : {
 
     },
-    "Ihr seht euch nicht mehr in den Vorschlägen; ein bestehendes Tandem wird beendet." : {
+    "Ihr %@-Niveau" : {
+
+    },
+    "Ihr bleibt Tandem-Partner, euer Verlauf bleibt erhalten." : {
+
+    },
+    "Ihr seht euch nicht mehr; ein Tandem wird samt Verlauf beendet." : {
+
+    },
+    "Ihr seid ein Tandem!" : {
+
+    },
+    "Ihr seid Freunde" : {
+
+    },
+    "Ihr seid seit %@ ein Tandem" : {
+
+    },
+    "Im Tandem" : {
 
     },
     "Im Tandem schreibst du mit echten Menschen. Damit das für alle angenehm bleibt, gelten diese Regeln." : {
-
-    },
-    "Immer verfügbar · %@ üben" : {
 
     },
     "Imperativ" : {
@@ -1283,6 +1728,35 @@
     "Impressum" : {
 
     },
+    "Interessen (%lld/%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Interessen (%1$lld/%2$lld)"
+          }
+        }
+      }
+    },
+    "Interessen %lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Interessen %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "Interessen bearbeiten" : {
+
+    },
+    "Interessen suchen" : {
+
+    },
+    "Interessen wählen" : {
+
+    },
     "Jedes Paket erweitert dein Vokabeltraining um ein Themenfeld. Neue Wörter kommen nach und nach — dein Tagespensum bleibt gültig." : {
 
     },
@@ -1293,6 +1767,9 @@
 
     },
     "Kein Partner in Sicht?" : {
+
+    },
+    "Keine Angabe" : {
 
     },
     "Keine Fehler" : {
@@ -1322,6 +1799,9 @@
 
     },
     "KI-Gesprächspartner" : {
+
+    },
+    "KI-Partner · immer verfügbar" : {
 
     },
     "Komplexe Übungen: Grammatik + Wortschatz kombiniert · %lld Aufgaben" : {
@@ -1390,6 +1870,9 @@
         }
       }
     },
+    "Kopieren" : {
+
+    },
     "Kurs" : {
       "localizations" : {
         "fr" : {
@@ -1411,6 +1894,9 @@
       }
     },
     "Lade Preis …" : {
+
+    },
+    "Lade weitere Fotos …" : {
 
     },
     "Läuft …" : {
@@ -1459,6 +1945,16 @@
         }
       }
     },
+    "Lektionen %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Lektionen %1$lld von %2$lld"
+          }
+        }
+      }
+    },
     "Lektionen abgeschlossen" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -1470,7 +1966,7 @@
         }
       }
     },
-    "Lektionen, Vokabeltraining und Fehlerprotokoll werden unwiderruflich gelöscht." : {
+    "Lektionen, Grammatik-Stationen, Vokabeltraining und Fehlerprotokoll werden unwiderruflich gelöscht." : {
 
     },
     "Lernen" : {
@@ -1524,7 +2020,7 @@
         }
       }
     },
-    "Löscht dein Tandem-Profil, alle Matches und sämtliche Nachrichtenverläufe. Dein Lernfortschritt in der App bleibt erhalten." : {
+    "Löscht dein Tandem-Profil, alle Tandems, Freundschaften und sämtliche Nachrichtenverläufe. Dein Lernfortschritt in der App bleibt erhalten." : {
 
     },
     "maskulin" : {
@@ -1537,13 +2033,28 @@
         }
       }
     },
-    "Meine Muttersprache" : {
+    "Mehr über mich" : {
+
+    },
+    "Mein %@-Niveau" : {
+
+    },
+    "Mein Profil" : {
+
+    },
+    "Melden" : {
 
     },
     "Melden …" : {
 
     },
     "Methodik" : {
+
+    },
+    "Mindestens" : {
+
+    },
+    "Mit ein paar Worten fällst du auf — z. B. eine Frage zu einem Prompt." : {
 
     },
     "Mit KI chatten" : {
@@ -1553,6 +2064,9 @@
 
     },
     "Mit Premium freischalten · %lld Wörter" : {
+
+    },
+    "möchte mit dir befreundet sein" : {
 
     },
     "Modalverb" : {
@@ -1565,6 +2079,9 @@
         }
       }
     },
+    "Muttersprache" : {
+
+    },
     "Nach dem Vorbild der offiziellen %@-Prüfung" : {
       "localizations" : {
         "fr" : {
@@ -1575,10 +2092,22 @@
         }
       }
     },
+    "Nach hinten" : {
+
+    },
     "Nach jeder Karte bewertest du selbst, wie gut du dich erinnert hast. Daraus berechnet die App den optimalen Zeitpunkt für die nächste Wiederholung (SM-2-Algorithmus) — je sicherer du bist, desto seltener siehst du die Karte." : {
 
     },
+    "Nach vorne" : {
+
+    },
+    "Nachricht" : {
+
+    },
     "Nachricht nicht gesendet" : {
+
+    },
+    "Nachricht schreiben" : {
 
     },
     "Nächste um %@" : {
@@ -1605,6 +2134,9 @@
 
     },
     "Name auf Zertifikaten" : {
+
+    },
+    "Namen oder Nachrichten suchen" : {
 
     },
     "Natürlichere Stimmen kannst du in den iOS-Einstellungen laden: Bedienungshilfen → Gesprochene Inhalte → Stimmen → %@. Neu geladene Stimmen erscheinen hier nach einem App-Neustart." : {
@@ -1657,6 +2189,9 @@
         }
       }
     },
+    "Nimm an, und ihr könnt sofort schreiben." : {
+
+    },
     "Niveau" : {
 
     },
@@ -1707,6 +2242,9 @@
     "Noch kein Material" : {
 
     },
+    "Noch keine Interessen gewählt" : {
+
+    },
     "Noch nicht bereit" : {
 
     },
@@ -1733,6 +2271,9 @@
         }
       }
     },
+    "Nochmal üben" : {
+
+    },
     "Nochmal versuchen" : {
 
     },
@@ -1745,6 +2286,15 @@
           }
         }
       }
+    },
+    "Nur ausgewählte" : {
+
+    },
+    "Nur mit Foto" : {
+
+    },
+    "Nur mit gemeinsamen Interessen" : {
+
     },
     "Nutzungsbedingungen" : {
 
@@ -1760,6 +2310,19 @@
       }
     },
     "Offen (%lld)" : {
+
+    },
+    "Öffne die App, um loszulegen." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre l'app pour commencer."
+          }
+        }
+      }
+    },
+    "Öffnet sich nach der Lektion „%@“" : {
 
     },
     "Ohne Druck, mit System" : {
@@ -1815,6 +2378,15 @@
     "Plusquamperfekt" : {
 
     },
+    "Praline fährt zur nächsten Station." : {
+
+    },
+    "Praline fehlt noch" : {
+
+    },
+    "Praline ist da" : {
+
+    },
     "Präposition" : {
       "localizations" : {
         "fr" : {
@@ -1864,16 +2436,44 @@
         }
       }
     },
+    "Profil ansehen" : {
+
+    },
+    "Profil bearbeiten" : {
+
+    },
     "Profil endgültig löschen" : {
 
     },
-    "Profil speichern" : {
+    "Profil erstellen" : {
 
     },
     "Profil wirklich löschen?" : {
 
     },
-    "Profiltext" : {
+    "Profilstärke" : {
+
+    },
+    "Profilstärke: %@" : {
+
+    },
+    "Prompt auswählen" : {
+
+    },
+    "Prompt entfernen" : {
+
+    },
+    "Prompts (%lld/%lld)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Prompts (%1$lld/%2$lld)"
+          }
+        }
+      }
+    },
+    "Prompts sind die besten Gesprächsstarter — viele Tandems beginnen mit einer Antwort darauf." : {
 
     },
     "Pronomen" : {
@@ -1927,6 +2527,9 @@
       }
     },
     "Rechtliches & Support" : {
+
+    },
+    "Regel nachlesen" : {
 
     },
     "regelmäßig" : {
@@ -1987,16 +2590,6 @@
     "Sag einfach Hallo" : {
 
     },
-    "Später" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus tard"
-          }
-        }
-      }
-    },
     "Sätze nachsprechen" : {
 
     },
@@ -2014,6 +2607,7 @@
       }
     },
     "Schließe zuerst alle Lektionen von %@ ab" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -2066,6 +2660,9 @@
         }
       }
     },
+    "Schule / Uni" : {
+
+    },
     "Schwelle" : {
       "localizations" : {
         "fr" : {
@@ -2109,7 +2706,13 @@
         }
       }
     },
+    "Sichern" : {
+
+    },
     "So funktioniert's" : {
+
+    },
+    "So vollständig ist dein Profil. Den Rest kannst du jederzeit im Editor ergänzen." : {
 
     },
     "Solange kannst du im Tab «Partner finden» ein Tandem mit einem echten Menschen anfragen — das funktioniert auf jedem Gerät." : {
@@ -2146,6 +2749,19 @@
         }
       }
     },
+    "Später" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        }
+      }
+    },
+    "Speichern" : {
+
+    },
     "Sprachausgabe" : {
 
     },
@@ -2165,6 +2781,9 @@
 
     },
     "Sprich Wörter und Sätze nach — die Spracherkennung bewertet, wie gut man dich auf %@ versteht." : {
+
+    },
+    "Springt zum Auto" : {
 
     },
     "stark" : {
@@ -2190,6 +2809,27 @@
         }
       }
     },
+    "Station geschafft!" : {
+
+    },
+    "Station offen" : {
+
+    },
+    "Station starten" : {
+
+    },
+    "Station üben" : {
+
+    },
+    "Station wiederholen" : {
+
+    },
+    "Steckbrief" : {
+
+    },
+    "Sternzeichen" : {
+
+    },
     "Stimme (%@)" : {
 
     },
@@ -2197,6 +2837,9 @@
 
     },
     "Stopp" : {
+
+    },
+    "Sucht" : {
 
     },
     "Support kontaktieren" : {
@@ -2219,16 +2862,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rythme quotidien"
-          }
-        }
-      }
-    },
-    "Tippe die richtige Übersetzung an. 10 Minuten später wartet die nächste Vokabel." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touche la bonne traduction. 10 minutes plus tard, un nouveau mot t'attend."
           }
         }
       }
@@ -2273,7 +2906,13 @@
     "Tandem beenden …" : {
 
     },
+    "Tandem beenden?" : {
+
+    },
     "Tandem mit %@ beenden?" : {
+
+    },
+    "Tandem seit %@" : {
 
     },
     "Teil %lld · %@" : {
@@ -2289,7 +2928,11 @@
     "Thematische Pakete von Körper bis Wissenschaft — hol dir neue Wörter direkt ins Training, unabhängig vom Lektionspfad." : {
 
     },
+    "Themen schalten sich frei, sobald du die passende Lektion abgeschlossen hast. Bestehe die Station auf der Grammatik-Straße (ab %lld %%), um ein Thema zu meistern — erst dann öffnet sich die Niveau-Prüfung." : {
+
+    },
     "Themen schalten sich frei, sobald du die passende Lektion im Lernpfad abgeschlossen hast." : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -2298,6 +2941,25 @@
           }
         }
       }
+    },
+    "Tippe auf ein Foto zum Sortieren oder Entfernen." : {
+
+    },
+    "Tippe die richtige Übersetzung an. 10 Minuten später wartet die nächste Vokabel." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touche la bonne traduction. 10 minutes plus tard, un nouveau mot t'attend."
+          }
+        }
+      }
+    },
+    "Tippe hier für %@s Profil" : {
+
+    },
+    "Tippe im Chat auf „Freund werden“" : {
+
     },
     "Trainiere dein Ohr mit der Sprachausgabe auf %@ — die beste Vorbereitung auf das Hörverstehen der Niveau-Prüfungen." : {
 
@@ -2342,53 +3004,13 @@
         }
       }
     },
-    "Vokabel beantworten" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Répondre au mot"
-          }
-        }
-      }
-    },
-    "Vokabel-Quiz" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quiz de vocabulaire"
-          }
-        }
-      }
-    },
-    "Was heißt …?" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Que veut dire … ?"
-          }
-        }
-      }
-    },
-    "Öffne die App, um loszulegen." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre l'app pour commencer."
-          }
-        }
-      }
-    },
     "Üb solange mit dem KI-Gesprächspartner — jederzeit verfügbar, antwortet sofort auf %@." : {
 
     },
     "Über" : {
 
     },
-    "Über dich" : {
+    "Über mich" : {
 
     },
     "Übersetze …" : {
@@ -2426,6 +3048,9 @@
     "Übersetzung zeigen" : {
 
     },
+    "Überspringen" : {
+
+    },
     "unregelmäßig" : {
       "localizations" : {
         "fr" : {
@@ -2437,6 +3062,9 @@
       }
     },
     "Unter der Mindestpunktzahl von 5" : {
+
+    },
+    "Unterhaltet euch — jeder in seiner Lernsprache" : {
 
     },
     "Verb" : {
@@ -2468,12 +3096,35 @@
         }
       }
     },
+    "Verwerfen" : {
+
+    },
     "Vibration" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibrations"
+          }
+        }
+      }
+    },
+    "Vokabel beantworten" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Répondre au mot"
+          }
+        }
+      }
+    },
+    "Vokabel-Quiz" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quiz de vocabulaire"
           }
         }
       }
@@ -2498,6 +3149,19 @@
 
     },
     "Vorlesen" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire à voix haute"
+          }
+        }
+      }
+    },
+    "Vorname" : {
+
+    },
+    "Vorschau" : {
 
     },
     "Wähle deine Lernsprache — die Erklärungen kommen in deiner Muttersprache." : {
@@ -2540,6 +3204,16 @@
         }
       }
     },
+    "Was heißt …?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Que veut dire … ?"
+          }
+        }
+      }
+    },
     "Was ist passiert? (optional)" : {
 
     },
@@ -2565,6 +3239,12 @@
           }
         }
       }
+    },
+    "Weiter entdecken" : {
+
+    },
+    "Weiteren Prompt hinzufügen" : {
+
     },
     "Weiterfahren" : {
       "localizations" : {
@@ -2615,6 +3295,9 @@
           }
         }
       }
+    },
+    "Wer bist du, warum lernst du, worüber redest du gern?" : {
+
     },
     "Wie heißt das auf Deutsch?" : {
       "localizations" : {
@@ -2668,6 +3351,12 @@
     "Wird ausgewertet …" : {
 
     },
+    "Wisch dich unter „Entdecken“ zu einem Tandem" : {
+
+    },
+    "Wohnort (Stadt)" : {
+
+    },
     "Wörter im Training" : {
       "localizations" : {
         "fr" : {
@@ -2694,6 +3383,9 @@
     "Wortschatz-Pakete" : {
 
     },
+    "z. B. Anna" : {
+
+    },
     "Zahl" : {
       "localizations" : {
         "fr" : {
@@ -2703,6 +3395,9 @@
           }
         }
       }
+    },
+    "Zeig mir" : {
+
     },
     "Zeit" : {
       "localizations" : {
@@ -2740,7 +3435,20 @@
         }
       }
     },
+    "Ziel %@" : {
+
+    },
+    "Ziel %@: beide angekommen" : {
+
+    },
+    "Zu Filou" : {
+
+    },
+    "Zu Praline (Grammatik)" : {
+
+    },
     "Zum Auto" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -2750,7 +3458,13 @@
         }
       }
     },
+    "Zurück" : {
+
+    },
     "Zurücksetzen" : {
+
+    },
+    "Zurückziehen" : {
 
     },
     "Zusätzliche B2-Wortschatz-Pakete" : {
@@ -2758,6 +3472,36 @@
     },
     "Zweit" : {
 
+    },
+    "Lesetext" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte"
+          }
+        }
+      }
+    },
+    "Hörtext" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document audio"
+          }
+        }
+      }
+    },
+    "Was hörst du?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu'est-ce que tu entends ?"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -1,4 +1,5 @@
 import Foundation
+import NaturalLanguage
 
 // MARK: - Laufzeit-Übungen
 
@@ -83,6 +84,12 @@ struct TextInputExercise {
     /// Vorlesbare Lösung fürs Feedback nach der Antwort (nicht vorher —
     /// bei Lücken- und Übersetzungsaufgaben würde Audio die Lösung verraten).
     var solutionAudio: SpeechText?
+    /// Ersetzt die Zeile „prefix ___ suffix" in der Sprechblase (z. B. beim Diktat,
+    /// wo es keinen sichtbaren Satz gibt).
+    var promptText: String?
+    /// Erklärung, die erst im Feedback erscheint (Diktat: die Übersetzung —
+    /// vorher würde sie beim Hören helfen).
+    var feedbackNote: String?
 
     init(
         instruction: String,
@@ -93,7 +100,9 @@ struct TextInputExercise {
         hint: String?,
         translation: String?,
         fullSolution: String,
-        solutionAudio: SpeechText? = nil
+        solutionAudio: SpeechText? = nil,
+        promptText: String? = nil,
+        feedbackNote: String? = nil
     ) {
         self.instruction = instruction
         self.prefix = prefix
@@ -104,6 +113,8 @@ struct TextInputExercise {
         self.translation = translation
         self.fullSolution = fullSolution
         self.solutionAudio = solutionAudio
+        self.promptText = promptText
+        self.feedbackNote = feedbackNote
     }
 
     /// Prüft die Eingabe gegen Haupt- und Alternativantworten; bestes Ergebnis zählt.
@@ -186,6 +197,25 @@ struct ExerciseRef: Hashable {
     let subIndex: Int
 }
 
+/// Text oder Hörtext, der über den Fragen einer Lese-/Höraufgabe stehen bleibt.
+/// Reist in jeder einzelnen Frage mit, damit „Fehler üben" sie einzeln und
+/// gemischt wieder aufbauen kann.
+struct ExerciseContext: Hashable {
+    /// Gleich für alle Fragen desselben Textes — die Ansicht bleibt beim
+    /// Fragenwechsel stehen (und der Hörtext startet nicht neu).
+    let key: String
+    /// Situation in der Muttersprache („Du hörst eine Nachricht …").
+    let intro: String?
+    let passageTitle: String?
+    let passage: String?
+    /// Lesetext zum Nachhören (Lautsprecher am Text).
+    var passageSpeech: SpeechText? = nil
+    /// Vorzulesender Text (Hörtext oder Diktatsatz).
+    let listen: SpeechText?
+    /// Bestimmt das Sprechtempo.
+    let level: CEFRLevel
+}
+
 struct RuntimeExercise: Identifiable {
     let ref: ExerciseRef
     let kind: ExerciseKind
@@ -194,8 +224,22 @@ struct RuntimeExercise: Identifiable {
     /// Kurzfassungen fürs Fehlerprotokoll.
     let promptSummary: String
     let answerSummary: String
+    /// Lese-/Höraufgaben: Text bzw. Audio über der Frage.
+    var context: ExerciseContext? = nil
 
     var id: String { "\(ref.lessonID)#\(ref.exerciseIndex)#\(ref.subIndex)" }
+
+    /// Kopie ohne Vorlese-Audio (Prüfungen; Fragen in der Muttersprache).
+    func withoutAudio() -> RuntimeExercise {
+        RuntimeExercise(
+            ref: ref,
+            kind: kind.strippingAudio(),
+            vocabID: vocabID,
+            promptSummary: promptSummary,
+            answerSummary: answerSummary,
+            context: context
+        )
+    }
 }
 
 // MARK: - Factory
@@ -213,6 +257,33 @@ struct ExerciseFactory {
     private func speech(_ text: String?) -> SpeechText? {
         guard let text, !text.isEmpty, !text.contains("___") else { return nil }
         return SpeechText(text: text, language: content.direction.targetLocaleID)
+    }
+
+    /// Wie `speech`, aber nur, wenn der Text in der Lernsprache steht. Satz-MCs
+    /// mischen beide Sprachen („Wie fragst du nach dem Alter?" → „Quel âge as-tu ?"),
+    /// und eine Muttersprachen-Frage klingt mit der Lernsprachen-Stimme falsch.
+    private func targetSpeech(_ text: String?) -> SpeechText? {
+        guard let text, let speech = speech(text) else { return nil }
+        return Self.isTargetLanguage(text, direction: content.direction) ? speech : nil
+    }
+
+    /// Entscheidet zwischen Französisch und Deutsch. Zitate («…», „…") zählen nicht —
+    /// „Jemand sagt: «Je m'appelle Léo.» Was bedeutet das?" ist eine deutsche Frage.
+    /// Ohne erkennbare Sprache (z. B. „25") wird vorgelesen.
+    static func isTargetLanguage(_ text: String, direction: CourseDirection) -> Bool {
+        let unquoted = text.replacingOccurrences(
+            of: "«[^»]*»|„[^“”]*[“”]|\"[^\"]*\"",
+            with: " ",
+            options: .regularExpression
+        )
+        let recognizer = NLLanguageRecognizer()
+        recognizer.languageConstraints = [.french, .german]
+        recognizer.processString(unquoted)
+        let hypotheses = recognizer.languageHypotheses(withMaximum: 2)
+        let french = hypotheses[.french] ?? 0
+        let german = hypotheses[.german] ?? 0
+        guard french + german > 0 else { return true }
+        return direction == .german ? german >= french : french >= german
     }
 
     func exercises(for lesson: CourseLesson) -> [RuntimeExercise] {
@@ -253,18 +324,12 @@ struct ExerciseFactory {
             built = errorCorrectionExercise(spec: spec, ref: ref)
         case .vocabIntro, .vocabProd, .matching:
             return nil
+        case .reading, .listening, .dictation:
+            // Lese-/Höraufgaben brauchen ihren Text bzw. ihr Audio — nur in Lektionen.
+            return nil
         }
         guard let built else { return nil }
-        guard includeAudio else {
-            return RuntimeExercise(
-                ref: built.ref,
-                kind: built.kind.strippingAudio(),
-                vocabID: built.vocabID,
-                promptSummary: built.promptSummary,
-                answerSummary: built.answerSummary
-            )
-        }
-        return built
+        return includeAudio ? built : built.withoutAudio()
     }
 
     // MARK: Aufbau pro Spec-Typ
@@ -328,7 +393,116 @@ struct ExerciseFactory {
         case .errorCorrection:
             guard let exercise = errorCorrectionExercise(spec: spec, ref: ref(0)) else { return [] }
             return [exercise]
+
+        case .reading, .listening:
+            return contextExercises(spec: spec, questions: spec.questions ?? [], lesson: lesson, exerciseIndex: exerciseIndex)
+
+        case .dictation:
+            return contextExercises(spec: spec, questions: [spec], lesson: lesson, exerciseIndex: exerciseIndex)
         }
+    }
+
+    // MARK: Lese- und Höraufgaben
+
+    /// Baut die Fragen einer Lese-/Höraufgabe als normale Übungen, die den Text
+    /// bzw. das Audio als `context` mitführen. `subIndex` = Position der Frage
+    /// (auch wenn eine davor nicht baubar ist), damit „Fehler üben" sie findet.
+    private func contextExercises(
+        spec: ExerciseSpec,
+        questions: [ExerciseSpec],
+        lesson: CourseLesson,
+        exerciseIndex: Int
+    ) -> [RuntimeExercise] {
+        let level = content.unitByLessonID[lesson.id]?.level ?? .a1
+        let title: String
+        switch spec.type {
+        case .reading: title = spec.passageTitle ?? String(localized: "Lesetext")
+        case .dictation: title = String(localized: "Diktat")
+        default: title = spec.passageTitle ?? String(localized: "Hörtext")
+        }
+
+        return questions.enumerated().compactMap { sub, question in
+            let ref = ExerciseRef(lessonID: lesson.id, exerciseIndex: exerciseIndex, subIndex: sub)
+            guard let built = contextQuestion(question, ref: ref) else { return nil }
+
+            // Was der Abspielknopf vorliest: beim Diktat der Satz selbst, sonst der
+            // Hörtext; ein Lückensatz ohne Hörtext wird vollständig vorgelesen.
+            var listenText: String?
+            if spec.type != .reading {
+                if question.type == .dictation {
+                    listenText = pair.targetText(fr: question.fr, de: question.de)
+                } else if let script = spec.audioScript {
+                    listenText = script
+                } else if question.type == .cloze, let text = question.text, let answer = question.answer {
+                    listenText = text.replacingOccurrences(of: "___", with: answer)
+                }
+            }
+            let listen = listenText.map { SpeechText(text: $0, language: content.direction.targetLocaleID) }
+
+            return RuntimeExercise(
+                ref: built.ref,
+                kind: built.kind,
+                vocabID: built.vocabID,
+                promptSummary: "\(title): \(built.promptSummary)",
+                answerSummary: built.answerSummary,
+                context: ExerciseContext(
+                    key: "\(lesson.id)#\(exerciseIndex)#\(listenText ?? "")",
+                    // Die Situation gehört zum Hörtext, nicht zu den Diktatsätzen.
+                    intro: spec.type == .listening && question.type == .dictation ? nil : spec.context,
+                    passageTitle: spec.type == .reading ? spec.passageTitle : nil,
+                    passage: spec.type == .reading ? spec.passage : nil,
+                    passageSpeech: spec.type == .reading ? speech(spec.passage) : nil,
+                    listen: listen,
+                    level: level
+                )
+            )
+        }
+    }
+
+    /// Eine Frage zu einem Lese-/Hörtext.
+    private func contextQuestion(_ question: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        switch question.type {
+        case .mcSentence:
+            // Fragen in der Muttersprache liest `targetSpeech` nicht vor.
+            return mcSentenceExercise(spec: question, ref: ref)
+        case .cloze:
+            guard let text = question.text, let answer = question.answer else { return nil }
+            return clozeExercise(text: text, answer: answer, spec: question, ref: ref)
+        case .translate:
+            return translateExercise(spec: question, ref: ref)
+        case .errorCorrection:
+            return errorCorrectionExercise(spec: question, ref: ref)
+        case .dictation:
+            return dictationExercise(spec: question, ref: ref)
+        default:
+            return nil
+        }
+    }
+
+    /// Diktat: hören, dann tippen. Die Übersetzung kommt erst ins Feedback.
+    private func dictationExercise(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        guard let target = pair.targetText(fr: spec.fr, de: spec.de) else { return nil }
+        let native = pair.nativeText(fr: spec.fr, de: spec.de)
+        let exercise = TextInputExercise(
+            instruction: String(localized: "Diktat: Schreibe den Satz, den du hörst"),
+            prefix: "",
+            suffix: "",
+            answer: target,
+            altAnswers: spec.altAnswers ?? [],
+            hint: spec.hint,
+            translation: nil,
+            fullSolution: target,
+            solutionAudio: speech(target),
+            promptText: String(localized: "Was hörst du?"),
+            feedbackNote: native
+        )
+        return RuntimeExercise(
+            ref: ref,
+            kind: .textInput(exercise),
+            vocabID: spec.vocab?.first,
+            promptSummary: native ?? target,
+            answerSummary: target
+        )
     }
 
     private func wordOrderExercise(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
@@ -370,8 +544,8 @@ struct ExerciseFactory {
             options: options,
             correctIndex: correctIndex,
             explanation: spec.translation,
-            promptAudio: speech(question),
-            solutionAudio: speech(answer)
+            promptAudio: targetSpeech(question),
+            solutionAudio: targetSpeech(answer)
         )
         return RuntimeExercise(
             ref: ref,

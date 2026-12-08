@@ -85,6 +85,65 @@
               "type": "translate",
               "fr": "merci",
               "de": "danke"
+            },
+            {
+              "type": "reading",
+              "context": "Lena commande un café à Berlin.",
+              "passageTitle": "Im Café",
+              "passage": "Lena: Hallo!\nDer Kellner: Guten Tag! Ein Kaffee?\nLena: Ja, bitte.\nDer Kellner: Bitte schön.\nLena: Danke! Tschüs!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Comment le serveur salue-t-il Lena ?",
+                  "answer": "Guten Tag!",
+                  "distractors": [
+                    "Guten Abend!",
+                    "Auf Wiedersehen!"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Lena veut-elle un café ?",
+                  "answer": "Oui, s'il vous plaît.",
+                  "distractors": [
+                    "Non, merci.",
+                    "Elle ne sait pas."
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Lena: ___! Tschüs!",
+                  "answer": "Danke",
+                  "translation": "Merci ! Salut !",
+                  "hint": "Regarde dans le texte."
+                }
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu croises ta voisine dans l'escalier.",
+              "audioScript": "Guten Abend, Frau Schmidt!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Quel moment de la journée est-ce probablement ?",
+                  "answer": "Le soir",
+                  "distractors": [
+                    "Le matin",
+                    "Midi"
+                  ]
+                },
+                {
+                  "type": "dictation",
+                  "de": "Danke, auf Wiedersehen!",
+                  "fr": "Merci, au revoir !"
+                },
+                {
+                  "type": "dictation",
+                  "de": "Ja, bitte.",
+                  "fr": "Oui, s'il vous plaît."
+                }
+              ]
             }
           ],
           "grammar": [

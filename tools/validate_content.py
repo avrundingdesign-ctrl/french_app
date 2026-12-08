@@ -36,6 +36,20 @@ EXAM_SECTION_KINDS = ["listening", "reading", "language", "writing"]
 EXAM_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "wordOrder", "conjugation", "errorCorrection"}
 # Grammatik-Stationen: gleiche Typen wie GrammarPractice.grammarSpecTypes in der App.
 GRAMMAR_PRACTICE_TYPES = {"cloze", "conjugation", "mcSentence", "errorCorrection", "wordOrder", "translate"}
+# Lektionen: alle Typen, die ExerciseSpecType in der App kennt. Ein unbekannter Typ
+# lässt die App beim Laden abstürzen — deshalb hier schon ein Fehler.
+LESSON_TYPES = {
+    "vocabIntro", "vocabProd", "matching", "cloze", "conjugation", "wordOrder",
+    "mcSentence", "translate", "errorCorrection", "reading", "listening", "dictation",
+}
+# Fragen zu Lese-/Hörtexten (siehe ExerciseFactory.contextQuestion).
+READING_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "errorCorrection"}
+LISTENING_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "dictation"}
+# Diktat: nur mit iOS-Tastatur + Akzentleiste tippbar (wie ListeningTrainer.typeable),
+# und kurz genug, dass man ihn nach zweimal Hören schreiben kann.
+DICTATION_CHARS = set("abcdefghijklmnopqrstuvwxyz0123456789 éèêàçùâîôûëïöüœäß'-")
+DICTATION_PUNCTUATION = ".,!?;:…«»\"„“”()’"
+DICTATION_WORDS = (2, 12)
 # Richtwert: Unter dieser Zahl wiederholen sich Stationsrunden (10 Aufgaben) stark,
 # und die 90-%-Hürde heißt dort praktisch „fehlerfrei“. Nur Warnung, kein Fehler.
 GRAMMAR_PRACTICE_TARGET = 10
@@ -119,6 +133,66 @@ def report_grammar_practice(title, rules, counts, bank, warnings):
             mark = "⚠️ " if n < GRAMMAR_PRACTICE_TARGET else "   "
             from_bank = len(bank.get(rule["id"], []))
             print(f"    {mark}{n:3d} ({from_bank:2d})  {rule['id']:<32} {rule['title']}")
+
+
+def check_dictation(ex, where, target_key, errors):
+    sentence = ex.get(target_key) or ""
+    other = "de" if target_key == "fr" else "fr"
+    if not sentence or not ex.get(other):
+        errors.append(f"{where}: Diktat braucht fr und de")
+        return
+    words = sentence.split()
+    if not DICTATION_WORDS[0] <= len(words) <= DICTATION_WORDS[1]:
+        errors.append(f"{where}: Diktat mit {len(words)} Wörtern (erlaubt {DICTATION_WORDS[0]}–{DICTATION_WORDS[1]})")
+    cleaned = sentence.lower()
+    for ch in DICTATION_PUNCTUATION:
+        cleaned = cleaned.replace(ch, " " if ch != "’" else "'")
+    odd = sorted(set(cleaned) - DICTATION_CHARS)
+    if odd:
+        errors.append(f"{where}: Diktat enthält nicht tippbare Zeichen {odd}")
+
+
+def check_lesson_spec(ex, where, check, verbs, target_key, errors):
+    """Lektions-Spec: Typ bekannt, Lese-/Hör-/Diktataufgaben samt ihrer Fragen."""
+    t = ex.get("type")
+    if t not in LESSON_TYPES:
+        errors.append(f"{where}: unbekannter Typ {t!r} (die App würde beim Laden abstürzen)")
+        return
+    if t == "dictation":
+        check_dictation(ex, where, target_key, errors)
+        return
+    if t not in ("reading", "listening"):
+        check(ex, where, verbs, errors)
+        return
+
+    questions = ex.get("questions") or []
+    allowed = READING_QUESTION_TYPES if t == "reading" else LISTENING_QUESTION_TYPES
+    if t == "reading":
+        if not (ex.get("passage") or "").strip():
+            errors.append(f"{where}: reading ohne passage")
+        if not 2 <= len(questions) <= 4:
+            errors.append(f"{where}: reading braucht 2–4 Fragen, hat {len(questions)}")
+    else:
+        if not 1 <= len(questions) <= 4:
+            errors.append(f"{where}: listening braucht 1–4 Fragen, hat {len(questions)}")
+        needs_script = any(q.get("type") in ("mcSentence", "translate") for q in questions)
+        if needs_script and not (ex.get("audioScript") or "").strip():
+            errors.append(f"{where}: listening mit Verständnisfragen braucht audioScript")
+        if ex.get("passage"):
+            errors.append(f"{where}: listening zeigt keinen Text — passage gehört zu reading")
+    for i, question in enumerate(questions):
+        q_where = f"{where} q{i}"
+        q_type = question.get("type")
+        if q_type not in allowed:
+            errors.append(f"{q_where}: Typ {q_type!r} in {t} nicht erlaubt ({sorted(allowed)})")
+            continue
+        try:
+            if q_type == "dictation":
+                check_dictation(question, q_where, target_key, errors)
+            else:
+                check(question, q_where, verbs, errors)
+        except KeyError as missing:
+            errors.append(f"{q_where}: Pflichtfeld {missing} fehlt")
 
 
 def check_spec(ex, where, verbs, errors):
@@ -268,7 +342,10 @@ def validate_german_course(vocab, errors, warnings):
                 for vocab_id in ex.get("vocab") or []:
                     if vocab_id not in vocab:
                         errors.append(f"{where}: Vokabel {vocab_id} fehlt")
-                check_spec_de(ex, where, verbs_de, errors)
+                try:
+                    check_lesson_spec(ex, where, check_spec_de, verbs_de, "de", errors)
+                except KeyError as missing:
+                    errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
     dupes = {l for l in lesson_ids if lesson_ids.count(l) > 1}
     if dupes:
@@ -424,7 +501,10 @@ def main() -> int:
                 for vocab_id in ex.get("vocab") or []:
                     if vocab_id not in vocab:
                         errors.append(f"{where}: Vokabel {vocab_id} fehlt")
-                check_spec(ex, where, verbs, errors)
+                try:
+                    check_lesson_spec(ex, where, check_spec, verbs, "fr", errors)
+                except KeyError as missing:
+                    errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
     bank = check_grammar_practice("", rules, check_spec, verbs, errors)
     report_grammar_practice(
