@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""Fügt Inhalts-Fragmente (JSON) in die Content-Dateien ein.
+
+    python3 tools/merge_content.py fragment.json [weitere.json …] [--dry-run | --check]
+
+--dry-run: nur das Protokoll. --check: in eine temporäre Kopie mischen, dort
+validieren und pro neuer/geänderter Lektion die Übungsstatistik zeigen — das
+Repo bleibt unberührt (zum Prüfen von Fragmenten vor dem Einspielen).
+
+Ein Fragment gehört zu einem Kurs ("course": "fr" oder "de") und darf diese
+Schlüssel enthalten (alle optional):
+
+    "vocabulary":      [Vokabel, …]                      neue Einträge in vocabulary.json (geteilt)
+    "grammar":         [Regel (+ "after": Regel-ID), …]   neue Regeln in grammar(_de).json
+    "moveRules":       [{"id", "level", "after"}, …]      Regel auf anderes Niveau / an andere Stelle
+    "units":           [Einheit (+ "after": Einheits-ID), …]  neue Einheiten im Kurs
+    "appendExercises": {Lektions-ID: [Spec, …]}           Übungen hinten an eine Lektion
+    "lessonGrammar":   {Lektions-ID: [Regel-ID, …]}       Regeln zusätzlich an eine Lektion binden
+    "practice":        {Regel-ID: [Spec, …]}              Übungsbank grammar_practice(_de).json
+    "packs":           [Paket (+ "after": Paket-ID), …]   Wortschatz-Pakete in packs(_de).json
+    "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
+
+Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — in der frühesten
+Lektion. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
+(ihre Übungen bleiben als Wiederholung). So zieht eine neue A1-Lektion ein Wort
+aus A2 nach vorn, ohne dass man A2 von Hand anfassen muss. Am Ende läuft
+tools/validate_content.py.
+"""
+
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unicodedata
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import content_io as io  # noqa: E402
+
+ARTICLES = ("le ", "la ", "les ", "l'", "un ", "une ", "des ", "der ", "die ", "das ", "ein ", "eine ")
+
+
+def norm(text):
+    """Vergleichsform: klein, ohne Akzente, ohne Artikel, ohne Klammerzusätze."""
+    t = text.lower().replace("’", "'").strip()
+    t = t.split("(")[0].strip()
+    for article in ARTICLES:
+        if t.startswith(article):
+            t = t[len(article):]
+            break
+    t = unicodedata.normalize("NFD", t)
+    return "".join(c for c in t if unicodedata.category(c) != "Mn").strip()
+
+
+def insert_after(items, item, after_id, what):
+    if after_id is None:
+        items.append(item)
+        return
+    for i, existing in enumerate(items):
+        if existing["id"] == after_id:
+            items.insert(i + 1, item)
+            return
+    raise SystemExit(f"{what}: Anker {after_id!r} nicht gefunden")
+
+
+def merge(fragment, files, log):
+    course_key = fragment.get("course")
+    if course_key not in ("fr", "de"):
+        raise SystemExit("Fragment braucht \"course\": \"fr\" oder \"de\"")
+    sfx = "" if course_key == "fr" else "_de"
+    course = files[f"course{sfx}"]
+    rules = files[f"grammar{sfx}"]["rules"]
+    packs = files[f"packs{sfx}"]["packs"]
+    bank = files[f"grammar_practice{sfx}"]["exercises"]
+    vocab = files["vocabulary"]["vocabulary"]
+
+    # Vokabeln
+    by_id = {v["id"]: v for v in vocab}
+    by_norm = {}
+    for v in vocab:
+        by_norm.setdefault(norm(v["fr"]), []).append(v["id"])
+    for entry in fragment.get("vocabulary", []):
+        if entry["id"] in by_id:
+            if by_id[entry["id"]] == entry:
+                continue
+            raise SystemExit(f"Vokabel-ID {entry['id']} existiert schon (anderer Inhalt)")
+        twins = [i for i in by_norm.get(norm(entry["fr"]), []) if by_id[i]["pos"] == entry["pos"]]
+        if twins and not entry.pop("allowTwin", False):
+            raise SystemExit(f"Vokabel {entry['id']} ({entry['fr']}) gibt es schon als {twins} — ID wiederverwenden")
+        entry.pop("allowTwin", None)
+        vocab.append(entry)
+        by_id[entry["id"]] = entry
+        by_norm.setdefault(norm(entry["fr"]), []).append(entry["id"])
+        log.append(f"+ Vokabel {entry['id']}")
+
+    # Regeln
+    for rule in fragment.get("grammar", []):
+        rule = dict(rule)
+        after = rule.pop("after", None)
+        if any(r["id"] == rule["id"] for r in rules):
+            raise SystemExit(f"Regel {rule['id']} existiert schon")
+        insert_after(rules, rule, after, f"Regel {rule['id']}")
+        log.append(f"+ Regel {rule['id']} ({rule['level']})")
+    for move in fragment.get("moveRules", []):
+        idx = next((i for i, r in enumerate(rules) if r["id"] == move["id"]), None)
+        if idx is None:
+            raise SystemExit(f"moveRules: Regel {move['id']} fehlt")
+        rule = rules.pop(idx)
+        rule["level"] = move.get("level", rule["level"])
+        insert_after(rules, rule, move.get("after"), f"moveRules {move['id']}")
+        log.append(f"~ Regel {move['id']} → {rule['level']} nach {move.get('after')}")
+
+    # Einheiten
+    for unit in fragment.get("units", []):
+        unit = dict(unit)
+        after = unit.pop("after", None)
+        if any(u["id"] == unit["id"] for u in course["units"]):
+            raise SystemExit(f"Einheit {unit['id']} existiert schon")
+        insert_after(course["units"], unit, after, f"Einheit {unit['id']}")
+        log.append(f"+ Einheit {unit['id']} mit {len(unit['lessons'])} Lektionen")
+
+    lessons = {l["id"]: l for u in course["units"] for l in u["lessons"]}
+    for lesson_id, specs in fragment.get("appendExercises", {}).items():
+        if lesson_id not in lessons:
+            raise SystemExit(f"appendExercises: Lektion {lesson_id} fehlt")
+        lessons[lesson_id]["exercises"].extend(specs)
+        log.append(f"+ {len(specs)} Übungen an {lesson_id}")
+    for lesson_id, rule_ids in fragment.get("lessonGrammar", {}).items():
+        if lesson_id not in lessons:
+            raise SystemExit(f"lessonGrammar: Lektion {lesson_id} fehlt")
+        lesson = lessons[lesson_id]
+        linked = lesson.get("grammar") or []
+        for rule_id in rule_ids:
+            if rule_id not in linked:
+                linked.append(rule_id)
+        # Schlüsselreihenfolge wie im Bestand: grammar vor newVocab.
+        rebuilt = {}
+        for key in ("id", "title"):
+            rebuilt[key] = lesson[key]
+        rebuilt["grammar"] = linked
+        for key, value in lesson.items():
+            if key not in rebuilt:
+                rebuilt[key] = value
+        lesson.clear()
+        lesson.update(rebuilt)
+        log.append(f"~ {lesson_id} behandelt jetzt {linked}")
+
+    for rule_id, specs in fragment.get("practice", {}).items():
+        bank.setdefault(rule_id, []).extend(specs)
+        log.append(f"+ {len(specs)} Bank-Übungen für {rule_id}")
+
+    for pack in fragment.get("packs", []):
+        pack = dict(pack)
+        after = pack.pop("after", None)
+        if any(p["id"] == pack["id"] for p in packs):
+            raise SystemExit(f"Paket {pack['id']} existiert schon")
+        if after is None and pack.get("level"):
+            # Ohne Anker: vor das erste Paket eines höheren Niveaus.
+            order = ["A1", "A2", "B1", "B2", "C1"]
+            pos = next((i for i, p in enumerate(packs) if order.index(p["level"]) > order.index(pack["level"])), len(packs))
+            packs.insert(pos, pack)
+        else:
+            insert_after(packs, pack, after, f"Paket {pack['id']}")
+        log.append(f"+ Paket {pack['id']} ({len(pack['vocab'])} Wörter)")
+
+    exams = files[f"exams{sfx}"]["exams"]
+    for exam_id, change in fragment.get("exams", {}).items():
+        exam = next((e for e in exams if e["id"] == exam_id), None)
+        if exam is None:
+            raise SystemExit(f"exams: Prüfung {exam_id} fehlt")
+        for key in ("durationMinutes", "sections"):
+            if key in change:
+                exam[key] = change[key]
+        log.append(f"~ Prüfung {exam_id} geändert ({', '.join(change)})")
+
+
+def dedupe_introductions(files, log):
+    """Pro Kurs: jede Vokabel nur in der frühesten Lektion bzw. im ersten Paket."""
+    for sfx, label in (("", "FR"), ("_de", "DE")):
+        seen = {}
+        for unit in files[f"course{sfx}"]["units"]:
+            for lesson in unit["lessons"]:
+                kept = []
+                for vocab_id in lesson["newVocab"]:
+                    if vocab_id in seen:
+                        log.append(f"{label}: {vocab_id} aus {lesson['id']} entfernt (eingeführt in {seen[vocab_id]})")
+                    else:
+                        seen[vocab_id] = lesson["id"]
+                        kept.append(vocab_id)
+                lesson["newVocab"] = kept
+        for pack in files[f"packs{sfx}"]["packs"]:
+            kept = []
+            for vocab_id in pack["vocab"]:
+                if vocab_id in seen:
+                    log.append(f"{label}: {vocab_id} aus Paket {pack['id']} entfernt (eingeführt in {seen[vocab_id]})")
+                else:
+                    seen[vocab_id] = pack["id"]
+                    kept.append(vocab_id)
+            pack["vocab"] = kept
+
+
+TYPED = {"conjugation", "translate", "dictation"}
+
+
+def runtime_items(spec):
+    """(Anzahl Laufzeit-Übungen, davon getippt) — wie ExerciseFactory sie baut."""
+    t = spec["type"]
+    if t in ("vocabIntro", "vocabProd"):
+        return len(spec.get("vocab") or []), 0
+    if t in ("reading", "listening"):
+        total = typed = 0
+        for q in spec.get("questions") or []:
+            n, k = runtime_items(q)
+            total, typed = total + n, typed + k
+        return total, typed
+    if t == "cloze":
+        return 1, 0 if spec.get("choices") else 1
+    return 1, 1 if t in TYPED else 0
+
+
+def lesson_stats(lesson):
+    total = typed = 0
+    kinds = set()
+    for spec in lesson["exercises"]:
+        n, k = runtime_items(spec)
+        total, typed = total + n, typed + k
+        kinds.add(spec["type"])
+    return total, typed, "reading" in kinds, "listening" in kinds
+
+
+def print_stats(files, touched):
+    for sfx in ("", "_de"):
+        for unit in files[f"course{sfx}"]["units"]:
+            for lesson in unit["lessons"]:
+                if lesson["id"] not in touched:
+                    continue
+                total, typed, reading, listening = lesson_stats(lesson)
+                share = typed / total if total else 0
+                flags = []
+                if share < 0.30:
+                    flags.append("⚠️ getippt < 30 %")
+                if typed < 7:
+                    flags.append("⚠️ < 7 getippte")
+                if not reading:
+                    flags.append("⚠️ kein reading")
+                if not listening:
+                    flags.append("⚠️ kein listening")
+                print(f"  {lesson['id']:18} {total:3} Übungen, {typed:2} getippt ({share:4.0%}) {' '.join(flags)}")
+
+
+FILES = [
+    "vocabulary", "course", "course_de", "grammar", "grammar_de", "packs", "packs_de",
+    "grammar_practice", "grammar_practice_de", "exams", "exams_de",
+]
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry_run = "--dry-run" in sys.argv
+    if not args:
+        print(__doc__)
+        return 2
+    check = "--check" in sys.argv
+    files = {name: io.load(name) for name in FILES}
+    log = []
+    touched = set()
+    for path in args:
+        with open(path, encoding="utf-8") as f:
+            fragment = json.load(f)
+        touched |= {l["id"] for u in fragment.get("units", []) for l in u["lessons"]}
+        touched |= set(fragment.get("appendExercises", {}))
+        merge(fragment, files, log)
+    dedupe_introductions(files, log)
+    print("\n".join(log), flush=True)
+    if dry_run:
+        print("(Probelauf — nichts geschrieben)")
+        return 0
+    validator = Path(__file__).resolve().parent / "validate_content.py"
+    if check:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "Content"
+            shutil.copytree(io.CONTENT_DIR, target)
+            env = dict(os.environ, FRENCHAPP_CONTENT_DIR=str(target))
+            io.CONTENT_DIR = target
+            for name in FILES:
+                io.save(name, files[name])
+            print("\nÜbungsstatistik:")
+            print_stats(files, touched)
+            print(flush=True)
+            return subprocess.call([sys.executable, "-B", str(validator)], env=env)
+    for name in FILES:
+        io.save(name, files[name])
+    return subprocess.call([sys.executable, "-B", str(validator)])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

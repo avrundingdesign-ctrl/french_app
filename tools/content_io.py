@@ -6,9 +6,14 @@ Skript-Änderungen nur echte Inhaltsdiffs erzeugen.
 """
 
 import json
+import os
 from pathlib import Path
 
-CONTENT_DIR = Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+# FRENCHAPP_CONTENT_DIR: andere Kopie bearbeiten (merge_content.py --check).
+CONTENT_DIR = Path(
+    os.environ.get("FRENCHAPP_CONTENT_DIR")
+    or Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+)
 
 
 def load(name):

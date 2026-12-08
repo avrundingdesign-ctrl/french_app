@@ -13,10 +13,15 @@ schnelle Weg ohne Xcode und der Haken für CI/pre-commit.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
-CONTENT_DIR = Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+# FRENCHAPP_CONTENT_DIR: eine Kopie prüfen (merge_content.py --check).
+CONTENT_DIR = Path(
+    os.environ.get("FRENCHAPP_CONTENT_DIR")
+    or Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+)
 
 VALID_TENSES = {
     "present", "imparfait", "passeCompose", "plusQueParfait",
