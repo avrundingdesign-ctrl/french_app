@@ -283,6 +283,8 @@ enum RoadPainter {
         let direction: CourseDirection
         /// Bis hierhin ist die Mittellinie gelb „gefahren".
         let paintedSlot: Double
+        /// Dasselbe für Pralines Straße (rosa).
+        var paintedPigSlot: Double = 0
         let night: Bool
 
         func level(atSlot slot: Double) -> CEFRLevel {
@@ -394,21 +396,32 @@ enum RoadPainter {
                 draw(prop, ctx, at: CGPoint(x: x, y: y), scale: 0.9 + depthMid * 0.2, variant: pickMid)
             }
 
-            let nearTop = roadY + 62
-            let nearBottom = size.height - 14
-            if nearBottom - nearTop > 8 {
+            // Zwischen den Straßen (unter Filous Beschriftungen, über Pralines Straße).
+            let pigY = geo.point(slot, lane: .grammar).y
+            let nearTop = roadY + 78
+            let nearBottom = pigY - 34
+            if nearBottom - nearTop > 6 {
                 let prop = theme.nearProps[pickNear % theme.nearProps.count]
-                let y = nearTop + (nearBottom - nearTop) * depthNear * 0.6
-                draw(prop, ctx, at: CGPoint(x: x, y: y), scale: 1.15 + depthNear * 0.3, variant: pickNear)
+                let y = nearTop + (nearBottom - nearTop) * depthNear
+                draw(prop, ctx, at: CGPoint(x: x, y: y), scale: 0.95 + depthNear * 0.25, variant: pickNear)
+                // Zweites, kleineres Objekt dazwischen, damit die Wiese nicht leer wirkt.
+                if pickMid % 3 != 0 {
+                    let x2 = geo.x(Double(k) + 0.02 + jitter)
+                    let prop2 = theme.nearProps[(pickNear / 11) % theme.nearProps.count]
+                    let y2 = nearTop + (nearBottom - nearTop) * (1 - depthNear) * 0.9 + 4
+                    draw(prop2, ctx, at: CGPoint(x: x2, y: y2), scale: 0.8 + depthMid * 0.2, variant: pickMid)
+                }
             }
 
-            // Zweite Reihe ganz vorn, direkt unter den Halten (unterhalb ihrer Beschriftung).
+            // Ganz vorn, unter Pralines Stationen: nur kleine Blumen und Büsche.
             let frontX = geo.x(Double(k) + jitter * 1.5)
-            let frontTop = geo.point(Double(k)).y + 120
-            if nearBottom - frontTop > 8 {
-                let prop = theme.nearProps[(pickNear / 7) % theme.nearProps.count]
-                let y = frontTop + (nearBottom - frontTop) * (0.4 + depthMid * 0.6)
-                draw(prop, ctx, at: CGPoint(x: frontX, y: y), scale: 1.35 + depthMid * 0.3, variant: pickMid)
+            let frontTop = geo.point(Double(k), lane: .grammar).y + 66
+            let frontBottom = size.height - 4
+            if frontBottom - frontTop > 4 {
+                let small = theme.nearProps.filter { $0 == .flowers || $0 == .bush || $0 == .lavender }
+                let prop = small.isEmpty ? SceneryProp.flowers : small[(pickNear / 7) % small.count]
+                let y = frontTop + (frontBottom - frontTop) * depthMid
+                draw(prop, ctx, at: CGPoint(x: frontX, y: y), scale: 0.85, variant: pickMid)
             }
         }
 
@@ -422,7 +435,8 @@ enum RoadPainter {
             )
         }
 
-        drawRoad(ctx, input: input, slots: slots)
+        drawRoad(ctx, input: input, slots: slots, lane: .lessons)
+        drawRoad(ctx, input: input, slots: slots, lane: .grammar)
     }
 
     private static func farY(_ x: CGFloat, _ geo: RoadGeometry) -> CGFloat {
@@ -487,28 +501,58 @@ enum RoadPainter {
 
     static let roadStart = -0.38
     static let roadWidth: CGFloat = 42
+    /// Pralines Weg ist schmaler: Sandweg mit Pflastersteinen.
+    static let pigRoadWidth: CGFloat = 32
 
-    private static func drawRoad(_ ctx: GraphicsContext, input: Input, slots: Range<Double>) {
+    private static func drawRoad(_ ctx: GraphicsContext, input: Input, slots: Range<Double>, lane: RoadLane) {
         let geo = input.geometry
         let roadEnd = input.finishSlot + 0.3
         let from = max(roadStart, slots.lowerBound - 0.3)
         let to = min(roadEnd, slots.upperBound + 0.3)
         guard to > from else { return }
+        let pig = lane == .grammar
+        let width = pig ? pigRoadWidth : roadWidth
 
         var road = Path()
-        road.move(to: geo.point(from))
+        road.move(to: geo.point(from, lane: lane))
         var slot = from
         while slot < to {
             slot = min(to, slot + 0.04)
-            road.addLine(to: geo.point(slot))
+            road.addLine(to: geo.point(slot, lane: lane))
         }
-        let round = StrokeStyle(lineWidth: roadWidth + 7, lineCap: .round, lineJoin: .round)
+        let round = StrokeStyle(lineWidth: width + 7, lineCap: .round, lineJoin: .round)
         ctx.stroke(road, with: .color(ink), style: round)
-        ctx.stroke(
-            road,
-            with: .color(input.night ? rgb(0.26, 0.28, 0.40) : rgb(0.40, 0.42, 0.53)),
-            style: StrokeStyle(lineWidth: roadWidth, lineCap: .round, lineJoin: .round)
-        )
+        let surface: Color
+        if pig {
+            surface = input.night ? rgb(0.52, 0.44, 0.40) : rgb(0.93, 0.81, 0.64)
+        } else {
+            surface = input.night ? rgb(0.26, 0.28, 0.40) : rgb(0.40, 0.42, 0.53)
+        }
+        ctx.stroke(road, with: .color(surface), style: StrokeStyle(lineWidth: width, lineCap: .round, lineJoin: .round))
+
+        if pig {
+            // Pflastersteine an den Rändern, auf festem Raster wie die Mittelstriche.
+            let stone = input.night ? rgb(0.44, 0.37, 0.34) : rgb(0.84, 0.70, 0.54)
+            let step = 0.09
+            var index = Int((from / step).rounded(.down))
+            while Double(index) * step < to {
+                let at = Double(index) * step
+                index += 1
+                guard at >= roadStart + 0.05, at <= roadEnd - 0.05 else { continue }
+                let point = geo.point(at, lane: lane)
+                let normal = geo.angle(at, lane: lane) + .pi / 2
+                for side in [-1.0, 1.0] {
+                    let offset = CGFloat(side) * 10.5
+                    let center = CGPoint(
+                        x: point.x + offset * CGFloat(cos(normal)),
+                        y: point.y + offset * CGFloat(sin(normal))
+                    )
+                    ctx.fill(Path(ellipseIn: CGRect(x: center.x - 3.2, y: center.y - 2.2, width: 6.4, height: 4.4)), with: .color(stone))
+                }
+            }
+        }
+        let painted = pig ? input.paintedPigSlot : input.paintedSlot
+        let drivenColor = pig ? rgb(0.95, 0.42, 0.66) : rgb(1.0, 0.80, 0.22)
 
         // Mittelstriche auf festem Raster — so passen sie an Abschnittsgrenzen zusammen.
         let step = 0.125
@@ -518,12 +562,12 @@ enum RoadPainter {
             index += 1
             guard start >= roadStart + 0.1, start + 0.06 <= roadEnd - 0.1 else { continue }
             var dash = Path()
-            dash.move(to: geo.point(start))
-            dash.addLine(to: geo.point(start + 0.06))
-            let driven = start < input.paintedSlot
+            dash.move(to: geo.point(start, lane: lane))
+            dash.addLine(to: geo.point(start + 0.06, lane: lane))
+            let driven = start < painted
             ctx.stroke(
                 dash,
-                with: .color(driven ? rgb(1.0, 0.80, 0.22) : .white.opacity(0.85)),
+                with: .color(driven ? drivenColor : .white.opacity(pig ? 0.95 : 0.85)),
                 style: StrokeStyle(lineWidth: driven ? 4.5 : 3.5, lineCap: .round)
             )
         }

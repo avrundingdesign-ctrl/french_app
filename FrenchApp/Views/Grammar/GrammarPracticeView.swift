@@ -338,7 +338,7 @@ struct GrammarPracticeView: View {
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 6)
                 }
-                .buttonStyle(passed ? .chunky(Theme.grammar) : .chunkyOutlined())
+                .buttonStyle(passed ? .chunky(Theme.grammar) : .chunkyOutlined(Theme.grammar))
             }
             .padding(.horizontal)
             .padding(.bottom, 8)

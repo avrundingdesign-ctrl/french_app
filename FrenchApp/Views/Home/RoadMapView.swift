@@ -1,31 +1,46 @@
 import SwiftUI
 
-/// Die Straße: horizontal wischbare Karte mit Halten, Kulisse und Filous Auto.
+/// Die Straße: horizontal wischbare Karte mit zwei Fahrbahnen — oben fährt Filou
+/// von Lektion zu Lektion, unten Praline von Grammatik-Station zu Station. Am Ende
+/// jedes Niveaus wartet eine Ziellinie, über die beide nur gemeinsam kommen.
 ///
-/// Gezeichnet wird in Abschnitten (`LazyHStack`), damit von den gut 15.000
-/// Punkten Breite immer nur der sichtbare Teil existiert. Das Auto liegt als
-/// eigene Ebene darüber und folgt beim Fahren der Kurve.
+/// Gezeichnet wird in Abschnitten, damit von den gut 15.000 Punkten Breite immer
+/// nur der sichtbare Teil existiert. Die Halte liegen als eigene, durchsichtige
+/// Ebene über der Landschaft (sonst überdeckt der nächste Abschnitt Halte am Rand),
+/// die Autos noch einmal darüber.
 struct RoadMapView: View {
     let map: RoadMap
     let direction: CourseDirection
     /// Solange eine Lektion/Prüfung im Vordergrund liegt, wartet die Fahrt.
     let isCovered: Bool
-    /// Hochzählen springt zur Position des Autos.
+    /// Hochzählen springt zu Filous Auto.
     let jumpToCar: Int
+    /// Hochzählen springt zu Pralines Auto.
+    var jumpToPig: Int = 0
     let selectedStopID: String?
     let onTap: (RoadStop) -> Void
 
-    /// Wo das Auto gerade gezeichnet wird (läuft beim Fahren der Zielposition nach).
-    @State private var displayedSlot: Double?
-    @State private var paintedSlot = 0.0
-    @State private var isDriving = false
-    @State private var carMood: FoxMood = .idle
+    /// Fahrzustand eines Autos.
+    struct Vehicle: Equatable {
+        /// Wo das Auto gerade gezeichnet wird (läuft beim Fahren der Zielposition nach).
+        var shown: Double?
+        /// Bis hierhin ist die Mittellinie eingefärbt.
+        var painted = 0.0
+        var driving = false
+        var mood: FoxMood = .idle
+        /// Halt, der erst bei Ankunft des Autos aufspringt.
+        var pendingStopID: String?
+    }
+
+    @State private var fox = Vehicle()
+    @State private var pig = Vehicle()
     @State private var arrivalBurst = 0
-    /// Halt, der erst bei Ankunft des Autos aufspringt.
-    @State private var pendingStopID: String?
     @State private var scrollDriver = RoadScrollDriver()
     /// Nur diese Abschnitte werden gezeichnet; der Rest ist leerer Platzhalter.
     @State private var visibleChunks: ClosedRange<Int> = 0...2
+    /// Liegt ein Auto außerhalb des Bildschirms: auf welcher Seite.
+    @State private var foxOffscreen: HorizontalEdge?
+    @State private var pigOffscreen: HorizontalEdge?
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -33,12 +48,27 @@ struct RoadMapView: View {
     /// Das Auto steht bei 40 % der Bildschirmbreite — rechts davon liegt, was kommt.
     private static let carAnchor: CGFloat = 0.4
 
-    private var storageKey: String { "road.carSlot.\(direction.rawValue)" }
+    private func storageKey(_ lane: RoadLane) -> String {
+        lane == .lessons ? "road.carSlot.\(direction.rawValue)" : "road.pigSlot.\(direction.rawValue)"
+    }
+
+    private func target(_ lane: RoadLane) -> Double {
+        lane == .lessons ? map.carSlot : map.pigSlot
+    }
+
+    private func vehicle(_ lane: RoadLane) -> Vehicle {
+        lane == .lessons ? fox : pig
+    }
+
+    private func update(_ lane: RoadLane, _ change: (inout Vehicle) -> Void) {
+        if lane == .lessons { change(&fox) } else { change(&pig) }
+    }
 
     var body: some View {
         GeometryReader { proxy in
             let geometry = RoadGeometry(height: proxy.size.height)
             let chunkCount = geometry.chunkCount(finishSlot: map.finishSlot)
+            let pending = Set([fox.pendingStopID, pig.pendingStopID].compactMap { $0 })
 
             let scroller = RoadScroller(
                 driver: scrollDriver,
@@ -48,25 +78,45 @@ struct RoadMapView: View {
                 anchor: Self.carAnchor
             )
             ScrollView(.horizontal, showsIndicators: false) {
-                // Bewusst kein LazyHStack: Nach weiten Sprüngen ließ er Abschnitte leer.
-                // Welche Abschnitte sichtbar sind, folgt direkt aus der Scroll-Position.
-                HStack(spacing: 0) {
-                    ForEach(0..<chunkCount, id: \.self) { chunk in
-                        if visibleChunks.contains(chunk) {
-                        RoadChunkView(
-                            chunk: chunk,
-                            geometry: geometry,
-                            map: map,
-                            direction: direction,
-                            paintedSlot: paintedSlot,
-                            night: colorScheme == .dark,
-                            pendingStopID: pendingStopID,
-                            selectedStopID: selectedStopID,
-                            onTap: onTap
-                        )
-                        .frame(width: geometry.chunkWidth, height: geometry.height)
-                        } else {
-                            Color.clear.frame(width: geometry.chunkWidth, height: geometry.height)
+                ZStack(alignment: .topLeading) {
+                    // Landschaft: bewusst kein LazyHStack — nach weiten Sprüngen ließ er
+                    // Abschnitte leer. Welche sichtbar sind, folgt aus der Scroll-Position.
+                    HStack(spacing: 0) {
+                        ForEach(0..<chunkCount, id: \.self) { chunk in
+                            if visibleChunks.contains(chunk) {
+                                RoadChunkCanvas(
+                                    chunk: chunk,
+                                    geometry: geometry,
+                                    map: map,
+                                    direction: direction,
+                                    paintedSlot: fox.painted,
+                                    paintedPigSlot: pig.painted,
+                                    night: colorScheme == .dark
+                                )
+                                .frame(width: geometry.chunkWidth, height: geometry.height)
+                            } else {
+                                Color.clear.frame(width: geometry.chunkWidth, height: geometry.height)
+                            }
+                        }
+                    }
+
+                    // Halte, Tore, Ziellinien — durchsichtig, damit nichts am Abschnittsrand verschwindet.
+                    HStack(spacing: 0) {
+                        ForEach(0..<chunkCount, id: \.self) { chunk in
+                            if visibleChunks.contains(chunk) {
+                                RoadChunkStops(
+                                    chunk: chunk,
+                                    geometry: geometry,
+                                    map: map,
+                                    direction: direction,
+                                    pendingStopIDs: pending,
+                                    selectedStopID: selectedStopID,
+                                    onTap: onTap
+                                )
+                                .frame(width: geometry.chunkWidth, height: geometry.height)
+                            } else {
+                                Color.clear.frame(width: geometry.chunkWidth, height: geometry.height)
+                            }
                         }
                     }
                 }
@@ -85,30 +135,55 @@ struct RoadMapView: View {
                             let last = Int(((offset + proxy.size.width) / width).rounded(.down)) + 1
                             let range = max(0, first)...max(0, min(chunkCount - 1, last))
                             if range != visibleChunks { visibleChunks = range }
+                            refreshOffscreen()
                         }
                         scrollDriver.scrollView = scrollView
                         // Erste Positionierung, sobald die Scroll-Ansicht greifbar ist.
-                        scroller.jump(to: displayedSlot ?? map.carSlot)
+                        scroller.jump(to: fox.shown ?? map.carSlot, keeping: pig.shown ?? map.pigSlot)
                     }
                 }
                 .overlay(alignment: .topLeading) {
-                    CarOnRoad(
-                        progress: displayedSlot ?? map.carSlot,
-                        geometry: geometry,
-                        isDriving: isDriving,
-                        mood: carMood
-                    )
+                    ZStack(alignment: .topLeading) {
+                        CarOnRoad(
+                            progress: pig.shown ?? map.pigSlot,
+                            geometry: geometry,
+                            lane: .grammar,
+                            isDriving: pig.driving,
+                            mood: pig.mood
+                        )
+                        CarOnRoad(
+                            progress: fox.shown ?? map.carSlot,
+                            geometry: geometry,
+                            lane: .lessons,
+                            isDriving: fox.driving,
+                            mood: fox.mood
+                        )
+                    }
                     .allowsHitTesting(false)
                 }
             }
-            .onAppear { setUp(scroller) }
-            .onChange(of: map.carSlot) { _, _ in
-                markPendingStop()
-                driveIfNeeded(scroller)
+            .overlay {
+                offscreenBadges(geometry: geometry, viewport: proxy.size, scroller: scroller)
             }
-            .onChange(of: isCovered) { _, _ in driveIfNeeded(scroller) }
+            .onAppear { setUp(scroller) }
+            // Praline zuerst: Kommt sie ins Ziel, fährt Filou danach weiter.
+            .onChange(of: map.pigSlot) { _, _ in
+                markPending(.grammar)
+                driveIfNeeded(.grammar, scroller)
+            }
+            .onChange(of: map.carSlot) { _, _ in
+                markPending(.lessons)
+                driveIfNeeded(.lessons, scroller)
+            }
+            .onChange(of: isCovered) { _, _ in
+                driveIfNeeded(.grammar, scroller)
+                driveIfNeeded(.lessons, scroller)
+            }
             .onChange(of: jumpToCar) { _, _ in
-                scroller.scroll(to: displayedSlot ?? map.carSlot, duration: 0.5)
+                scroller.scroll(to: fox.shown ?? map.carSlot, keeping: pig.shown ?? map.pigSlot, duration: 0.5)
+            }
+            .onChange(of: jumpToPig) { _, _ in
+                scroller.scroll(to: pig.shown ?? map.pigSlot, keeping: fox.shown ?? map.carSlot, duration: 0.5)
             }
         }
         .background { SkyView(night: colorScheme == .dark) }
@@ -116,21 +191,91 @@ struct RoadMapView: View {
         .clipped()
     }
 
+    // MARK: - Pfeile am Rand
+
+    @ViewBuilder
+    private func offscreenBadges(geometry: RoadGeometry, viewport: CGSize, scroller: RoadScroller) -> some View {
+        ZStack {
+            if let side = foxOffscreen {
+                let slot = fox.shown ?? map.carSlot
+                OffscreenBadge(member: .filou, side: side, detail: nil, color: Theme.fox) {
+                    scroller.scroll(to: slot, keeping: pig.shown ?? map.pigSlot, duration: 0.5)
+                }
+                .position(
+                    x: side == .leading ? 74 : viewport.width - 74,
+                    y: geometry.point(slot).y - 30
+                )
+                .transition(.scale.combined(with: .opacity))
+            }
+            if let side = pigOffscreen {
+                let slot = pig.shown ?? map.pigSlot
+                OffscreenBadge(member: .praline, side: side, detail: pigGapText, color: Theme.grammar) {
+                    scroller.scroll(to: slot, keeping: fox.shown ?? map.carSlot, duration: 0.5)
+                }
+                .position(
+                    x: side == .leading ? 82 : viewport.width - 82,
+                    // Mitte zwischen Filous Beschriftungen und Pralines Stationen.
+                    y: (geometry.point(slot).y + 80 + geometry.point(slot, lane: .grammar).y - 30) / 2
+                )
+                .transition(.scale.combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: foxOffscreen)
+        .animation(.spring(response: 0.35, dampingFraction: 0.75), value: pigOffscreen)
+    }
+
+    /// Wie viele Stationen Praline noch bis zu Filou vor sich hat.
+    private var pigGapText: String? {
+        let open = map.grammarStops.filter {
+            $0.state != .completed && $0.slot > map.pigSlot && $0.slot < map.carSlot + RoadMap.parkingOffset
+        }.count
+        guard open > 0 else { return nil }
+        return open == 1
+            ? String(localized: "1 Station zurück")
+            : String(localized: "\(open) Stationen zurück")
+    }
+
+    /// Prüft, ob die Autos gerade außerhalb des sichtbaren Ausschnitts stehen.
+    private func refreshOffscreen() {
+        guard let scrollView = scrollDriver.scrollView else { return }
+        let left = scrollView.contentOffset.x
+        let right = left + scrollView.bounds.width
+        let geometry = RoadGeometry(height: 1)
+        func side(_ slot: Double) -> HorizontalEdge? {
+            let x = geometry.x(slot)
+            if x < left + 24 { return .leading }
+            if x > right - 24 { return .trailing }
+            return nil
+        }
+        let foxSide = side(fox.shown ?? map.carSlot)
+        let pigSide = side(pig.shown ?? map.pigSlot)
+        if foxSide != foxOffscreen { foxOffscreen = foxSide }
+        if pigSide != pigOffscreen { pigOffscreen = pigSide }
+    }
+
     // MARK: - Fahrt
 
     private func setUp(_ scroller: RoadScroller) {
-        guard displayedSlot == nil else { return }
-        let target = map.carSlot
-        let stored = UserDefaults.standard.object(forKey: storageKey) as? Double
-        // Liegt die gemerkte Position hinter dem Ziel, wird die Fahrt nachgeholt.
-        let start = stored.flatMap { $0 < target && $0 >= RoadPainter.roadStart ? $0 : nil } ?? target
-        displayedSlot = start
-        paintedSlot = start
-        UserDefaults.standard.set(start, forKey: storageKey)
-        markPendingStop()
-        DispatchQueue.main.async { scroller.jump(to: start) }
+        guard fox.shown == nil else { return }
+        for lane in [RoadLane.lessons, .grammar] {
+            let target = target(lane)
+            let stored = UserDefaults.standard.object(forKey: storageKey(lane)) as? Double
+            // Liegt die gemerkte Position hinter dem Ziel, wird die Fahrt nachgeholt.
+            let start = stored.flatMap { $0 < target && $0 >= RoadPainter.roadStart ? $0 : nil } ?? target
+            update(lane) {
+                $0.shown = start
+                $0.painted = start
+            }
+            UserDefaults.standard.set(start, forKey: storageKey(lane))
+            markPending(lane)
+        }
+        DispatchQueue.main.async {
+            scroller.jump(to: fox.shown ?? map.carSlot, keeping: pig.shown ?? map.pigSlot)
+            refreshOffscreen()
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            driveIfNeeded(scroller)
+            driveIfNeeded(.grammar, scroller)
+            driveIfNeeded(.lessons, scroller)
         }
         #if DEBUG
         // Dev-Flag `--demo-slot <n>`: Karte an eine Stelle der Strecke schieben (Screenshots).
@@ -143,64 +288,83 @@ struct RoadMapView: View {
     }
 
     /// Solange das Auto noch unterwegs ist, bleibt der neue Halt verschlossen.
-    private func markPendingStop() {
-        guard let shown = displayedSlot, shown < map.carSlot - 0.001, !reduceMotion else {
-            if !isDriving { pendingStopID = nil }
+    private func markPending(_ lane: RoadLane) {
+        let current = vehicle(lane)
+        guard let shown = current.shown, shown < target(lane) - 0.001, !reduceMotion else {
+            if !current.driving { update(lane) { $0.pendingStopID = nil } }
             return
         }
-        pendingStopID = map.currentStopIndex.map { map.stops[$0].id }
+        let id = lane == .lessons
+            ? map.currentStopIndex.map { map.stops[$0].id }
+            : map.pigStopIndex.map { map.grammarStops[$0].id }
+        update(lane) { $0.pendingStopID = id }
     }
 
-    private func driveIfNeeded(_ scroller: RoadScroller) {
-        guard let shown = displayedSlot, !isCovered, !isDriving else { return }
-        let target = map.carSlot
+    private func driveIfNeeded(_ lane: RoadLane, _ scroller: RoadScroller) {
+        let current = vehicle(lane)
+        let other = vehicle(lane == .lessons ? .grammar : .lessons)
+        guard let shown = current.shown, !isCovered, !current.driving else { return }
+        // Nie beide gleichzeitig — die Karte kann nur einem Auto folgen.
+        guard !other.driving else { return }
+        let target = target(lane)
         guard abs(target - shown) > 0.001 else { return }
 
         // Rückwärts (Fortschritt zurückgesetzt) oder reduzierte Bewegung: springen.
         if target < shown || reduceMotion {
-            displayedSlot = target
-            paintedSlot = target
-            pendingStopID = nil
-            UserDefaults.standard.set(target, forKey: storageKey)
-            scroller.jump(to: target)
+            update(lane) {
+                $0.shown = target
+                $0.painted = target
+                $0.pendingStopID = nil
+            }
+            UserDefaults.standard.set(target, forKey: storageKey(lane))
+            if lane == .lessons { scroller.jump(to: target, keeping: other.shown) }
+            refreshOffscreen()
             return
         }
 
-        isDriving = true
-        carMood = .happy
-        markPendingStop()
-        // Erst das Auto ins Bild holen, dann losfahren — die Karte fährt mit.
-        scroller.scroll(to: shown, duration: 0.45)
+        update(lane) {
+            $0.driving = true
+            $0.mood = .happy
+        }
+        markPending(lane)
+        // Erst das Auto ins Bild holen, dann losfahren — die Karte fährt mit und
+        // behält das andere Auto im Bild, solange beide hineinpassen.
+        scroller.scroll(to: shown, keeping: other.shown, duration: 0.45)
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) {
             SoundFX.play(.engine)
             let duration = min(3.4, 1.4 + 0.45 * (target - shown))
-            scroller.scroll(to: target, duration: duration)
+            scroller.scroll(to: target, keeping: other.shown, duration: duration)
             withAnimation(.easeInOut(duration: duration)) {
-                displayedSlot = target
+                update(lane) { $0.shown = target }
             } completion: {
-                arrive(at: target, scroller)
+                arrive(lane, at: target, scroller)
             }
         }
     }
 
-    private func arrive(at target: Double, _ scroller: RoadScroller) {
-        isDriving = false
-        UserDefaults.standard.set(target, forKey: storageKey)
+    private func arrive(_ lane: RoadLane, at target: Double, _ scroller: RoadScroller) {
+        UserDefaults.standard.set(target, forKey: storageKey(lane))
+        update(lane) { $0.driving = false }
         withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
-            pendingStopID = nil
-            paintedSlot = target
+            update(lane) {
+                $0.pendingStopID = nil
+                $0.painted = target
+            }
         }
-        carMood = .cheer
+        update(lane) { $0.mood = .cheer }
         arrivalBurst += 1
         SoundFX.play(.unlock)
         Haptics.celebrate()
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            if !isDriving { carMood = .idle }
+            if !vehicle(lane).driving { update(lane) { $0.mood = .idle } }
         }
-        // Falls sich das Ziel währenddessen noch einmal verschoben hat.
-        if abs(map.carSlot - target) > 0.001 {
-            driveIfNeeded(scroller)
+        refreshOffscreen()
+        // Falls sich das Ziel währenddessen noch einmal verschoben hat …
+        if abs(self.target(lane) - target) > 0.001 {
+            driveIfNeeded(lane, scroller)
         }
+        // … und das andere Auto vielleicht auf das Ende dieser Fahrt gewartet hat.
+        driveIfNeeded(lane == .lessons ? .grammar : .lessons, scroller)
     }
 }
 
@@ -270,16 +434,26 @@ private struct RoadScroller {
     let contentWidth: CGFloat
     let anchor: CGFloat
 
-    private func offset(for slot: Double) -> CGFloat {
-        min(max(0, geometry.x(slot) - viewport * anchor), max(0, contentWidth - viewport))
+    /// Scroll-Position für einen Platz bei `anchor`. Mit `other` wird so weit
+    /// nachgeschoben, dass auch das zweite Auto im Bild bleibt — sofern beide passen.
+    private func offset(for slot: Double, keeping other: Double? = nil) -> CGFloat {
+        var x = geometry.x(slot) - viewport * anchor
+        if let other {
+            let low = min(geometry.x(slot), geometry.x(other))
+            let high = max(geometry.x(slot), geometry.x(other))
+            if high - low <= viewport * 0.7 {
+                x = min(max(x, high - viewport * 0.85), low - viewport * 0.15)
+            }
+        }
+        return min(max(0, x), max(0, contentWidth - viewport))
     }
 
-    func jump(to slot: Double) {
-        driver.set(offset(for: slot))
+    func jump(to slot: Double, keeping other: Double? = nil) {
+        driver.set(offset(for: slot, keeping: other))
     }
 
-    func scroll(to slot: Double, duration: Double) {
-        driver.animate(to: offset(for: slot), duration: duration)
+    func scroll(to slot: Double, keeping other: Double? = nil, duration: Double) {
+        driver.animate(to: offset(for: slot, keeping: other), duration: duration)
     }
 }
 
@@ -325,6 +499,7 @@ private struct ScrollViewFinder: UIViewRepresentable {
 private struct CarOnRoad: View, Animatable {
     var progress: Double
     let geometry: RoadGeometry
+    var lane: RoadLane = .lessons
     let isDriving: Bool
     let mood: FoxMood
 
@@ -333,37 +508,41 @@ private struct CarOnRoad: View, Animatable {
         set { progress = newValue }
     }
 
-    private static let width: CGFloat = 104
+    private var width: CGFloat { lane == .lessons ? 104 : 90 }
 
     var body: some View {
-        let point = geometry.point(progress)
-        let scale = Self.width / FoxPainter.carSize.width
+        let point = geometry.point(progress, lane: lane)
+        let scale = width / FoxPainter.carSize.width
         let height = FoxPainter.carSize.height * scale
         // Gefahrene Strecke → Raddrehung.
         let rotation = progress * Double(geometry.spacing) / Double(FoxPainter.wheelRadius * scale)
 
-        FoxCarView(mood: mood, wheelRotation: rotation, isDriving: isDriving, size: Self.width)
-            .rotationEffect(.radians(geometry.angle(progress)))
-            .position(x: point.x, y: point.y + 13 - height / 2)
+        FoxCarView(
+            mood: mood,
+            wheelRotation: rotation,
+            isDriving: isDriving,
+            bodyColor: lane == .lessons ? RaceColors.foxCar : RaceColors.pigCar,
+            driver: lane == .lessons ? .filou : .praline,
+            size: width
+        )
+        .rotationEffect(.radians(geometry.angle(progress, lane: lane)))
+        .position(x: point.x, y: point.y + (lane == .lessons ? 13 : 10) - height / 2)
     }
 }
 
 // MARK: - Kartenabschnitt
 
-private struct RoadChunkView: View {
+/// Landschaft und beide Straßen eines Abschnitts.
+private struct RoadChunkCanvas: View {
     let chunk: Int
     let geometry: RoadGeometry
     let map: RoadMap
     let direction: CourseDirection
     let paintedSlot: Double
+    let paintedPigSlot: Double
     let night: Bool
-    let pendingStopID: String?
-    let selectedStopID: String?
-    let onTap: (RoadStop) -> Void
 
     var body: some View {
-        let range = geometry.slotRange(chunk: chunk)
-        let originX = CGFloat(chunk) * geometry.chunkWidth
         let input = RoadPainter.Input(
             chunk: chunk,
             geometry: geometry,
@@ -371,14 +550,32 @@ private struct RoadChunkView: View {
             finishSlot: map.finishSlot,
             direction: direction,
             paintedSlot: paintedSlot,
+            paintedPigSlot: paintedPigSlot,
             night: night
         )
+        Canvas { context, size in
+            RoadPainter.drawChunk(context, size: size, input: input)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Halte, Tore und Ziellinien eines Abschnitts (ohne eigenen Hintergrund).
+private struct RoadChunkStops: View {
+    let chunk: Int
+    let geometry: RoadGeometry
+    let map: RoadMap
+    let direction: CourseDirection
+    let pendingStopIDs: Set<String>
+    let selectedStopID: String?
+    let onTap: (RoadStop) -> Void
+
+    var body: some View {
+        let range = geometry.slotRange(chunk: chunk)
+        let originX = CGFloat(chunk) * geometry.chunkWidth
 
         ZStack(alignment: .topLeading) {
-            Canvas { context, size in
-                RoadPainter.drawChunk(context, size: size, input: input)
-            }
-            .accessibilityHidden(true)
+            Color.clear
 
             ForEach(map.gates.filter { range.contains($0.slot) }) { gate in
                 let point = geometry.point(gate.slot)
@@ -387,11 +584,30 @@ private struct RoadChunkView: View {
                     .accessibilityHidden(true)
             }
 
+            ForEach(map.goals.filter { range.contains($0.slot) }) { goal in
+                let top = geometry.point(goal.slot).y
+                let bottom = geometry.point(goal.slot, lane: .grammar).y
+                GoalLineView(goal: goal, height: bottom - top)
+                    .position(x: geometry.x(goal.slot) - originX, y: (top + bottom) / 2)
+            }
+
+            ForEach(map.grammarStops.filter { range.contains($0.slot) }) { stop in
+                let point = geometry.point(stop.slot, lane: .grammar)
+                StopView(
+                    stop: stop,
+                    isPending: pendingStopIDs.contains(stop.id),
+                    isSelected: stop.id == selectedStopID,
+                    direction: direction,
+                    onTap: { onTap(stop) }
+                )
+                .position(x: point.x - originX, y: point.y)
+            }
+
             ForEach(map.stops.filter { range.contains($0.slot) }) { stop in
                 let point = geometry.point(stop.slot)
                 StopView(
                     stop: stop,
-                    isPending: stop.id == pendingStopID,
+                    isPending: pendingStopIDs.contains(stop.id),
                     isSelected: stop.id == selectedStopID,
                     direction: direction,
                     onTap: { onTap(stop) }
@@ -403,6 +619,11 @@ private struct RoadChunkView: View {
                 let point = geometry.point(map.finishSlot)
                 FinishView(direction: direction)
                     .position(x: point.x - originX, y: point.y - 6)
+                let pigPoint = geometry.point(map.finishSlot, lane: .grammar)
+                IconBadge(systemName: "flag.checkered", color: Theme.grammar, size: 40)
+                    .overlay { Circle().strokeBorder(Theme.ink, lineWidth: 2).padding(.bottom, 3) }
+                    .position(x: pigPoint.x - originX, y: pigPoint.y - 4)
+                    .accessibilityHidden(true)
             }
         }
     }
@@ -427,6 +648,7 @@ private struct StopView: View {
         case .lesson: return 64
         case .challenge: return 56
         case .exam: return 72
+        case .grammar: return 48
         }
     }
 
@@ -435,9 +657,11 @@ private struct StopView: View {
         case .locked: return Theme.locked
         case .completed:
             if case .exam = stop.kind { return Theme.success }
+            if case .grammar = stop.kind { return Theme.grammar }
             return Theme.levelColor(stop.level)
         case .current, .open:
             if case .exam = stop.kind { return Theme.sun }
+            if case .grammar = stop.kind { return Theme.grammar }
             return Theme.levelColor(stop.level)
         }
     }
@@ -451,6 +675,8 @@ private struct StopView: View {
         case (.challenge, _): return "puzzlepiece.extension.fill"
         case (.exam, .completed): return "checkmark.seal.fill"
         case (.exam, _): return "seal.fill"
+        case (.grammar, .completed): return "checkmark"
+        case (.grammar, _): return "pencil"
         }
     }
 
@@ -459,6 +685,7 @@ private struct StopView: View {
         case .lesson(let lesson): return lesson.title
         case .challenge(let chapter): return chapter.title
         case .exam(let exam): return String(localized: "Prüfung \(exam.level.rawValue)")
+        case .grammar(let rule): return rule.title
         }
     }
 
@@ -524,7 +751,7 @@ private struct StopView: View {
         switch stop.kind {
         case .exam: return state == .locked ? nil : .white
         case .challenge: return state == .locked ? nil : Theme.sun
-        case .lesson: return state == .current ? .white : nil
+        case .lesson, .grammar: return state == .current ? .white : nil
         }
     }
 
@@ -545,7 +772,7 @@ private struct StopView: View {
                 .lineLimit(2)
                 .foregroundStyle(state == .locked ? Color.secondary : Color.primary)
         }
-        .frame(maxWidth: 122)
+        .frame(maxWidth: stop.lane == .grammar ? 104 : 122)
         .padding(.horizontal, 8)
         .padding(.vertical, 4)
         .background(
@@ -560,7 +787,7 @@ private struct StopView: View {
             if let unit = stop.unitStart {
                 UnitSign(unit: unit)
             }
-            if state == .current {
+            if state == .current, stop.lane == .lessons {
                 SpeechBubble(text: direction == .german ? "Los geht's!" : "C'est parti !")
                     .pulse(scale: 1.07)
             }
@@ -749,6 +976,130 @@ private struct FinishView: View {
                     .alignmentGuide(.bottom) { $0[.top] - 8 }
             }
             .accessibilityElement(children: .combine)
+    }
+}
+
+/// Ziellinie eines Niveaus: kariertes Band zwischen beiden Straßen, in der Mitte
+/// ein Schild, wer schon angekommen ist.
+private struct GoalLineView: View {
+    let goal: LevelGoal
+    let height: CGFloat
+
+    var body: some View {
+        ZStack {
+            CheckeredStripe()
+                .frame(width: 10, height: max(0, height))
+                .overlay { RoundedRectangle(cornerRadius: 2).strokeBorder(Theme.ink, lineWidth: 2) }
+
+            VStack(spacing: 3) {
+                Text("Ziel \(goal.level.rawValue)")
+                    .font(.caption2.weight(.black))
+                    .foregroundStyle(Theme.ink)
+                HStack(spacing: 5) {
+                    status(.filou, arrived: goal.foxArrived)
+                    status(.praline, arrived: goal.pigArrived)
+                }
+            }
+            .padding(.horizontal, 7)
+            .padding(.vertical, 5)
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous).fill(.white)
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .strokeBorder(goal.finished ? Theme.success : Theme.ink, lineWidth: 2)
+                }
+            }
+            .offset(y: height * 0.12)
+        }
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(accessibilityText))
+    }
+
+    private func status(_ member: CastMember, arrived: Bool) -> some View {
+        CastHead(member: member, mood: arrived ? .happy : .thinking, size: 22)
+            .overlay(alignment: .bottomTrailing) {
+                Image(systemName: arrived ? "checkmark.circle.fill" : "hourglass.circle.fill")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(arrived ? Theme.success : Theme.warning)
+                    .background(Circle().fill(.white))
+                    .offset(x: 3, y: 3)
+            }
+    }
+
+    private var accessibilityText: String {
+        if goal.finished { return String(localized: "Ziel \(goal.level.rawValue): beide angekommen") }
+        let fox = goal.foxArrived ? String(localized: "Filou ist da") : String(localized: "Filou fehlt noch")
+        let pig = goal.pigArrived ? String(localized: "Praline ist da") : String(localized: "Praline fehlt noch")
+        return "Ziel \(goal.level.rawValue): \(fox), \(pig)"
+    }
+}
+
+/// Schwarz-weiß kariertes Band.
+private struct CheckeredStripe: View {
+    var body: some View {
+        Canvas { context, size in
+            let square: CGFloat = 5
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white))
+            var row = 0
+            var y: CGFloat = 0
+            while y < size.height {
+                var x: CGFloat = row % 2 == 0 ? 0 : square
+                while x < size.width {
+                    context.fill(Path(CGRect(x: x, y: y, width: square, height: square)), with: .color(Theme.ink))
+                    x += square * 2
+                }
+                y += square
+                row += 1
+            }
+        }
+    }
+}
+
+/// Hinweis am Bildschirmrand, wenn ein Auto außer Sicht ist — antippen springt hin.
+private struct OffscreenBadge: View {
+    let member: CastMember
+    let side: HorizontalEdge
+    let detail: String?
+    let color: Color
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 5) {
+                if side == .leading {
+                    Image(systemName: "chevron.left").font(.caption.weight(.black))
+                }
+                CastHead(member: member, mood: .wave, size: 26)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(member.name)
+                        .font(.caption.weight(.black))
+                    if let detail {
+                        Text(detail)
+                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                if side == .trailing {
+                    Image(systemName: "chevron.right").font(.caption.weight(.black))
+                }
+            }
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background {
+                ZStack {
+                    Capsule().fill(.white)
+                    Capsule().strokeBorder(color, lineWidth: 2.5)
+                }
+            }
+            .fixedSize()
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(side == .leading
+            ? String(localized: "\(member.name) ist weiter hinten")
+            : String(localized: "\(member.name) ist weiter vorne")))
+        .accessibilityHint(Text("Springt zum Auto"))
     }
 }
 

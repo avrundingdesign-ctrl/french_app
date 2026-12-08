@@ -1,12 +1,19 @@
 import CoreGraphics
 import Foundation
 
-/// Ein Halt auf der Straße: Lektion, Vertiefung oder Niveau-Prüfung.
+/// Die beiden Fahrbahnen des Rennens: oben Filou (Lektionen), unten Praline (Grammatik).
+enum RoadLane: Equatable {
+    case lessons
+    case grammar
+}
+
+/// Ein Halt auf der Straße: Lektion, Vertiefung, Niveau-Prüfung oder Grammatik-Station.
 struct RoadStop: Identifiable, Equatable {
     enum Kind {
         case lesson(CourseLesson)
         case challenge(ChallengeChapter)
         case exam(ExamDefinition)
+        case grammar(GrammarRule)
     }
 
     enum State: Equatable {
@@ -35,6 +42,11 @@ struct RoadStop: Identifiable, Equatable {
         return false
     }
 
+    var lane: RoadLane {
+        if case .grammar = kind { return .grammar }
+        return .lessons
+    }
+
     /// Bewusst ohne den Inhalt: Der hängt an der ID und ist teuer zu vergleichen.
     static func == (lhs: RoadStop, rhs: RoadStop) -> Bool {
         lhs.id == rhs.id && lhs.state == rhs.state && lhs.stars == rhs.stars && lhs.slot == rhs.slot
@@ -48,15 +60,42 @@ struct RoadGate: Identifiable, Equatable {
     var id: String { level.rawValue }
 }
 
+/// Ziellinie am Ende eines Niveaus — quer über beide Straßen. Erst wenn Filou und
+/// Praline dort sind, geht es weiter (Prüfung, nächstes Niveau).
+struct LevelGoal: Identifiable, Equatable {
+    let level: CEFRLevel
+    /// Position der Linie (ein halber Platz vor Vertiefung/Prüfung).
+    let slot: Double
+    /// Alle Lektionen des Niveaus geschafft.
+    let foxArrived: Bool
+    /// Alle Grammatik-Stationen des Niveaus gemeistert.
+    let pigArrived: Bool
+    /// Beide im Ziel (oder Zertifikat schon erworben).
+    let finished: Bool
+    var id: String { "goal:\(level.rawValue)" }
+}
+
 /// Die komplette Strecke — rein aus Inhalt und Fortschritt abgeleitet, ohne UI.
 struct RoadMap: Equatable {
+    /// Halte auf Filous Straße (Lektionen, Vertiefungen, Prüfungen).
     let stops: [RoadStop]
+    /// Grammatik-Stationen auf Pralines Straße — jede unter der Lektion, die ihr Thema einführt.
+    let grammarStops: [RoadStop]
     let gates: [RoadGate]
+    let goals: [LevelGoal]
     /// Index der nächsten offenen Lektion; `nil`, wenn alles erledigt ist oder
     /// Filou am Ziel eines Niveaus auf die Grammatik wartet.
     let currentStopIndex: Int?
     /// Wartet Filou auf Praline: der Halt am Niveau-Ziel, vor dem er parkt.
     let waitingStopIndex: Int?
+    /// Index der Station, vor der Praline parkt; `nil`, wenn sie an einem Ziel
+    /// wartet oder alles geschafft ist.
+    let pigStopIndex: Int?
+    /// Wo Pralines Auto steht.
+    let pigSlot: Double
+
+    /// Mindestabstand zweier Grammatik-Stationen (in Halten).
+    static let grammarSpacing = 0.55
 
     /// Abstand des parkenden Autos vor seinem Halt (in Halt-Abständen).
     static let parkingOffset = 0.5
@@ -147,6 +186,81 @@ struct RoadMap: Equatable {
 
         self.stops = stops
         self.gates = gates
+        // Ziellinien und Grammatik-Stationen pro Niveau mit Lektionen.
+        var goals: [LevelGoal] = []
+        var grammarStops: [RoadStop] = []
+        let lessonSlots = Dictionary(
+            stops.compactMap { stop -> (String, Double)? in
+                if case .lesson(let lesson) = stop.kind { return (lesson.id, stop.slot) }
+                return nil
+            },
+            uniquingKeysWith: min
+        )
+        for level in content.levels {
+            let levelStops = stops.filter { $0.level == level }
+            guard let lastLesson = levelStops.last(where: \.isLesson) else { continue }
+            let goalSlot = (levelStops.first { !$0.isLesson }?.slot ?? lastLesson.slot + 1) - 0.5
+            let (done, total) = snapshot.levelProgress(level)
+            goals.append(LevelGoal(
+                level: level,
+                slot: goalSlot,
+                foxArrived: done == total,
+                pigArrived: snapshot.missingGrammar(level).isEmpty,
+                finished: snapshot.isLevelFinished(level, earnedLevels: earnedLevels)
+            ))
+
+            let firstSlot = levelStops.first?.slot ?? goalSlot
+            let placed = content.grammarRules(for: level).enumerated()
+                .map { index, rule -> (rule: GrammarRule, slot: Double, order: Int) in
+                    let slot = content.lessons(covering: rule.id).compactMap { lessonSlots[$0.id] }.min()
+                    return (rule, slot ?? firstSlot, index)
+                }
+                .sorted { ($0.slot, $0.order) < ($1.slot, $1.order) }
+            let slots = Self.spread(placed.map(\.slot), gap: Self.grammarSpacing, limit: goalSlot - 0.45)
+            for (entry, slot) in zip(placed, slots) {
+                let rule = entry.rule
+                let state: RoadStop.State
+                if snapshot.isGrammarMastered(rule.id) {
+                    state = .completed
+                } else if snapshot.isGrammarCovered(rule.id) {
+                    state = .open
+                } else {
+                    state = .locked
+                }
+                grammarStops.append(RoadStop(
+                    id: "grammar:\(rule.id)",
+                    kind: .grammar(rule),
+                    level: level,
+                    slot: slot,
+                    state: state,
+                    stars: state == .completed ? Self.stars(for: snapshot.grammarScore(rule.id) ?? 1) : 0,
+                    unitStart: nil
+                ))
+            }
+        }
+
+        // Praline parkt vor ihrer nächsten offenen Aufgabe — aber nie hinter einem
+        // Ziel, an dem Filou noch fehlt: Ins nächste Niveau geht es nur gemeinsam.
+        let finish = (stops.last?.slot ?? 0) + 1
+        let nextStation = grammarStops.firstIndex { $0.state != .completed }
+        var pig = nextStation.map { grammarStops[$0].slot - Self.parkingOffset } ?? finish - Self.parkingOffset
+        var pigIndex = nextStation
+        if let goal = goals.first(where: { !$0.finished }), goal.slot < pig {
+            pig = goal.slot
+            pigIndex = nil
+        }
+        if let index = pigIndex, grammarStops[index].state == .open {
+            let stop = grammarStops[index]
+            grammarStops[index] = RoadStop(
+                id: stop.id, kind: stop.kind, level: stop.level, slot: stop.slot,
+                state: .current, stars: 0, unitStart: nil
+            )
+        }
+        self.grammarStops = grammarStops
+        self.goals = goals
+        self.pigSlot = pig
+        self.pigStopIndex = pigIndex
+
         let current = stops.firstIndex { $0.state == .current }
         self.currentStopIndex = current
         if current == nil, let level = snapshot.waitingAtLevel {
@@ -157,6 +271,26 @@ struct RoadMap: Equatable {
         } else {
             self.waitingStopIndex = nil
         }
+    }
+
+    /// Verteilt Positionen aufsteigend mit Mindestabstand; was über `limit` hinaus
+    /// rutschen würde, wird von hinten wieder zusammengeschoben.
+    static func spread(_ wanted: [Double], gap: Double, limit: Double) -> [Double] {
+        var result: [Double] = []
+        for slot in wanted {
+            result.append(max(slot, (result.last ?? -.infinity) + gap))
+        }
+        var ceiling = limit
+        for index in result.indices.reversed() {
+            result[index] = min(result[index], ceiling)
+            ceiling = result[index] - gap
+        }
+        return result
+    }
+
+    /// Ein Halt auf einer der beiden Straßen.
+    func stop(id: String) -> RoadStop? {
+        stops.first { $0.id == id } ?? grammarStops.first { $0.id == id }
     }
 
     static func stars(for score: Double?) -> Int {
@@ -201,26 +335,43 @@ struct RoadGeometry: Equatable {
 
     var chunkWidth: CGFloat { spacing * CGFloat(Self.slotsPerChunk) }
 
-    /// Mittellinie der Straße und Ausschlag der Kurven.
-    var midY: CGFloat { height * 0.6 }
-    var amplitude: CGFloat { min(46, height * 0.075) }
+    /// Mittellinie von Pralines Straße (unten) und ihr Ausschlag.
+    var pigY: CGFloat { height - max(92, height * 0.15) }
+    var pigAmplitude: CGFloat { min(22, height * 0.04) }
+    /// Mittellinie von Filous Straße und Ausschlag der Kurven.
+    var midY: CGFloat { min(height * 0.5, pigY - 178) }
+    var amplitude: CGFloat { min(30, height * 0.05) }
     /// Oberkante der fernen Hügel und des Vordergrunds.
-    var horizonY: CGFloat { height * 0.36 }
-    var groundY: CGFloat { height * 0.43 }
+    var horizonY: CGFloat { midY - max(70, height * 0.2) }
+    var groundY: CGFloat { horizonY + height * 0.07 }
 
     private static let waveLength = 0.85
+    /// Pralines Straße schwingt versetzt — die beiden Bahnen kommen sich näher und
+    /// gehen wieder auseinander.
+    private static let pigPhase = 2.1
 
     func x(_ slot: Double) -> CGFloat {
         CGFloat(slot + 0.5) * spacing
     }
 
-    func point(_ slot: Double) -> CGPoint {
-        CGPoint(x: x(slot), y: midY + amplitude * CGFloat(sin(slot * Self.waveLength)))
+    func point(_ slot: Double, lane: RoadLane = .lessons) -> CGPoint {
+        switch lane {
+        case .lessons:
+            return CGPoint(x: x(slot), y: midY + amplitude * CGFloat(sin(slot * Self.waveLength)))
+        case .grammar:
+            return CGPoint(x: x(slot), y: pigY + pigAmplitude * CGFloat(sin(slot * Self.waveLength + Self.pigPhase)))
+        }
     }
 
     /// Steigung der Straße als Winkel (Radiant, positiv = bergab nach rechts).
-    func angle(_ slot: Double) -> Double {
-        let slope = Double(amplitude) * Self.waveLength * cos(slot * Self.waveLength)
+    func angle(_ slot: Double, lane: RoadLane = .lessons) -> Double {
+        let slope: Double
+        switch lane {
+        case .lessons:
+            slope = Double(amplitude) * Self.waveLength * cos(slot * Self.waveLength)
+        case .grammar:
+            slope = Double(pigAmplitude) * Self.waveLength * cos(slot * Self.waveLength + Self.pigPhase)
+        }
         return atan2(slope, Double(spacing))
     }
 

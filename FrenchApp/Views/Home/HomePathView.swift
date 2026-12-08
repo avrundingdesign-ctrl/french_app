@@ -1,9 +1,10 @@
 import SwiftUI
 import SwiftData
 
-/// Zentraler Hub (Spec Screen 2): der Lernpfad als Straße. Filou fährt im Auto
-/// von Lektion zu Lektion; man wischt nach links, um weiter in die Strecke zu sehen.
-/// Freischaltung, Fortschritt und Prüfungen folgen unverändert `ProgressSnapshot`.
+/// Zentraler Hub (Spec Screen 2): der Lernpfad als Rennen auf zwei Straßen. Oben
+/// fährt Filou von Lektion zu Lektion, unten Praline von Grammatik-Station zu
+/// Station; am Ende jedes Niveaus müssen beide gemeinsam ins Ziel. Freischaltung,
+/// Fortschritt und Prüfungen folgen `ProgressSnapshot`.
 struct HomePathView: View {
     @Query private var progress: [LessonProgress]
     @Query private var reviewStates: [ReviewState]
@@ -17,10 +18,11 @@ struct HomePathView: View {
     @State private var activeLesson: CourseLesson?
     @State private var activeExam: ExamDefinition?
     @State private var activeChallenge: ChallengeChapter?
+    @State private var activeStation: GrammarRule?
     @State private var showReview = false
-    @State private var showGrammarPractice = false
     @State private var selectedStopID: String?
     @State private var jumpToCar = 0
+    @State private var jumpToPig = 0
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
@@ -42,7 +44,7 @@ struct HomePathView: View {
     /// Solange eine Session im Vordergrund liegt, wartet das Auto mit der Abfahrt.
     private var isCovered: Bool {
         activeLesson != nil || activeExam != nil || activeChallenge != nil
-            || showReview || showGrammarPractice
+            || activeStation != nil || showReview
     }
 
     private func makeMap(_ snapshot: ProgressSnapshot) -> RoadMap {
@@ -61,16 +63,16 @@ struct HomePathView: View {
     var body: some View {
         let snapshot = snapshot
         let map = makeMap(snapshot)
-        let grammarRules = content.grammarRules.filter { snapshot.isGrammarCovered($0.id) }
 
         VStack(spacing: 0) {
-            header(map: map, snapshot: snapshot, grammarRules: grammarRules)
+            header(map: map, snapshot: snapshot)
 
             RoadMapView(
                 map: map,
                 direction: content.direction,
                 isCovered: isCovered,
                 jumpToCar: jumpToCar,
+                jumpToPig: jumpToPig,
                 selectedStopID: selectedStopID
             ) { stop in
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
@@ -80,7 +82,7 @@ struct HomePathView: View {
             // Andere Kursrichtung = andere Strecke: Karte samt Autoposition neu aufbauen.
             .id(content.direction)
             .overlay(alignment: .bottom) {
-                if let stop = map.stops.first(where: { $0.id == selectedStopID }) {
+                if let id = selectedStopID, let stop = map.stop(id: id) {
                     stopCard(stop, snapshot: snapshot)
                         .padding(.horizontal, 14)
                         .padding(.bottom, 10)
@@ -102,8 +104,8 @@ struct HomePathView: View {
         .fullScreenCover(isPresented: $showReview) {
             ReviewSessionView()
         }
-        .fullScreenCover(isPresented: $showGrammarPractice) {
-            GrammarPracticeView(rules: grammarRules, content: content)
+        .fullScreenCover(item: $activeStation) { rule in
+            GrammarPracticeView(station: rule, content: content)
         }
     }
 
@@ -111,6 +113,54 @@ struct HomePathView: View {
     /// nächste Lektion ab (das Auto fährt los), `--demo-card` öffnet die Halt-Karte.
     private func runDemoFlags(_ map: RoadMap) async {
         let arguments = ProcessInfo.processInfo.arguments
+        func number(after flag: String) -> Int? {
+            arguments.firstIndex(of: flag).flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil }
+        }
+        #if DEBUG
+        // `--demo-lessons N` / `--demo-mastered N`: Fortschritt für Screenshots anlegen
+        // (die ersten N Lektionen bzw. die ersten N freigeschalteten Stationen).
+        if let count = number(after: "--demo-lessons") {
+            let done = Set(progress.map(\.lessonID))
+            for lesson in content.orderedLessons.prefix(count) where !done.contains(lesson.id) {
+                modelContext.insert(LessonProgress(lessonID: lesson.id, bestScore: 0.96))
+            }
+            try? modelContext.save()
+        }
+        if let count = number(after: "--demo-mastered") {
+            let lessons = (try? modelContext.fetch(FetchDescriptor<LessonProgress>())) ?? []
+            let current = ProgressSnapshot(progress: lessons, content: content)
+            let stations = makeMap(current).grammarStops.filter { $0.state != .locked }
+            for stop in stations.prefix(count) {
+                if case .grammar(let rule) = stop.kind {
+                    GrammarProgress.record(ruleID: rule.id, score: 0.95, in: modelContext)
+                }
+            }
+            try? modelContext.save()
+        }
+        if let index = number(after: "--demo-grammar") {
+            try? await Task.sleep(for: .seconds(1))
+            let stations = makeMap(snapshot).grammarStops
+            if stations.indices.contains(index), case .grammar(let rule) = stations[index].kind {
+                activeStation = rule
+            }
+        }
+        if arguments.contains("--demo-pig-card") {
+            try? await Task.sleep(for: .seconds(1.2))
+            let current = makeMap(snapshot)
+            if let index = current.pigStopIndex {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                    selectedStopID = current.grammarStops[index].id
+                }
+            }
+        }
+        if arguments.contains("--demo-pig-drive") {
+            try? await Task.sleep(for: .seconds(2.5))
+            let current = makeMap(snapshot)
+            if let index = current.pigStopIndex, case .grammar(let rule) = current.grammarStops[index].kind {
+                GrammarProgress.record(ruleID: rule.id, score: 1.0, in: modelContext)
+            }
+        }
+        #endif
         if arguments.contains("--demo-card"), let index = map.currentStopIndex {
             try? await Task.sleep(for: .seconds(1))
             withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
@@ -143,9 +193,10 @@ struct HomePathView: View {
 
     // MARK: - Kopfleiste
 
-    private func header(map: RoadMap, snapshot: ProgressSnapshot, grammarRules: [GrammarRule]) -> some View {
+    private func header(map: RoadMap, snapshot: ProgressSnapshot) -> some View {
         let level = map.level(atSlot: map.carSlot + RoadMap.parkingOffset)
         let (done, total) = snapshot.levelProgress(level)
+        let (grammarDone, grammarTotal) = snapshot.grammarProgress(level)
         let color = Theme.levelColor(level)
 
         return VStack(spacing: 10) {
@@ -164,35 +215,39 @@ struct HomePathView: View {
                         label: String(localized: "Fällige Wiederholungen")
                     ) { showReview = true }
                 }
-                if !grammarRules.isEmpty {
-                    HUDButton(
-                        systemName: "dumbbell.fill",
-                        color: Theme.success,
-                        label: String(localized: "Grammatik-Training")
-                    ) { showGrammarPractice = true }
-                }
                 HUDButton(
                     systemName: "car.fill",
                     color: Theme.fox,
-                    label: String(localized: "Zum Auto")
+                    label: String(localized: "Zu Filou")
                 ) {
                     selectedStopID = nil
                     jumpToCar += 1
+                }
+                if !map.grammarStops.isEmpty {
+                    HUDButton(
+                        systemName: "pencil.and.list.clipboard",
+                        color: Theme.grammar,
+                        label: String(localized: "Zu Praline (Grammatik)")
+                    ) {
+                        selectedStopID = nil
+                        jumpToPig += 1
+                    }
                 }
             }
 
             HStack(spacing: 10) {
                 LevelBadge(level: level)
-                Text(level.subtitle)
-                    .font(.subheadline.weight(.heavy))
-                    .lineLimit(1)
                 if total > 0 {
-                    ChunkyProgressBar(value: Double(done) / Double(total), color: color, height: 14)
-                    Text("\(done)/\(total)")
-                        .font(.footnote.weight(.heavy).monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .contentTransition(.numericText())
+                    VStack(spacing: 5) {
+                        raceRow(.filou, done: done, total: total, color: color)
+                        if grammarTotal > 0 {
+                            raceRow(.praline, done: grammarDone, total: grammarTotal, color: Theme.grammar)
+                        }
+                    }
                 } else {
+                    Text(level.subtitle)
+                        .font(.subheadline.weight(.heavy))
+                        .lineLimit(1)
                     Spacer()
                 }
             }
@@ -204,6 +259,23 @@ struct HomePathView: View {
         .overlay(alignment: .bottom) {
             Rectangle().fill(Theme.surfaceEdge).frame(height: 2)
         }
+    }
+
+    /// Ein Teilnehmer des Rennens: Kopf, Balken, Stand.
+    private func raceRow(_ member: CastMember, done: Int, total: Int, color: Color) -> some View {
+        HStack(spacing: 8) {
+            CastHead(member: member, mood: done == total ? .happy : .idle, size: 22)
+            ChunkyProgressBar(value: total > 0 ? Double(done) / Double(total) : 0, color: color, height: 11)
+            Text("\(done)/\(total)")
+                .font(.caption.weight(.heavy).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .contentTransition(.numericText())
+                .frame(minWidth: 36, alignment: .trailing)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(member == .filou
+            ? String(localized: "Lektionen \(done) von \(total)")
+            : String(localized: "Grammatik-Stationen \(done) von \(total)")))
     }
 
     // MARK: - Karte zum angetippten Halt
@@ -257,8 +329,8 @@ struct HomePathView: View {
         }
         .card()
         .background(alignment: .topTrailing) {
-            // Filou schaut über den Kartenrand.
-            FoxView(mood: locked ? .thinking : .wave, size: 64)
+            // Filou bzw. Praline schaut über den Kartenrand.
+            CharacterView(member: stop.lane == .grammar ? .praline : .filou, mood: locked ? .thinking : .wave, size: 64)
                 .offset(x: -48, y: -56)
         }
     }
@@ -308,6 +380,29 @@ struct HomePathView: View {
                 action: done ? String(localized: "Wiederholen") : String(localized: "Starten")
             )
 
+        case .grammar(let rule):
+            let subtitle: String
+            if stop.state == .locked {
+                let lesson = content.lessons(covering: rule.id).first?.title ?? ""
+                subtitle = String(localized: "Öffnet sich nach der Lektion „\(lesson)“")
+            } else if let best = snapshot.grammarScore(rule.id) {
+                let percent = Int((best * 100).rounded())
+                subtitle = done
+                    ? String(localized: "Gemeistert · bester Lauf \(percent) %")
+                    : String(localized: "Bester Lauf \(percent) % · ab \(Int((GrammarMastery.threshold * 100).rounded())) % geschafft")
+            } else {
+                let count = min(GrammarMastery.sessionSize, GrammarPractice(content: content).allExercises(for: rule).count)
+                subtitle = String(localized: "\(count) Aufgaben · ab \(Int((GrammarMastery.threshold * 100).rounded())) % fährt Praline weiter")
+            }
+            return StopInfo(
+                icon: "pencil.and.list.clipboard",
+                color: Theme.grammar,
+                overline: String(localized: "Grammatik-Station · \(rule.level.rawValue)"),
+                title: rule.title,
+                subtitle: subtitle,
+                action: done ? String(localized: "Wiederholen") : String(localized: "Station starten")
+            )
+
         case .exam(let exam):
             return StopInfo(
                 icon: done ? "checkmark.seal.fill" : "seal.fill",
@@ -325,6 +420,7 @@ struct HomePathView: View {
         case .lesson(let lesson): activeLesson = lesson
         case .challenge(let chapter): activeChallenge = chapter
         case .exam(let exam): activeExam = exam
+        case .grammar(let rule): activeStation = rule
         }
     }
 

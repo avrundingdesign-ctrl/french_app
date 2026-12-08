@@ -249,3 +249,26 @@ Was das erspart: Anthropic- und CloudFlare-Kosten, App Attest, den
 Einwilligungs-Screen nach Guideline 5.1.2(i) und zwei Drittanbieter in der
 Datenschutzerklärung. Der Worker unter `server/` bleibt im Repo liegen,
 falls das später doch kommen soll — deployt ist er nicht.
+
+## Phase 8 — Grammatik-Rennen (Branch `grammatik-rennen`, 2026-12-08)
+
+Grammatik ist jetzt Voraussetzung für die Niveau-Prüfung. Auf der Lernen-Seite gibt es zwei
+Straßen: oben fährt Filou von Lektion zu Lektion, unten Praline (Schweinchen) von
+Grammatik-Station zu Station. Am Ende jedes Niveaus liegt eine Ziellinie quer über beide Straßen.
+
+- **Station:** eine Grammatikregel. Sie öffnet sich, sobald die Lektion fertig ist, die das Thema
+  einführt, und gilt als gemeistert ab 90 % in einer Runde mit bis zu 10 Aufgaben
+  (`GrammarMastery`, gespeichert als `GrammarProgress`, bester Lauf zählt).
+- **Ziel:** Prüfung, Vertiefung **und** die erste Lektion des nächsten Niveaus öffnen sich erst,
+  wenn alle Lektionen und alle Stationen des Niveaus geschafft sind („Filou wartet am Ziel“).
+  Bestandsschutz: Ein erworbenes Zertifikat zählt als fertig, und wer ein Niveau schon begonnen
+  hat, macht dort weiter.
+- **Kulisse:** Wahrzeichen kommen nur noch einmal vor, mit Namensschild in der Lernsprache.
+  Häuser haben Varianten, ab und zu steht ein Laden mit Schild in der Lernsprache.
+- **Inhalte erweitern, ohne Code:** Zusätzliche Übungen pro Regel gehören in
+  `grammar_practice.json` bzw. `grammar_practice_de.json` (`"exercises": { "<Regel-ID>": [...] }`).
+  `python3 tools/validate_content.py --grammar-report` zeigt die Übungen pro Station.
+  **Offen:** 23 FR- und 41 DE-Stationen haben weniger als 10 Übungen; dort heißt 90 % praktisch
+  „fehlerfrei“. Ob die Übungen A1 inhaltlich abdecken, wird später geprüft.
+- **Dev-Flags:** `--demo-lessons N`, `--demo-mastered N`, `--demo-grammar N`, `--demo-pig-card`,
+  `--demo-pig-drive`, `--demo-station-result <0…1>`, `--grammar-mastered`.

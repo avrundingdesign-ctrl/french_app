@@ -134,6 +134,74 @@ final class RoadMapTests: XCTestCase {
         XCTAssertEqual(firstA2.state, .locked, "A2 wartet, bis Praline auch im Ziel ist")
     }
 
+    // MARK: - Grammatik-Straße (Praline)
+
+    func testEveryRuleHasOneStationBeforeItsLevelGoal() throws {
+        for direction in CourseDirection.allCases {
+            let content = try ContentStore(bundle: Bundle(for: ContentStore.self), direction: direction)
+            let map = makeMap(content)
+            let ids = map.grammarStops.map(\.id)
+            XCTAssertEqual(Set(ids).count, content.grammarRules.count, "\(direction): jede Regel genau eine Station")
+            XCTAssertEqual(ids.count, content.grammarRules.count)
+
+            for (previous, next) in zip(map.grammarStops, map.grammarStops.dropFirst()) {
+                XCTAssertGreaterThanOrEqual(
+                    next.slot - previous.slot, RoadMap.grammarSpacing - 1e-9,
+                    "\(direction): \(previous.id) und \(next.id) zu eng"
+                )
+            }
+            for stop in map.grammarStops {
+                let goal = try XCTUnwrap(map.goals.first { $0.level == stop.level }, "\(stop.id): kein Ziel")
+                let gate = try XCTUnwrap(map.gates.first { $0.level == stop.level })
+                XCTAssertLessThan(stop.slot, goal.slot, "\(stop.id) liegt hinter dem Ziel")
+                XCTAssertGreaterThan(stop.slot, gate.slot, "\(stop.id) liegt vor dem Tor")
+                XCTAssertEqual(stop.lane, .grammar)
+            }
+        }
+    }
+
+    func testStationsOpenWithTheirLesson() throws {
+        let content = ContentStore.shared
+        let fresh = makeMap(content)
+        XCTAssertTrue(fresh.grammarStops.allSatisfy { $0.state == .locked }, "Ohne Lektion ist keine Station offen")
+        XCTAssertEqual(fresh.pigSlot, fresh.grammarStops[0].slot - RoadMap.parkingOffset)
+
+        // Bis einschließlich der ersten Lektion, die ein Grammatik-Thema einführt.
+        let firstWithGrammar = try XCTUnwrap(content.orderedLessons.firstIndex { !($0.grammar ?? []).isEmpty })
+        let started = makeMap(content, completed: Array(content.orderedLessons.prefix(firstWithGrammar + 1)))
+        let open = started.grammarStops.filter { $0.state != .locked }
+        XCTAssertFalse(open.isEmpty)
+        let pigIndex = try XCTUnwrap(started.pigStopIndex)
+        XCTAssertEqual(started.grammarStops[pigIndex].state, .current, "Pralines nächste Station ist markiert")
+    }
+
+    func testPigWaitsAtTheGoalUntilFilouArrives() throws {
+        let content = ContentStore.shared
+        let a1 = content.lessons(for: .a1)
+        // Alle A1-Stationen gemeistert, Filou aber erst bei Lektion 5: Praline wartet am A1-Ziel.
+        let early = makeMap(content, completed: Array(a1.prefix(5)), mastered: content.grammarRules(for: .a1))
+        let goal = try XCTUnwrap(early.goals.first { $0.level == .a1 })
+        XCTAssertTrue(goal.pigArrived)
+        XCTAssertFalse(goal.foxArrived)
+        XCTAssertFalse(goal.finished)
+        XCTAssertEqual(early.pigSlot, goal.slot, accuracy: 1e-9)
+        XCTAssertNil(early.pigStopIndex)
+
+        // Beide im Ziel: Praline fährt weiter zur ersten A2-Station.
+        let together = makeMap(content, completed: a1, mastered: content.grammarRules(for: .a1))
+        XCTAssertTrue(try XCTUnwrap(together.goals.first { $0.level == .a1 }).finished)
+        let next = try XCTUnwrap(together.pigStopIndex)
+        XCTAssertEqual(together.grammarStops[next].level, .a2)
+        XCTAssertGreaterThan(together.pigSlot, goal.slot)
+    }
+
+    func testSpreadKeepsGapAndLimit() {
+        XCTAssertEqual(RoadMap.spread([1, 1, 1, 5], gap: 0.5, limit: 10), [1, 1.5, 2, 5])
+        XCTAssertEqual(RoadMap.spread([8, 9, 9], gap: 0.5, limit: 9), [8, 8.5, 9])
+        let squeezed = RoadMap.spread([9, 9, 9], gap: 0.5, limit: 9)
+        XCTAssertEqual(squeezed, [8, 8.5, 9])
+    }
+
     func testFinishedCourseParksAtTheFlag() {
         let content = ContentStore.shared
         let map = makeMap(content, completed: content.orderedLessons, mastered: content.grammarRules)

@@ -484,3 +484,20 @@ struct CharacterView: View {
         .accessibilityHidden(true)
     }
 }
+
+/// Nur der Kopf einer Figur, unbewegt — für kleine Abzeichen (Kopfleiste, Ziellinie, Pfeile).
+struct CastHead: View {
+    var member: CastMember
+    var mood: FoxMood = .idle
+    var size: CGFloat = 24
+
+    var body: some View {
+        Canvas { context, canvasSize in
+            var ctx = context
+            ctx.scaleBy(x: canvasSize.width / 100, y: canvasSize.height / 100)
+            CastPainter.drawHead(ctx, member: member, mood: mood, time: 0)
+        }
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
+}
