@@ -3,7 +3,13 @@
 Reference-Doku für den Privacy-Fragebogen in App Store Connect
 („App Privacy" → „Get Started"). Wird dort manuell im Web-UI ausgefüllt,
 diese Datei ist nur die Entscheidungsgrundlage. Basis: Code-Stand
-2026-07-12, Branch `v2_Online`.
+2026-07-28, Branch `v2_Online`.
+
+**Zweite Baustelle, gleiche Quelle:** `FrenchApp/Resources/PrivacyInfo.xcprivacy`
+(Privacy-Manifest, Pflicht seit Mai 2024) muss zu den Angaben hier passen —
+wer eine Datenart im Fragebogen ändert, ändert sie auch dort. Das Manifest
+deckt zusätzlich die „Required Reason APIs" ab; verwendet wird davon nur
+`UserDefaults` (Grund `CA92.1`).
 
 Datenschutzerklärung (öffentliche Pflicht-URL): https://trin.studio/datenschutz.html
 Support-URL: https://trin.studio/#kontakt
@@ -27,12 +33,23 @@ Onboarding-Schritt, nicht Voraussetzung für die App-Nutzung).
 |---|---|---|---|---|
 | Identifiers | User ID (CloudKit-Record-Name / iCloud-Account) | Ja | App-Funktionalität | Nein |
 | Contact Info | Name (Anzeigename/Nickname, frei wählbar) | Ja | App-Funktionalität | Nein |
-| User Content | Photos or Videos (optionales Profilfoto) | Ja | App-Funktionalität | Nein |
-| User Content | Other User Content (Chat-Nachrichten, Bio, Hobbys) | Ja | App-Funktionalität | Nein |
+| User Content | Photos or Videos (bis zu 6 optionale Profilfotos) | Ja | App-Funktionalität | Nein |
+| User Content | Other User Content (Chat-Nachrichten, „Über mich", Prompts, Interessen, Beruf, Schule, Tandem-Angaben) | Ja | App-Funktionalität | Nein |
+| Location | Coarse Location (Wohnort/Herkunft — freiwillig als Text eingetippt, kein GPS) | Ja | App-Funktionalität | Nein |
+| Usage Data | Product Interaction („Zuletzt aktiv"-Zeitstempel, für andere als „Gerade/Kürzlich aktiv" sichtbar) | Ja | App-Funktionalität | Nein |
+| Other Data | Other Data Types (Geburtsdatum — sichtbar nur als Alter; optional Geschlecht, Pronomen, Sternzeichen u. ä.) | Ja | App-Funktionalität | Nein |
 
-**Nicht zutreffend / nicht erhoben:** Location, Contacts, Browsing
-History, Search History, Financial Info, Health & Fitness, Usage Data,
-Diagnostics, Sensitive Info.
+Wohnort als „Coarse Location" ist die vorsichtige Lesart: Es ist Freitext,
+den der Nutzer selbst eingibt, und keine Gerätestandort-Abfrage — die App
+fragt nie nach Standortberechtigung.
+
+**Nicht zutreffend / nicht erhoben:** Precise Location, Contacts, Browsing
+History, Search History, Financial Info, Health & Fitness, Diagnostics,
+Sensitive Info.
+
+Lokal auf dem Gerät (nicht übertragen): Chat-Archiv (`tandem-archive-*.json`),
+übersprungene Profile, Entdecken-Filter, Lesestand, still abgelehnte
+Freundschaftsanfragen.
 
 **Tracking:** Nein — kein Zweck außerhalb der App, kein Data-Broker,
 kein Advertising-SDK. Beantwortung der Frage „Do you or your third-party
@@ -46,66 +63,54 @@ selbst nie sehen.
 **Dritte:** Für den Tandem-Teil keine — CloudKit ist Apples eigene
 Infrastruktur, kein Analytics-/Advertising-/Crash-SDK verbaut (siehe `grep`
 über `FrenchApp/` auf Analytics/Firebase/AdMob/Crashlytics/Sentry — leer).
-**Ausnahme: der KI-Gesprächspartner**, siehe nächster Abschnitt.
+**Ausnahme früher: der KI-Gesprächspartner** — seit dem Umbau auf reines
+On-Device keine Ausnahme mehr, siehe nächster Abschnitt.
 
 ## KI-Gesprächspartner
 
-Der KI-Partner kann über **drei** Wege laufen (`AIPartnerResolver`). Nur zwei
-davon übertragen überhaupt Daten:
+Der KI-Partner läuft über **genau einen** Weg (`AIPartnerResolver`), und der
+überträgt nichts:
 
 | Weg | Wann | Daten verlassen das Gerät? |
 |---|---|---|
-| **Apple Intelligence** (`AppleAIPartnerService`) | Standard, wenn iOS 26 + Apple-Intelligence-Gerät | **Nein** — das Modell läuft on-device |
-| **Eigener Anthropic-Key** | Nutzer hinterlegt selbst einen Key | Ja → Anthropic |
-| **Proxy** (`server/`, Premium) | Nur wenn `AIProxyBaseURL` gesetzt und Premium aktiv | Ja → CloudFlare → Anthropic |
+| **Apple Intelligence** (`AppleAIPartnerService`) | iOS 26 + Apple-Intelligence-Gerät | **Nein** — das Modell läuft on-device |
 
-Der **Regelfall auf neueren Geräten ist der erste** — dort ist der KI-Partner
-datenschutzrechtlich unauffällig, weil nichts das Gerät verlässt. Das ist auch
-der Grund, warum er Vorrang hat.
+Die früheren Wege „eigener Anthropic-Key" und „Proxy über CloudFlare" sind
+**entfernt**. Auf Geräten ohne Apple Intelligence gibt es den KI-Partner
+nicht: Die Zeile erscheint gar nicht erst in der Chat-Liste
+(`Availability.isPossibleOnThisDevice`). Die Tandem-Community mit echten
+Menschen ist davon unberührt und funktioniert auf jedem unterstützten Gerät.
 
-### Wenn Daten übertragen werden (Weg 2 und 3)
+**Folge für den Fragebogen:** Der KI-Partner erzeugt **keine** zusätzliche
+Datenkategorie. Es gibt keinen Drittanbieter-Empfänger, keinen API-Key, keine
+Einwilligung nach Guideline 5.1.2(i) — schlicht keinen Empfänger. Die Aussage
+„Dritte: Für die App keine" gilt wieder ohne Einschränkung.
 
-⚠️ **Erster echter Drittanbieter in der App.** Die Aussage „Dritte: Keine"
-gilt für diese beiden Wege nicht mehr.
+**Übersetzen auf Tippen** im Tandem-Chat nutzt zuerst Apple Translation und
+fällt, wenn das nicht kann, auf Apples On-Device-Modell zurück
+(`ChatView.aiService`). Steht auch das nicht bereit, wird nicht übersetzt und
+die Nachricht zeigt einen Hinweis — es geht kein Text an einen fremden Dienst.
 
-| Apple-Kategorie | Datentyp | Verlinkt mit Identität? | Zweck | Tracking? |
-|---|---|---|---|---|
-| User Content | Other User Content (Chatnachrichten an die KI) | Nein | App-Funktionalität | Nein |
+**Kennzeichnung** als KI ist unverändert umgesetzt — Einzelheiten unten unter
+„KI-generierte Inhalte".
 
-**Empfänger:** Anthropic PBC, `api.anthropic.com`. Übertragen wird
-ausschließlich der Nachrichtentext des KI-Chats (plus die letzten 20
-Nachrichten als Gesprächskontext, `ClaudeAIPartnerService.historyLimit`) —
-**kein** Profilname, kein Foto, keine iCloud-ID, kein Lernfortschritt.
-Bei aktivem Key kann zusätzlich Text aus dem Tandem-Chat übertragen werden,
-wenn der Nutzer eine Nachricht antippt und die On-Device-Übersetzung
-(Apple Translation) nicht verfügbar ist — dann übernimmt die KI die
-Übersetzung.
+**Datenschutzerklärung auf trin.studio:** Der Abschnitt zu Anthropic und
+CloudFlare beschreibt einen Weg, den es nicht mehr gibt — **vor dem Release
+streichen** (siehe `docs/RELEASE.md`). Mikrofon/Spracherkennung und
+In-App-Kauf bleiben, wie sie sind.
 
-**Warum „Not Linked":** Die Anfragen laufen über den Key des Nutzers und
-tragen keine Kennung aus der App; die Verknüpfung besteht allenfalls
-zwischen Nutzer und seinem eigenen Anthropic-Konto, nicht durch uns.
+## Mikrofon & Spracherkennung (Sprechtraining)
 
-**Der API-Key** liegt bei Weg 2 ausschließlich im Geräte-Schlüsselbund
-(`KeychainAIKeyStore`, `kSecAttrAccessibleAfterFirstUnlock`) — nicht in
-iCloud, nicht in `UserDefaults`, nicht im Code. Bei Weg 3 liegt er
-serverseitig im Worker und ist der App gar nicht bekannt.
+`PronunciationService` nimmt auf und lässt `SFSpeechRecognizer` erkennen;
+`requiresOnDeviceRecognition` wird bevorzugt gesetzt, ist aber nicht auf
+jedem Gerät und für jede Sprache verfügbar — dann verarbeitet Apple die
+Aufnahme serverseitig. Wir selbst erhalten weder Audio noch Text, die
+Bewertung läuft lokal im `PronunciationScorer`.
 
-**Zum Proxy (Weg 3):** CloudFlare ist dabei Auftragsverarbeiter (Transport
-und kurzzeitige Verarbeitung), Anthropic Empfänger des Nachrichtentextes.
-Gespeichert wird im Worker **kein** Chatinhalt — nur pro Gerät ein
-Public Key, ein Signaturzähler und ein Tageszähler (`server/src/index.js`).
-Der Schlüssel identifiziert das Gerät, nicht die Person; er hängt an keinem
-Namen, keiner iCloud-ID und keinem Lernfortschritt.
-
-**Noch zu erledigen vor Release:**
-- Datenschutzerklärung unter `trin.studio/datenschutz.html` ergänzen:
-  Anthropic als Empfänger, bei aktivem Proxy zusätzlich CloudFlare als
-  Auftragsverarbeiter.
-- Im App-Store-Connect-Fragebogen die Zeile oben mit aufnehmen — sofern die
-  App überhaupt mit Weg 2 oder 3 ausgeliefert wird. Läuft sie nur mit Apple
-  Intelligence, entsteht keine zusätzliche Kategorie.
-- Prüfen, ob der Proxy-Pfad im Release aktiv sein soll
-  (`AI_PROXY_BASE_URL` in `project.yml`). Leer = aus.
+→ Fragebogen: **keine** zusätzliche Datenart für uns (Apple ist hier nicht
+unser Auftragsverarbeiter, sondern Plattformbetreiber). In der
+Datenschutzerklärung ist es trotzdem beschrieben, weil die Aufnahme das
+Gerät verlassen kann.
 
 ## Bei Einführung der Paywall (Phase 6, StoreKit 2)
 
@@ -135,6 +140,6 @@ ist umgesetzt: Der Partner heißt überall sichtbar „… (KI)"
 und über dem Chat steht dauerhaft „Du chattest mit einer KI, nicht mit
 einem Menschen." Ausgehende Nachrichten laufen zusätzlich durch den
 bestehenden Wortfilter (`ContentFilter`); eingehende sind durch die
-Sicherheitsfilter des Modells abgedeckt (`stop_reason: "refusal"` wird
-behandelt). Statt „Melden" gibt es beim KI-Partner „Gespräch neu starten" —
-melden ergibt bei einem Bot keinen Sinn.
+Sicherheitsfilter des Modells abgedeckt (`guardrailViolation` wird als
+`.refused` behandelt). Statt „Melden" gibt es beim KI-Partner „Gespräch neu
+starten" — melden ergibt bei einem Bot keinen Sinn.

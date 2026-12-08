@@ -21,10 +21,16 @@ enum CommunityError: LocalizedError {
 
 /// Backend der Tandem-Community. Produktiv steht dahinter CloudKit
 /// (Login über die Apple-ID, keine Passwörter); der Demo-Modus nutzt
-/// einen In-Memory-Store mit simulierten Partnern.
+/// einen lokal gespeicherten Store mit simulierten Partnern.
+///
+/// Beziehungen entstehen wie bei Bumble: Like → (Gegen-Like) → Tandem →
+/// (beide wollen) → Freundschaft. Jede Seite schreibt nur eigene Records;
+/// der Zustand wird mit `TandemResolver` abgeleitet.
 protocol CommunityService {
     /// Ist ein Konto verfügbar (iCloud angemeldet)?
     func accountAvailable() async -> Bool
+
+    // MARK: Profil
 
     /// Eigenes Profil laden — nil, wenn noch keins angelegt wurde.
     func loadMyProfile() async throws -> CommunityProfile?
@@ -33,26 +39,49 @@ protocol CommunityService {
     @discardableResult
     func saveProfile(_ draft: ProfileDraft) async throws -> CommunityProfile
 
+    /// „Zuletzt aktiv" auffrischen.
+    func markActive(_ profile: CommunityProfile) async
+
     /// Partnervorschläge: Profile mit der jeweils anderen Muttersprache,
-    /// ohne bereits bestehende Matches.
+    /// ohne bestehende Tandems, eigene offene Anfragen und Blockierte.
+    /// Wer *mich* angefragt hat, darf drin sein — Like zurück = Tandem.
     func candidates(for profile: CommunityProfile) async throws -> [CommunityProfile]
 
-    /// Profile zu IDs auflösen (für Match-Listen).
+    /// Profile zu IDs auflösen (Listen: nur Hauptfoto).
     func profiles(ids: [String]) async throws -> [String: CommunityProfile]
 
-    @discardableResult
-    func requestMatch(from me: CommunityProfile, to partner: CommunityProfile) async throws -> TandemMatch
+    /// Ein Profil vollständig, mit allen Fotos.
+    func fullProfile(id: String) async throws -> CommunityProfile?
 
-    /// Alle Matches (Anfragen + angenommene), an denen das Profil beteiligt ist.
+    // MARK: Tandems
+
+    /// Like / Tandem-Anfrage, optional mit Nachricht. Liefert den neuen
+    /// Stand — `accepted`, wenn die Gegenseite schon angefragt hatte.
+    @discardableResult
+    func requestMatch(
+        from me: CommunityProfile,
+        to partner: CommunityProfile,
+        note: String?
+    ) async throws -> TandemMatch
+
+    /// Alle Beziehungen (Anfragen beider Richtungen + Tandems) des Profils.
     func matches(for profile: CommunityProfile) async throws -> [TandemMatch]
 
+    /// Eingehende Anfrage annehmen (= Like zurück).
     @discardableResult
-    func accept(_ match: TandemMatch) async throws -> TandemMatch
+    func accept(_ match: TandemMatch, by profile: CommunityProfile) async throws -> TandemMatch
 
-    func messages(for match: TandemMatch) async throws -> [ChatMessage]
+    /// Eingehende Anfrage ablehnen bzw. eigene zurückziehen — still, ohne
+    /// Benachrichtigung.
+    func dismissRequest(_ match: TandemMatch, by profile: CommunityProfile) async throws
 
-    /// Neueste Nachricht eines Matches — für Vorschau und Ungelesen-Status
-    /// in der Chat-Liste.
+    // MARK: Nachrichten
+
+    /// Verlauf eines Tandems, optional nur Nachrichten nach `since`
+    /// (für den Abgleich mit dem lokalen Archiv).
+    func messages(for match: TandemMatch, since: Date?) async throws -> [ChatMessage]
+
+    /// Neueste Nachricht eines Tandems — für Vorschau und Ungelesen-Status.
     func latestMessage(for match: TandemMatch) async throws -> ChatMessage?
 
     @discardableResult
@@ -63,18 +92,32 @@ protocol CommunityService {
         from profile: CommunityProfile
     ) async throws -> ChatMessage
 
+    // MARK: Freundschaft
+
+    /// Freundschaft anfragen bzw. eine eingehende Anfrage annehmen.
+    @discardableResult
+    func requestFriendship(in match: TandemMatch, from profile: CommunityProfile) async throws -> TandemMatch
+
+    /// Eigenen Freundschaftswunsch zurücknehmen (Anfrage zurückziehen oder
+    /// Freundschaft beenden). Das Tandem und der Verlauf bleiben.
+    @discardableResult
+    func removeFriendship(in match: TandemMatch, by profile: CommunityProfile) async throws -> TandemMatch
+
     // MARK: Moderation (App-Review-Guideline 1.2)
 
     /// IDs aller Profile, die dieses Profil blockiert hat oder von denen es
     /// blockiert wurde — beide Richtungen verschwinden aus den Vorschlägen.
     func blockedProfileIDs(for profile: CommunityProfile) async throws -> Set<String>
 
-    /// Blockiert ein Profil und löst ein gemeinsames Match samt Verlauf auf.
+    /// Nur die selbst blockierten Profile (für die Verwaltung).
+    func profilesBlocked(by profile: CommunityProfile) async throws -> [String]
+
+    /// Blockiert ein Profil und beendet ein gemeinsames Tandem.
     func block(profileID: String, by profile: CommunityProfile) async throws
 
     func unblock(profileID: String, by profile: CommunityProfile) async throws
 
-    /// Meldet ein Profil (optional mit Match-Bezug) — landet als Report
+    /// Meldet ein Profil (optional mit Tandem-Bezug) — landet als Report
     /// beim Betreiber, nicht beim gemeldeten Nutzer.
     func report(
         profileID: String,
@@ -84,11 +127,21 @@ protocol CommunityService {
         by profile: CommunityProfile
     ) async throws
 
-    /// Beendet ein Tandem: Match und kompletter Nachrichtenverlauf werden
-    /// für beide Seiten gelöscht.
-    func endMatch(_ match: TandemMatch) async throws
+    /// Beendet ein Tandem für beide Seiten (samt Freundschaft und Verlauf).
+    func endMatch(_ match: TandemMatch, by profile: CommunityProfile) async throws
 
     /// Löscht das eigene Profil vollständig (Guideline 5.1.1(v)):
-    /// Profil, alle eigenen Matches samt Verläufen und Block-Einträge.
+    /// Profil, Likes, Freundschaften, Nachrichten und Block-Einträge.
     func deleteMyProfile(_ profile: CommunityProfile) async throws
+}
+
+extension CommunityService {
+    @discardableResult
+    func requestMatch(from me: CommunityProfile, to partner: CommunityProfile) async throws -> TandemMatch {
+        try await requestMatch(from: me, to: partner, note: nil)
+    }
+
+    func messages(for match: TandemMatch) async throws -> [ChatMessage] {
+        try await messages(for: match, since: nil)
+    }
 }

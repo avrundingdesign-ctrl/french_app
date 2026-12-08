@@ -1,60 +1,80 @@
 import SwiftUI
-import PhotosUI
 
-/// Einstieg in die Tandem-Community (v2 Online): prüft das Konto,
-/// führt durchs Profil-Anlegen und zeigt dann Partnersuche + Chats.
+/// Einstieg in die Tandem-Community (v2 Online): prüft das Konto, führt
+/// durch die Regeln und das Anlegen des Profils und zeigt dann Entdecken,
+/// Likes, Chats und Freunde.
 struct CommunityRootView: View {
     enum Phase {
         case checking
         case needsAccount
-        /// Profil anlegen (nil) oder bestehendes bearbeiten.
-        case needsProfile(existing: CommunityProfile?)
-        case ready(CommunityProfile)
+        case needsProfile
+        case ready(CommunityStore)
     }
 
-    @State private var service: CommunityService = ProcessInfo.processInfo.arguments.contains("--community-demo")
-        ? MockCommunityService()
+    @State private var service: CommunityService = Self.isDemoLaunch
+        ? MockCommunityService.persistentDemo()
         : CloudKitCommunityService()
-    @State private var isDemo = ProcessInfo.processInfo.arguments.contains("--community-demo")
+    @State private var isDemo = Self.isDemoLaunch
     @State private var phase: Phase = .checking
+    @AppStorage(CommunityRules.storageKey) private var rulesAcceptedVersion = 0
+
+    private static var isDemoLaunch: Bool {
+        DevFlags.has("--community-demo") || DevFlags.has("--community-showcase")
+    }
+
+    /// Vor Profil und Chat stehen die Verhaltensregeln — auch für Konten, die
+    /// aus einem früheren Build schon ein Profil haben (Guideline 1.2).
+    private var mustAcceptRules: Bool {
+        switch phase {
+        case .checking, .needsAccount:
+            return false
+        case .needsProfile, .ready:
+            return CommunityRules.mustAccept(acceptedVersion: rulesAcceptedVersion)
+        }
+    }
 
     var body: some View {
-        NavigationStack {
-            Group {
+        Group {
+            if mustAcceptRules {
+                NavigationStack {
+                    CommunityRulesView {
+                        rulesAcceptedVersion = CommunityRules.currentVersion
+                    }
+                    .navigationTitle("Tandem")
+                    .navigationBarTitleDisplayMode(.inline)
+                }
+            } else {
                 switch phase {
                 case .checking:
-                    ProgressView("Verbinde …")
+                    NavigationStack {
+                        ProgressView("Verbinde …")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Theme.background)
+                            .navigationTitle("Tandem")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
                 case .needsAccount:
-                    accountHint
-                case .needsProfile(let existing):
-                    ProfileEditorView(
+                    NavigationStack {
+                        accountHint
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .background(Theme.background)
+                            .navigationTitle("Tandem")
+                            .navigationBarTitleDisplayMode(.inline)
+                    }
+                case .needsProfile:
+                    ProfileSetupFlow(
                         service: service,
-                        draft: existing.map(ProfileDraft.init) ?? ProfileDraft(),
-                        existingProfile: existing,
-                        onSaved: { profile in
-                            phase = .ready(profile)
-                        },
-                        onDeleted: {
-                            phase = .needsProfile(existing: nil)
-                        }
-                    )
-                case .ready(let profile):
-                    CommunityHomeView(service: service, profile: profile, isDemo: isDemo) {
-                        phase = .needsProfile(existing: profile)
+                        initialStep: DevFlags.value(after: "--setup-step")
+                            .flatMap(Int.init)
+                            .flatMap(ProfileSetupFlow.Step.init(rawValue:)) ?? .basics
+                    ) { profile in
+                        phase = .ready(CommunityStore(service: service, me: profile, isDemo: isDemo))
                     }
-                }
-            }
-            .navigationTitle("Tandem")
-            .toolbar {
-                if isDemo {
-                    ToolbarItem(placement: .topBarLeading) {
-                        Text("DEMO")
-                            .font(.caption2.bold())
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 6)
-                            .padding(.vertical, 2)
-                            .background(Theme.warning, in: Capsule())
+                case .ready(let store):
+                    CommunityHomeView(store: store) {
+                        phase = .needsProfile
                     }
+                    .id(store.me.id)
                 }
             }
         }
@@ -62,9 +82,25 @@ struct CommunityRootView: View {
     }
 
     private func start() async {
+        guard case .checking = phase else { return }
+        if DevFlags.has("--community-showcase"), let mock = service as? MockCommunityService {
+            rulesAcceptedVersion = CommunityRules.currentVersion
+            if DevFlags.has("--community-setup") {
+                try? await mock.deleteMyProfile(CommunityProfile(id: "demo_me", displayName: "", nativeLanguage: .german))
+                phase = .needsProfile
+                return
+            }
+            if let me = try? await mock.seedShowcase() {
+                phase = .ready(CommunityStore(service: mock, me: me, isDemo: true))
+                return
+            }
+        }
         if await service.accountAvailable() {
-            let profile = try? await service.loadMyProfile()
-            phase = profile.flatMap { $0 }.map(Phase.ready) ?? .needsProfile(existing: nil)
+            if let profile = try? await service.loadMyProfile() {
+                phase = .ready(CommunityStore(service: service, me: profile, isDemo: isDemo))
+            } else {
+                phase = .needsProfile
+            }
         } else {
             phase = .needsAccount
         }
@@ -72,240 +108,105 @@ struct CommunityRootView: View {
 
     private var accountHint: some View {
         VStack(spacing: 16) {
-            Image(systemName: "person.icloud")
-                .font(.system(size: 52))
-                .foregroundStyle(Theme.accent)
+            FoxView(mood: .wave, size: 120)
             Text("Anmeldung über iCloud")
                 .font(.title3.bold())
-            Text("Dein Tandem-Konto läuft über deine Apple-ID — ohne extra Passwort. Melde dich in den iOS-Einstellungen bei iCloud an und komm zurück.\n\nOder probiere die Community im Demo-Modus mit simulierten Partnern aus.")
+            Text("Dein Tandem-Konto läuft über deine Apple-ID — ohne extra Passwort. Melde dich in den iOS-Einstellungen bei iCloud an und komm zurück.\n\nOder probiere die Community im Demo-Modus mit simulierten Partnern aus — dein Demo-Profil, deine Chats und Freundschaften bleiben gespeichert.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
             Button {
-                service = MockCommunityService()
-                isDemo = true
-                phase = .needsProfile(existing: nil)
+                Task {
+                    let demo = MockCommunityService.persistentDemo()
+                    service = demo
+                    isDemo = true
+                    if let profile = try? await demo.loadMyProfile() {
+                        phase = .ready(CommunityStore(service: demo, me: profile, isDemo: true))
+                    } else {
+                        phase = .needsProfile
+                    }
+                }
             } label: {
                 Text("Demo-Modus starten")
                     .font(.headline)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 6)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.chunky())
             .padding(.horizontal, 40)
         }
     }
 }
 
-// MARK: - Profil anlegen & bearbeiten
+// MARK: - Verhaltensregeln
 
-struct ProfileEditorView: View {
-    let service: CommunityService
-    @State var draft: ProfileDraft
-    /// Gesetzt, wenn ein bestehendes Profil bearbeitet wird — schaltet die
-    /// Lösch-Sektion frei (Konto-Löschung in der App, Guideline 5.1.1(v)).
-    var existingProfile: CommunityProfile?
-    let onSaved: (CommunityProfile) -> Void
-    var onDeleted: () -> Void = {}
+/// Steht vor Profil und Chat: Regeln lesen, Alter bestätigen, zustimmen.
+/// Ohne Zustimmung bleibt die Community zu — der Rest der App nicht.
+struct CommunityRulesView: View {
+    let onAccept: () -> Void
 
-    @State private var hobbyInput = ""
-    @State private var photoItem: PhotosPickerItem?
-    @State private var saving = false
-    @State private var errorMessage: String?
-    @State private var confirmDelete = false
-    @State private var deleting = false
+    @State private var confirmedAge = false
 
     var body: some View {
-        Form {
-            Section {
-                HStack {
-                    Spacer()
-                    PhotosPicker(selection: $photoItem, matching: .images) {
-                        ZStack(alignment: .bottomTrailing) {
-                            ProfileAvatar(photoData: draft.photoData, initials: initialsPreview, size: 96)
-                            Image(systemName: "pencil.circle.fill")
-                                .font(.title2)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                VStack(spacing: 10) {
+                    FoxView(mood: .happy, size: 96)
+                    Text("Regeln fürs Tandem")
+                        .font(.title3.bold())
+                    Text("Im Tandem schreibst du mit echten Menschen. Damit das für alle angenehm bleibt, gelten diese Regeln.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.top, 20)
+
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(CommunityRules.points, id: \.text) { point in
+                        Label {
+                            Text(point.text)
+                        } icon: {
+                            Image(systemName: point.icon)
                                 .foregroundStyle(Theme.accent)
-                                .background(Circle().fill(.background))
-                        }
-                    }
-                    Spacer()
-                }
-                .listRowBackground(Color.clear)
-            }
-
-            Section {
-                TextField("Dein Name", text: $draft.displayName)
-                    .textInputAutocapitalization(.words)
-                Picker("Meine Muttersprache", selection: $draft.nativeLanguage) {
-                    ForEach(TandemLanguage.allCases) { language in
-                        Text("\(language.flag) \(language.label)").tag(language)
-                    }
-                }
-            } header: {
-                Text("Über dich")
-            } footer: {
-                Text("Du suchst Partner mit Muttersprache \(draft.nativeLanguage.other.label) — im Chat liest und schreibst du auf \(draft.nativeLanguage.other.label).")
-            }
-
-            Section("Profiltext") {
-                TextEditor(text: $draft.bio)
-                    .frame(minHeight: 90)
-            }
-
-            Section("Hobbys") {
-                if !draft.hobbies.isEmpty {
-                    FlowLayout(spacing: 6) {
-                        ForEach(draft.hobbies, id: \.self) { hobby in
-                            HStack(spacing: 4) {
-                                Text(hobby)
-                                Image(systemName: "xmark.circle.fill")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                            .font(.footnote)
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 5)
-                            .background(Theme.accent.opacity(0.12), in: Capsule())
-                            .onTapGesture {
-                                draft.hobbies.removeAll { $0 == hobby }
-                            }
                         }
                     }
                 }
-                HStack {
-                    TextField("Hobby hinzufügen", text: $hobbyInput)
-                        .onSubmit(addHobby)
-                    Button(action: addHobby) {
-                        Image(systemName: "plus.circle.fill")
-                    }
-                    .disabled(hobbyInput.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
-            }
+                .font(.footnote)
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    Theme.surface,
+                    in: RoundedRectangle(cornerRadius: 14)
+                )
 
-            Section {
+                Toggle(isOn: $confirmedAge) {
+                    Text("Ich bin mindestens \(CommunityRules.minimumAge) Jahre alt.")
+                        .font(.subheadline)
+                }
+
                 Button {
-                    save()
+                    onAccept()
                 } label: {
-                    if saving {
-                        ProgressView().frame(maxWidth: .infinity)
-                    } else {
-                        Text("Profil speichern")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity)
-                    }
+                    Text("Regeln akzeptieren")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
                 }
-                .disabled(!draft.isValid || saving)
-            } footer: {
-                if let errorMessage {
-                    Text(errorMessage).foregroundStyle(Theme.danger)
-                }
-            }
+                .buttonStyle(.chunky())
+                .disabled(!confirmedAge)
 
-            if existingProfile != nil {
-                Section {
-                    Button(role: .destructive) {
-                        confirmDelete = true
-                    } label: {
-                        if deleting {
-                            ProgressView().frame(maxWidth: .infinity)
-                        } else {
-                            Text("Profil endgültig löschen")
-                                .frame(maxWidth: .infinity)
-                        }
-                    }
-                    .disabled(deleting)
-                } footer: {
-                    Text("Löscht dein Tandem-Profil, alle Matches und sämtliche Nachrichtenverläufe. Dein Lernfortschritt in der App bleibt erhalten.")
-                }
-            }
-        }
-        .confirmationDialog(
-            "Profil wirklich löschen?",
-            isPresented: $confirmDelete,
-            titleVisibility: .visible
-        ) {
-            Button("Endgültig löschen", role: .destructive) { deleteProfile() }
-        } message: {
-            Text("Das kann nicht rückgängig gemacht werden.")
-        }
-        .onChange(of: photoItem) { _, item in
-            guard let item else { return }
-            Task {
-                if let data = try? await item.loadTransferable(type: Data.self) {
-                    draft.photoData = data
-                }
-            }
-        }
-    }
+                Text("Du kannst jederzeit Profile melden und blockieren. Gemeldete Inhalte prüfen wir und entfernen sie bei Verstößen; die betroffenen Konten werden gesperrt.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
 
-    private var initialsPreview: String {
-        let parts = draft.displayName.split(separator: " ").prefix(2)
-        let initials = parts.compactMap { $0.first.map(String.init) }.joined().uppercased()
-        return initials.isEmpty ? "?" : initials
-    }
-
-    private func addHobby() {
-        let hobby = hobbyInput.trimmingCharacters(in: .whitespaces)
-        guard !hobby.isEmpty, !draft.hobbies.contains(hobby) else { return }
-        draft.hobbies.append(hobby)
-        hobbyInput = ""
-    }
-
-    private func save() {
-        saving = true
-        errorMessage = nil
-        Task {
-            do {
-                let profile = try await service.saveProfile(draft)
-                onSaved(profile)
-            } catch {
-                errorMessage = error.localizedDescription
+                Link("Datenschutzerklärung", destination: URL(string: "https://trin.studio/datenschutz.html")!)
+                    .font(.caption)
             }
-            saving = false
+            .padding(24)
         }
-    }
-
-    private func deleteProfile() {
-        guard let existingProfile else { return }
-        deleting = true
-        errorMessage = nil
-        Task {
-            do {
-                try await service.deleteMyProfile(existingProfile)
-                onDeleted()
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-            deleting = false
-        }
+        .background(Theme.background)
     }
 }
 
-// MARK: - Avatar
-
-struct ProfileAvatar: View {
-    let photoData: Data?
-    let initials: String
-    var size: CGFloat = 44
-
-    var body: some View {
-        Group {
-            if let photoData, let image = UIImage(data: photoData) {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                ZStack {
-                    Circle().fill(Theme.accent.opacity(0.15))
-                    Text(initials)
-                        .font(.system(size: size * 0.38, weight: .semibold))
-                        .foregroundStyle(Theme.accent)
-                }
-            }
-        }
-        .frame(width: size, height: size)
-        .clipShape(Circle())
-    }
-}

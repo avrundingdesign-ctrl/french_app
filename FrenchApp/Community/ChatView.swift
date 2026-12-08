@@ -3,14 +3,12 @@ import SwiftUI
 /// Tandem-Chat: Du schreibst und liest in deiner Lernsprache.
 /// Nachrichten des Partners (in seiner Lernsprache = deiner Muttersprache)
 /// werden on-device übersetzt — das Original ist per Tipp einsehbar.
+///
+/// Der Verlauf liegt dauerhaft im lokalen `ChatArchive` und öffnet sofort;
+/// vom Server kommen nur die Nachrichten seit der letzten bekannten.
 struct ChatView: View {
-    let service: CommunityService
-    let profile: CommunityProfile
-    let partner: CommunityProfile
-    let match: TandemMatch
-    /// Rückfallebene fürs Übersetzen, wenn Apple Translation nicht kann.
-    var aiService: AIPartnerService = ClaudeAIPartnerService()
-    var onMatchEnded: () -> Void = {}
+    let store: CommunityStore
+    let matchID: String
 
     @Environment(\.dismiss) private var dismiss
     @State private var messages: [ChatMessage] = []
@@ -24,45 +22,111 @@ struct ChatView: View {
     @State private var unavailable: Set<String> = []
     @State private var input = ""
     @State private var sending = false
+    @State private var loaded = false
+    @State private var showProfile = false
     @State private var showReportSheet = false
     @State private var confirmBlock = false
     @State private var confirmEnd = false
+    @State private var confirmUnfriend = false
     @State private var showFilterWarning = false
     @State private var errorMessage: String?
+    @State private var suggestionDismissedAt: Int?
+    @State private var tick = 0
 
-    private let readTracker = ChatReadTracker()
     private let refreshTimer = Timer.publish(every: 4, on: .main, in: .common).autoconnect()
 
+    private var profile: CommunityProfile { store.me }
+    private var match: TandemMatch? { store.match(id: matchID) }
+    private var partner: CommunityProfile? { match.flatMap(store.partner(for:)) }
+
+    /// Rückfallebene fürs Übersetzen, wenn Apple Translation nicht kann.
+    /// `nil` auf Geräten ohne Apple Intelligence — dort bleibt es beim
+    /// Original mit Hinweis, statt fremden Text aus dem Haus zu geben.
+    private var aiService: AIPartnerService? {
+        if store.isDemo { return MockAIPartnerService() }
+        return AppleAIPartnerService.isAvailable ? AppleAIPartnerService() : nil
+    }
+
     var body: some View {
+        Group {
+            if let match, let partner {
+                chat(match: match, partner: partner)
+            } else {
+                CommunityEmptyState(
+                    mood: .oops,
+                    title: "Dieses Tandem gibt es nicht mehr",
+                    text: "Es wurde beendet. Unter „Entdecken“ findest du neue Partner."
+                )
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Theme.background)
+            }
+        }
+        .task { await initialLoad() }
+        .onReceive(refreshTimer) { _ in
+            tick += 1
+            Task {
+                await refresh()
+                // Freundschaftsstand seltener abgleichen als Nachrichten.
+                if tick % 3 == 0 { await store.refreshRelationships() }
+            }
+        }
+    }
+
+    private func chat(match: TandemMatch, partner: CommunityProfile) -> some View {
         VStack(spacing: 0) {
-            languageBanner
+            languageBanner(partner: partner)
 
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 10) {
-                        ForEach(messages) { message in
-                            bubble(message)
-                                .id(message.id)
+                        ChatIntroCard(
+                            match: match,
+                            me: profile,
+                            partner: partner,
+                            compatibility: store.compatibility(with: partner),
+                            showsStarter: messages.count < 6
+                        )
+                        .onTapGesture { showProfile = true }
+
+                        ForEach(ChatTimeline.days(messages)) { day in
+                            DaySeparator(text: ChatTimeline.label(for: day.date))
+                            ForEach(day.messages) { message in
+                                bubble(message)
+                                    .id(message.id)
+                            }
                         }
+
+                        friendshipBanner(match: match, partner: partner)
+
+                        Color.clear.frame(height: 1).id("bottom")
                     }
                     .padding()
                 }
+                .scrollDismissesKeyboard(.interactively)
                 .onChange(of: messages.count) {
-                    if let last = messages.last {
-                        withAnimation { proxy.scrollTo(last.id, anchor: .bottom) }
-                    }
+                    withAnimation { proxy.scrollTo("bottom", anchor: .bottom) }
+                }
+                .onChange(of: loaded) {
+                    proxy.scrollTo("bottom", anchor: .bottom)
                 }
             }
 
             inputBar
         }
-        .background(Color(.systemGroupedBackground))
-        .navigationTitle(partner.displayName)
+        .background(Theme.background)
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { moderationMenu }
-        .task { await reload() }
-        .onReceive(refreshTimer) { _ in
-            Task { await reload() }
+        .toolbar {
+            ToolbarItem(placement: .principal) {
+                Button {
+                    showProfile = true
+                } label: {
+                    ChatTitle(partner: partner, isFriend: match.isFriends)
+                }
+                .buttonStyle(.plain)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                menu(match: match)
+            }
         }
         // Automatisch: Partner-Nachrichten in meine Lernsprache (Immersion).
         .background {
@@ -90,26 +154,42 @@ struct ChatView: View {
                 onUnavailable: translateWithAI
             )
         }
+        .sheet(isPresented: $showProfile) {
+            ProfileDetailView(store: store, profile: partner)
+        }
         .sheet(isPresented: $showReportSheet) {
-            ReportSheetView(service: service, reporter: profile, reported: partner, matchID: match.id)
+            ReportSheetView(service: store.service, reporter: profile, reported: partner, matchID: match.id)
         }
         .confirmationDialog(
-            "\(partner.displayName) blockieren?",
+            "\(partner.firstName) blockieren?",
             isPresented: $confirmBlock,
             titleVisibility: .visible
         ) {
-            Button("Blockieren", role: .destructive) { blockPartner() }
+            Button("Blockieren", role: .destructive) { blockPartner(partner) }
         } message: {
-            Text("Das Tandem wird beendet, der Verlauf gelöscht und ihr seht euch nicht mehr in den Vorschlägen.")
+            Text("Das Tandem wird beendet, der Verlauf gelöscht und ihr seht euch nicht mehr.")
         }
         .confirmationDialog(
-            "Tandem mit \(partner.displayName) beenden?",
+            "Tandem mit \(partner.firstName) beenden?",
             isPresented: $confirmEnd,
             titleVisibility: .visible
         ) {
-            Button("Tandem beenden", role: .destructive) { endTandem() }
+            Button("Tandem beenden", role: .destructive) { endTandem(match) }
         } message: {
-            Text("Der Nachrichtenverlauf wird für beide Seiten gelöscht.")
+            Text(match.isFriends
+                ? "Damit endet auch eure Freundschaft, und der Verlauf wird für beide gelöscht."
+                : "Der Nachrichtenverlauf wird für beide Seiten gelöscht.")
+        }
+        .confirmationDialog(
+            "Freundschaft mit \(partner.firstName) beenden?",
+            isPresented: $confirmUnfriend,
+            titleVisibility: .visible
+        ) {
+            Button("Freundschaft beenden", role: .destructive) {
+                Task { await store.removeFriendship(match) }
+            }
+        } message: {
+            Text("Ihr bleibt Tandem-Partner, euer Verlauf bleibt erhalten.")
         }
         .alert("Nachricht nicht gesendet", isPresented: $showFilterWarning) {
             Button("OK", role: .cancel) {}
@@ -126,61 +206,65 @@ struct ChatView: View {
         }
     }
 
-    private var moderationMenu: some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
-            Menu {
-                Button {
-                    showReportSheet = true
-                } label: {
-                    Label("Melden …", systemImage: "flag")
-                }
-                Button {
-                    confirmEnd = true
-                } label: {
-                    Label("Tandem beenden …", systemImage: "person.2.slash")
-                }
-                Button(role: .destructive) {
-                    confirmBlock = true
-                } label: {
-                    Label("Blockieren …", systemImage: "hand.raised")
-                }
+    private func menu(match: TandemMatch) -> some View {
+        Menu {
+            Button {
+                showProfile = true
             } label: {
-                Image(systemName: "ellipsis.circle")
+                Label("Profil ansehen", systemImage: "person.crop.circle")
             }
+            switch match.friendship(for: profile.id) {
+            case .none:
+                Button {
+                    Task { await store.requestFriendship(match) }
+                } label: {
+                    Label("Freundschaft anfragen", systemImage: "person.badge.plus")
+                }
+            case .sent:
+                Button {
+                    Task { await store.removeFriendship(match) }
+                } label: {
+                    Label("Freundschaftsanfrage zurückziehen", systemImage: "person.badge.minus")
+                }
+            case .received:
+                Button {
+                    Task { await store.requestFriendship(match) }
+                } label: {
+                    Label("Freundschaft annehmen", systemImage: "person.2.fill")
+                }
+            case .friends:
+                Button(role: .destructive) {
+                    confirmUnfriend = true
+                } label: {
+                    Label("Freundschaft beenden …", systemImage: "person.2.slash")
+                }
+            }
+            Divider()
+            Button {
+                showReportSheet = true
+            } label: {
+                Label("Melden …", systemImage: "flag")
+            }
+            Button {
+                confirmEnd = true
+            } label: {
+                Label("Tandem beenden …", systemImage: "xmark.bin")
+            }
+            Button(role: .destructive) {
+                confirmBlock = true
+            } label: {
+                Label("Blockieren …", systemImage: "hand.raised")
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
         }
     }
 
-    private func blockPartner() {
-        Task {
-            do {
-                try await service.block(profileID: partner.id, by: profile)
-                readTracker.forget(matchID: match.id)
-                onMatchEnded()
-                dismiss()
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-        }
-    }
-
-    private func endTandem() {
-        Task {
-            do {
-                try await service.endMatch(match)
-                readTracker.forget(matchID: match.id)
-                onMatchEnded()
-                dismiss()
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-        }
-    }
-
-    private var languageBanner: some View {
+    private func languageBanner(partner: CommunityProfile) -> some View {
         HStack(spacing: 6) {
             Image(systemName: "globe")
                 .font(.caption)
-            Text("Du schreibst auf \(profile.learningLanguage.label) — \(partner.displayName) liest alles auf \(partner.learningLanguage.label).")
+            Text("Du schreibst auf \(profile.learningLanguage.label) — \(partner.firstName) liest alles auf \(partner.learningLanguage.label).")
                 .font(.caption)
         }
         .foregroundStyle(.secondary)
@@ -189,14 +273,97 @@ struct ChatView: View {
         .background(.regularMaterial)
     }
 
-    private func reload() async {
-        if let latest = try? await service.messages(for: match) {
-            if latest != messages {
-                messages = latest
+    // MARK: - Freundschaft
+
+    @ViewBuilder
+    private func friendshipBanner(match: TandemMatch, partner: CommunityProfile) -> some View {
+        switch match.friendship(for: profile.id) {
+        case .none:
+            if FriendshipSuggestion.shouldSuggest(
+                match: match,
+                messages: messages,
+                viewerID: profile.id,
+                dismissedAtCount: suggestionDismissedAt
+            ) {
+                FriendshipPromptCard(
+                    title: "Ihr versteht euch gut!",
+                    text: "Möchtest du mit \(partner.firstName) befreundet sein? Freunde bleiben dauerhaft verbunden — auch wenn das Lernen mal Pause macht.",
+                    primary: "Freund werden",
+                    secondary: "Später",
+                    onPrimary: { Task { await store.requestFriendship(match) } },
+                    onSecondary: {
+                        store.friendshipPrefs.dismissSuggestion(matchID: match.id, atCount: messages.count)
+                        withAnimation { suggestionDismissedAt = messages.count }
+                    }
+                )
+                .bounceIn()
             }
-            // Chat ist offen → alles bis zur letzten Nachricht gilt als gelesen.
-            if let last = latest.last {
-                readTracker.markRead(matchID: match.id, at: last.sentAt)
+        case .received(let date):
+            if !store.friendshipPrefs.isDeclined(matchID: match.id, requestDate: date) {
+                FriendshipPromptCard(
+                    title: "\(partner.firstName) möchte mit dir befreundet sein",
+                    text: "Als Freunde seht ihr euch dauerhaft in eurer Freundesliste — mit eurem ganzen Verlauf.",
+                    primary: "Annehmen",
+                    secondary: "Später",
+                    onPrimary: { Task { await store.requestFriendship(match) } },
+                    onSecondary: { withAnimation { store.declineFriendRequest(match) } }
+                )
+                .bounceIn()
+            }
+        case .sent:
+            Label("Freundschaftsanfrage gesendet — \(partner.firstName) entscheidet noch", systemImage: "clock")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(Theme.surface))
+        case .friends:
+            EmptyView()
+        }
+    }
+
+    // MARK: - Laden & Senden
+
+    private func initialLoad() async {
+        guard let match else { return }
+        messages = await store.archive.messages(matchID: match.id)
+        suggestionDismissedAt = store.friendshipPrefs.suggestionDismissedAtCount(matchID: match.id)
+        loaded = true
+        await refresh()
+    }
+
+    private func refresh() async {
+        guard let match else { return }
+        // Etwas Überlappung, falls Uhren der Geräte nicht exakt gleich gehen —
+        // Dubletten fängt das Zusammenführen per ID ab.
+        let since = messages.last.map { $0.sentAt.addingTimeInterval(-300) }
+        guard let incoming = try? await store.service.messages(for: match, since: since) else { return }
+        let merged = await store.archive.merge(incoming, match: match, partner: partner)
+        if merged != messages { messages = merged }
+        if let last = merged.last {
+            store.markRead(match, at: last.sentAt)
+            store.noteLatest(last)
+        }
+    }
+
+    private func blockPartner(_ partner: CommunityProfile) {
+        Task {
+            do {
+                try await store.block(partner.id)
+                dismiss()
+            } catch {
+                errorMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private func endTandem(_ match: TandemMatch) {
+        Task {
+            do {
+                try await store.endMatch(match)
+                dismiss()
+            } catch {
+                errorMessage = error.localizedDescription
             }
         }
     }
@@ -216,12 +383,19 @@ struct ChatView: View {
             .padding(.horizontal, 14)
             .padding(.vertical, 9)
             .background(
-                isMine ? Theme.accent : Color(.secondarySystemGroupedBackground),
+                isMine ? Theme.accent : Theme.surface,
                 in: RoundedRectangle(cornerRadius: 16)
             )
             .foregroundStyle(isMine ? .white : .primary)
             .contentShape(RoundedRectangle(cornerRadius: 16))
             .onTapGesture { toggleTranslation(message) }
+            .contextMenu {
+                Button {
+                    UIPasteboard.general.string = message.text
+                } label: {
+                    Label("Kopieren", systemImage: "doc.on.doc")
+                }
+            }
 
             Text(message.sentAt.formatted(date: .omitted, time: .shortened))
                 .font(.caption2)
@@ -303,11 +477,14 @@ struct ChatView: View {
     /// Rückfallebene, wenn Apple Translation nicht kann (iOS 17, oder das
     /// Sprachmodell ist nicht geladen).
     ///
-    /// Kein Vorab-Check auf einen Key: Welcher Dienst dahintersteckt, weiß der
-    /// Aufrufer — Apples On-Device-Modell braucht gar keinen. Steht kein
-    /// Dienst bereit, wirft er sofort (ohne Netzzugriff), und der `catch`
-    /// setzt den Hinweis.
+    /// Ohne Dienst wird nicht übersetzt: Die betroffenen Nachrichten landen
+    /// direkt in `unavailable` und zeigen den Hinweis, statt auf einen
+    /// Fernzugang auszuweichen.
     private func translateWithAI(_ open: [TranslationRequest]) {
+        guard let aiService else {
+            for request in open { unavailable.insert(request.id) }
+            return
+        }
         for request in open where !translating.contains(request.id) {
             guard let message = messages.first(where: { $0.id == request.id }) else { continue }
             let target = ChatDisplay.translationTarget(for: message, viewer: profile)
@@ -352,12 +529,12 @@ struct ChatView: View {
     }
 
     private var canSend: Bool {
-        !sending && !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        !sending && match != nil && !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private func send() {
         let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty, !sending else { return }
+        guard !text.isEmpty, !sending, let match else { return }
         guard ContentFilter.isAcceptable(text) else {
             showFilterWarning = true
             return
@@ -365,17 +542,175 @@ struct ChatView: View {
         sending = true
         input = ""
         Task {
-            if let message = try? await service.send(
-                text: text,
-                language: profile.learningLanguage,
-                in: match,
-                from: profile
-            ) {
-                messages.append(message)
-                readTracker.markRead(matchID: match.id, at: message.sentAt)
+            do {
+                let message = try await store.service.send(
+                    text: text,
+                    language: profile.learningLanguage,
+                    in: match,
+                    from: profile
+                )
+                messages = await store.archive.merge([message], match: match, partner: partner)
+                store.markRead(match, at: message.sentAt)
+                store.noteLatest(message)
+                SoundFX.play(.pop)
+            } catch {
+                input = text
+                errorMessage = error.localizedDescription
             }
             sending = false
         }
+    }
+}
+
+// MARK: - Bausteine
+
+/// Kopfzeile des Chats: Bild, Name, Freundes-Abzeichen, Aktivität.
+private struct ChatTitle: View {
+    let partner: CommunityProfile
+    let isFriend: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ProfileAvatar(profile: partner, size: 32, showsOnline: true)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 4) {
+                    Text(partner.firstName)
+                        .font(.headline)
+                    if isFriend { FriendBadge(compact: true) }
+                }
+                if let activity = ActivityLabel.text(partner.lastActiveAt) {
+                    Text(activity)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+            }
+        }
+    }
+}
+
+/// Kopf jedes Verlaufs: seit wann ihr verbunden seid, was euch verbindet,
+/// und — solange der Chat jung ist — ein Gesprächsstarter aus dem Profil.
+private struct ChatIntroCard: View {
+    let match: TandemMatch
+    let me: CommunityProfile
+    let partner: CommunityProfile
+    let compatibility: Compatibility
+    let showsStarter: Bool
+
+    private let locale = Locale(identifier: "de_DE")
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: -14) {
+                ProfileAvatar(profile: me, size: 56)
+                    .overlay(Circle().strokeBorder(Theme.surface, lineWidth: 3))
+                ProfileAvatar(profile: partner, size: 56)
+                    .overlay(Circle().strokeBorder(Theme.surface, lineWidth: 3))
+            }
+            if let matchedAt = match.matchedAt {
+                Text("Ihr seid seit \(matchedAt.formatted(.dateTime.day().month(.wide).year().locale(locale))) ein Tandem")
+                    .font(.subheadline.weight(.bold))
+            }
+            if let since = match.friendsSince {
+                Label("Freunde seit \(since.formatted(.dateTime.day().month(.wide).locale(locale)))", systemImage: "person.2.fill")
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(Theme.fox)
+            }
+            if !compatibility.sharedInterests.isEmpty {
+                FlowLayout(spacing: 6) {
+                    ForEach(compatibility.sharedInterests, id: \.self) { key in
+                        Text(InterestCatalog.chipText(for: key))
+                            .font(.caption.weight(.bold))
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(Theme.success.opacity(0.15)))
+                    }
+                }
+            }
+            if let note = match.note {
+                let author = match.requesterID == me.id ? "Du" : partner.firstName
+                Text("\(author) zur Anfrage: „\(note)“")
+                    .font(.caption)
+                    .italic()
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
+            if showsStarter, let prompt = partner.details.prompts.first {
+                VStack(alignment: .leading, spacing: 4) {
+                    Label("Gesprächsstarter", systemImage: "lightbulb.fill")
+                        .font(.caption2.weight(.heavy))
+                        .foregroundStyle(Theme.sun.edge)
+                    Text(prompt.question)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    Text(prompt.answer)
+                        .font(.subheadline.weight(.semibold))
+                }
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(RoundedRectangle(cornerRadius: 12).fill(Theme.sun.opacity(0.15)))
+            }
+            Text("Tippe hier für \(partner.firstName)s Profil")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity)
+        .background(ComicPanel(radius: Theme.tileRadius))
+        .padding(.bottom, 8)
+    }
+}
+
+private struct DaySeparator: View {
+    let text: String
+
+    var body: some View {
+        Text(text)
+            .font(.caption.weight(.bold))
+            .foregroundStyle(.secondary)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 4)
+            .background(Capsule().fill(Theme.surface))
+            .overlay(Capsule().strokeBorder(Theme.surfaceEdge, lineWidth: 1))
+            .padding(.vertical, 4)
+    }
+}
+
+private struct FriendshipPromptCard: View {
+    let title: String
+    let text: String
+    let primary: String
+    let secondary: String
+    let onPrimary: () -> Void
+    let onSecondary: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack(alignment: .top, spacing: 12) {
+                FoxView(mood: .happy, size: 54)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.headline)
+                    Text(text)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 10) {
+                Button(action: onSecondary) {
+                    Text(secondary).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.chunkyOutlined())
+                Button(action: onPrimary) {
+                    Label(primary, systemImage: "person.2.fill").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.chunky(Theme.fox))
+            }
+        }
+        .padding(14)
+        .background(ComicPanel(fill: Theme.fox.opacity(0.1), edge: Theme.fox.opacity(0.45)))
+        .padding(.top, 6)
     }
 }
 
@@ -419,6 +754,7 @@ struct ReportSheetView: View {
                     }
                 }
             }
+            .themedList()
             .navigationTitle("\(reported.displayName) melden")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

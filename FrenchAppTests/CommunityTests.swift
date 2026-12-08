@@ -10,7 +10,7 @@ final class CommunityTests: XCTestCase {
         var draft = ProfileDraft()
         draft.displayName = "Test Nutzer"
         draft.bio = "Hallo!"
-        draft.hobbies = ["Lesen"]
+        draft.interests = ["reading"]
         draft.nativeLanguage = native
         let profile = try await service.saveProfile(draft)
         return (service, profile)
@@ -104,11 +104,11 @@ final class CommunityTests: XCTestCase {
     func testAcceptFlowForIncomingRequest() async throws {
         let service = MockCommunityService()
         let me = CommunityProfile(
-            id: "me", displayName: "Ich", bio: "", hobbies: [],
+            id: "me", displayName: "Ich", bio: "", interests: [],
             nativeLanguage: .german, photoData: nil, createdAt: .now
         )
         let requester = CommunityProfile(
-            id: "req", displayName: "Camille", bio: "", hobbies: [],
+            id: "req", displayName: "Camille", bio: "", interests: [],
             nativeLanguage: .french, photoData: nil, createdAt: .now
         )
         let pending = TandemMatch(
@@ -118,7 +118,7 @@ final class CommunityTests: XCTestCase {
         XCTAssertTrue(pending.isIncoming(for: me.id))
         XCTAssertFalse(pending.isIncoming(for: requester.id))
 
-        let accepted = try await service.accept(pending)
+        let accepted = try await service.accept(pending, by: me)
         // Mock kennt das Match nicht → gibt es unverändert zurück; die Regel
         // selbst prüfen wir über den Status-Wechsel im Modell.
         XCTAssertEqual(accepted.id, pending.id)
@@ -133,7 +133,7 @@ final class CommunityTests: XCTestCase {
     /// (eigene Nachrichten wie KI-Antworten) die Muttersprache.
     func testTranslationTargetCoversBothDirections() {
         let me = CommunityProfile(
-            id: "me", displayName: "Ich", bio: "", hobbies: [],
+            id: "me", displayName: "Ich", bio: "", interests: [],
             nativeLanguage: .german, photoData: nil, createdAt: .now
         )
 
@@ -158,7 +158,7 @@ final class CommunityTests: XCTestCase {
 
         // Und spiegelverkehrt für einen französischen Muttersprachler.
         let partner = CommunityProfile(
-            id: "them", displayName: "Camille", bio: "", hobbies: [],
+            id: "them", displayName: "Camille", bio: "", interests: [],
             nativeLanguage: .french, photoData: nil, createdAt: .now
         )
         XCTAssertEqual(ChatDisplay.translationTarget(for: fromPartner, viewer: partner), .french)
@@ -281,7 +281,7 @@ final class CommunityTests: XCTestCase {
         let partner = try await service.candidates(for: me)[0]
         let match = try await service.requestMatch(from: me, to: partner)
 
-        try await service.endMatch(match)
+        try await service.endMatch(match, by: me)
 
         let matches = try await service.matches(for: me)
         XCTAssertTrue(matches.isEmpty)
@@ -324,5 +324,28 @@ final class CommunityTests: XCTestCase {
             "Keine False Positives durch Teilwörter beim Tokenisieren"
         )
         XCTAssertNil(ContentFilter.firstBlockedWord(in: ""))
+    }
+
+    // MARK: - Verhaltensregeln (Guideline 1.2)
+
+    /// Ohne Zustimmung kein Zugang — und nach einer Regeländerung wird
+    /// erneut gefragt, statt die alte Zustimmung weitergelten zu lassen.
+    func testRulesMustBeAcceptedOnceAndAgainAfterAChange() {
+        XCTAssertTrue(CommunityRules.mustAccept(acceptedVersion: 0))
+        XCTAssertFalse(CommunityRules.mustAccept(acceptedVersion: CommunityRules.currentVersion))
+        XCTAssertTrue(
+            CommunityRules.mustAccept(acceptedVersion: CommunityRules.currentVersion - 1),
+            "Eine ältere Fassung reicht nicht"
+        )
+    }
+
+    /// Die Regeln müssen die vier Punkte abdecken, die Apple bei
+    /// nutzergenerierten Inhalten sehen will.
+    func testRulesCoverTheRequiredGround() {
+        let text = CommunityRules.points.map(\.text).joined(separator: " ").lowercased()
+        XCTAssertTrue(text.contains("melde"), "Melden muss erwähnt sein")
+        XCTAssertTrue(text.contains("sperr"), "Konsequenz muss benannt sein")
+        XCTAssertTrue(text.contains("belästigung"))
+        XCTAssertGreaterThanOrEqual(CommunityRules.minimumAge, 16)
     }
 }

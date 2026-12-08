@@ -1,460 +1,300 @@
 import SwiftUI
 
-/// Hauptansicht der Community: Partnersuche und laufende Chats.
-struct CommunityHomeView: View {
-    let service: CommunityService
-    let profile: CommunityProfile
-    let isDemo: Bool
-    let onEditProfile: () -> Void
+/// Ziele innerhalb der Community-Navigation.
+enum CommunityRoute: Hashable {
+    case chat(String)
+    case myProfile
+    case blocked
+}
 
-    enum Section: String, CaseIterable, Identifiable {
-        case partners = "Partner finden"
-        case chats = "Chats"
-        var id: String { rawValue }
+enum CommunitySection: Int, CaseIterable, Identifiable {
+    case discover, likes, chats, friends
+
+    var id: Int { rawValue }
+
+    var title: String {
+        switch self {
+        case .discover: return "Entdecken"
+        case .likes: return "Likes"
+        case .chats: return "Chats"
+        case .friends: return "Freunde"
+        }
     }
 
-    @State private var section: Section = .partners
-    @State private var candidates: [CommunityProfile] = []
-    @State private var matches: [TandemMatch] = []
-    @State private var partnerProfiles: [String: CommunityProfile] = [:]
-    @State private var latestMessages: [String: ChatMessage] = [:]
-    @State private var loading = true
-    @State private var errorMessage: String?
-    @State private var requestedIDs: Set<String> = []
-    @State private var reportTarget: CommunityProfile?
-    @State private var blockTarget: CommunityProfile?
+    var icon: String {
+        switch self {
+        case .discover: return "rectangle.stack.fill"
+        case .likes: return "heart.fill"
+        case .chats: return "bubble.left.and.bubble.right.fill"
+        case .friends: return "person.2.fill"
+        }
+    }
+}
 
-    private let readTracker = ChatReadTracker()
+/// Hauptansicht der Community: Entdecken, Likes, Chats und Freunde.
+struct CommunityHomeView: View {
+    let store: CommunityStore
+    let onProfileDeleted: () -> Void
+
+    @State private var section: CommunitySection = DevFlags.communitySection ?? .discover
+    @State private var path: [CommunityRoute] = []
+    @State private var showFilters = false
+    @State private var showEditor = false
+    @State private var profileSheet: CommunityProfile?
+    @State private var confetti = 0
+    @State private var toast: String?
+    @State private var appliedDevFlags = false
+
+    /// Zeigt diese App den KI-Partner überhaupt? Nur auf Geräten, die Apple
+    /// Intelligence grundsätzlich können — Tandem mit echten Menschen
+    /// funktioniert überall vollständig.
+    private var showsAIPartner: Bool {
+        store.isDemo || AppleAIPartnerService.availability.isPossibleOnThisDevice
+    }
 
     var body: some View {
-        VStack(spacing: 0) {
-            Picker("Bereich", selection: $section) {
-                ForEach(Section.allCases) { section in
-                    Text(section.rawValue).tag(section)
-                }
+        NavigationStack(path: $path) {
+            VStack(spacing: 0) {
+                CommunitySectionBar(selection: $section, badges: badges)
+                    .padding(.horizontal, 12)
+                    .padding(.top, 6)
+                    .padding(.bottom, 4)
+                content
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal)
-            .padding(.top, 8)
-
-            Group {
-                switch section {
-                case .partners: partnerList
-                case .chats: chatList
-                }
-            }
-        }
-        .background(Color(.systemGroupedBackground))
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: onEditProfile) {
-                    ProfileAvatar(photoData: profile.photoData, initials: profile.initials, size: 30)
-                }
-            }
-        }
-        // onAppear statt task: lädt auch beim Zurückkehren aus einem Chat neu
-        // (Gelesen-Status, letzte Nachricht, beendete Tandems).
-        .onAppear { Task { await reload() } }
-        .refreshable { await reload() }
-        .sheet(item: $reportTarget) { target in
-            ReportSheetView(service: service, reporter: profile, reported: target, matchID: nil)
-        }
-        .confirmationDialog(
-            "\(blockTarget?.displayName ?? "Profil") blockieren?",
-            isPresented: .init(
-                get: { blockTarget != nil },
-                set: { if !$0 { blockTarget = nil } }
-            ),
-            titleVisibility: .visible
-        ) {
-            Button("Blockieren", role: .destructive) {
-                if let blockTarget { block(blockTarget) }
-            }
-        } message: {
-            Text("Ihr seht euch nicht mehr in den Vorschlägen; ein bestehendes Tandem wird beendet.")
-        }
-    }
-
-    private func reload() async {
-        // Spinner nur beim Erststart — danach still im Hintergrund aktualisieren.
-        if matches.isEmpty && candidates.isEmpty { loading = true }
-        errorMessage = nil
-        do {
-            candidates = try await service.candidates(for: profile)
-            matches = try await service.matches(for: profile)
-            let partnerIDs = matches.map { $0.otherProfileID(for: profile.id) }
-            partnerProfiles = try await service.profiles(ids: partnerIDs)
-            var latest: [String: ChatMessage] = [:]
-            for match in matches where match.status == .accepted {
-                latest[match.id] = try? await service.latestMessage(for: match)
-            }
-            latestMessages = latest
-            if !isDemo {
-                await CommunityPush.updateSubscriptions(for: profile, matches: matches)
-            }
-        } catch {
-            errorMessage = error.localizedDescription
-        }
-        loading = false
-    }
-
-    private func block(_ target: CommunityProfile) {
-        Task {
-            do {
-                try await service.block(profileID: target.id, by: profile)
-                await reload()
-            } catch {
-                errorMessage = error.localizedDescription
-            }
-        }
-    }
-
-    // MARK: - Partnersuche
-
-    private var partnerList: some View {
-        ScrollView {
-            VStack(spacing: 12) {
-                infoHeader
-
-                if let errorMessage {
-                    Text(errorMessage)
-                        .font(.footnote)
-                        .foregroundStyle(Theme.danger)
-                }
-
-                if loading {
-                    ProgressView().padding(.top, 40)
-                } else if candidates.isEmpty {
-                    emptyState(
-                        icon: "person.2",
-                        title: "Noch keine Vorschläge",
-                        text: "Sobald sich \(profile.learningLanguage.label.dropLast(0))-Muttersprachler anmelden, erscheinen sie hier. Zieh zum Aktualisieren nach unten."
+            .background(Theme.background)
+            .navigationTitle("Tandem")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
+            .navigationDestination(for: CommunityRoute.self) { route in
+                switch route {
+                case .chat(let matchID):
+                    ChatView(store: store, matchID: matchID)
+                case .myProfile:
+                    MyTandemProfileView(
+                        store: store,
+                        onEdit: { showEditor = true },
+                        onShowFilters: { showFilters = true }
                     )
-                    aiFallbackCard
-                } else {
-                    ForEach(candidates) { candidate in
-                        candidateCard(candidate)
-                    }
+                case .blocked:
+                    BlockedProfilesView(store: store)
                 }
             }
-            .padding()
         }
-    }
-
-    private var infoHeader: some View {
-        HStack(spacing: 10) {
-            Text(profile.nativeLanguage.flag)
-            Image(systemName: "arrow.left.arrow.right")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Text(profile.learningLanguage.flag)
-            Text("Du suchst Partner mit Muttersprache \(profile.learningLanguage.label).")
-                .font(.caption)
-                .foregroundStyle(.secondary)
-            Spacer()
+        .overlay(alignment: .top) { toastView }
+        .overlay {
+            ConfettiView(trigger: confetti)
+                .ignoresSafeArea()
         }
-        .padding(12)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
-    }
-
-    private func candidateCard(_ candidate: CommunityProfile) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 12) {
-                ProfileAvatar(photoData: candidate.photoData, initials: candidate.initials, size: 52)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(candidate.displayName)
-                        .font(.headline)
-                    Text("\(candidate.nativeLanguage.flag) Muttersprache \(candidate.nativeLanguage.label) · lernt \(candidate.learningLanguage.label)")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
+        .fullScreenCover(item: Binding(get: { store.celebration }, set: { store.celebration = $0 })) { match in
+            MatchCelebrationView(store: store, match: match) { match in
+                openChat(match)
             }
-
-            if !candidate.bio.isEmpty {
-                Text(candidate.bio)
-                    .font(.subheadline)
-                    .lineLimit(3)
-            }
-
-            if !candidate.hobbies.isEmpty {
-                FlowLayout(spacing: 6) {
-                    ForEach(candidate.hobbies, id: \.self) { hobby in
-                        Text(hobby)
-                            .font(.caption)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 3)
-                            .background(Theme.accent.opacity(0.12), in: Capsule())
-                    }
-                }
-            }
-
-            Button {
-                request(candidate)
-            } label: {
-                Text(requestedIDs.contains(candidate.id) ? "Angefragt ✓" : "Tandem anfragen")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 4)
-            }
-            .buttonStyle(.borderedProminent)
-            .disabled(requestedIDs.contains(candidate.id))
         }
-        .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
-        .contextMenu {
-            Button {
-                reportTarget = candidate
-            } label: {
-                Label("Melden …", systemImage: "flag")
+        .sheet(isPresented: $showFilters) {
+            DiscoveryFilterSheet(store: store)
+        }
+        .sheet(isPresented: $showEditor) {
+            ProfileEditorView(store: store, onDeleted: onProfileDeleted)
+        }
+        .sheet(item: $profileSheet) { profile in
+            ProfileDetailView(store: store, profile: profile) { match in
+                profileSheet = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { openChat(match) }
             }
-            Button(role: .destructive) {
-                blockTarget = candidate
-            } label: {
-                Label("Blockieren …", systemImage: "hand.raised")
+        }
+        .onChange(of: store.friendCelebration) { _, match in
+            guard let match else { return }
+            confetti += 1
+            let name = store.partner(for: match)?.firstName ?? "ihr"
+            showToast("🎉 Du und \(name) seid jetzt Freunde!")
+            store.friendCelebration = nil
+        }
+        .task {
+            await store.reload()
+            applyDevFlags()
+            // Im Hintergrund frisch halten: neue Likes, Antworten, Freundschaften.
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(store.isDemo ? 5 : 30))
+                await store.reload()
             }
         }
     }
 
-    private func request(_ candidate: CommunityProfile) {
-        requestedIDs.insert(candidate.id)
-        Task {
-            do {
-                _ = try await service.requestMatch(from: profile, to: candidate)
-                await reload()
-                section = .chats
-            } catch {
-                requestedIDs.remove(candidate.id)
-                errorMessage = error.localizedDescription
-            }
-        }
-    }
-
-    // MARK: - Chats
-
-    private var chatList: some View {
-        ScrollView {
-            VStack(spacing: 12) {
-                // Dauerhaft oben: Der KI-Partner ist kein Notnagel, sondern
-                // eine gleichwertige Option neben echten Tandems.
-                aiPartnerRow
-
-                if loading {
-                    ProgressView().padding(.top, 40)
-                } else if matches.isEmpty {
-                    emptyState(
-                        icon: "bubble.left.and.bubble.right",
-                        title: "Noch keine Tandem-Chats",
-                        text: "Frage unter «Partner finden» ein Tandem an — angenommene Anfragen landen hier. Bis dahin ist der KI-Partner oben immer für dich da."
-                    )
-                } else {
-                    ForEach(sortedMatches) { match in
-                        matchRow(match)
-                    }
-                }
-            }
-            .padding()
-        }
-    }
-
-    /// Eingehende Anfragen zuerst, danach nach letzter Aktivität.
-    private var sortedMatches: [TandemMatch] {
-        matches.sorted { first, second in
-            let firstIncoming = first.isIncoming(for: profile.id)
-            let secondIncoming = second.isIncoming(for: profile.id)
-            if firstIncoming != secondIncoming { return firstIncoming }
-            return activityDate(first) > activityDate(second)
-        }
-    }
-
-    private func activityDate(_ match: TandemMatch) -> Date {
-        latestMessages[match.id]?.sentAt ?? match.createdAt
+    private var badges: [CommunitySection: Int] {
+        [
+            .likes: store.incomingRequests.count,
+            .chats: store.unreadCount + store.newMatches.count,
+            .friends: store.incomingFriendRequests.count,
+        ]
     }
 
     @ViewBuilder
-    private func matchRow(_ match: TandemMatch) -> some View {
-        let partnerID = match.otherProfileID(for: profile.id)
-        let partner = partnerProfiles[partnerID]
+    private var content: some View {
+        switch section {
+        case .discover:
+            DiscoverView(store: store, showsAIPartner: showsAIPartner) { showFilters = true }
+        case .likes:
+            LikesView(store: store)
+        case .chats:
+            ConversationsView(store: store, showsAIPartner: showsAIPartner, openChat: openChat)
+        case .friends:
+            FriendsView(store: store, openChat: openChat)
+        }
+    }
 
-        if match.status == .accepted, let partner {
-            NavigationLink {
-                ChatView(
-                    service: service,
-                    profile: profile,
-                    partner: partner,
-                    match: match,
-                    aiService: aiService,
-                    onMatchEnded: { Task { await reload() } }
-                )
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        if store.isDemo {
+            ToolbarItem(placement: .topBarLeading) {
+                Text("DEMO")
+                    .font(.caption2.bold())
+                    .fixedSize()
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(Theme.warning, in: Capsule())
+            }
+        }
+        ToolbarItemGroup(placement: .topBarTrailing) {
+            if section == .discover {
+                Button {
+                    showFilters = true
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                        .overlay(alignment: .topTrailing) {
+                            if store.filter.activeCount > 0 {
+                                Text("\(store.filter.activeCount)")
+                                    .font(.system(size: 10, weight: .heavy))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 15, height: 15)
+                                    .background(Circle().fill(Theme.danger))
+                                    .offset(x: 8, y: -7)
+                            }
+                        }
+                }
+                .accessibilityLabel("Filter")
+            }
+            Button {
+                path.append(.myProfile)
             } label: {
-                matchRowContent(match, partner: partner)
+                ProfileAvatar(profile: store.me, size: 30)
+                    .overlay(Circle().strokeBorder(Theme.accent, lineWidth: 2))
             }
-            .buttonStyle(.plain)
-        } else {
-            matchRowContent(match, partner: partner)
+            .accessibilityLabel("Mein Profil")
         }
-    }
-
-    private func matchRowContent(_ match: TandemMatch, partner: CommunityProfile?) -> some View {
-        let latest = latestMessages[match.id]
-        let unread = readTracker.isUnread(match: match, latestMessage: latest, viewerID: profile.id)
-
-        return HStack(spacing: 12) {
-            ProfileAvatar(
-                photoData: partner?.photoData,
-                initials: partner?.initials ?? "?",
-                size: 48
-            )
-            VStack(alignment: .leading, spacing: 2) {
-                Text(partner?.displayName ?? "Unbekanntes Profil")
-                    .font(.body.weight(unread ? .bold : .semibold))
-                Text(statusLabel(match, latest: latest))
-                    .font(.caption)
-                    .fontWeight(unread ? .semibold : .regular)
-                    .foregroundStyle(unread ? .primary : .secondary)
-                    .lineLimit(1)
-            }
-            Spacer()
-            if match.isIncoming(for: profile.id) {
-                Button("Annehmen") {
-                    Task {
-                        _ = try? await service.accept(match)
-                        await reload()
-                    }
-                }
-                .font(.subheadline.weight(.semibold))
-                .buttonStyle(.borderedProminent)
-            } else if match.status == .accepted {
-                VStack(alignment: .trailing, spacing: 4) {
-                    if let latest {
-                        Text(latest.sentAt.formatted(.relative(presentation: .named)))
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                    }
-                    if unread {
-                        Circle()
-                            .fill(Theme.accent)
-                            .frame(width: 10, height: 10)
-                    } else {
-                        Image(systemName: "chevron.right")
-                            .font(.caption)
-                            .foregroundStyle(.tertiary)
-                    }
-                }
-            }
-        }
-        .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
-    }
-
-    private func statusLabel(_ match: TandemMatch, latest: ChatMessage?) -> String {
-        switch match.status {
-        case .accepted:
-            guard let latest else { return "Tandem aktiv — sag Bonjour!" }
-            let prefix = latest.senderProfileID == profile.id ? "Du: " : ""
-            return prefix + latest.text
-        case .pending:
-            return match.isIncoming(for: profile.id)
-                ? "Möchte dein Tandem-Partner werden"
-                : "Anfrage gesendet — wartet auf Antwort"
-        }
-    }
-
-    // MARK: - KI-Partner
-
-    private var aiPersona: AIPersona {
-        AIPersona(language: profile.learningLanguage, level: .a1)
-    }
-
-    /// Rückfall fürs Übersetzen im Tandem-Chat. Apples Modell zuerst: kostenlos
-    /// und ohne Key. Im Demo-Modus antwortet der Mock ohne Netz — damit der
-    /// Flow für Screenshots und App Review vollständig durchspielbar ist.
-    private var aiService: AIPartnerService {
-        if isDemo { return MockAIPartnerService() }
-        if AppleAIPartnerService.isAvailable { return AppleAIPartnerService() }
-        return ClaudeAIPartnerService()
     }
 
     @ViewBuilder
-    private var aiChatDestination: some View {
-        AIChatView(profile: profile, isDemo: isDemo)
-    }
-
-    /// Angepinnte Zeile über den echten Tandems.
-    private var aiPartnerRow: some View {
-        NavigationLink {
-            aiChatDestination
-        } label: {
-            HStack(spacing: 12) {
-                ZStack {
-                    Circle().fill(Theme.accent.opacity(0.15))
-                    Image(systemName: "sparkles")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundStyle(Theme.accent)
-                }
-                .frame(width: 48, height: 48)
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(aiPersona.displayName)
-                        .font(.body.weight(.semibold))
-                    Text("Immer verfügbar · \(profile.learningLanguage.label) üben")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(14)
-            .background(
-                Color(.secondarySystemGroupedBackground),
-                in: RoundedRectangle(cornerRadius: 16)
-            )
+    private var toastView: some View {
+        if let toast {
+            Text(toast)
+                .font(.subheadline.weight(.heavy))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(Capsule().fill(Theme.fox))
+                .shadow(color: .black.opacity(0.2), radius: 8, y: 4)
+                .padding(.top, 8)
+                .transition(.move(edge: .top).combined(with: .opacity))
         }
-        .buttonStyle(.plain)
     }
 
-    /// Auffangkarte, wenn die Partnersuche nichts findet.
-    private var aiFallbackCard: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Kein Partner in Sicht?", systemImage: "sparkles")
-                .font(.headline)
-            Text("Üb solange mit dem KI-Gesprächspartner — jederzeit verfügbar, antwortet sofort auf \(profile.learningLanguage.label).")
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-            NavigationLink {
-                aiChatDestination
-            } label: {
-                Text("Mit KI chatten")
-                    .font(.headline)
+    private func showToast(_ text: String) {
+        withAnimation(.spring) { toast = text }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            withAnimation(.easeOut) { if toast == text { toast = nil } }
+        }
+    }
+
+    private func openChat(_ match: TandemMatch) {
+        section = .chats
+        path = [.chat(match.id)]
+    }
+
+    /// Dev-Flags für Screenshots ohne Tippen.
+    private func applyDevFlags() {
+        guard !appliedDevFlags else { return }
+        appliedDevFlags = true
+        if let partnerID = DevFlags.value(after: "--community-open-chat"),
+           let match = store.match(with: partnerID), match.status == .accepted {
+            openChat(match)
+        }
+        if let partnerID = DevFlags.value(after: "--community-open-profile") {
+            profileSheet = store.profiles[partnerID] ?? store.candidates.first { $0.id == partnerID }
+        }
+        if DevFlags.has("--community-my-profile") { path = [.myProfile] }
+        if DevFlags.has("--community-editor") { showEditor = true }
+        if DevFlags.has("--community-filters") { showFilters = true }
+        if DevFlags.has("--community-match"), let first = store.tandems.first {
+            store.celebration = first
+        }
+    }
+}
+
+/// Reiter-Leiste der Community mit Zähl-Badges.
+struct CommunitySectionBar: View {
+    @Binding var selection: CommunitySection
+    let badges: [CommunitySection: Int]
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(CommunitySection.allCases) { section in
+                let isSelected = selection == section
+                Button {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selection = section }
+                    Haptics.tap()
+                } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: section.icon)
+                            .font(.system(size: 16, weight: .bold))
+                        Text(section.title)
+                            .font(.caption2.weight(.heavy))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .foregroundStyle(isSelected ? .white : .secondary)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, 7)
+                    .background {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(isSelected ? Theme.accent : Theme.surface)
+                    }
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(isSelected ? Theme.accent.edge : Theme.surfaceEdge, lineWidth: 1.5)
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        if let count = badges[section], count > 0 {
+                            Text(count > 9 ? "9+" : "\(count)")
+                                .font(.system(size: 10, weight: .heavy))
+                                .foregroundStyle(.white)
+                                .padding(.horizontal, 5)
+                                .frame(minWidth: 17, minHeight: 17)
+                                .background(Capsule().fill(Theme.danger))
+                                .offset(x: 3, y: -5)
+                        }
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(section.title)
             }
-            .buttonStyle(.borderedProminent)
         }
-        .padding(16)
-        .background(
-            Color(.secondarySystemGroupedBackground),
-            in: RoundedRectangle(cornerRadius: 16)
-        )
+    }
+}
+
+/// Startargumente für Screenshots und Tests.
+enum DevFlags {
+    static var arguments: [String] { ProcessInfo.processInfo.arguments }
+
+    static func has(_ flag: String) -> Bool { arguments.contains(flag) }
+
+    static func value(after flag: String) -> String? {
+        guard let index = arguments.firstIndex(of: flag), arguments.indices.contains(index + 1) else { return nil }
+        return arguments[index + 1]
     }
 
-    private func emptyState(icon: String, title: String, text: String) -> some View {
-        VStack(spacing: 10) {
-            Image(systemName: icon)
-                .font(.system(size: 40))
-                .foregroundStyle(.secondary)
-            Text(title)
-                .font(.headline)
-            Text(text)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .padding(.top, 48)
-        .padding(.horizontal, 24)
+    static var communitySection: CommunitySection? {
+        value(after: "--community-section").flatMap(Int.init).flatMap(CommunitySection.init(rawValue:))
     }
 }
