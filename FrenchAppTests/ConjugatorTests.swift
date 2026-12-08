@@ -133,6 +133,11 @@ final class ConjugatorTests: XCTestCase {
     func testAnswerCheckerAccentHint() {
         XCTAssertEqual(AnswerChecker.check(input: "reponse", answer: "réponse"), .correctWithAccentHint)
         XCTAssertEqual(AnswerChecker.check(input: "etes", answer: "êtes"), .correctWithAccentHint)
+        // Bindestriche: fehlend oder zu viel = richtig mit Hinweis, kein Fehler.
+        XCTAssertEqual(AnswerChecker.check(input: "parles tu anglais", answer: "Parles-tu anglais ?"), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "vingt-et-un", answer: "vingt et un"), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "est ce que", answer: "est-ce que"), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "parles anglais", answer: "Parles-tu anglais ?"), .wrong)
     }
 
     func testAnswerCheckerApostropheNormalization() {

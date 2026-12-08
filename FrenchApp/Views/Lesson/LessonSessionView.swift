@@ -194,7 +194,7 @@ struct FeedbackBanner: View {
     private var title: String {
         if feedback.correct {
             return feedback.accentHint
-                ? String(localized: "Richtig — achte auf die Akzente!")
+                ? String(localized: "Richtig — achte auf die Schreibweise!")
                 : String(localized: "Richtig!")
         }
         return String(localized: "Leider falsch")

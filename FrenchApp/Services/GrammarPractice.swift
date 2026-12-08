@@ -48,10 +48,16 @@ struct GrammarPractice {
     }
 
     /// Alle Übungen zu einer Regel (ungemischt, ohne Limit).
-    func allExercises(for rule: GrammarRule) -> [RuntimeExercise] {
+    ///
+    /// `completedLessons`: Fortschritt des Lernenden. Gesetzt, kommen nur Übungen aus
+    /// abgeschlossenen Lektionen dazu (und Bank-Übungen, deren `afterLesson` geschafft
+    /// ist) — eine Regel wie „Adjektive“ wird in späteren Einheiten mit neuem Wortschatz
+    /// wiederholt, der in der Station sonst zu früh auftauchen würde. `nil` = alles.
+    func allExercises(for rule: GrammarRule, completedLessons: Set<String>? = nil) -> [RuntimeExercise] {
         var result: [RuntimeExercise] = []
 
-        for lesson in content.lessons(covering: rule.id) {
+        for lesson in content.lessons(covering: rule.id)
+        where completedLessons?.contains(lesson.id) ?? true {
             for (index, spec) in lesson.exercises.enumerated()
             where Self.grammarSpecTypes.contains(spec.type) {
                 let ref = ExerciseRef(lessonID: lesson.id, exerciseIndex: index, subIndex: 0)
@@ -74,6 +80,9 @@ struct GrammarPractice {
         // Übungsbank.
         for (index, spec) in (bank[rule.id] ?? []).enumerated()
         where Self.grammarSpecTypes.contains(spec.type) {
+            if let completedLessons, let gate = spec.afterLesson, !completedLessons.contains(gate) {
+                continue
+            }
             let ref = ExerciseRef(lessonID: Self.practiceRefPrefix + rule.id, exerciseIndex: index, subIndex: 0)
             if let exercise = factory.standaloneExercise(spec: spec, ref: ref) {
                 result.append(exercise)
@@ -82,11 +91,16 @@ struct GrammarPractice {
         return result
     }
 
-    /// Gemischte Session über die übergebenen (freigeschalteten) Regeln.
-    func session(rules: [GrammarRule], count: Int = GrammarMastery.sessionSize) -> [RuntimeExercise] {
+    /// Gemischte Session über die übergebenen (freigeschalteten) Regeln — mit
+    /// `completedLessons` nur aus dem, was der Lernende schon kennt.
+    func session(
+        rules: [GrammarRule],
+        count: Int = GrammarMastery.sessionSize,
+        completedLessons: Set<String>? = nil
+    ) -> [RuntimeExercise] {
         var seen = Set<ExerciseRef>()
         return Array(
-            rules.flatMap { allExercises(for: $0) }
+            rules.flatMap { allExercises(for: $0, completedLessons: completedLessons) }
                 .shuffled()
                 .filter { seen.insert($0.ref).inserted }
                 .prefix(count)

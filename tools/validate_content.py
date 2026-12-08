@@ -74,7 +74,7 @@ def load_optional(name):
         return json.load(f)
 
 
-def check_grammar_practice(suffix, rules, check, verbs, errors):
+def check_grammar_practice(suffix, rules, check, verbs, errors, lesson_ids=None):
     """Prüft die Übungsbank grammar_practice{suffix}.json (darf fehlen oder leer sein)."""
     name = f"grammar_practice{suffix}"
     data = load_optional(name)
@@ -92,6 +92,9 @@ def check_grammar_practice(suffix, rules, check, verbs, errors):
             continue
         for i, ex in enumerate(specs):
             where = f"{name} {rule_id} ex{i}"
+            gate = ex.get("afterLesson")
+            if gate is not None and lesson_ids is not None and gate not in lesson_ids:
+                errors.append(f"{where}: afterLesson {gate} ist keine Lektion dieses Kurses")
             if ex.get("type") not in GRAMMAR_PRACTICE_TYPES:
                 errors.append(f"{where}: Typ {ex.get('type')} hier nicht erlaubt ({sorted(GRAMMAR_PRACTICE_TYPES)})")
                 continue
@@ -360,7 +363,7 @@ def validate_german_course(vocab, errors, warnings):
     if dupes:
         errors.append(f"DE-Kurs: Vokabeln mehrfach eingeführt: {sorted(dupes)}")
 
-    bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors)
+    bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors, set(lesson_ids))
     report_grammar_practice(
         "DE-Kurs", rules_de, grammar_practice_counts(rules_de, course, bank_de, "de"), bank_de, warnings
     )
@@ -511,7 +514,7 @@ def main() -> int:
                 except KeyError as missing:
                     errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
-    bank = check_grammar_practice("", rules, check_spec, verbs, errors)
+    bank = check_grammar_practice("", rules, check_spec, verbs, errors, set(lesson_ids))
     report_grammar_practice(
         "FR-Kurs", rules, grammar_practice_counts(rules, course, bank, "fr"), bank, warnings
     )

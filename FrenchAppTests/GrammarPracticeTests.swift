@@ -67,4 +67,38 @@ final class GrammarPracticeTests: XCTestCase {
             }
         }
     }
+
+    // MARK: - Nur Bekanntes in der Station
+
+    func testStationOnlyUsesCompletedLessons() throws {
+        // Eine Regel, die von mehreren Lektionen behandelt wird.
+        let rule = try XCTUnwrap(content.grammarRules.first { content.lessons(covering: $0.id).count >= 2 })
+        let lessons = content.lessons(covering: rule.id)
+        let first = try XCTUnwrap(lessons.first)
+        let later = Set(lessons.dropFirst().map(\.id))
+
+        let early = practice.allExercises(for: rule, completedLessons: [first.id])
+        XCTAssertFalse(early.contains { later.contains($0.ref.lessonID) },
+                       "\(rule.id): Übungen aus noch nicht geschafften Lektionen in der Station")
+        XCTAssertGreaterThan(early.count, 0)
+        XCTAssertGreaterThanOrEqual(
+            practice.allExercises(for: rule, completedLessons: Set(lessons.map(\.id))).count,
+            early.count
+        )
+    }
+
+    func testBankExerciseWaitsForItsLesson() throws {
+        let rule = try XCTUnwrap(content.grammarRules.first)
+        let lesson = try XCTUnwrap(content.orderedLessons.last)
+        let gated = ExerciseSpec(type: .cloze, text: "Je ___ là.", answer: "suis", afterLesson: lesson.id)
+        let open = ExerciseSpec(type: .cloze, text: "Tu ___ là.", answer: "es")
+        let custom = GrammarPractice(content: content, bank: [rule.id: [gated, open]])
+        let bankIDs = { (exercises: [RuntimeExercise]) in
+            Set(exercises.filter { $0.ref.lessonID.hasPrefix(GrammarPractice.practiceRefPrefix) }.map(\.ref.exerciseIndex))
+        }
+
+        XCTAssertEqual(bankIDs(custom.allExercises(for: rule, completedLessons: [])), [1])
+        XCTAssertEqual(bankIDs(custom.allExercises(for: rule, completedLessons: [lesson.id])), [0, 1])
+        XCTAssertEqual(bankIDs(custom.allExercises(for: rule)), [0, 1], "Ohne Fortschritt-Filter: alles")
+    }
 }

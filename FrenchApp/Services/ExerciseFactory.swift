@@ -839,7 +839,8 @@ struct ExerciseFactory {
 enum AnswerChecker {
     enum Result {
         case correct
-        /// Nur Akzente/Diakritika weichen ab — zählt als richtig, mit Hinweis.
+        /// Nur Akzente/Diakritika oder Bindestriche weichen ab — zählt als
+        /// richtig, mit Hinweis auf die Schreibweise.
         case correctWithAccentHint
         case wrong
     }
@@ -849,7 +850,17 @@ enum AnswerChecker {
         let b = normalize(answer)
         if a == b { return .correct }
         if stripDiacritics(a) == stripDiacritics(b) { return .correctWithAccentHint }
+        // „parles tu“ statt „parles-tu“, „vingt et un“ statt „vingt-et-un“: auf dem
+        // Handy ein Tippdetail, kein Sprachfehler — richtig mit Hinweis.
+        if unhyphenated(stripDiacritics(a)) == unhyphenated(stripDiacritics(b)) { return .correctWithAccentHint }
         return .wrong
+    }
+
+    private static func unhyphenated(_ s: String) -> String {
+        s.replacingOccurrences(of: "-", with: " ")
+            .components(separatedBy: " ")
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
     }
 
     static func normalize(_ s: String) -> String {

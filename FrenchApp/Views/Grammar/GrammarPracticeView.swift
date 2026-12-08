@@ -73,13 +73,25 @@ struct GrammarPracticeView: View {
     }
 
     private func buildSession() {
-        exercises = GrammarPractice(content: content).session(rules: rules)
+        let practice = GrammarPractice(content: content)
+        exercises = practice.session(rules: rules, completedLessons: completedLessons())
+        if exercises.isEmpty {
+            // Sicherheitsnetz (z. B. Dev-Flag --unlock-all ohne Fortschritt).
+            exercises = practice.session(rules: rules)
+        }
         index = 0
         correctCount = 0
         mistakes = []
         feedback = nil
         finished = exercises.isEmpty
         showRule = false
+    }
+
+    /// Abgeschlossene Lektionen — die Station nimmt nur Übungen mit bekanntem Wortschatz.
+    private func completedLessons() -> Set<String>? {
+        if ProgressSnapshot.unlockAllOverride { return nil }
+        let progress = (try? modelContext.fetch(FetchDescriptor<LessonProgress>())) ?? []
+        return Set(progress.map(\.lessonID))
     }
 
     #if DEBUG

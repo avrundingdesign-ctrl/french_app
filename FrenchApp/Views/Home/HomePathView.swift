@@ -401,7 +401,10 @@ struct HomePathView: View {
                     ? String(localized: "Gemeistert · bester Lauf \(percent) %")
                     : String(localized: "Bester Lauf \(percent) % · ab \(Int((GrammarMastery.threshold * 100).rounded())) % geschafft")
             } else {
-                let count = min(GrammarMastery.sessionSize, GrammarPractice(content: content).allExercises(for: rule).count)
+                let practice = GrammarPractice(content: content)
+                let known = practice.allExercises(for: rule, completedLessons: snapshot.completedLessonIDs).count
+                let available = known > 0 ? known : practice.allExercises(for: rule).count
+                let count = min(GrammarMastery.sessionSize, available)
                 subtitle = String(localized: "\(count) Aufgaben · ab \(Int((GrammarMastery.threshold * 100).rounded())) % fährt Praline weiter")
             }
             return StopInfo(

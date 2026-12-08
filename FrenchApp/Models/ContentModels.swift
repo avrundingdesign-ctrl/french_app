@@ -415,6 +415,9 @@ struct ExerciseSpec: Codable, Hashable {
     let audioScript: String?
     /// Lese-/Höraufgabe: die Fragen zum Text.
     let questions: [ExerciseSpec]?
+    /// Nur Übungsbank: erscheint in der Station erst, wenn diese Lektion
+    /// abgeschlossen ist (die Übung braucht deren Wortschatz).
+    let afterLesson: String?
 
     init(
         type: ExerciseSpecType,
@@ -436,7 +439,8 @@ struct ExerciseSpec: Codable, Hashable {
         passage: String? = nil,
         passageTitle: String? = nil,
         audioScript: String? = nil,
-        questions: [ExerciseSpec]? = nil
+        questions: [ExerciseSpec]? = nil,
+        afterLesson: String? = nil
     ) {
         self.type = type
         self.vocab = vocab
@@ -458,5 +462,6 @@ struct ExerciseSpec: Codable, Hashable {
         self.passageTitle = passageTitle
         self.audioScript = audioScript
         self.questions = questions
+        self.afterLesson = afterLesson
     }
 }

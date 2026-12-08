@@ -240,6 +240,8 @@ def print_stats(files, touched):
                 total, typed, reading, listening = lesson_stats(lesson)
                 share = typed / total if total else 0
                 flags = []
+                if total > 28:
+                    flags.append("⚠️ > 28 Übungen")
                 if share < 0.30:
                     flags.append("⚠️ getippt < 30 %")
                 if typed < 7:
