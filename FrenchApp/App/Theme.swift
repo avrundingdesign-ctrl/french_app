@@ -18,6 +18,8 @@ enum Theme {
     static let warning = dynamic(light: (0.98, 0.62, 0.07), dark: (1.00, 0.70, 0.20))
     /// Fuchs-Orange (Hauptfigur) und Sonnengelb (Sterne, Akzente).
     static let fox = dynamic(light: (1.00, 0.54, 0.20), dark: (1.00, 0.58, 0.26))
+    /// Grammatik-Stationen und Praline, das Schweinchen auf der Grammatik-Straße.
+    static let grammar = dynamic(light: (0.91, 0.33, 0.60), dark: (1.00, 0.48, 0.72))
     static let sun = dynamic(light: (1.00, 0.79, 0.20), dark: (1.00, 0.82, 0.30))
 
     // MARK: Flächen

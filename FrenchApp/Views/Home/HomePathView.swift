@@ -10,6 +10,7 @@ struct HomePathView: View {
     @Query private var settingsList: [UserSettings]
     @Query private var certificates: [EarnedCertificate]
     @Query private var challengeProgress: [ChallengeProgress]
+    @Query private var grammarProgress: [GrammarProgress]
 
     @Environment(\.modelContext) private var modelContext
 
@@ -24,7 +25,7 @@ struct HomePathView: View {
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
     private var snapshot: ProgressSnapshot {
-        ProgressSnapshot(progress: progress, content: content)
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, earnedLevels: earnedLevels, content: content)
     }
 
     private var dueCount: Int {
@@ -283,7 +284,7 @@ struct HomePathView: View {
                 overline: unit?.title ?? stop.level.rawValue,
                 title: lesson.title,
                 subtitle: stop.state == .locked
-                    ? String(localized: "Schließe zuerst die Lektion davor ab")
+                    ? lockedLessonSubtitle(lesson, snapshot: snapshot)
                     : lessonSubtitle(lesson),
                 action: done ? String(localized: "Wiederholen") : String(localized: "Starten")
             )
@@ -294,7 +295,7 @@ struct HomePathView: View {
             if let best {
                 subtitle = String(localized: "Bester Lauf: \(Int((best.bestScore * 100).rounded())) % · \(chapter.questionCount) Aufgaben")
             } else if stop.state == .locked {
-                subtitle = String(localized: "Schließe zuerst alle Lektionen von \(chapter.level.rawValue) ab")
+                subtitle = levelGoalHint(chapter.level, snapshot: snapshot)
             } else {
                 subtitle = String(localized: "Komplexe Übungen: Grammatik + Wortschatz kombiniert · \(chapter.questionCount) Aufgaben")
             }
@@ -343,7 +344,31 @@ struct HomePathView: View {
         if total == 0, let previous = CEFRLevel.allCases.filter({ $0 < exam.level }).max() {
             return String(localized: "Bestehe zuerst die Niveau-Prüfung \(previous.rawValue)")
         }
-        return String(localized: "Schließe zuerst alle Lektionen von \(exam.level.rawValue) ab")
+        return levelGoalHint(exam.level, snapshot: snapshot)
+    }
+
+    /// Was bis zum gemeinsamen Ziel eines Niveaus noch fehlt.
+    private func levelGoalHint(_ level: CEFRLevel, snapshot: ProgressSnapshot) -> String {
+        let (done, total) = snapshot.levelProgress(level)
+        let missing = snapshot.missingGrammar(level)
+        if done < total {
+            if missing.isEmpty {
+                return String(localized: "Filou muss noch \(total - done) Lektionen von \(level.rawValue) fahren")
+            }
+            return String(localized: "Beide müssen ins Ziel: noch \(total - done) Lektionen und \(missing.count) Grammatik-Stationen von \(level.rawValue)")
+        }
+        let titles = missing.prefix(3).map(\.title).joined(separator: ", ")
+        let more = missing.count > 3 ? " …" : ""
+        return String(localized: "Filou ist im Ziel — Praline fehlen noch \(missing.count) Grammatik-Stationen: \(titles)\(more)")
+    }
+
+    private func lockedLessonSubtitle(_ lesson: CourseLesson, snapshot: ProgressSnapshot) -> String {
+        if let gate = snapshot.levelGate(before: lesson),
+           let previous = content.lesson(before: lesson), snapshot.isCompleted(previous.id),
+           !snapshot.isLevelFinished(gate) {
+            return String(localized: "Filou wartet am Ziel von \(gate.rawValue) auf Praline: noch \(snapshot.missingGrammar(gate).count) Grammatik-Stationen")
+        }
+        return String(localized: "Schließe zuerst die Lektion davor ab")
     }
 
     private func lessonSubtitle(_ lesson: CourseLesson) -> String {

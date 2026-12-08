@@ -327,6 +327,13 @@ struct LessonResultView: View {
                             text: "Freigeschaltet: \(next)"
                         )
                     }
+                    if let level = summary.waitingLevel {
+                        resultRow(
+                            icon: "flag.checkered",
+                            color: Theme.grammar,
+                            text: "Filou ist im Ziel von \(level.rawValue)! Jetzt fehlen Praline noch \(summary.missingGrammar) Grammatik-Stationen, dann geht's gemeinsam weiter."
+                        )
+                    }
                 }
                 .card()
                 .padding(.horizontal)

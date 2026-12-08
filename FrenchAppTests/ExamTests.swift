@@ -14,7 +14,7 @@ final class ExamTests: XCTestCase {
         let schema = Schema([
             ReviewState.self, ReviewLogEntry.self, LessonProgress.self,
             MistakeRecord.self, UserSettings.self,
-            ExamAttempt.self, EarnedCertificate.self,
+            ExamAttempt.self, EarnedCertificate.self, ChallengeProgress.self, GrammarProgress.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         container = try ModelContainer(for: schema, configurations: config)
@@ -202,7 +202,7 @@ final class ExamTests: XCTestCase {
 
     // MARK: - Freischaltung
 
-    func testExamUnlockRequiresAllLevelLessons() {
+    func testExamUnlockRequiresAllLevelLessonsAndGrammar() {
         var progress: [LessonProgress] = []
         var snapshot = ProgressSnapshot(progress: progress, content: content)
         XCTAssertFalse(snapshot.isExamUnlocked(.a1))
@@ -211,11 +211,15 @@ final class ExamTests: XCTestCase {
         for lesson in a1Lessons.dropLast() {
             progress.append(LessonProgress(lessonID: lesson.id, bestScore: 1.0))
         }
-        snapshot = ProgressSnapshot(progress: progress, content: content)
+        let grammar = content.grammarRules(for: .a1).map { GrammarProgress(ruleID: $0.id, bestScore: 1.0) }
+        snapshot = ProgressSnapshot(progress: progress, grammar: grammar, content: content)
         XCTAssertFalse(snapshot.isExamUnlocked(.a1), "Eine Lektion fehlt noch")
 
         progress.append(LessonProgress(lessonID: a1Lessons.last!.id, bestScore: 1.0))
         snapshot = ProgressSnapshot(progress: progress, content: content)
+        XCTAssertFalse(snapshot.isExamUnlocked(.a1), "Ohne gemeisterte Grammatik bleibt die Prüfung zu")
+
+        snapshot = ProgressSnapshot(progress: progress, grammar: grammar, content: content)
         XCTAssertTrue(snapshot.isExamUnlocked(.a1))
         XCTAssertFalse(snapshot.isExamUnlocked(.a2), "A2 braucht die A2-Lektionen")
     }

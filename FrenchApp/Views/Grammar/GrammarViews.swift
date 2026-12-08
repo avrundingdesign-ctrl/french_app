@@ -3,16 +3,18 @@ import SwiftData
 
 /// Grammatik-Übersicht (Spec Screen 5): Themen nach Niveau. Ein Thema
 /// schaltet sich frei, sobald die verknüpfte Lektion abgeschlossen ist —
-/// vorher zeigt die Liste nur den Titel mit Schloss.
+/// vorher zeigt die Liste nur den Titel mit Schloss. Gemeistert ist es, wenn
+/// die Grammatik-Station auf der Straße bestanden ist.
 struct GrammarListView: View {
     @Query private var progress: [LessonProgress]
+    @Query private var grammarProgress: [GrammarProgress]
     @Query private var settingsList: [UserSettings]
     @State private var showMixedPractice = false
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
     private var snapshot: ProgressSnapshot {
-        ProgressSnapshot(progress: progress, content: content)
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, content: content)
     }
 
     private var unlockedRules: [GrammarRule] {
@@ -49,14 +51,13 @@ struct GrammarListView: View {
 
                 ForEach(content.levels) { level in
                     Section {
-                        ForEach(content.grammarRules.filter { $0.level == level }) { rule in
+                        ForEach(content.grammarRules(for: level)) { rule in
                             if snapshot.isGrammarCovered(rule.id) {
                                 NavigationLink(value: rule) {
                                     HStack {
                                         Text(rule.title)
                                         Spacer()
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .foregroundStyle(Theme.success)
+                                        GrammarStatusBadge(rule: rule, snapshot: snapshot)
                                     }
                                 }
                             } else {
@@ -74,10 +75,15 @@ struct GrammarListView: View {
                         HStack {
                             LevelBadge(level: level)
                             Text(level.subtitle)
+                            Spacer()
+                            let (done, total) = snapshot.grammarProgress(level)
+                            Text("\(done)/\(total) gemeistert")
+                                .font(.caption.weight(.heavy).monospacedDigit())
+                                .foregroundStyle(done == total && total > 0 ? Theme.success : .secondary)
                         }
                     } footer: {
                         if level == content.levels.first {
-                            Text("Themen schalten sich frei, sobald du die passende Lektion im Lernpfad abgeschlossen hast.")
+                            Text("Themen schalten sich frei, sobald du die passende Lektion abgeschlossen hast. Bestehe die Station auf der Grammatik-Straße (ab \(Int((GrammarMastery.threshold * 100).rounded())) %), um ein Thema zu meistern — erst dann öffnet sich die Niveau-Prüfung.")
                         }
                     }
                 }
@@ -100,14 +106,14 @@ struct GrammarDetailView: View {
     let rule: GrammarRule
 
     @Query private var progress: [LessonProgress]
+    @Query private var grammarProgress: [GrammarProgress]
     @Query private var settingsList: [UserSettings]
-    @State private var selectedTense: Conjugator.Tense = .present
     @State private var showPractice = false
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
     private var snapshot: ProgressSnapshot {
-        ProgressSnapshot(progress: progress, content: content)
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, content: content)
     }
 
     var body: some View {
@@ -116,6 +122,9 @@ struct GrammarDetailView: View {
                 HStack {
                     LevelBadge(level: rule.level)
                     Spacer()
+                    if snapshot.isGrammarCovered(rule.id) {
+                        GrammarStatusBadge(rule: rule, snapshot: snapshot, showsLabel: true)
+                    }
                 }
 
                 Text(.init(rule.explanation))
@@ -180,20 +189,27 @@ struct GrammarDetailView: View {
         .navigationTitle(rule.title)
         .navigationBarTitleDisplayMode(.large)
         .fullScreenCover(isPresented: $showPractice) {
-            GrammarPracticeView(rules: [rule], content: content, title: rule.title)
+            GrammarPracticeView(station: rule, content: content)
         }
     }
 
+    /// Startet die Station dieser Regel — dasselbe wie der Halt auf der Grammatik-Straße.
+    @ViewBuilder
     private var practiceButton: some View {
-        Button {
-            showPractice = true
-        } label: {
-            Label("Dieses Thema üben", systemImage: "dumbbell.fill")
+        if snapshot.isGrammarCovered(rule.id) {
+            Button {
+                showPractice = true
+            } label: {
+                Label(
+                    snapshot.isGrammarMastered(rule.id) ? "Station wiederholen" : "Station üben",
+                    systemImage: "pencil.and.list.clipboard"
+                )
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 6)
+            }
+            .buttonStyle(.chunky(Theme.grammar))
         }
-        .buttonStyle(.chunky())
     }
 
     // MARK: - Konjugationstabellen
@@ -234,6 +250,42 @@ struct GrammarDetailView: View {
                         .panelBackground(radius: 10)
                     }
                 }
+            }
+        }
+    }
+}
+
+/// Status eines freigeschalteten Themas: gemeistert (Sterne) oder noch offen.
+struct GrammarStatusBadge: View {
+    let rule: GrammarRule
+    let snapshot: ProgressSnapshot
+    var showsLabel = false
+
+    var body: some View {
+        if snapshot.isGrammarMastered(rule.id) {
+            let stars = RoadMap.stars(for: snapshot.grammarScore(rule.id) ?? 1)
+            HStack(spacing: 2) {
+                ForEach(0..<3, id: \.self) { index in
+                    Image(systemName: index < stars ? "star.fill" : "star")
+                        .font(.caption2.weight(.black))
+                        .foregroundStyle(index < stars ? Theme.sun : Theme.locked)
+                }
+                if showsLabel {
+                    Text("Gemeistert")
+                        .font(.caption.weight(.heavy))
+                        .foregroundStyle(Theme.success)
+                        .padding(.leading, 4)
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text("Gemeistert, \(stars) Sterne"))
+        } else {
+            HStack(spacing: 4) {
+                Image(systemName: "pencil.circle.fill")
+                    .foregroundStyle(Theme.grammar)
+                Text(snapshot.grammarScore(rule.id).map { "Bester Lauf \(Int(($0 * 100).rounded())) %" } ?? "Station offen")
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(.secondary)
             }
         }
     }

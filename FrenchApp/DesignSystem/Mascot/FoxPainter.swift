@@ -337,7 +337,7 @@ enum FoxPainter {
     /// Radradius in Zeichen-Einheiten — für die Raddrehung aus der Fahrstrecke.
     static let wheelRadius: CGFloat = 17
 
-    /// Filou im Cabrio, Seitenansicht mit Fahrtrichtung rechts.
+    /// Filou (oder eine andere Figur) im Cabrio, Seitenansicht mit Fahrtrichtung rechts.
     static func drawCar(
         _ context: GraphicsContext,
         mood: FoxMood,
@@ -345,6 +345,7 @@ enum FoxPainter {
         wheelRotation: Double,
         isDriving: Bool,
         bodyColor: Color,
+        driver: CastMember = .filou,
         animated: Bool = true
     ) {
         let t = animated ? time : 0
@@ -369,7 +370,7 @@ enum FoxPainter {
         var chassis = ctx
         chassis.translateBy(x: 0, y: isDriving ? sin(t * 15) * 0.9 : 0)
 
-        // Schal weht nach hinten
+        // Schal weht nach hinten (nur Filou trägt einen)
         let end = isDriving
             ? CGPoint(x: 19, y: 50 + sin(t * 11) * 4)
             : CGPoint(x: 33, y: 60 + sin(t * 2.2) * 1.5)
@@ -384,7 +385,9 @@ enum FoxPainter {
         ribbon.addLine(to: CGPoint(x: end.x, y: end.y + 4))
         ribbon.addQuadCurve(to: CGPoint(x: 60, y: 65), control: CGPoint(x: mid.x, y: mid.y + 4))
         ribbon.closeSubpath()
-        inked(chassis, ribbon, fill: FoxPalette.scarfShade, line: 2.4)
+        if driver == .filou {
+            inked(chassis, ribbon, fill: FoxPalette.scarfShade, line: 2.4)
+        }
 
         // Lenkrad
         var wheel = Path()
@@ -392,12 +395,16 @@ enum FoxPainter {
         wheel.addLine(to: CGPoint(x: 103, y: 65))
         line(chassis, wheel, width: 4)
 
-        // Schal um den Hals, dann der Kopf
-        inked(chassis, ellipse(70, 63, 17, 6.5), fill: FoxPalette.scarf, line: 2.4)
+        // Schal bzw. Halstuch um den Hals, dann der Kopf
+        inked(
+            chassis, ellipse(70, 63, 17, 6.5),
+            fill: driver == .filou ? FoxPalette.scarf : CastPainter.pigBow,
+            line: 2.4
+        )
         var headCtx = chassis
         headCtx.translateBy(x: 40, y: 7)
         headCtx.scaleBy(x: 0.6, y: 0.6)
-        drawHead(headCtx, mood: mood, time: t)
+        CastPainter.drawHead(headCtx, member: driver, mood: mood, time: t)
 
         // Karosserie
         var body = Path()
@@ -503,6 +510,7 @@ struct FoxCarView: View {
     var wheelRotation: Double = 0
     var isDriving = false
     var bodyColor: Color = Color(red: 0.16, green: 0.74, blue: 0.76)
+    var driver: CastMember = .filou
     /// Breite; die Höhe folgt dem Seitenverhältnis.
     var size: CGFloat = 150
 
@@ -521,6 +529,7 @@ struct FoxCarView: View {
                     wheelRotation: wheelRotation,
                     isDriving: isDriving,
                     bodyColor: bodyColor,
+                    driver: driver,
                     animated: !reduceMotion
                 )
             }

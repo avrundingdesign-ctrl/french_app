@@ -203,6 +203,26 @@ final class ChallengeProgress {
     }
 }
 
+/// Bester Lauf einer Grammatik-Station (eine Regel). Gemeistert ist die Station,
+/// sobald `bestScore` die Hürde aus `GrammarMastery` erreicht. Der Schlüssel ist die
+/// Regel-ID (pro Kursrichtung eindeutig: `g_*` / `de_g_*`) — mehr Übungen im
+/// Content ändern also nichts am gespeicherten Fortschritt.
+@Model
+final class GrammarProgress {
+    @Attribute(.unique) var ruleID: String
+    var completedAt: Date
+    /// Bester erreichter Anteil richtiger Antworten (0…1).
+    var bestScore: Double
+    var timesCompleted: Int
+
+    init(ruleID: String, completedAt: Date = .now, bestScore: Double) {
+        self.ruleID = ruleID
+        self.completedAt = completedAt
+        self.bestScore = bestScore
+        self.timesCompleted = 1
+    }
+}
+
 /// Verliehenes Zertifikat — entsteht beim ersten Bestehen der Niveau-Prüfung
 /// und bleibt bestehen (spätere Versuche ändern es nicht).
 @Model

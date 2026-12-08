@@ -287,6 +287,14 @@ struct GrammarFile: Codable {
     let rules: [GrammarRule]
 }
 
+/// Übungsbank der Grammatik-Stationen (`grammar_practice*.json`): zusätzliche
+/// Übungen pro Regel-ID, getrennt von den Erklärungen in `grammar*.json`, damit
+/// sich später beliebig viele Aufgaben ergänzen lassen, ohne Regeln oder Code
+/// anzufassen. Erlaubt sind die Typen aus `GrammarPractice.grammarSpecTypes`.
+struct GrammarPracticeFile: Codable {
+    let exercises: [String: [ExerciseSpec]]
+}
+
 // MARK: - Wortschatz-Pakete
 
 /// Thematisches Vokabelpaket außerhalb des Lektionspfads — wird auf Knopfdruck

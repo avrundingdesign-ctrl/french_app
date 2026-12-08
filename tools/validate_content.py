@@ -5,6 +5,7 @@ Prüft Querverweise (Vokabeln, Verben, Grammatikregeln), Übungs-Specs und
 didaktische Mindestanforderungen. Läuft ohne Dependencies:
 
     python3 tools/validate_content.py
+    python3 tools/validate_content.py --grammar-report   # Übungen pro Grammatik-Station
 
 Exit-Code 0 = alles OK, 1 = Fehler gefunden. Die gleichen Prüfungen laufen
 zusätzlich als Unit-Tests in der App (ContentTests) — dieses Skript ist der
@@ -33,11 +34,91 @@ INSEPARABLE_PREFIXES = ("be", "ge", "er", "ver", "zer", "ent", "emp", "miss")
 EXAM_SECTION_KINDS = ["listening", "reading", "language", "writing"]
 # Prüfungsfragen brauchen keinen Lektionskontext — Vokabel-Typen sind tabu.
 EXAM_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "wordOrder", "conjugation", "errorCorrection"}
+# Grammatik-Stationen: gleiche Typen wie GrammarPractice.grammarSpecTypes in der App.
+GRAMMAR_PRACTICE_TYPES = {"cloze", "conjugation", "mcSentence", "errorCorrection", "wordOrder", "translate"}
+# Richtwert: Unter dieser Zahl wiederholen sich Stationsrunden (10 Aufgaben) stark,
+# und die 90-%-Hürde heißt dort praktisch „fehlerfrei“. Nur Warnung, kein Fehler.
+GRAMMAR_PRACTICE_TARGET = 10
+GRAMMAR_REPORT = "--grammar-report" in sys.argv
 
 
 def load(name):
     with open(CONTENT_DIR / f"{name}.json", encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_optional(name):
+    path = CONTENT_DIR / f"{name}.json"
+    if not path.exists():
+        return None
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def check_grammar_practice(suffix, rules, check, verbs, errors):
+    """Prüft die Übungsbank grammar_practice{suffix}.json (darf fehlen oder leer sein)."""
+    name = f"grammar_practice{suffix}"
+    data = load_optional(name)
+    if data is None:
+        return {}
+    bank = data.get("exercises")
+    if not isinstance(bank, dict):
+        errors.append(f"{name}: Feld 'exercises' muss ein Objekt {{Regel-ID: [Übungen]}} sein")
+        return {}
+    for rule_id, specs in bank.items():
+        if rule_id not in rules:
+            errors.append(f"{name}: unbekannte Regel-ID {rule_id}")
+        if not isinstance(specs, list):
+            errors.append(f"{name} {rule_id}: erwartet eine Liste von Übungen")
+            continue
+        for i, ex in enumerate(specs):
+            where = f"{name} {rule_id} ex{i}"
+            if ex.get("type") not in GRAMMAR_PRACTICE_TYPES:
+                errors.append(f"{where}: Typ {ex.get('type')} hier nicht erlaubt ({sorted(GRAMMAR_PRACTICE_TYPES)})")
+                continue
+            try:
+                check(ex, where, verbs, errors)
+            except KeyError as missing:
+                errors.append(f"{where}: Pflichtfeld {missing} fehlt")
+    return bank
+
+
+def grammar_practice_counts(rules, course, bank, target_key):
+    """Übungen pro Station — gezählt wie GrammarPractice.allExercises in der App:
+    Grammatik-Übungen der verknüpften Lektionen + Beispielsätze (≥ 3 Wörter in der
+    Lernsprache) + Übungsbank."""
+    counts = {}
+    for rule_id, rule in rules.items():
+        n = 0
+        for unit in course["units"]:
+            for lesson in unit["lessons"]:
+                if rule_id in (lesson.get("grammar") or []):
+                    n += sum(1 for ex in lesson["exercises"] if ex["type"] in GRAMMAR_PRACTICE_TYPES)
+        n += sum(1 for ex in rule["examples"] if len(ex[target_key].split(" ")) >= 3)
+        n += sum(1 for ex in bank.get(rule_id, []) if ex.get("type") in GRAMMAR_PRACTICE_TYPES)
+        counts[rule_id] = n
+    return counts
+
+
+def report_grammar_practice(title, rules, counts, bank, warnings):
+    thin = [r for r, n in counts.items() if n < GRAMMAR_PRACTICE_TARGET]
+    if thin:
+        warnings.append(
+            f"{title}: {len(thin)} von {len(rules)} Grammatik-Stationen mit weniger als "
+            f"{GRAMMAR_PRACTICE_TARGET} Übungen (Details: --grammar-report)"
+        )
+    if not GRAMMAR_REPORT:
+        return
+    print(f"\n{title} — Übungen pro Grammatik-Station (Richtwert ≥ {GRAMMAR_PRACTICE_TARGET}, davon aus Übungsbank)")
+    for level in sorted({r["level"] for r in rules.values()}):
+        level_rules = [r for r in rules.values() if r["level"] == level]
+        level_thin = sum(1 for r in level_rules if counts[r["id"]] < GRAMMAR_PRACTICE_TARGET)
+        print(f"  {level}: {len(level_rules)} Stationen, {level_thin} unter Richtwert")
+        for rule in level_rules:
+            n = counts[rule["id"]]
+            mark = "⚠️ " if n < GRAMMAR_PRACTICE_TARGET else "   "
+            from_bank = len(bank.get(rule["id"], []))
+            print(f"    {mark}{n:3d} ({from_bank:2d})  {rule['id']:<32} {rule['title']}")
 
 
 def check_spec(ex, where, verbs, errors):
@@ -197,6 +278,11 @@ def validate_german_course(vocab, errors, warnings):
     if dupes:
         errors.append(f"DE-Kurs: Vokabeln mehrfach eingeführt: {sorted(dupes)}")
 
+    bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors)
+    report_grammar_practice(
+        "DE-Kurs", rules_de, grammar_practice_counts(rules_de, course, bank_de, "de"), bank_de, warnings
+    )
+
     exams = load("exams_de")["exams"]
     exam_question_count = 0
     for exam in exams:
@@ -339,6 +425,11 @@ def main() -> int:
                     if vocab_id not in vocab:
                         errors.append(f"{where}: Vokabel {vocab_id} fehlt")
                 check_spec(ex, where, verbs, errors)
+
+    bank = check_grammar_practice("", rules, check_spec, verbs, errors)
+    report_grammar_practice(
+        "FR-Kurs", rules, grammar_practice_counts(rules, course, bank, "fr"), bank, warnings
+    )
 
     # Niveau-Prüfungen (DELF/DALF-Stil)
     exams = load("exams")["exams"]

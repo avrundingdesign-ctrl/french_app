@@ -53,6 +53,10 @@ final class LessonSession {
         var newWordsEnrolled: [VocabItem] = []
         var mistakes = 0
         var nextLessonTitle: String?
+        /// Filou ist am Ziel dieses Niveaus angekommen, die Grammatik fehlt noch:
+        /// das nächste Niveau wartet auf das Schweinchen.
+        var waitingLevel: CEFRLevel?
+        var missingGrammar = 0
 
         var score: Double { total > 0 ? Double(correctCount) / Double(total) : 0 }
     }
@@ -211,7 +215,24 @@ final class LessonSession {
         }
 
         if let next = content.lesson(after: lesson) {
-            summary.nextLessonTitle = next.title
+            // Die gerade gespeicherte Lektion zählt mit, auch wenn der Fetch sie noch
+            // nicht sieht (ungespeichertes Insert) — daher als lose Kopie dazunehmen.
+            let lessons = ((try? context.fetch(FetchDescriptor<LessonProgress>())) ?? [])
+                + [LessonProgress(lessonID: lesson.id, completedAt: now, bestScore: summary.score)]
+            let grammar = (try? context.fetch(FetchDescriptor<GrammarProgress>())) ?? []
+            let certificates = (try? context.fetch(FetchDescriptor<EarnedCertificate>())) ?? []
+            let snapshot = ProgressSnapshot(
+                progress: lessons,
+                grammar: grammar,
+                earnedLevels: Set(certificates.filter { $0.direction == content.direction }.compactMap(\.level)),
+                content: content
+            )
+            if let level = snapshot.levelGate(before: next), !snapshot.isLevelFinished(level) {
+                summary.waitingLevel = level
+                summary.missingGrammar = snapshot.missingGrammar(level).count
+            } else {
+                summary.nextLessonTitle = next.title
+            }
         }
     }
 

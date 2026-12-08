@@ -52,8 +52,11 @@ struct RoadGate: Identifiable, Equatable {
 struct RoadMap: Equatable {
     let stops: [RoadStop]
     let gates: [RoadGate]
-    /// Index des Halts, vor dem das Auto steht; `nil`, wenn alles erledigt ist.
+    /// Index der nächsten offenen Lektion; `nil`, wenn alles erledigt ist oder
+    /// Filou am Ziel eines Niveaus auf die Grammatik wartet.
     let currentStopIndex: Int?
+    /// Wartet Filou auf Praline: der Halt am Niveau-Ziel, vor dem er parkt.
+    let waitingStopIndex: Int?
 
     /// Abstand des parkenden Autos vor seinem Halt (in Halt-Abständen).
     static let parkingOffset = 0.5
@@ -94,7 +97,7 @@ struct RoadMap: Equatable {
                     let state: RoadStop.State
                     if snapshot.isCompleted(lesson.id) {
                         state = .completed
-                    } else if lesson.id == nextLessonID {
+                    } else if lesson.id == nextLessonID, snapshot.isUnlocked(lesson) {
                         state = .current
                     } else {
                         state = snapshot.isUnlocked(lesson) ? .open : .locked
@@ -144,7 +147,16 @@ struct RoadMap: Equatable {
 
         self.stops = stops
         self.gates = gates
-        self.currentStopIndex = stops.firstIndex { $0.state == .current }
+        let current = stops.firstIndex { $0.state == .current }
+        self.currentStopIndex = current
+        if current == nil, let level = snapshot.waitingAtLevel {
+            // Erster Halt nach den Lektionen des fertigen Niveaus (Vertiefung bzw. Prüfung),
+            // sonst direkt vor der gesperrten nächsten Lektion.
+            self.waitingStopIndex = stops.firstIndex { $0.level == level && !$0.isLesson }
+                ?? stops.firstIndex { $0.id == "lesson:\(nextLessonID ?? "")" }
+        } else {
+            self.waitingStopIndex = nil
+        }
     }
 
     static func stars(for score: Double?) -> Int {
@@ -158,9 +170,10 @@ struct RoadMap: Equatable {
     var lastSlot: Double { stops.last?.slot ?? 0 }
     var finishSlot: Double { lastSlot + 1 }
 
-    /// Wo das Auto stehen soll: vor dem aktuellen Halt, sonst an der Zielflagge.
+    /// Wo das Auto stehen soll: vor dem aktuellen Halt bzw. am Niveau-Ziel, an dem
+    /// Filou wartet, sonst an der Zielflagge.
     var carSlot: Double {
-        if let index = currentStopIndex {
+        if let index = currentStopIndex ?? waitingStopIndex {
             return stops[index].slot - Self.parkingOffset
         }
         return finishSlot - Self.parkingOffset

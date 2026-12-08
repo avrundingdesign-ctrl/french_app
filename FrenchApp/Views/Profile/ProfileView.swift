@@ -10,11 +10,12 @@ struct ProfileView: View {
     @Query private var mistakes: [MistakeRecord]
     @Query private var reviewLog: [ReviewLogEntry]
     @Query private var certificates: [EarnedCertificate]
+    @Query private var grammarProgress: [GrammarProgress]
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
     private var snapshot: ProgressSnapshot {
-        ProgressSnapshot(progress: progress, content: content)
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, content: content)
     }
 
     /// Karten, Log-Einträge und Fehler der aktiven Kursrichtung.
@@ -255,8 +256,8 @@ struct ProfileView: View {
                 color: Theme.levelColor(.a2)
             )
             StatTile(
-                value: "\(snapshot.coveredGrammarCount)/\(content.grammarRules.count)",
-                label: "Grammatikthemen",
+                value: "\(snapshot.masteredGrammarCount)/\(content.grammarRules.count)",
+                label: "Grammatik gemeistert",
                 symbol: "text.book.closed",
                 color: Theme.levelColor(.b2)
             )

@@ -93,7 +93,7 @@ final class ChallengeTests: XCTestCase {
     }
 
     /// Die Vertiefung nutzt dieselbe Freischaltung wie die Prüfung:
-    /// alle Lektionen des Niveaus müssen abgeschlossen sein.
+    /// alle Lektionen und alle Grammatik-Stationen des Niveaus müssen geschafft sein.
     func testChallengeUnlockMatchesExamGate() {
         let empty = ProgressSnapshot(progress: [], content: content)
         XCTAssertFalse(empty.isExamUnlocked(.a1))
@@ -101,7 +101,11 @@ final class ChallengeTests: XCTestCase {
         let allA1 = content.lessons(for: .a1).map {
             LessonProgress(lessonID: $0.id, bestScore: 1.0)
         }
-        let done = ProgressSnapshot(progress: allA1, content: content)
+        let lessonsOnly = ProgressSnapshot(progress: allA1, content: content)
+        XCTAssertFalse(lessonsOnly.isExamUnlocked(.a1))
+
+        let grammar = content.grammarRules(for: .a1).map { GrammarProgress(ruleID: $0.id, bestScore: 0.9) }
+        let done = ProgressSnapshot(progress: allA1, grammar: grammar, content: content)
         XCTAssertTrue(done.isExamUnlocked(.a1))
     }
 }

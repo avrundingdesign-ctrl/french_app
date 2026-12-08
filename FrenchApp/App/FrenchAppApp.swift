@@ -18,6 +18,7 @@ struct FrenchAppApp: App {
             ExamAttempt.self,
             EarnedCertificate.self,
             ChallengeProgress.self,
+            GrammarProgress.self,
         ])
         do {
             // Lernfortschritt bleibt lokal: Die iCloud-Entitlements gehören der

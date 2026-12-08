@@ -35,6 +35,8 @@ final class ContentStore {
     let germanVerbs: [GermanVerbEntry]
     let grammarRules: [GrammarRule]
     let grammarByID: [String: GrammarRule]
+    /// Zusatzübungen der Grammatik-Stationen pro Regel-ID (Übungsbank, darf leer sein).
+    let grammarPractice: [String: [ExerciseSpec]]
     let units: [CourseUnit]
     let exams: [ExamDefinition]
     let examByLevel: [CEFRLevel: ExamDefinition]
@@ -80,6 +82,12 @@ final class ContentStore {
             self.germanVerbs = try load("verbs_de", as: GermanVerbsFile.self).verbs
         }
         self.grammarRules = try load("grammar" + suffix, as: GrammarFile.self).rules
+        // Optional: fehlt die Übungsbank, bleiben es die Übungen aus Lektionen + Beispielen.
+        if bundle.url(forResource: "grammar_practice" + suffix, withExtension: "json") != nil {
+            self.grammarPractice = try load("grammar_practice" + suffix, as: GrammarPracticeFile.self).exercises
+        } else {
+            self.grammarPractice = [:]
+        }
         self.units = try load("course" + suffix, as: CourseFile.self).units
         self.exams = try load("exams" + suffix, as: ExamFile.self).exams
         self.examByLevel = Dictionary(uniqueKeysWithValues: exams.map { ($0.level, $0) })
@@ -167,6 +175,16 @@ final class ContentStore {
     /// Lektionen, die eine Grammatikregel behandeln.
     func lessons(covering grammarID: String) -> [CourseLesson] {
         orderedLessons.filter { ($0.grammar ?? []).contains(grammarID) }
+    }
+
+    /// Grammatikregeln eines Niveaus in Kursreihenfolge.
+    func grammarRules(for level: CEFRLevel) -> [GrammarRule] {
+        grammarRules.filter { $0.level == level }
+    }
+
+    /// Zusatzübungen einer Grammatik-Station aus der Übungsbank.
+    func practiceExercises(for ruleID: String) -> [ExerciseSpec] {
+        grammarPractice[ruleID] ?? []
     }
 
     /// Distraktoren für Multiple Choice: bevorzugt gleiche Wortart, niemals das Wort selbst

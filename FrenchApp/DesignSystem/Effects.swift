@@ -234,6 +234,41 @@ struct FoxHero: View {
     }
 }
 
+/// Praline im rosa Auto — Abschluss einer Grammatik-Station.
+struct PigHero: View {
+    var celebrate = false
+    var size: CGFloat = 200
+
+    @State private var confetti = 0
+
+    var body: some View {
+        FoxCarView(
+            mood: celebrate ? .cheer : .thinking,
+            isDriving: celebrate,
+            bodyColor: RaceColors.pigCar,
+            driver: .praline,
+            size: size
+        )
+        .bounceIn()
+        .background {
+            ConfettiView(trigger: confetti)
+                .frame(width: 440, height: 900)
+        }
+        .onAppear {
+            guard celebrate else { return }
+            confetti += 1
+            SoundFX.play(.complete)
+            Haptics.celebrate()
+        }
+    }
+}
+
+/// Wagenfarben im Rennen Filou gegen Praline.
+enum RaceColors {
+    static let foxCar = Color(red: 0.16, green: 0.74, blue: 0.76)
+    static let pigCar = Color(red: 0.98, green: 0.80, blue: 0.30)
+}
+
 extension View {
     /// Comic-Fläche mit Kontur und Unterkante als Hintergrund.
     func panelBackground(radius: CGFloat = Theme.tileRadius) -> some View {

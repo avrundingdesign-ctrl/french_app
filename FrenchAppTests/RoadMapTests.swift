@@ -9,12 +9,14 @@ final class RoadMapTests: XCTestCase {
         completed: [CourseLesson] = [],
         scores: [String: Double] = [:],
         earned: Set<CEFRLevel> = [],
-        challengeScores: [String: Double] = [:]
+        challengeScores: [String: Double] = [:],
+        mastered: [GrammarRule] = []
     ) -> RoadMap {
         let progress = completed.map { LessonProgress(lessonID: $0.id, bestScore: scores[$0.id] ?? 1.0) }
+        let grammar = mastered.map { GrammarProgress(ruleID: $0.id, bestScore: 1.0) }
         return RoadMap(
             content: content,
-            snapshot: ProgressSnapshot(progress: progress, content: content),
+            snapshot: ProgressSnapshot(progress: progress, grammar: grammar, earnedLevels: earned, content: content),
             earnedLevels: earned,
             lessonScores: Dictionary(uniqueKeysWithValues: progress.map { ($0.lessonID, $0.bestScore) }),
             challengeScores: challengeScores
@@ -97,7 +99,7 @@ final class RoadMapTests: XCTestCase {
     func testCarPassesGateWhenLevelIsFinished() throws {
         let content = ContentStore.shared
         let a1 = content.lessons(for: .a1)
-        let map = makeMap(content, completed: a1)
+        let map = makeMap(content, completed: a1, mastered: content.grammarRules(for: .a1))
 
         // Nächster Halt ist die erste A2-Lektion; Vertiefung und Prüfung A1 sind offen.
         let index = try XCTUnwrap(map.currentStopIndex)
@@ -108,14 +110,33 @@ final class RoadMapTests: XCTestCase {
         XCTAssertEqual(challenge.state, .open)
 
         let passed = makeMap(content, completed: a1, earned: [.a1], challengeScores: [challenge.id.replacingOccurrences(of: "challenge:", with: ""): 0.9])
+        // Zertifikat vorhanden: Bestandsschutz — auch ohne Grammatik-Fortschritt kein Warten.
         XCTAssertEqual(passed.stops.first { $0.id == exam.id }?.state, .completed)
         XCTAssertEqual(passed.stops.first { $0.id == challenge.id }?.state, .completed)
         XCTAssertEqual(passed.stops.first { $0.id == challenge.id }?.stars, 2)
     }
 
+    func testFoxWaitsAtLevelGoalForGrammar() throws {
+        let content = ContentStore.shared
+        let a1 = content.lessons(for: .a1)
+        let map = makeMap(content, completed: a1)
+
+        // Alle A1-Lektionen fertig, aber keine Grammatik: Filou parkt am A1-Ziel.
+        XCTAssertNil(map.currentStopIndex)
+        let waiting = try XCTUnwrap(map.waitingStopIndex)
+        XCTAssertEqual(map.stops[waiting].level, .a1)
+        XCTAssertFalse(map.stops[waiting].isLesson)
+        XCTAssertEqual(map.carSlot, map.stops[waiting].slot - RoadMap.parkingOffset)
+
+        let exam = try XCTUnwrap(map.stops.first { $0.id.hasPrefix("exam:") && $0.level == .a1 })
+        XCTAssertEqual(exam.state, .locked)
+        let firstA2 = try XCTUnwrap(map.stops.first { $0.isLesson && $0.level == .a2 })
+        XCTAssertEqual(firstA2.state, .locked, "A2 wartet, bis Praline auch im Ziel ist")
+    }
+
     func testFinishedCourseParksAtTheFlag() {
         let content = ContentStore.shared
-        let map = makeMap(content, completed: content.orderedLessons)
+        let map = makeMap(content, completed: content.orderedLessons, mastered: content.grammarRules)
 
         XCTAssertNil(map.currentStopIndex)
         XCTAssertEqual(map.carSlot, map.finishSlot - RoadMap.parkingOffset)

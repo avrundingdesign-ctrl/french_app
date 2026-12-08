@@ -13,6 +13,7 @@ final class PackTests: XCTestCase {
         let schema = Schema([
             ReviewState.self, ReviewLogEntry.self, LessonProgress.self,
             MistakeRecord.self, UserSettings.self,
+            ExamAttempt.self, EarnedCertificate.self, ChallengeProgress.self, GrammarProgress.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         container = try ModelContainer(for: schema, configurations: config)

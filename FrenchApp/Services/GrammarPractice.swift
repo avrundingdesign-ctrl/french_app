@@ -1,21 +1,50 @@
 import Foundation
+import SwiftData
 
-/// Baut Übungssessions zu Grammatikthemen: die Grammatik-Übungen der
-/// verknüpften Lektionen plus Satzbau-Übungen aus den Beispielsätzen der Regel.
-/// Nur freigeschaltete Regeln (Lektion abgeschlossen) kommen ins Training —
-/// das entscheidet der Aufrufer über die übergebene Regelliste.
+/// Stellschrauben der Grammatik-Stationen an einer Stelle — wer die Hürde oder die
+/// Rundenlänge ändern will, ändert nur hier.
+enum GrammarMastery {
+    /// Anteil richtiger Antworten, ab dem eine Station als gemeistert gilt.
+    static let threshold = 0.9
+    /// Höchstzahl an Übungen pro Stationsrunde (weniger, wenn das Thema weniger hat).
+    static let sessionSize = 10
+
+    static func isMastered(_ score: Double?) -> Bool {
+        guard let score else { return false }
+        // Kleine Toleranz gegen Rundungsfehler (9/10 = 0.8999…).
+        return score + 1e-9 >= threshold
+    }
+
+    /// Wie viele richtige Antworten eine Runde mit `count` Übungen braucht.
+    static func requiredCorrect(of count: Int) -> Int {
+        Int((Double(count) * threshold - 1e-9).rounded(.up))
+    }
+}
+
+/// Baut Übungssessions zu Grammatikthemen aus drei Quellen:
+/// 1. die Grammatik-Übungen der verknüpften Lektionen,
+/// 2. Satzbau-Übungen aus den Beispielsätzen der Regel,
+/// 3. die Übungsbank (`grammar_practice*.json`) — dort kommen künftige Inhalte hinzu.
+/// Welche Regeln ins Training dürfen, entscheidet der Aufrufer über die Regelliste.
 struct GrammarPractice {
     /// Übungstypen, die Grammatik abfragen — Vokabel-Typen bleiben draußen.
     static let grammarSpecTypes: Set<ExerciseSpecType> = [
         .cloze, .conjugation, .mcSentence, .errorCorrection, .wordOrder, .translate,
     ]
 
+    /// Ref-Präfix der Übungsbank: `practice:<ruleID>`, Index = Position in der Bank.
+    static let practiceRefPrefix = "practice:"
+
     let content: ContentStore
     private let factory: ExerciseFactory
+    /// Übungsbank pro Regel-ID — Standard ist die gebündelte `grammar_practice*.json`;
+    /// Tests können eine eigene Bank einsetzen.
+    private let bank: [String: [ExerciseSpec]]
 
-    init(content: ContentStore = .shared) {
+    init(content: ContentStore = .shared, bank: [String: [ExerciseSpec]]? = nil) {
         self.content = content
         self.factory = ExerciseFactory(content: content)
+        self.bank = bank ?? content.grammarPractice
     }
 
     /// Alle Übungen zu einer Regel (ungemischt, ohne Limit).
@@ -32,11 +61,20 @@ struct GrammarPractice {
             }
         }
 
-        // Beispielsätze der Regel als Satzbau-Übung.
+        // Beispielsätze der Regel als Satzbau-Übung. Zu kurze Sätze (< 3 Wörter in der
+        // Lernsprache) sortiert die Factory selbst aus — richtungsrichtig.
         for (index, example) in rule.examples.enumerated() {
-            guard example.fr.split(separator: " ").count >= 3 else { continue }
             let spec = ExerciseSpec(type: .wordOrder, fr: example.fr, de: example.de)
             let ref = ExerciseRef(lessonID: rule.id, exerciseIndex: 1000 + index, subIndex: 0)
+            if let exercise = factory.standaloneExercise(spec: spec, ref: ref) {
+                result.append(exercise)
+            }
+        }
+
+        // Übungsbank.
+        for (index, spec) in (bank[rule.id] ?? []).enumerated()
+        where Self.grammarSpecTypes.contains(spec.type) {
+            let ref = ExerciseRef(lessonID: Self.practiceRefPrefix + rule.id, exerciseIndex: index, subIndex: 0)
             if let exercise = factory.standaloneExercise(spec: spec, ref: ref) {
                 result.append(exercise)
             }
@@ -45,7 +83,7 @@ struct GrammarPractice {
     }
 
     /// Gemischte Session über die übergebenen (freigeschalteten) Regeln.
-    func session(rules: [GrammarRule], count: Int = 10) -> [RuntimeExercise] {
+    func session(rules: [GrammarRule], count: Int = GrammarMastery.sessionSize) -> [RuntimeExercise] {
         var seen = Set<ExerciseRef>()
         return Array(
             rules.flatMap { allExercises(for: $0) }
@@ -53,5 +91,22 @@ struct GrammarPractice {
                 .filter { seen.insert($0.ref).inserted }
                 .prefix(count)
         )
+    }
+}
+
+extension GrammarProgress {
+    /// Hält einen Stationslauf fest — der beste Score bleibt erhalten.
+    @discardableResult
+    static func record(ruleID: String, score: Double, in context: ModelContext, now: Date = .now) -> GrammarProgress {
+        let descriptor = FetchDescriptor<GrammarProgress>(predicate: #Predicate { $0.ruleID == ruleID })
+        if let existing = ((try? context.fetch(descriptor)) ?? []).first {
+            existing.completedAt = now
+            existing.bestScore = max(existing.bestScore, score)
+            existing.timesCompleted += 1
+            return existing
+        }
+        let progress = GrammarProgress(ruleID: ruleID, completedAt: now, bestScore: score)
+        context.insert(progress)
+        return progress
     }
 }

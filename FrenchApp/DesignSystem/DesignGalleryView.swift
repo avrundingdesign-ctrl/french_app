@@ -25,7 +25,7 @@ struct DesignGalleryView: View {
                     }
                 }
 
-                ForEach([CastMember.mimi, .gaston, .plume], id: \.self) { member in
+                ForEach([CastMember.mimi, .gaston, .plume, .praline], id: \.self) { member in
                     HStack(spacing: 2) {
                         ForEach([FoxMood.idle, .happy, .oops, .cheer, .thinking, .talking], id: \.self) { mood in
                             CharacterView(member: member, mood: mood, size: 60)
@@ -36,6 +36,11 @@ struct DesignGalleryView: View {
                 HStack(spacing: 12) {
                     FoxCarView(mood: .idle, isDriving: false, size: 160)
                     FoxCarView(mood: .happy, wheelRotation: driving ? 20 : 0, isDriving: true, size: 160)
+                }
+                HStack(spacing: 12) {
+                    FoxCarView(mood: .idle, isDriving: false, bodyColor: RaceColors.pigCar, driver: .praline, size: 160)
+                    FoxCarView(mood: .cheer, wheelRotation: driving ? 20 : 0, isDriving: true,
+                               bodyColor: RaceColors.pigCar, driver: .praline, size: 160)
                 }
 
                 VStack(spacing: 12) {

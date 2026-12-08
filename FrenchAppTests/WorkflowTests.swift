@@ -15,6 +15,7 @@ final class WorkflowTests: XCTestCase {
         let schema = Schema([
             ReviewState.self, ReviewLogEntry.self, LessonProgress.self,
             MistakeRecord.self, UserSettings.self,
+            ExamAttempt.self, EarnedCertificate.self, ChallengeProgress.self, GrammarProgress.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         container = try ModelContainer(for: schema, configurations: config)
@@ -100,8 +101,18 @@ final class WorkflowTests: XCTestCase {
 
     func testUnlockChainAcrossAllLevels() throws {
         var completed: [LessonProgress] = []
+        var grammar: [GrammarProgress] = []
         for (index, lesson) in content.orderedLessons.enumerated() {
-            let snapshot = ProgressSnapshot(progress: completed, content: content)
+            // Am Niveau-Eingang wartet Filou auf die Grammatik des vorherigen Niveaus.
+            if let gate = ProgressSnapshot(progress: completed, grammar: grammar, content: content)
+                .levelGate(before: lesson) {
+                let waiting = ProgressSnapshot(progress: completed, grammar: grammar, content: content)
+                XCTAssertFalse(waiting.isUnlocked(lesson), "\(lesson.id): Filou muss auf Praline warten")
+                XCTAssertEqual(waiting.waitingAtLevel, gate)
+                grammar += content.grammarRules(for: gate).map { GrammarProgress(ruleID: $0.id, bestScore: 0.9) }
+            }
+            let snapshot = ProgressSnapshot(progress: completed, grammar: grammar, content: content)
+            XCTAssertNil(snapshot.waitingAtLevel)
             XCTAssertTrue(snapshot.isUnlocked(lesson), "\(lesson.id) müsste offen sein")
             XCTAssertEqual(snapshot.nextLesson?.id, lesson.id)
 

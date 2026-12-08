@@ -11,6 +11,12 @@ enum CastMember: CaseIterable {
     case gaston
     /// Eule mit Brille — erklärt Grammatik.
     case plume
+    /// Rosa Schweinchen mit Schleife — fährt auf der Grammatik-Straße gegen Filou.
+    case praline
+
+    /// Wer in den Lektions-Übungen die Aufgaben stellt. Bewusst feste Liste: Neue
+    /// Figuren verschieben so nicht, wer bei welcher Aufgabe zu sehen ist.
+    static let exerciseCast: [CastMember] = [.filou, .mimi, .gaston, .plume]
 
     /// Wählt reproduzierbar eine Figur zu einem Text: dieselbe Aufgabe zeigt
     /// immer dieselbe Figur, über eine Lektion hinweg wechseln sie sich ab.
@@ -19,7 +25,17 @@ enum CastMember: CaseIterable {
         for scalar in seed.unicodeScalars {
             hash = (hash ^ scalar.value) &* 16_777_619
         }
-        return allCases[Int(hash % UInt32(allCases.count))]
+        return exerciseCast[Int(hash % UInt32(exerciseCast.count))]
+    }
+
+    var name: String {
+        switch self {
+        case .filou: return "Filou"
+        case .mimi: return "Mimi"
+        case .gaston: return "Gaston"
+        case .plume: return "Plume"
+        case .praline: return "Praline"
+        }
     }
 }
 
@@ -41,10 +57,15 @@ enum CastPainter {
         case .mimi: return Look(fur: rgb(0.76, 0.78, 0.88), paw: .white)
         case .gaston: return Look(fur: rgb(0.74, 0.52, 0.33), paw: rgb(0.98, 0.90, 0.76))
         case .plume: return Look(fur: rgb(0.57, 0.45, 0.87), paw: rgb(0.43, 0.32, 0.72))
+        case .praline: return Look(fur: pigPink, paw: pigShade)
         }
     }
 
     private static let navy = rgb(0.17, 0.25, 0.52)
+    static let pigPink = rgb(1.00, 0.72, 0.78)
+    static let pigShade = rgb(0.93, 0.52, 0.62)
+    /// Halstuch/Schleife von Praline (passt zu `Theme.grammar`).
+    static let pigBow = rgb(0.80, 0.24, 0.55)
     private static let pink = rgb(1.00, 0.70, 0.75)
     private static let cream = FoxPalette.cream
 
@@ -108,6 +129,9 @@ enum CastPainter {
                 feather.addLine(to: CGPoint(x: x + 4, y: y))
                 FoxPainter.line(inside, feather, width: 2, color: rgb(0.86, 0.74, 0.56))
             }
+        case .praline:
+            ctx.fill(body, with: .color(look.fur))
+            inside.fill(FoxPainter.ellipse(60, 130, 18, 20), with: .color(rgb(1.0, 0.84, 0.87)))
         case .filou:
             break
         }
@@ -125,18 +149,28 @@ enum CastPainter {
             band.closeSubpath()
             let color = member == .mimi ? FoxPalette.scarf : rgb(0.22, 0.56, 0.94)
             FoxPainter.inked(ctx, band, fill: color, line: 2.6)
+        case .praline:
+            // Gepunktetes Halstuch
+            var band = Path()
+            band.move(to: CGPoint(x: 33, y: 92))
+            band.addCurve(to: CGPoint(x: 87, y: 92), control1: CGPoint(x: 46, y: 98), control2: CGPoint(x: 74, y: 98))
+            band.addQuadCurve(to: CGPoint(x: 87, y: 100), control: CGPoint(x: 90, y: 96))
+            band.addCurve(to: CGPoint(x: 33, y: 100), control1: CGPoint(x: 74, y: 107), control2: CGPoint(x: 46, y: 107))
+            band.addQuadCurve(to: CGPoint(x: 33, y: 92), control: CGPoint(x: 30, y: 96))
+            band.closeSubpath()
+            FoxPainter.inked(ctx, band, fill: pigBow, line: 2.6)
+            var dots = ctx
+            dots.clip(to: band)
+            for x in stride(from: CGFloat(38), through: 84, by: 9) {
+                dots.fill(FoxPainter.ellipse(x, 97 + (x.truncatingRemainder(dividingBy: 18) == 2 ? 2 : -1), 1.8, 1.8), with: .color(.white))
+            }
         case .plume, .filou:
             break
         }
 
         var head = ctx
         head.translateBy(x: 10, y: 0)
-        switch member {
-        case .mimi: drawCat(head, mood: mood, time: t, look: look)
-        case .gaston: drawBear(head, mood: mood, time: t, look: look)
-        case .plume: drawOwl(head, mood: mood, time: t, look: look)
-        case .filou: break
-        }
+        drawHead(head, member: member, mood: mood, time: t)
 
         switch member {
         case .mimi:
@@ -161,7 +195,7 @@ enum CastPainter {
                 FoxPainter.inked(ctx, wing, fill: yellow, line: 2.2)
             }
             FoxPainter.inked(ctx, FoxPainter.ellipse(60, 101, 3.5, 3.5), fill: yellow, line: 2)
-        case .gaston, .filou:
+        case .gaston, .filou, .praline:
             break
         }
 
@@ -178,6 +212,18 @@ enum CastPainter {
             FoxPainter.arm(ctx, from: CGPoint(x: 86, y: 118), to: CGPoint(x: 72, y: 98), color: look.fur, paw: look.paw)
         default:
             break
+        }
+    }
+
+    /// Kopf einer Figur im 100×100-Feld (wie `FoxPainter.drawHead`) — auch fürs Auto.
+    static func drawHead(_ ctx: GraphicsContext, member: CastMember, mood: FoxMood, time: Double) {
+        let look = look(member)
+        switch member {
+        case .filou: FoxPainter.drawHead(ctx, mood: mood, time: time)
+        case .mimi: drawCat(ctx, mood: mood, time: time, look: look)
+        case .gaston: drawBear(ctx, mood: mood, time: time, look: look)
+        case .plume: drawOwl(ctx, mood: mood, time: time, look: look)
+        case .praline: drawPig(ctx, mood: mood, time: time, look: look)
         }
     }
 
@@ -351,6 +397,59 @@ enum CastPainter {
         beak.addLine(to: CGPoint(x: 50, y: 76))
         beak.closeSubpath()
         FoxPainter.inked(ctx, beak, fill: orange, line: 2.2)
+
+        sweat(ctx, mood: mood)
+    }
+
+    // MARK: - Praline (Schweinchen)
+
+    private static func drawPig(_ ctx: GraphicsContext, mood: FoxMood, time: Double, look: Look) {
+        // Schlappohren: Spitze nach vorn geklappt
+        for mirrored in [false, true] {
+            var ear = Path()
+            ear.move(to: FoxPainter.p(12, 40, mirrored))
+            ear.addQuadCurve(to: FoxPainter.p(6, 8, mirrored), control: FoxPainter.p(2, 24, mirrored))
+            ear.addQuadCurve(to: FoxPainter.p(40, 25, mirrored), control: FoxPainter.p(26, 10, mirrored))
+            ear.closeSubpath()
+            FoxPainter.inked(ctx, ear, fill: look.fur)
+            var fold = Path()
+            fold.move(to: FoxPainter.p(10, 14, mirrored))
+            fold.addQuadCurve(to: FoxPainter.p(22, 26, mirrored), control: FoxPainter.p(12, 24, mirrored))
+            fold.addLine(to: FoxPainter.p(26, 16, mirrored))
+            fold.closeSubpath()
+            FoxPainter.inked(ctx, fold, fill: look.paw, line: 2)
+        }
+
+        let head = FoxPainter.ellipse(50, 58, 45, 36)
+        FoxPainter.inked(ctx, head, fill: look.fur)
+
+        blush(ctx, mood: mood)
+        FoxPainter.drawEyes(ctx, mood: mood, time: time)
+
+        // Rüssel mit Nasenlöchern
+        let snout = FoxPainter.ellipse(50, 67.5, 12, 8)
+        FoxPainter.inked(ctx, snout, fill: rgb(1.0, 0.60, 0.70), line: 2.4)
+        ctx.fill(FoxPainter.ellipse(45.5, 67.5, 2.2, 3.2), with: .color(rgb(0.55, 0.20, 0.30)))
+        ctx.fill(FoxPainter.ellipse(54.5, 67.5, 2.2, 3.2), with: .color(rgb(0.55, 0.20, 0.30)))
+        ctx.fill(FoxPainter.ellipse(46, 63, 4, 1.6), with: .color(.white.opacity(0.45)))
+        FoxPainter.drawMouth(ctx, mood: mood, time: time)
+
+        // Schleife oben rechts
+        var bow = ctx
+        bow.translateBy(x: 74, y: 24)
+        bow.rotate(by: .degrees(14))
+        for mirrored in [false, true] {
+            let dx: CGFloat = mirrored ? 1 : -1
+            var loop = Path()
+            loop.move(to: CGPoint(x: 0, y: 0))
+            loop.addQuadCurve(to: CGPoint(x: dx * 14, y: -8), control: CGPoint(x: dx * 6, y: -12))
+            loop.addQuadCurve(to: CGPoint(x: dx * 13, y: 8), control: CGPoint(x: dx * 19, y: 0))
+            loop.addQuadCurve(to: CGPoint(x: 0, y: 0), control: CGPoint(x: dx * 6, y: 10))
+            loop.closeSubpath()
+            FoxPainter.inked(bow, loop, fill: pigBow, line: 2.2)
+        }
+        FoxPainter.inked(bow, FoxPainter.ellipse(0, 0, 4, 4), fill: pigBow, line: 2)
+        bow.fill(FoxPainter.ellipse(-8, -4, 2.5, 1.5), with: .color(.white.opacity(0.4)))
 
         sweat(ctx, mood: mood)
     }

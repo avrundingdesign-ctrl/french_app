@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Übungsbank der Grammatik-Stationen, Deutsch-Kurs (Regel-IDs de_g_*). Format: \"exercises\": { \"<Regel-ID>\": [ ExerciseSpec, ... ] } – gleiche Felder wie die Übungen in course_de.json. Erlaubte Typen: cloze, conjugation, mcSentence, errorCorrection, wordOrder, translate. Die Übungen kommen zusätzlich zu den Grammatik-Übungen der verknüpften Lektionen und den Beispielsätzen in die Station. Prüfen: python3 tools/validate_content.py --grammar-report",
+  "exercises": {}
+}

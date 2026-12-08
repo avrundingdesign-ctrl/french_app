@@ -12,6 +12,7 @@ struct SettingsView: View {
     @Query private var progress: [LessonProgress]
     @Query private var mistakes: [MistakeRecord]
     @Query private var reviewLog: [ReviewLogEntry]
+    @Query private var grammarProgress: [GrammarProgress]
 
     @AppStorage("appearance") private var appearance = "system"
     @AppStorage(SoundFX.settingsKey) private var soundEffects = true
@@ -109,7 +110,7 @@ struct SettingsView: View {
             Button("Alles löschen", role: .destructive) { resetAll() }
             Button("Abbrechen", role: .cancel) {}
         } message: {
-            Text("Lektionen, Vokabeltraining und Fehlerprotokoll werden unwiderruflich gelöscht.")
+            Text("Lektionen, Grammatik-Stationen, Vokabeltraining und Fehlerprotokoll werden unwiderruflich gelöscht.")
         }
     }
 
@@ -260,6 +261,7 @@ struct SettingsView: View {
         for entry in reviewLog { context.delete(entry) }
         for item in progress { context.delete(item) }
         for mistake in mistakes { context.delete(mistake) }
+        for station in grammarProgress { context.delete(station) }
     }
 
     private var appVersion: String {
