@@ -47,7 +47,52 @@ class FakeBackend:
     def transcribe(self, pcm, rate, language):
         spoken = self.current.spoken
         transcript = "quelque chose de faux" if self.wrong & {"*", spoken} else spoken
+        if transcript == spoken and any(ch.isdigit() for ch in spoken):
+            transcript = "vingt-cinq"  # Ziffern kommen als Wörter zurück
         return transcript, gs.Usage(verify_in=40)
+
+    def judge(self, pcm, rate, language, expected):
+        ok = not (self.wrong & {"*", expected})
+        return ok, "YES" if ok else "NO: autre chose", gs.Usage(verify_in=40)
+
+
+class FakeBatchBackend(FakeBackend):
+    """Batch-API im Speicher: Aufträge sind sofort fertig, Antworten wie bei Gemini."""
+
+    def __init__(self, wrong=()):
+        super().__init__(wrong)
+        self.jobs = {}
+
+    def create_batch(self, items, display_name):
+        name = f"batches/test{len(self.jobs)}"
+        responses = []
+        for item in items:
+            pcm, rate, _ = self.synthesize(item.spoken, item.language)
+            responses.append({
+                "response": {
+                    "candidates": [{"content": {"parts": [{"inlineData": {
+                        "mimeType": "audio/wav",
+                        "data": __import__("base64").b64encode(gs.wav_bytes(pcm, rate)).decode(),
+                    }}]}}],
+                    "usageMetadata": {"promptTokenCount": 3, "candidatesTokenCount": 40},
+                },
+                "metadata": {"key": gs.batch_key(item)},
+            })
+        self.jobs[name] = responses
+        return name
+
+    def get_batch(self, name):
+        return {"name": name, "metadata": {"state": "BATCH_STATE_SUCCEEDED",
+                "output": {"inlinedResponses": {"inlinedResponses": self.jobs[name]}}}}
+
+    def transcribe(self, pcm, rate, language):
+        # Im Batch gibt es keinen „aktuellen“ Text pro Thread — Länge verrät ihn.
+        return self.by_length(pcm, rate), gs.Usage(verify_in=40)
+
+    def by_length(self, pcm, rate):
+        duration = gs.pcm_duration(pcm, rate) - 0.12
+        spoken = min(self.calls, key=lambda text: abs((0.3 + len(text) / 14) - duration))
+        return "quelque chose de faux" if self.wrong & {"*", spoken} else spoken
 
 
 class SpokenFormTests(unittest.TestCase):
@@ -76,6 +121,8 @@ class SpokenFormTests(unittest.TestCase):
         self.check("il y a + Zeit", "il y a")
         self.check("avoir (= il a eu)", "avoir")
         self.check("drei + vier = ?", "drei plus vier ist gleich?", "de-DE")
+        self.check("2:30 Uhr", "2 Uhr 30", "de-DE")
+        self.check("Der Zug fährt um 14:00 Uhr.", "Der Zug fährt um 14 Uhr.", "de-DE")
 
     def test_parentheses_in_sentences_are_read(self):
         self.check("Es geht (mir) besser.", "Es geht mir besser.", "de-DE")
@@ -104,6 +151,8 @@ class LanguageSuspicionTests(unittest.TestCase):
             "«On y va !» bedeutet …",
             "«quarante-quatre» ist …",
             "Setze ein: Les gens sont aussi gentils qu'à Paris. (genauso)",
+            "30 Prozent",
+            "8:15 Uhr",
         ):
             self.assertIsNotNone(gs.language_suspicion(text, "fr-FR"), text)
 
@@ -172,12 +221,13 @@ class PipelineTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         self.saved = {name: getattr(gs, name) for name in
-                      ("SPEECH_DIR", "STATE_PATH", "REVIEW_DIR", "AUDIO_DIR", "INDEX_PATH")}
+                      ("SPEECH_DIR", "STATE_PATH", "REVIEW_DIR", "AUDIO_DIR", "INDEX_PATH", "BATCHES_PATH")}
         gs.SPEECH_DIR = root / "speech"
         gs.STATE_PATH = gs.SPEECH_DIR / "state.json"
         gs.REVIEW_DIR = gs.SPEECH_DIR / "review"
         gs.AUDIO_DIR = root / "Audio"
         gs.INDEX_PATH = gs.AUDIO_DIR / "index.json"
+        gs.BATCHES_PATH = gs.SPEECH_DIR / "batches.json"
         self.config = json.loads(self.saved["SPEECH_DIR"].joinpath("voices.json").read_text(encoding="utf-8"))
 
     def tearDown(self):
@@ -255,6 +305,12 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue((gs.AUDIO_DIR / index["clips"]["fr-FR"]["le chien"]).exists())
         self.assertFalse(review.exists())
 
+    def test_digits_are_judged_not_compared(self):
+        state = {}
+        _, runner, index, _ = self.run_pipeline(self.catalog(["25"]), state)
+        self.assertEqual(runner.failed, [])
+        self.assertIn("25", index["clips"]["fr-FR"])
+
     def test_override_false_skips(self):
         state = {}
         _, _, index, backend = self.run_pipeline(
@@ -264,6 +320,23 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(backend.calls, [])
         self.assertEqual(index["skipped"]["fr-FR"], ["le chien"])
         self.assertEqual(index["skipped"]["de-DE"], ["(macht einen Satz zur Frage)"])
+
+    def test_batch_mode_generates_and_retries_once(self):
+        state = {}
+        catalog = self.catalog(["le chien", "la maison est grande", "bonjour tout le monde"])
+        plan = gs.build_plan(catalog, state, self.config, {}, "gemini")
+        gs.apply_plan_to_state(plan, state)
+        backend = FakeBatchBackend(wrong={"la maison est grande"})
+        runner = gs.Runner(backend, self.config, state, verify=True, max_usd=5)
+        runner.run_batches(plan.by_action("generate"), workers=2)
+        index = gs.build_index(state)
+
+        self.assertEqual(len(backend.jobs), 2, "zweite Runde nur für den durchgefallenen Clip")
+        self.assertEqual(len(backend.jobs["batches/test1"]), 1)
+        self.assertEqual(set(index["clips"]["fr-FR"]), {"le chien", "bonjour tout le monde"})
+        self.assertEqual(index["skipped"]["fr-FR"], ["la maison est grande"])
+        self.assertEqual(gs.load_json(gs.BATCHES_PATH, {}), {}, "abgeholte Aufträge werden gelöscht")
+        self.assertGreater(runner.spent(), 0)
 
     def test_estimate_scales_with_text(self):
         short = [gs.Item("fr-FR", "x", "", spoken="le chien")]

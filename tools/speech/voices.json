@@ -27,12 +27,12 @@
   },
   "languages": {
     "fr-FR": {
-      "voice": "fr-fr-advisor-1",
+      "voice": "fr-fr-advisor-6",
       "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
       "say_voice": "Thomas"
     },
     "de-DE": {
-      "voice": "de-de-advisor-3",
+      "voice": "de-de-advisor-10",
       "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
       "say_voice": "Anna"
     }
@@ -72,5 +72,7 @@
       "Wenn ich gewusst hätte, dass der Zug so früh fährt, wäre ich eher gekommen.",
       "Sehr geehrte Fahrgäste, der Zug nach München hat voraussichtlich zwanzig Minuten Verspätung."
     ]
-  }
+  },
+  "batch_size": 200,
+  "batch_parallel": 4
 }

@@ -52,11 +52,15 @@ OVERRIDES_PATH = SPEECH_DIR / "overrides.json"
 STATE_PATH = SPEECH_DIR / "state.json"
 CATALOG_PATH = SPEECH_DIR / ".catalog.json"
 REVIEW_DIR = SPEECH_DIR / "review"
+BATCHES_PATH = SPEECH_DIR / "batches.json"  # laufende Batch-Aufträge (Fortsetzen nach Abbruch)
 AUDIO_DIR = ROOT / "FrenchApp" / "Resources" / "Audio"
 INDEX_PATH = AUDIO_DIR / "index.json"
 KEY_FILE = Path.home() / ".config" / "frenchapp" / "gemini.key"
 SAMPLES_DIR = ROOT.parent / "stimmproben"
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+
+# Batch-Aufträge kosten laut Google die Hälfte.
+BATCH_PRICE_FACTOR = 0.5
 
 # Gemini zählt Audio mit 25 Token pro Sekunde (Ausgabe) — für die Schätzung.
 AUDIO_TOKENS_PER_SECOND = 25
@@ -98,6 +102,11 @@ def spoken_form(text: str, language: str) -> str:
     s = unicodedata.normalize("NFC", text)
     for pattern, replacement in ABBREVIATIONS.get(language[:2], []):
         s = re.sub(pattern, replacement, s)
+    if language.startswith("de"):
+        # „2:30 Uhr“ las die KI im Test als „halb zwei“ (falsch) — Uhrzeit
+        # deshalb eindeutig vorgeben: „2 Uhr 30“.
+        s = re.sub(r"\b(\d{1,2}):(\d{2})\s*Uhr\b",
+                   lambda m: f"{int(m.group(1))} Uhr" + (f" {int(m.group(2))}" if m.group(2) != "00" else ""), s)
 
     # Wortteil in Klammern vorn: (zu)hören, (Schlaf-)Zimmer
     def prefix(match: re.Match) -> str:
@@ -152,6 +161,7 @@ GERMAN_MARKERS = {
     "sind", "oder", "aber", "nach", "bei", "zum", "zur", "dem", "den", "wo", "wer", "bist",
     "hast", "hat", "habe", "kann", "möchte", "satz", "wort", "deutsch", "bedeutet",
     "setze", "ergänze", "vervollständige", "übersetze", "bilde", "wähle", "nomen", "lücke",
+    "prozent", "uhr",
 }
 FRENCH_MARKERS = {
     "le", "la", "les", "est", "et", "je", "tu", "vous", "nous", "une", "que", "qui",
@@ -396,6 +406,65 @@ class Usage:
         ) / 1_000_000
 
 
+def audio_from_response(response: dict) -> tuple[bytes, int, Usage]:
+    """Audio (PCM) und Verbrauch aus einer generateContent-Antwort."""
+    audio = None
+    for candidate in response.get("candidates", []):
+        for part in candidate.get("content", {}).get("parts", []):
+            inline = part.get("inlineData") or part.get("inline_data")
+            if inline and inline.get("data"):
+                audio = inline
+                break
+        if audio:
+            break
+    if not audio:
+        reason = (response.get("candidates") or [{}])[0].get("finishReason", "keine Audiodaten")
+        raise ApiError(f"Antwort ohne Audio ({reason})")
+    mime = audio.get("mimeType") or audio.get("mime_type") or ""
+    rate_match = re.search(r"rate=(\d+)", mime)
+    rate = int(rate_match.group(1)) if rate_match else 24000
+    pcm = base64.b64decode(audio["data"])
+    if pcm[:4] == b"RIFF":  # 3.8 liefert WAV mit Header
+        with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+            tmp.write(pcm)
+            tmp.flush()
+            pcm, rate = read_wav(Path(tmp.name))
+    meta = response.get("usageMetadata", {})
+    usage = Usage(tts_in=meta.get("promptTokenCount", 0), tts_out=meta.get("candidatesTokenCount", 0))
+    return pcm, rate, usage
+
+
+def batch_key(item: "Item") -> str:
+    return f"{item.language}|{item.file}"
+
+
+BATCH_DONE_STATES = {
+    "BATCH_STATE_SUCCEEDED", "BATCH_STATE_FAILED", "BATCH_STATE_CANCELLED", "BATCH_STATE_EXPIRED",
+    "JOB_STATE_SUCCEEDED", "JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED",
+}
+
+
+def batch_state(batch: dict) -> str:
+    return (batch.get("metadata") or {}).get("state") or batch.get("state") or ""
+
+
+def inlined_responses(batch: dict) -> list[dict]:
+    """Ergebnisliste eines fertigen Batches, egal unter welchem Pfad die API sie ablegt."""
+    def find(node):
+        if isinstance(node, dict):
+            value = node.get("inlinedResponses")
+            if isinstance(value, list):
+                return value
+            if isinstance(value, dict):
+                return find(value)
+            for child in node.values():
+                found = find(child)
+                if found is not None:
+                    return found
+        return None
+    return find(batch.get("response") or batch) or []
+
+
 class GeminiBackend:
     name = "gemini"
     can_verify = True
@@ -455,45 +524,39 @@ class GeminiBackend:
 
     # -- TTS ---------------------------------------------------------------
 
-    def synthesize(self, spoken: str, language: str, voice: str | None = None) -> tuple[bytes, int, Usage]:
+    def tts_request(self, spoken: str, language: str, voice: str | None = None) -> dict:
+        """Anfrage im Format von Gemini 3.8 TTS: `text` wird wörtlich gelesen, Ton/Tempo über den Stil."""
         settings = voice_settings(self.config, language)
-        # Gemini 3.8 liest `text` wörtlich vor — Anweisungen gehören in den Stil.
         part = {"text": spoken}
         if settings.get("style"):
             part["speechMetadata"] = {"style": settings["style"]}
-        payload = {
+        return {
             "contents": [{"role": "user", "parts": [part]}],
             "generationConfig": {
                 "responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"voice": voice or settings["voice"]}},
             },
         }
+
+    def synthesize(self, spoken: str, language: str, voice: str | None = None) -> tuple[bytes, int, Usage]:
         url = f"{API_BASE}/models/{self.config['tts_model']}:generateContent"
-        response = self._request("POST", url, payload)
-        audio = None
-        for candidate in response.get("candidates", []):
-            for part in candidate.get("content", {}).get("parts", []):
-                inline = part.get("inlineData") or part.get("inline_data")
-                if inline and inline.get("data"):
-                    audio = inline
-                    break
-            if audio:
-                break
-        if not audio:
-            reason = (response.get("candidates") or [{}])[0].get("finishReason", "keine Audiodaten")
-            raise ApiError(f"Antwort ohne Audio ({reason})")
-        mime = audio.get("mimeType") or audio.get("mime_type") or ""
-        rate_match = re.search(r"rate=(\d+)", mime)
-        rate = int(rate_match.group(1)) if rate_match else 24000
-        pcm = base64.b64decode(audio["data"])
-        if pcm[:4] == b"RIFF":  # falls doch WAV statt rohem PCM kommt
-            with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
-                tmp.write(pcm)
-                tmp.flush()
-                pcm, rate = read_wav(Path(tmp.name))
-        meta = response.get("usageMetadata", {})
-        usage = Usage(tts_in=meta.get("promptTokenCount", 0), tts_out=meta.get("candidatesTokenCount", 0))
-        return pcm, rate, usage
+        response = self._request("POST", url, self.tts_request(spoken, language, voice))
+        return audio_from_response(response)
+
+    # -- Batch (eigenes Kontingent, halber Preis) ---------------------------
+
+    def create_batch(self, items: list["Item"], display_name: str) -> str:
+        requests = [
+            {"request": self.tts_request(item.spoken, item.language), "metadata": {"key": batch_key(item)}}
+            for item in items
+        ]
+        body = {"batch": {"displayName": display_name, "inputConfig": {"requests": {"requests": requests}}}}
+        url = f"{API_BASE}/models/{self.config['tts_model']}:batchGenerateContent"
+        response = self._request("POST", url, body)
+        return response["name"]
+
+    def get_batch(self, name: str) -> dict:
+        return self._request("GET", f"{API_BASE}/{name}", timeout=600)
 
     # -- Prüfung -----------------------------------------------------------
 
@@ -521,6 +584,34 @@ class GeminiBackend:
         meta = response.get("usageMetadata", {})
         usage = Usage(verify_in=meta.get("promptTokenCount", 0), verify_out=meta.get("candidatesTokenCount", 0))
         return " ".join(t for t in texts if t).strip(), usage
+
+    def judge(self, pcm: bytes, rate: int, language: str, expected: str) -> tuple[bool, str, Usage]:
+        """Ist der Clip eine korrekte Lesung von `expected`? Für Texte mit Ziffern,
+        Uhrzeiten oder Prozenten, die ein Transkript nicht 1:1 wiedergibt."""
+        language_name = {"fr": "French", "de": "German"}.get(language[:2], language)
+        payload = {
+            "contents": [{
+                "role": "user",
+                "parts": [
+                    {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav_bytes(pcm, rate)).decode()}},
+                    {"text": f"Expected {language_name} text: «{expected}»\n"
+                             f"Is the audio a correct and complete {language_name} reading of exactly this text? "
+                             "Numbers, times and percentages may be spoken as words. "
+                             "Answer with one line: YES — or NO: <what is actually said>."},
+                ],
+            }],
+            "generationConfig": {"temperature": 0},
+        }
+        url = f"{API_BASE}/models/{self.config['verify_model']}:generateContent"
+        response = self._request("POST", url, payload)
+        answer = " ".join(
+            part.get("text", "")
+            for candidate in response.get("candidates", [])
+            for part in candidate.get("content", {}).get("parts", [])
+        ).strip()
+        meta = response.get("usageMetadata", {})
+        usage = Usage(verify_in=meta.get("promptTokenCount", 0), verify_out=meta.get("candidatesTokenCount", 0))
+        return answer.upper().startswith("YES"), answer, usage
 
     # -- Übersicht ---------------------------------------------------------
 
@@ -639,7 +730,7 @@ def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backen
     return plan
 
 
-def estimate(items: list[Item], config: dict, verify: bool) -> tuple[float, float]:
+def estimate(items: list[Item], config: dict, verify: bool, batch: bool = False) -> tuple[float, float]:
     """Geschätzte Audiodauer (s) und Kosten ($) für die zu erzeugenden Texte."""
     tts = price_for(config)
     verify_price = config["pricing"]["verify"]
@@ -648,8 +739,9 @@ def estimate(items: list[Item], config: dict, verify: bool) -> tuple[float, floa
         prompt_chars = len(voice_settings(config, item.language).get("style", "")) + len(item.spoken)
         clip_seconds = 0.4 + len(item.spoken) / 12.0
         seconds += clip_seconds
-        cost += (prompt_chars / 3.5) * tts["text_in"] / 1e6
-        cost += clip_seconds * AUDIO_TOKENS_PER_SECOND * tts["audio_out"] / 1e6
+        factor = BATCH_PRICE_FACTOR if batch else 1.0
+        cost += factor * (prompt_chars / 3.5) * tts["text_in"] / 1e6
+        cost += factor * clip_seconds * AUDIO_TOKENS_PER_SECOND * tts["audio_out"] / 1e6
         if verify:
             cost += (clip_seconds * VERIFY_AUDIO_TOKENS_PER_SECOND + 60) * verify_price["audio_in"] / 1e6
             cost += (len(item.spoken) / 3.5) * verify_price["text_out"] / 1e6
@@ -698,37 +790,29 @@ class Runner:
                 self.stop_reason = f"Kostengrenze {self.max_usd:.2f} $ erreicht"
                 self.stop.set()
 
-    def process(self, item: Item) -> None:
-        if self.stop.is_set():
-            return
+    def _check(self, item: Item, raw: bytes, rate: int) -> tuple[bytes, str, str, float | None]:
+        """Stille kappen, Dauer prüfen, zurück in Text schreiben lassen und vergleichen."""
         threshold = float(self.config.get("verify_threshold", 0.8))
-        attempts = int(self.config.get("attempts", 2))
-        problem, transcript, score = "", "", None
-        pcm, rate = b"", 24000
-        try:
-            for _ in range(attempts):
-                raw, rate, usage = self.backend.synthesize(item.spoken, item.language)
+        pcm = trim_silence(raw, rate)
+        problem = duration_problem(pcm_duration(pcm, rate), item.spoken) or ""
+        transcript, score = "", None
+        if not problem and self.verify:
+            transcript, usage = self.backend.transcribe(pcm, rate, item.language)
+            self._add_usage(usage)
+            score = similarity(transcript, item.spoken)
+            if score < threshold and re.search(r"\d", item.spoken):
+                # Ziffern: „25“ wird korrekt „vingt-cinq“ gesprochen — Modell urteilt.
+                ok, answer, usage = self.backend.judge(pcm, rate, item.language, item.spoken)
                 self._add_usage(usage)
-                pcm = trim_silence(raw, rate)
-                duration = pcm_duration(pcm, rate)
-                problem = duration_problem(duration, item.spoken) or ""
-                if not problem and self.verify:
-                    transcript, usage = self.backend.transcribe(pcm, rate, item.language)
-                    self._add_usage(usage)
-                    score = similarity(transcript, item.spoken)
-                    if score < threshold:
-                        problem = f"Transkript weicht ab ({score:.2f}): „{transcript}“"
-                if not problem or self.stop.is_set():
-                    break
-        except QuotaExhausted as error:
-            self.stop_reason = str(error)
-            self.stop.set()
-            return
-        except (ApiError, subprocess.CalledProcessError, ValueError) as error:
-            with self.lock:
-                self.errors.append((item, str(error)))
-            return
+                if ok:
+                    score = 1.0
+                else:
+                    transcript = answer
+            if score < threshold:
+                problem = f"Transkript weicht ab ({score:.2f}): „{transcript}“"
+        return pcm, problem, transcript, score
 
+    def _store(self, item: Item, pcm: bytes, rate: int, problem: str, transcript: str, score: float | None) -> None:
         entry = {
             "status": "ok",
             "file": item.file,
@@ -754,6 +838,150 @@ class Runner:
         else:
             encode_aac(pcm, rate, AUDIO_DIR / item.file, int(self.config.get("bitrate", 32000)))
         self._record(item, entry)
+
+    def _guard(self, item: Item, work) -> bool:
+        """Führt work() aus; Fehler werden gesammelt, Kontingent-Ende stoppt den Lauf."""
+        try:
+            work()
+            return True
+        except QuotaExhausted as error:
+            self.stop_reason = str(error)
+            self.stop.set()
+        except (ApiError, subprocess.CalledProcessError, ValueError) as error:
+            with self.lock:
+                self.errors.append((item, str(error)))
+        return False
+
+    def process(self, item: Item) -> None:
+        """Einzeln (synchron): erzeugen, prüfen, bei Problemen einmal neu."""
+        if self.stop.is_set():
+            return
+
+        def work():
+            attempts = int(self.config.get("attempts", 2))
+            pcm, rate, problem, transcript, score = b"", 24000, "", "", None
+            for _ in range(attempts):
+                raw, rate, usage = self.backend.synthesize(item.spoken, item.language)
+                self._add_usage(usage)
+                pcm, problem, transcript, score = self._check(item, raw, rate)
+                if not problem or self.stop.is_set():
+                    break
+            self._store(item, pcm, rate, problem, transcript, score)
+
+        self._guard(item, work)
+
+    # -- Batch -------------------------------------------------------------
+
+    def run_batches(self, items: list[Item], workers: int) -> None:
+        """Erzeugen über die Batch-API (eigenes Kontingent statt 100 Anfragen/Tag,
+        halber Preis). Laufende Aufträge stehen in batches.json — ein abgebrochener
+        Lauf holt sie beim nächsten Mal ab. Prüfungsfehler gehen in eine zweite Runde."""
+        size = int(self.config.get("batch_size", 200))
+        parallel = int(self.config.get("batch_parallel", 4))
+        attempts = int(self.config.get("attempts", 2))
+        by_key = {batch_key(item): item for item in items}
+        jobs: dict[str, dict] = load_json(BATCHES_PATH, {})
+        # Texte, die schon in einem laufenden Auftrag stecken, nicht doppelt schicken.
+        queued = {key for job in jobs.values() for key in job["keys"]}
+        rounds = [[item for item in items if batch_key(item) not in queued]]
+        attempt_of = {key: job.get("attempt", 1) for job in jobs.values() for key in job["keys"]}
+
+        def save_jobs():
+            write_json(BATCHES_PATH, jobs)
+
+        started = time.monotonic()
+        round_index = 0
+        while not self.stop.is_set():
+            pending = rounds[round_index] if round_index < len(rounds) else []
+            chunks = [pending[i:i + size] for i in range(0, len(pending), size)]
+            retry: list[Item] = []
+            while (chunks or jobs) and not self.stop.is_set():
+                # Neue Aufträge abschicken, solange Platz ist.
+                while chunks and len(jobs) < parallel and not self.stop.is_set():
+                    chunk = chunks[0]
+                    try:
+                        name = self.backend.create_batch(chunk, f"frenchapp-{dt.date.today().isoformat()}")
+                    except ApiError as error:
+                        if "429" in str(error) and jobs:
+                            break  # Warteschlange voll — erst laufende abholen
+                        self.stop_reason = f"Batch nicht angenommen: {error}"
+                        self.stop.set()
+                        break
+                    attempt = round_index + 1
+                    jobs[name] = {"keys": [batch_key(item) for item in chunk], "attempt": attempt}
+                    for item in chunk:
+                        attempt_of[batch_key(item)] = attempt
+                    save_jobs()
+                    chunks.pop(0)
+                    print(f"  Batch {name.split('/')[-1][:10]}… mit {len(chunk)} Texten abgeschickt", flush=True)
+                # Fertige Aufträge abholen.
+                finished_any = False
+                for name in list(jobs):
+                    batch = self.backend.get_batch(name)
+                    state = batch_state(batch)
+                    if state not in BATCH_DONE_STATES and not batch.get("done"):
+                        continue
+                    finished_any = True
+                    keys = jobs[name]["keys"]
+                    if state.endswith("SUCCEEDED") or batch.get("done") and not batch.get("error"):
+                        retry += self._collect_batch(batch, keys, by_key, attempt_of, attempts, workers)
+                    else:
+                        print(f"  Batch {name} endete mit {state or batch.get('error')}", flush=True)
+                        retry += [by_key[key] for key in keys if key in by_key]
+                    del jobs[name]
+                    save_jobs()
+                    elapsed = (time.monotonic() - started) / 60
+                    print(f"  … {self.done} fertig · {self.spent():.2f} $ · {elapsed:.0f} min", flush=True)
+                if (chunks or jobs) and not finished_any and not self.stop.is_set():
+                    time.sleep(30)
+            write_json(STATE_PATH, self.state)
+            # Zweite Runde für Clips, die die Prüfung nicht bestanden haben.
+            retry = [item for item in retry if attempt_of.get(batch_key(item), 1) < attempts]
+            if not retry or self.stop.is_set():
+                break
+            print(f"  Zweiter Versuch für {len(retry)} Clips …", flush=True)
+            rounds.append(retry)
+            round_index += 1
+
+    def _collect_batch(self, batch: dict, keys: list[str], by_key: dict, attempt_of: dict,
+                       attempts: int, workers: int) -> list[Item]:
+        """Wertet die Antworten eines fertigen Batches aus; gibt Texte für eine neue Runde zurück."""
+        responses = inlined_responses(batch)
+        retry: list[Item] = []
+        lock = threading.Lock()
+
+        def handle(index_and_key):
+            index, key = index_and_key
+            item = by_key.get(key)
+            if item is None:
+                return  # aus einem früheren Lauf, Text gibt es nicht mehr
+            entry = responses[index] if index < len(responses) else {}
+            meta_key = (entry.get("metadata") or {}).get("key")
+            if meta_key and meta_key != key:  # Reihenfolge laut Doku gleich — sonst per Schlüssel suchen
+                entry = next((r for r in responses if (r.get("metadata") or {}).get("key") == key), {})
+            final = attempt_of.get(key, 1) >= attempts
+
+            def work():
+                if "response" not in entry:
+                    raise ApiError(f"Batch-Antwort fehlt: {entry.get('error') or 'leer'}")
+                raw, rate, usage = audio_from_response(entry["response"])
+                usage.tts_in = int(usage.tts_in * BATCH_PRICE_FACTOR)
+                usage.tts_out = int(usage.tts_out * BATCH_PRICE_FACTOR)
+                self._add_usage(usage)
+                pcm, problem, transcript, score = self._check(item, raw, rate)
+                if problem and not final:
+                    with lock:
+                        retry.append(item)
+                    return
+                self._store(item, pcm, rate, problem, transcript, score)
+
+            if not self._guard(item, work) and not final and not self.stop.is_set():
+                with lock:
+                    retry.append(item)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(handle, list(enumerate(keys))))
+        return retry
 
     def _voice_name(self, language: str) -> str:
         settings = voice_settings(self.config, language)
@@ -928,9 +1156,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--list-models", action="store_true", help="verfügbare Modelle anzeigen")
     parser.add_argument("--list-voices", action="store_true", help="Stimmenbibliothek anzeigen")
     parser.add_argument("--language", action="append", help="nur diese Sprache (fr-FR/de-DE), mehrfach möglich")
-    parser.add_argument("--limit", type=int, help="höchstens so viele Clips erzeugen (Test)")
+    parser.add_argument("--limit", type=int, help="höchstens so viele Clips pro Sprache erzeugen (Test)")
     parser.add_argument("--max-usd", type=float, default=None, help="harte Kostengrenze in $")
     parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--batch", action="store_true",
+                        help="über die Batch-API (Standard ab 50 Clips: eigenes Kontingent, halber Preis)")
+    parser.add_argument("--sync", action="store_true", help="einzeln statt per Batch (max. 100 Anfragen/Tag)")
     parser.add_argument("--no-verify", action="store_true", help="Clips nicht zurück in Text schreiben lassen")
     parser.add_argument("--retry-failed", action="store_true", help="fehlgeschlagene Prüfungen neu versuchen")
     parser.add_argument("--force", action="store_true", help="alles neu erzeugen")
@@ -988,13 +1219,26 @@ def main(argv: list[str] | None = None) -> int:
 
     todo = plan.by_action("generate")
     partial = bool(args.limit or languages)
-    if args.limit:
-        todo = todo[: args.limit]
+    if args.limit:  # pro Sprache, damit ein Probelauf beide Sprachen abdeckt
+        counts: dict[str, int] = {}
+        limited = []
+        for item in todo:
+            counts[item.language] = counts.get(item.language, 0) + 1
+            if counts[item.language] <= args.limit:
+                limited.append(item)
+        todo = limited
     max_usd = args.max_usd if args.max_usd is not None else float(config.get("default_max_usd", 5))
+    pending_batches = load_json(BATCHES_PATH, {}) if args.backend == "gemini" else {}
+    use_batch = args.backend == "gemini" and not args.sync and (args.batch or len(todo) > 50 or bool(pending_batches))
     # Key vor der Rückfrage prüfen — nicht erst nach dem „ja“.
-    backend = (gemini_backend(config) if todo else None) if args.backend == "gemini" else SayBackend(config)
+    if args.backend == "gemini":
+        backend = gemini_backend(config) if (todo or pending_batches) else None
+    else:
+        backend = SayBackend(config)
+    if pending_batches:
+        print(f"\n{len(pending_batches)} laufende Batch-Aufträge aus einem früheren Lauf werden abgeholt.")
     if args.backend == "gemini" and todo:
-        _, cost = estimate(todo, config, verify)
+        _, cost = estimate(todo, config, verify, batch=use_batch)
         if cost > max_usd:
             raise SystemExit(f"Geschätzt {cost:.2f} $ > Grenze {max_usd:.2f} $ — mit --max-usd anheben")
         if not args.yes and sys.stdin.isatty():
@@ -1005,12 +1249,18 @@ def main(argv: list[str] | None = None) -> int:
 
     apply_plan_to_state(plan, state)
     runner = Runner(backend, config, state, verify, max_usd)
-    if todo:
-        print(f"\nErzeuge {len(todo)} Clips mit {backend.name} …", flush=True)
+    if todo or pending_batches:
+        mode = "per Batch (kann Minuten bis Stunden dauern; Strg+C ist sicher)" if use_batch else "einzeln"
+        print(f"\nErzeuge {len(todo)} Clips mit {backend.name}, {mode} …", flush=True)
         try:
-            runner.run(todo, max(1, args.workers))
+            if use_batch:
+                runner.run_batches(todo, max(1, args.workers))
+            else:
+                runner.run(todo, max(1, args.workers))
         except KeyboardInterrupt:
-            pass
+            runner.stop_reason = "abgebrochen (Strg+C) — der nächste Lauf holt laufende Batches ab"
+            runner.stop.set()
+            write_json(STATE_PATH, state)
 
     removed: list[str] = []
     if not partial and not runner.stop.is_set():

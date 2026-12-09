@@ -47,7 +47,12 @@ Das Skript erledigt alles:
    auf einem eigenen Simulator und führt `SpeechCatalogTests/testExportCatalog`
    aus. Simulator und Build-Ordner löscht es danach wieder. Läuft gerade ein
    anderer `xcodebuild`, wartet es (16 GB RAM).
-2. Es vertont nur, was fehlt oder sich geändert hat.
+2. Es vertont nur, was fehlt oder sich geändert hat. Ab 50 Clips geht das
+   über Googles **Batch-API**. Einzelanfragen sind auf 100 pro Tag begrenzt
+   (Stufe 1), Batches haben ein eigenes Kontingent und kosten die Hälfte.
+   Ein Batch braucht Minuten bis Stunden. Das Skript wartet und holt die
+   Ergebnisse ab. Bricht man mit Strg+C ab, holt der nächste Lauf die
+   laufenden Aufträge ab (`tools/speech/batches.json`).
 3. Jeder Clip wird geprüft:
    - Die Dauer muss zur Textlänge passen.
    - Gemini schreibt den Clip zurück in Text, der mit dem Original verglichen wird.
@@ -61,7 +66,8 @@ Das Skript erledigt alles:
 Danach die Tests laufen lassen und committen: `Audio/` und `tools/speech/state.json`.
 
 Kosten (Stand 2026-12, Gemini 3.8 Flash TTS): Alle ~4.100 Texte ergeben gut
-2 Stunden Audio und kosten zusammen etwa 2 $. Ab 2027 laut Google etwa das
+2 Stunden Audio und kosten zusammen etwa 2 $ (per Batch die Hälfte, dazu
+die Prüfung). Ab 2027 laut Google etwa das
 Doppelte. Die Kostengrenze steht in `voices.json` (`default_max_usd`, 5 $),
 für einen Lauf lässt sie sich mit `--max-usd 8` anheben. Ein Abbruch
 (Strg+C, Kostengrenze, Kontingent) verliert nichts: Der nächste Lauf macht
@@ -73,7 +79,8 @@ dort weiter.
 |---|---|
 | `--report` | alle umgeschriebenen Sprechformen und Ausnahmen auflisten |
 | `--language fr-FR` | nur eine Sprache |
-| `--limit 20` | nur 20 Clips (zum Ausprobieren) |
+| `--limit 20` | nur 20 Clips pro Sprache (zum Ausprobieren) |
+| `--batch` / `--sync` | Batch-API erzwingen bzw. einzeln senden (max. 100/Tag) |
 | `--retry-failed` | beiseitegelegte Clips neu versuchen |
 | `--force` | alles neu erzeugen (nach einem Stimmwechsel geschieht das ohnehin automatisch) |
 | `--no-verify` | ohne Rück-Transkription (billiger, weniger sicher) |
