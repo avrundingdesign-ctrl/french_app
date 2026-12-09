@@ -431,6 +431,10 @@ class GeminiBackend:
             except urllib.error.HTTPError as error:
                 body = error.read().decode("utf-8", errors="replace")[:600]
                 lowered = body.lower()
+                if error.code == 402 and attempt < 3:
+                    # Kurz nach dem Aufladen meldet Google gelegentlich noch 402.
+                    time.sleep(20 * (attempt + 1))
+                    continue
                 if error.code == 402:
                     raise QuotaExhausted(
                         "Guthaben leer — in Google AI Studio (https://ai.studio/projects) "
@@ -501,6 +505,7 @@ class GeminiBackend:
                 "parts": [
                     {"inlineData": {"mimeType": "audio/wav", "data": base64.b64encode(wav_bytes(pcm, rate)).decode()}},
                     {"text": f"Transcribe exactly what is spoken in this {language_name} audio. "
+                             "Write numbers out in words, exactly as spoken. "
                              "Reply with the transcript only — no quotes, no translation, no comments."},
                 ],
             }],
@@ -881,6 +886,10 @@ def make_samples(backend: GeminiBackend, config: dict, voices: list[str] | None,
         lines.append(f"{language}:")
         lines += [f"  {n}. {text}" for n, text in enumerate(texts, 1)]
         for voice in voices or config["sample_voices"][language]:
+            target = SAMPLES_DIR / f"{language[:2]}_{voice}.m4a"
+            if target.exists():
+                print(f"  {target} (schon vorhanden)")
+                continue
             parts, rate = [], 24000
             try:
                 for text in texts:
@@ -892,7 +901,6 @@ def make_samples(backend: GeminiBackend, config: dict, voices: list[str] | None,
             except ApiError as error:
                 print(f"  {language} {voice}: Fehler — {error}")
                 continue
-            target = SAMPLES_DIR / f"{language[:2]}_{voice}.m4a"
             encode_aac(b"".join(parts), rate, target, int(config.get("bitrate", 32000)))
             print(f"  {target}")
     (SAMPLES_DIR / "LIESMICH.txt").write_text(
@@ -957,7 +965,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.samples:
         voices = [v.strip() for v in args.voices.split(",")] if args.voices else None
-        make_samples(gemini_backend(config), config, voices, args.language or sorted(config["languages"]))
+        try:
+            make_samples(gemini_backend(config), config, voices, args.language or sorted(config["languages"]))
+        except QuotaExhausted as error:
+            print(f"\nAbgebrochen: {error}\nFertige Hörproben bleiben; der nächste Lauf macht weiter.")
+            return 1
         return 0
 
     if not args.catalog.exists():
