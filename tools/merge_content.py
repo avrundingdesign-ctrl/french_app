@@ -19,6 +19,8 @@ Schlüssel enthalten (alle optional):
     "practice":        {Regel-ID: [Spec, …]}              Übungsbank grammar_practice(_de).json
     "packs":           [Paket (+ "after": Paket-ID), …]   Wortschatz-Pakete in packs(_de).json
     "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
+    "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren
+    "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
 
 Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — in der frühesten
 Lektion. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
@@ -112,6 +114,22 @@ def merge(fragment, files, log):
         rule["level"] = move.get("level", rule["level"])
         insert_after(rules, rule, move.get("after"), f"moveRules {move['id']}")
         log.append(f"~ Regel {move['id']} → {rule['level']} nach {move.get('after')}")
+
+    for rule_id, fields in fragment.get("ruleUpdates", {}).items():
+        rule = next((r for r in rules if r["id"] == rule_id), None)
+        if rule is None:
+            raise SystemExit(f"ruleUpdates: Regel {rule_id} fehlt")
+        rule.update(fields)
+        log.append(f"~ Regel {rule_id}: {', '.join(fields)}")
+    for vocab_id, fields in fragment.get("vocabUpdates", {}).items():
+        if vocab_id not in by_id:
+            raise SystemExit(f"vocabUpdates: Vokabel {vocab_id} fehlt")
+        for key, value in fields.items():
+            if value is None:
+                by_id[vocab_id].pop(key, None)
+            else:
+                by_id[vocab_id][key] = value
+        log.append(f"~ Vokabel {vocab_id}: {', '.join(fields)}")
 
     # Einheiten
     for unit in fragment.get("units", []):
