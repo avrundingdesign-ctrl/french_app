@@ -354,8 +354,7 @@ def fingerprint(config: dict, language: str, spoken: str, backend: str) -> str:
         payload.update({
             "model": config["tts_model"],
             "voice": settings["voice"],
-            "prompt": settings["prompt"],
-            "speech_config": settings.get("speech_config", {}),
+            "style": settings.get("style", ""),
         })
     else:
         payload["voice"] = settings.get("say_voice", "")
@@ -432,6 +431,11 @@ class GeminiBackend:
             except urllib.error.HTTPError as error:
                 body = error.read().decode("utf-8", errors="replace")[:600]
                 lowered = body.lower()
+                if error.code == 402:
+                    raise QuotaExhausted(
+                        "Guthaben leer — in Google AI Studio (https://ai.studio/projects) "
+                        "Guthaben aufladen bzw. das AI-Pro-Guthaben einlösen"
+                    )
                 if error.code == 429 and ("perday" in lowered or "per day" in lowered or "free_tier" in lowered):
                     raise QuotaExhausted(f"Tageskontingent erschöpft: {body}")
                 if error.code in (429, 500, 502, 503, 504) and attempt < 6:
@@ -449,12 +453,16 @@ class GeminiBackend:
 
     def synthesize(self, spoken: str, language: str, voice: str | None = None) -> tuple[bytes, int, Usage]:
         settings = voice_settings(self.config, language)
-        prompt = settings["prompt"].replace("{text}", spoken)
-        speech_config = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice or settings["voice"]}}}
-        speech_config.update(settings.get("speech_config", {}))
+        # Gemini 3.8 liest `text` wörtlich vor — Anweisungen gehören in den Stil.
+        part = {"text": spoken}
+        if settings.get("style"):
+            part["speechMetadata"] = {"style": settings["style"]}
         payload = {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech_config},
+            "contents": [{"role": "user", "parts": [part]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {"voiceConfig": {"voice": voice or settings["voice"]}},
+            },
         }
         url = f"{API_BASE}/models/{self.config['tts_model']}:generateContent"
         response = self._request("POST", url, payload)
@@ -523,12 +531,19 @@ class GeminiBackend:
 
     def list_voices(self, language: str | None) -> list[dict] | None:
         """Stimmenbibliothek, falls die API sie anbietet (sonst None)."""
-        url = f"{API_BASE}/voices" + (f"?languageCode={language}" if language else "")
-        try:
-            response = self._request("GET", url)
-        except ApiError:
-            return None
-        return response.get("voices", [])
+        voices, token = [], None
+        while True:
+            query = "page_size=1000" + (f"&language_code={language}" if language else "")
+            if token:
+                query += f"&page_token={token}"
+            try:
+                response = self._request("GET", f"{API_BASE}/voices?{query}")
+            except ApiError:
+                return None if not voices else voices
+            voices += response.get("voices", [])
+            token = response.get("nextPageToken") or response.get("next_page_token")
+            if not token:
+                return voices
 
 
 class SayBackend:
@@ -625,7 +640,7 @@ def estimate(items: list[Item], config: dict, verify: bool) -> tuple[float, floa
     verify_price = config["pricing"]["verify"]
     seconds = cost = 0.0
     for item in items:
-        prompt_chars = len(voice_settings(config, item.language)["prompt"]) + len(item.spoken)
+        prompt_chars = len(voice_settings(config, item.language).get("style", "")) + len(item.spoken)
         clip_seconds = 0.4 + len(item.spoken) / 12.0
         seconds += clip_seconds
         cost += (prompt_chars / 3.5) * tts["text_in"] / 1e6
@@ -865,13 +880,15 @@ def make_samples(backend: GeminiBackend, config: dict, voices: list[str] | None,
         texts = config["sample_texts"][language]
         lines.append(f"{language}:")
         lines += [f"  {n}. {text}" for n, text in enumerate(texts, 1)]
-        for voice in voices or config["sample_voices"]:
+        for voice in voices or config["sample_voices"][language]:
             parts, rate = [], 24000
             try:
                 for text in texts:
                     pcm, rate, part_usage = backend.synthesize(spoken_form(text, language), language, voice=voice)
                     usage.add(part_usage)
                     parts += [trim_silence(pcm, rate), silence(rate, 0.8)]
+            except QuotaExhausted:
+                raise
             except ApiError as error:
                 print(f"  {language} {voice}: Fehler — {error}")
                 continue

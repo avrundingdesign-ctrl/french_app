@@ -16,7 +16,9 @@ umschalten.
 1. **Guthaben:** Das Google-AI-Pro-Abo enthält 10 $ Entwickler-Guthaben pro
    Monat. In [Google AI Studio](https://aistudio.google.com) die Abrechnung
    einrichten und das Guthaben einlösen. Ohne das gilt nur das Gratis-Kontingent,
-   und das reicht für Sprachausgabe nicht (etwa 10 Anfragen am Tag).
+   und das reicht für Sprachausgabe nicht (etwa 10 Anfragen am Tag). Meldet das
+   Skript „Guthaben leer“ (HTTP 402), liegt auf dem Projekt noch kein Guthaben:
+   unter https://ai.studio/projects aufladen bzw. zuordnen.
 2. **API-Key** in AI Studio anlegen und kopieren, dann im Terminal:
    ```
    mkdir -p ~/.config/frenchapp && pbpaste > ~/.config/frenchapp/gemini.key && chmod 600 ~/.config/frenchapp/gemini.key
@@ -26,10 +28,11 @@ umschalten.
 3. **Modelle prüfen:** `tools/vertonen.sh --list-models`. Die Namen von
    TTS- und Prüfmodell gehören in `tools/speech/voices.json` (`tts_model`,
    `verify_model`).
-4. **Stimme aussuchen:** `tools/vertonen.sh --samples` erzeugt je Stimme eine
-   Hörprobe in `~/Downloads/FrenchApp/stimmproben/` (Kosten: Cent-Bereich).
-   Die Favoriten kommen in `voices.json` unter `languages → fr-FR/de-DE →
-   voice`. Andere Stimmen gezielt: `--samples --voices Kore,Puck`.
+4. **Stimme aussuchen:**
+   - Mit `tools/vertonen.sh --list-voices` siehst du die muttersprachliche Stimmenbibliothek, gefiltert mit `--language fr-FR`. Jede Stimme hat eine ID wie `fr-fr-advisor-1`, dazu Geschlecht, Tonlage und Beschreibung.
+   - `tools/vertonen.sh --samples` erzeugt je Kandidat aus `sample_voices` eine Hörprobe in `~/Downloads/FrenchApp/stimmproben/` (Kosten: Cent-Bereich). Andere Stimmen gezielt: `--samples --voices fr-fr-advisor-6,Kore --language fr-FR`.
+   - Die Favoriten kommen in `voices.json` unter `languages → fr-FR/de-DE → voice`.
+   - **Wichtig:** Gemini 3.8 liest den Text wörtlich vor. Tempo und Ton steuert nur das Feld `style`, etwa „Calm, unhurried pace …“. Anweisungen im Text selbst würden mitgesprochen.
 
 ## Vertonen, wenn Texte fertig sind
 

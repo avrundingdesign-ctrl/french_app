@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Einstellungen für tools/vertonen.sh. Modell-IDs mit --list-models prüfen, Stimmen per --samples anhören. Preise sind Schätzwerte (Stand 2026-12, https://ai.google.dev/gemini-api/docs/pricing) und dienen nur der Kostengrenze.",
+  "_hinweis": "Einstellungen für tools/vertonen.sh. Modelle: --list-models. Stimmen: --list-voices (muttersprachliche Bibliothek, IDs wie fr-fr-advisor-1) und --samples zum Anhören. Gemini 3.8 liest den Text wörtlich — Tempo/Ton nur über \"style\". Preise sind Schätzwerte (Stand 2026-12, https://ai.google.dev/gemini-api/docs/pricing) für die Kostengrenze.",
   "tts_model": "gemini-3.8-flash-tts",
   "verify_model": "gemini-3.8-flash",
   "bitrate": 32000,
@@ -9,24 +9,56 @@
   "default_max_usd": 5,
   "pricing": {
     "tts": [
-      { "until": "2026-12-31", "text_in": 0.5, "audio_out": 9.0 },
-      { "until": null, "text_in": 1.0, "audio_out": 18.0 }
+      {
+        "until": "2026-12-31",
+        "text_in": 0.5,
+        "audio_out": 9.0
+      },
+      {
+        "until": null,
+        "text_in": 1.0,
+        "audio_out": 18.0
+      }
     ],
-    "verify": { "audio_in": 1.0, "text_out": 2.5 }
+    "verify": {
+      "audio_in": 1.0,
+      "text_out": 2.5
+    }
   },
   "languages": {
     "fr-FR": {
-      "voice": "Kore",
-      "prompt": "Lis ce texte à voix haute en français de France, avec une prononciation claire et naturelle, à un rythme calme et posé, pour des apprenants : {text}",
+      "voice": "fr-fr-advisor-1",
+      "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
       "say_voice": "Thomas"
     },
     "de-DE": {
-      "voice": "Kore",
-      "prompt": "Lies diesen Text auf Hochdeutsch vor, klar und natürlich, in ruhigem Tempo, für Deutschlernende: {text}",
+      "voice": "de-de-advisor-3",
+      "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
       "say_voice": "Anna"
     }
   },
-  "sample_voices": ["Kore", "Aoede", "Leda", "Callirrhoe", "Puck", "Charon", "Orus", "Iapetus"],
+  "sample_voices": {
+    "fr-FR": [
+      "fr-fr-advisor-1",
+      "fr-fr-advisor-6",
+      "fr-fr-podcaster-1",
+      "fr-fr-csagent-12",
+      "fr-fr-assistant-2",
+      "fr-fr-advisor-2",
+      "fr-fr-assistant-11",
+      "Kore"
+    ],
+    "de-DE": [
+      "de-de-advisor-3",
+      "de-de-csagent-4",
+      "de-de-advisor-5",
+      "de-de-assistant-5",
+      "de-de-advisor-10",
+      "de-de-advisor-11",
+      "de-de-advisor-2",
+      "Kore"
+    ]
+  },
   "sample_texts": {
     "fr-FR": [
       "le chien",
