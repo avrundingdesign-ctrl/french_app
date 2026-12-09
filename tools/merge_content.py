@@ -22,8 +22,8 @@ Schlüssel enthalten (alle optional):
     "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren
     "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
 
-Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — in der frühesten
-Lektion. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
+Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — Niveau für Niveau,
+erst Lektionen, dann Pakete. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
 (ihre Übungen bleiben als Wiederholung). So zieht eine neue A1-Lektion ein Wort
 aus A2 nach vorn, ohne dass man A2 von Hand anfassen muss. Am Ende läuft
 tools/validate_content.py.
@@ -195,29 +195,37 @@ def merge(fragment, files, log):
         log.append(f"~ Prüfung {exam_id} geändert ({', '.join(change)})")
 
 
+LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
+
+
 def dedupe_introductions(files, log):
-    """Pro Kurs: jede Vokabel nur in der frühesten Lektion bzw. im ersten Paket."""
+    """Pro Kurs: jede Vokabel nur einmal eingeführt — Niveau für Niveau, innerhalb eines
+    Niveaus erst die Lektionen (Kursreihenfolge), dann die Pakete. So kann ein A1-Paket ein
+    Wort aus einer A2-Lektion nach vorn holen; die A2-Lektion übt es dann als Wiederholung."""
     for sfx, label in (("", "FR"), ("_de", "DE")):
         seen = {}
-        for unit in files[f"course{sfx}"]["units"]:
-            for lesson in unit["lessons"]:
+        units = files[f"course{sfx}"]["units"]
+        packs = files[f"packs{sfx}"]["packs"]
+        for level in LEVEL_ORDER:
+            for unit in (u for u in units if u["level"] == level):
+                for lesson in unit["lessons"]:
+                    kept = []
+                    for vocab_id in lesson["newVocab"]:
+                        if vocab_id in seen:
+                            log.append(f"{label}: {vocab_id} aus {lesson['id']} entfernt (eingeführt in {seen[vocab_id]})")
+                        else:
+                            seen[vocab_id] = lesson["id"]
+                            kept.append(vocab_id)
+                    lesson["newVocab"] = kept
+            for pack in (p for p in packs if p["level"] == level):
                 kept = []
-                for vocab_id in lesson["newVocab"]:
+                for vocab_id in pack["vocab"]:
                     if vocab_id in seen:
-                        log.append(f"{label}: {vocab_id} aus {lesson['id']} entfernt (eingeführt in {seen[vocab_id]})")
+                        log.append(f"{label}: {vocab_id} aus Paket {pack['id']} entfernt (eingeführt in {seen[vocab_id]})")
                     else:
-                        seen[vocab_id] = lesson["id"]
+                        seen[vocab_id] = pack["id"]
                         kept.append(vocab_id)
-                lesson["newVocab"] = kept
-        for pack in files[f"packs{sfx}"]["packs"]:
-            kept = []
-            for vocab_id in pack["vocab"]:
-                if vocab_id in seen:
-                    log.append(f"{label}: {vocab_id} aus Paket {pack['id']} entfernt (eingeführt in {seen[vocab_id]})")
-                else:
-                    seen[vocab_id] = pack["id"]
-                    kept.append(vocab_id)
-            pack["vocab"] = kept
+                pack["vocab"] = kept
 
 
 TYPED = {"conjugation", "translate", "dictation"}
