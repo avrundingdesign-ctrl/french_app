@@ -292,7 +292,8 @@ def main():
             print("\nÜbungsstatistik:")
             print_stats(files, touched)
             print(flush=True)
-            return subprocess.call([sys.executable, "-B", str(validator)], env=env)
+            extra = ["--grammar-report"] if "--grammar-report" in sys.argv else []
+            return subprocess.call([sys.executable, "-B", str(validator), *extra], env=env)
     for name in FILES:
         io.save(name, files[name])
     return subprocess.call([sys.executable, "-B", str(validator)])
