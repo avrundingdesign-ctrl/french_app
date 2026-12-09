@@ -272,3 +272,31 @@ Grammatik-Station zu Station. Am Ende jedes Niveaus liegt eine Ziellinie quer ü
   „fehlerfrei“. Ob die Übungen A1 inhaltlich abdecken, wird später geprüft.
 - **Dev-Flags:** `--demo-lessons N`, `--demo-mastered N`, `--demo-grammar N`, `--demo-pig-card`,
   `--demo-pig-drive`, `--demo-station-result <0…1>`, `--grammar-mastered`.
+
+## Phase 9 — A1-Ausbau (Branch `a1-ausbau`, ab 2026-12-08)
+
+Befund vorher: A1 hatte 203 Wörter (DELF/Goethe A1 ≈ 650), 18 Grammatik-Stationen mit 4–10
+Übungen, 88 % der FR-Aufgaben waren Antippen, Lesen/Hören gab es in Lektionen nicht.
+
+- **Code:** neue Spec-Typen `reading` (Text bleibt über 2–4 Fragen sichtbar, mit Vorlese-
+  Knopf), `listening` (ListenCard, beliebig oft abspielbar) und `dictation` (hören → tippen,
+  Übersetzung erst im Feedback). Sie werden zu normalen MC-/Freitext-Übungen mit
+  `ExerciseContext` — Wertung, Fehlerwiederholung und Tests funktionieren unverändert.
+  Satz-MCs lesen nur vor, was in der Lernsprache steht (NaturalLanguage). Stationen nehmen nur
+  Übungen aus abgeschlossenen Lektionen; Bank-Übungen tragen `afterLesson`. Fehlende
+  Bindestriche gelten als „richtig mit Hinweis auf die Schreibweise“.
+- **Werkzeug:** `tools/merge_content.py` spielt JSON-Fragmente ein (Vokabeln, Regeln,
+  Einheiten, Zusatzübungen, Übungsbank, Pakete, Prüfungen, Korrekturen am Bestand), führt jede
+  Vokabel Niveau für Niveau nur einmal ein und kann mit `--check` in einer Kopie prüfen
+  (inkl. Tipp-Statistik pro Lektion). Bauplan, Fragmente und Einspielskripte liegen außerhalb
+  des Repos in `~/Downloads/FrenchApp/a1-ausbau/`.
+- **FR-Kurs A1 (fertig):** 11 Einheiten / 44 Lektionen (neu: Länder & Berufe, Uhrzeit &
+  Tagesablauf, Wohnen, Einkaufen, Wochenende), 29 Stationen mit je 20–50 Übungen, 604 Wörter
+  (425 in Lektionen, 179 in 8 A1-Paketen), 1109 Lektionsübungen, davon 36 % getippt, jede
+  Lektion mit Lese- und Höraufgabe, A1-Prüfung 45 Fragen / 45 Minuten. Alles von einem
+  zweiten Durchgang lektoriert.
+- **Folge:** Viele Grundwörter wanderten aus A2 nach A1 — A2 führt nur noch 61 neue
+  Lektionswörter ein und braucht einen eigenen Ausbau.
+- **Offen:** DE-Kurs A1 (gleiches Vorgehen), Figuren (Paul, Léa, Julie, Thomas) über alle
+  Texte hinweg vereinheitlichen, Satzbau-Aufgaben mit mehreren richtigen Reihenfolgen
+  (z. B. „un chat et un chien“) — braucht Alternativen im Typ `wordOrder`.

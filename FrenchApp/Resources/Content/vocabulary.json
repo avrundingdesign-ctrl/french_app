@@ -1475,7 +1475,7 @@
     {
       "id": "v_avant",
       "fr": "avant",
-      "de": "vorher, früher",
+      "de": "vorher, davor",
       "pos": "adverb"
     },
     {
@@ -1862,7 +1862,9 @@
       "fr": "le médecin",
       "de": "der Arzt / die Ärztin",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Il est médecin.",
+      "exampleDE": "Er ist Arzt."
     },
     {
       "id": "v_malade",
@@ -2355,7 +2357,9 @@
       "fr": "le métier",
       "de": "der Beruf",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Quel est ton métier ?",
+      "exampleDE": "Was ist dein Beruf?"
     },
     {
       "id": "v_le_professeur",
@@ -4081,10 +4085,12 @@
     },
     {
       "id": "v_linfirmier",
-      "fr": "l'infirmier",
-      "de": "der Krankenpfleger",
+      "fr": "l'infirmier / l'infirmière",
+      "de": "der Krankenpfleger / die Krankenpflegerin",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Elle est infirmière à l'hôpital.",
+      "exampleDE": "Sie ist Krankenpflegerin im Krankenhaus."
     },
     {
       "id": "v_respirer",
@@ -4641,10 +4647,13 @@
     },
     {
       "id": "v_le_journaliste",
-      "fr": "le journaliste",
-      "de": "der Journalist",
+      "fr": "le journaliste / la journaliste",
+      "de": "der Journalist / die Journalistin",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Elle est journaliste.",
+      "exampleDE": "Sie ist Journalistin.",
+      "note": "Männlich und weiblich gleich."
     },
     {
       "id": "v_la_une",
@@ -11199,6 +11208,2162 @@
       "pos": "phrase",
       "exampleFR": "En voyant le chien, il a pris ses jambes à son cou.",
       "exampleDE": "Als er den Hund sah, nahm er die Beine in die Hand."
+    },
+    {
+      "id": "v_le_pays",
+      "fr": "le pays",
+      "de": "das Land",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "La France est un beau pays.",
+      "exampleDE": "Frankreich ist ein schönes Land.",
+      "note": "Singular und Plural gleich: le pays, les pays."
+    },
+    {
+      "id": "v_la_capitale",
+      "fr": "la capitale",
+      "de": "die Hauptstadt",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Paris est la capitale de la France.",
+      "exampleDE": "Paris ist die Hauptstadt von Frankreich."
+    },
+    {
+      "id": "v_la_france",
+      "fr": "la France",
+      "de": "Frankreich",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "J'habite en France.",
+      "exampleDE": "Ich wohne in Frankreich.",
+      "note": "Weiblich: en France, de France."
+    },
+    {
+      "id": "v_lallemagne",
+      "fr": "l'Allemagne",
+      "de": "Deutschland",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Berlin est en Allemagne.",
+      "exampleDE": "Berlin liegt in Deutschland.",
+      "note": "Weiblich: en Allemagne, d'Allemagne."
+    },
+    {
+      "id": "v_lautriche",
+      "fr": "l'Autriche",
+      "de": "Österreich",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Vienne est la capitale de l'Autriche.",
+      "exampleDE": "Wien ist die Hauptstadt von Österreich.",
+      "note": "Weiblich: en Autriche, d'Autriche."
+    },
+    {
+      "id": "v_litalie",
+      "fr": "l'Italie",
+      "de": "Italien",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Rome est en Italie.",
+      "exampleDE": "Rom liegt in Italien.",
+      "note": "Weiblich: en Italie, d'Italie."
+    },
+    {
+      "id": "v_le_portugal",
+      "fr": "le Portugal",
+      "de": "Portugal",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Lisbonne est au Portugal.",
+      "exampleDE": "Lissabon liegt in Portugal.",
+      "note": "Männlich: au Portugal, du Portugal."
+    },
+    {
+      "id": "v_le_canada",
+      "fr": "le Canada",
+      "de": "Kanada",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon frère habite au Canada.",
+      "exampleDE": "Mein Bruder wohnt in Kanada.",
+      "note": "Männlich: au Canada, du Canada."
+    },
+    {
+      "id": "v_le_japon",
+      "fr": "le Japon",
+      "de": "Japan",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Tokyo est au Japon.",
+      "exampleDE": "Tokio liegt in Japan.",
+      "note": "Männlich: au Japon, du Japon."
+    },
+    {
+      "id": "v_les_etats_unis",
+      "fr": "les États-Unis",
+      "de": "die USA",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Ma sœur habite aux États-Unis.",
+      "exampleDE": "Meine Schwester wohnt in den USA.",
+      "note": "Plural: aux États-Unis, des États-Unis."
+    },
+    {
+      "id": "v_la_langue",
+      "fr": "la langue",
+      "de": "die Sprache",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Le français est une belle langue.",
+      "exampleDE": "Französisch ist eine schöne Sprache.",
+      "note": "Bedeutet auch: die Zunge."
+    },
+    {
+      "id": "v_langlais",
+      "fr": "l'anglais",
+      "de": "Englisch (Sprache)",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Tu parles anglais ?",
+      "exampleDE": "Sprichst du Englisch?",
+      "note": "Sprachen sind männlich und werden kleingeschrieben: le français, l'allemand, l'anglais. Nach parler meist ohne Artikel: je parle anglais."
+    },
+    {
+      "id": "v_la_suisse",
+      "fr": "la Suisse",
+      "de": "die Schweiz",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Sophie vient de Suisse.",
+      "exampleDE": "Sophie kommt aus der Schweiz.",
+      "note": "Weiblich: en Suisse, de Suisse."
+    },
+    {
+      "id": "v_suisse",
+      "fr": "suisse",
+      "de": "schweizerisch",
+      "pos": "adjective",
+      "exampleFR": "Sophie est suisse.",
+      "exampleDE": "Sophie ist Schweizerin.",
+      "note": "Männlich und weiblich gleich: il est suisse, elle est suisse."
+    },
+    {
+      "id": "v_la_belgique",
+      "fr": "la Belgique",
+      "de": "Belgien",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Bruxelles est la capitale de la Belgique.",
+      "exampleDE": "Brüssel ist die Hauptstadt von Belgien.",
+      "note": "Weiblich: en Belgique, de Belgique."
+    },
+    {
+      "id": "v_belge",
+      "fr": "belge",
+      "de": "belgisch",
+      "pos": "adjective",
+      "exampleFR": "Julien est belge.",
+      "exampleDE": "Julien ist Belgier.",
+      "note": "Männlich und weiblich gleich: il est belge, elle est belge."
+    },
+    {
+      "id": "v_lespagne",
+      "fr": "l'Espagne",
+      "de": "Spanien",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Ana vient d'Espagne.",
+      "exampleDE": "Ana kommt aus Spanien.",
+      "note": "Weiblich: en Espagne, d'Espagne."
+    },
+    {
+      "id": "v_espagnol",
+      "fr": "espagnol(e)",
+      "de": "spanisch",
+      "pos": "adjective",
+      "exampleFR": "Ana est espagnole.",
+      "exampleDE": "Ana ist Spanierin.",
+      "note": "Die Sprache: l'espagnol (Spanisch)."
+    },
+    {
+      "id": "v_italien",
+      "fr": "italien(ne)",
+      "de": "italienisch",
+      "pos": "adjective",
+      "exampleFR": "Marco est italien.",
+      "exampleDE": "Marco ist Italiener.",
+      "note": "Weiblich mit Doppel-n: italienne. Die Sprache: l'italien (Italienisch)."
+    },
+    {
+      "id": "v_comprendre",
+      "fr": "comprendre",
+      "de": "verstehen",
+      "pos": "verb",
+      "exampleFR": "Tu comprends ?",
+      "exampleDE": "Verstehst du?",
+      "note": "Unregelmäßig: je comprends, nous comprenons, ils comprennent."
+    },
+    {
+      "id": "v_letudiant",
+      "fr": "l'étudiant / l'étudiante",
+      "de": "der Student / die Studentin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Léa est étudiante.",
+      "exampleDE": "Léa ist Studentin."
+    },
+    {
+      "id": "v_le_cuisinier",
+      "fr": "le cuisinier / la cuisinière",
+      "de": "der Koch / die Köchin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon père est cuisinier.",
+      "exampleDE": "Mein Vater ist Koch."
+    },
+    {
+      "id": "v_lingenieur",
+      "fr": "l'ingénieur(e)",
+      "de": "der Ingenieur / die Ingenieurin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Ma mère est ingénieure.",
+      "exampleDE": "Meine Mutter ist Ingenieurin.",
+      "note": "Für Frauen heute meist ingénieure, oft auch noch ingénieur."
+    },
+    {
+      "id": "v_bien",
+      "fr": "bien",
+      "de": "gut",
+      "pos": "adverb",
+      "exampleFR": "Je parle bien anglais.",
+      "exampleDE": "Ich spreche gut Englisch.",
+      "note": "Adverb: sagt, wie man etwas tut. Auch: Ça va bien ? — Geht es dir gut?"
+    },
+    {
+      "id": "v_le_nom",
+      "fr": "le nom",
+      "de": "der Name; der Nachname",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon nom, c'est Martin.",
+      "exampleDE": "Mein Nachname ist Martin.",
+      "note": "Im Formular: Nom = Nachname, Prénom = Vorname."
+    },
+    {
+      "id": "v_le_prenom",
+      "fr": "le prénom",
+      "de": "der Vorname",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon prénom, c'est Julie.",
+      "exampleDE": "Mein Vorname ist Julie."
+    },
+    {
+      "id": "v_ladresse",
+      "fr": "l'adresse",
+      "de": "die Adresse",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Quelle est ton adresse ?",
+      "exampleDE": "Wie ist deine Adresse?",
+      "note": "Weiblich, aber vor Vokal: mon adresse, ton adresse."
+    },
+    {
+      "id": "v_le_numero_de_telephone",
+      "fr": "le numéro de téléphone",
+      "de": "die Telefonnummer",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Quel est ton numéro de téléphone ?",
+      "exampleDE": "Wie ist deine Telefonnummer?"
+    },
+    {
+      "id": "v_ladresse_e_mail",
+      "fr": "l'adresse e-mail",
+      "de": "die E-Mail-Adresse",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Quelle est ton adresse e-mail ?",
+      "exampleDE": "Wie ist deine E-Mail-Adresse?"
+    },
+    {
+      "id": "v_la_date_de_naissance",
+      "fr": "la date de naissance",
+      "de": "das Geburtsdatum",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Quelle est ta date de naissance ?",
+      "exampleDE": "Was ist dein Geburtsdatum?"
+    },
+    {
+      "id": "v_marie",
+      "fr": "marié(e)",
+      "de": "verheiratet",
+      "pos": "adjective",
+      "exampleFR": "Ma sœur est mariée.",
+      "exampleDE": "Meine Schwester ist verheiratet."
+    },
+    {
+      "id": "v_celibataire",
+      "fr": "célibataire",
+      "de": "ledig, single",
+      "pos": "adjective",
+      "exampleFR": "Mon frère est célibataire.",
+      "exampleDE": "Mein Bruder ist ledig.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_la_nationalite",
+      "fr": "la nationalité",
+      "de": "die Nationalität",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Quelle est ta nationalité ?",
+      "exampleDE": "Welche Nationalität hast du?"
+    },
+    {
+      "id": "v_un_peu",
+      "fr": "un peu",
+      "de": "ein bisschen",
+      "pos": "adverb",
+      "exampleFR": "Je parle un peu français.",
+      "exampleDE": "Ich spreche ein bisschen Französisch."
+    },
+    {
+      "id": "v_quelle_heure_est_il",
+      "fr": "quelle heure est-il ?",
+      "de": "Wie spät ist es?",
+      "pos": "phrase",
+      "exampleFR": "Pardon, madame, quelle heure est-il ?",
+      "exampleDE": "Entschuldigung, wie spät ist es?",
+      "note": "Locker gesagt: Il est quelle heure ?"
+    },
+    {
+      "id": "v_a_quelle_heure",
+      "fr": "à quelle heure ?",
+      "de": "um wie viel Uhr?",
+      "pos": "phrase",
+      "exampleFR": "Tu manges à quelle heure ?",
+      "exampleDE": "Um wie viel Uhr isst du?"
+    },
+    {
+      "id": "v_et_quart",
+      "fr": "et quart",
+      "de": "Viertel nach",
+      "pos": "phrase",
+      "exampleFR": "Il est deux heures et quart.",
+      "exampleDE": "Es ist Viertel nach zwei."
+    },
+    {
+      "id": "v_et_demie",
+      "fr": "et demie",
+      "de": "halb (… Uhr dreißig)",
+      "pos": "phrase",
+      "exampleFR": "Il est huit heures et demie.",
+      "exampleDE": "Es ist halb neun.",
+      "note": "Gezählt wird von der vergangenen Stunde: huit heures et demie = 8.30 Uhr = halb neun. Nach midi und minuit ohne -e: midi et demi."
+    },
+    {
+      "id": "v_moins_le_quart",
+      "fr": "moins le quart",
+      "de": "Viertel vor",
+      "pos": "phrase",
+      "exampleFR": "Il est neuf heures moins le quart.",
+      "exampleDE": "Es ist Viertel vor neun."
+    },
+    {
+      "id": "v_midi",
+      "fr": "midi",
+      "de": "Mittag, 12 Uhr mittags",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je mange à midi.",
+      "exampleDE": "Ich esse um zwölf Uhr zu Mittag.",
+      "note": "Ohne Artikel: à midi = um 12 Uhr."
+    },
+    {
+      "id": "v_minuit",
+      "fr": "minuit",
+      "de": "Mitternacht",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il est minuit.",
+      "exampleDE": "Es ist Mitternacht."
+    },
+    {
+      "id": "v_lapres_midi",
+      "fr": "l'après-midi",
+      "de": "der Nachmittag",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je travaille l'après-midi.",
+      "exampleDE": "Ich arbeite nachmittags.",
+      "note": "Ohne Präposition: l'après-midi = nachmittags — wie le matin, le soir."
+    },
+    {
+      "id": "v_ouvert",
+      "fr": "ouvert(e)",
+      "de": "geöffnet, offen",
+      "pos": "adjective",
+      "exampleFR": "Le café est ouvert le dimanche.",
+      "exampleDE": "Das Café hat sonntags geöffnet."
+    },
+    {
+      "id": "v_ferme",
+      "fr": "fermé(e)",
+      "de": "geschlossen",
+      "pos": "adjective",
+      "exampleFR": "Le café est fermé la nuit.",
+      "exampleDE": "Das Café ist nachts geschlossen."
+    },
+    {
+      "id": "v_se_brosser_les_dents",
+      "fr": "se brosser les dents",
+      "de": "sich die Zähne putzen",
+      "pos": "phrase",
+      "exampleFR": "Tu te brosses les dents ?",
+      "exampleDE": "Putzt du dir die Zähne?"
+    },
+    {
+      "id": "v_le_dejeuner",
+      "fr": "le déjeuner",
+      "de": "das Mittagessen",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le déjeuner est à midi.",
+      "exampleDE": "Das Mittagessen ist um zwölf Uhr."
+    },
+    {
+      "id": "v_le_diner",
+      "fr": "le dîner",
+      "de": "das Abendessen",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le dîner est à sept heures et demie.",
+      "exampleDE": "Das Abendessen ist um halb acht.",
+      "note": "In Belgien und der Schweiz ist le dîner oft das Mittagessen (abends: le souper)."
+    },
+    {
+      "id": "v_sortir",
+      "fr": "sortir",
+      "de": "ausgehen, hinausgehen",
+      "pos": "verb",
+      "exampleFR": "Le samedi soir, je sors.",
+      "exampleDE": "Samstagabends gehe ich aus."
+    },
+    {
+      "id": "v_dormir",
+      "fr": "dormir",
+      "de": "schlafen",
+      "pos": "verb",
+      "exampleFR": "Le chat dort.",
+      "exampleDE": "Die Katze schläft."
+    },
+    {
+      "id": "v_faire_les_courses",
+      "fr": "faire les courses",
+      "de": "einkaufen (Lebensmittel)",
+      "pos": "phrase",
+      "exampleFR": "Je fais les courses le samedi.",
+      "exampleDE": "Ich kaufe samstags ein."
+    },
+    {
+      "id": "v_les_devoirs",
+      "fr": "les devoirs",
+      "de": "die Hausaufgaben",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je fais mes devoirs le soir.",
+      "exampleDE": "Ich mache abends meine Hausaufgaben."
+    },
+    {
+      "id": "v_parfois",
+      "fr": "parfois",
+      "de": "manchmal",
+      "pos": "adverb",
+      "exampleFR": "Parfois, je mange au restaurant.",
+      "exampleDE": "Manchmal esse ich im Restaurant."
+    },
+    {
+      "id": "v_tous_les_jours",
+      "fr": "tous les jours",
+      "de": "jeden Tag",
+      "pos": "phrase",
+      "exampleFR": "Je travaille tous les jours.",
+      "exampleDE": "Ich arbeite jeden Tag."
+    },
+    {
+      "id": "v_la_piece",
+      "fr": "la pièce",
+      "de": "der Raum, das Zimmer (allgemein)",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "L'appartement a trois pièces.",
+      "exampleDE": "Die Wohnung hat drei Zimmer.",
+      "note": "la pièce = jeder Raum der Wohnung; la chambre = das Schlafzimmer."
+    },
+    {
+      "id": "v_les_toilettes",
+      "fr": "les toilettes",
+      "de": "die Toilette",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Où sont les toilettes, s'il vous plaît ?",
+      "exampleDE": "Wo ist die Toilette, bitte?",
+      "note": "Im Französischen immer Plural: les toilettes sont …"
+    },
+    {
+      "id": "v_le_balcon",
+      "fr": "le balcon",
+      "de": "der Balkon",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il y a un petit balcon.",
+      "exampleDE": "Es gibt einen kleinen Balkon."
+    },
+    {
+      "id": "v_letage",
+      "fr": "l'étage",
+      "de": "das Stockwerk, der Stock",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "La maison a deux étages.",
+      "exampleDE": "Das Haus hat zwei Stockwerke.",
+      "note": "au premier étage — im ersten Stock"
+    },
+    {
+      "id": "v_la_chaise",
+      "fr": "la chaise",
+      "de": "der Stuhl",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il y a quatre chaises dans la cuisine.",
+      "exampleDE": "In der Küche stehen vier Stühle."
+    },
+    {
+      "id": "v_la_lampe",
+      "fr": "la lampe",
+      "de": "die Lampe",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La lampe est sur la table.",
+      "exampleDE": "Die Lampe steht auf dem Tisch."
+    },
+    {
+      "id": "v_nouveau",
+      "fr": "nouveau / nouvelle",
+      "de": "neu",
+      "pos": "adjective",
+      "exampleFR": "J'ai une nouvelle lampe.",
+      "exampleDE": "Ich habe eine neue Lampe.",
+      "note": "Steht vor dem Nomen. Männlich vor Vokal: nouvel — un nouvel appartement."
+    },
+    {
+      "id": "v_ancien",
+      "fr": "ancien(ne)",
+      "de": "alt (Gebäude, Möbel)",
+      "pos": "adjective",
+      "exampleFR": "La maison est très ancienne.",
+      "exampleDE": "Das Haus ist sehr alt.",
+      "note": "Für Menschen: vieux / vieille. Vor dem Nomen heißt ancien „ehemalig“: mon ancien appartement."
+    },
+    {
+      "id": "v_joli",
+      "fr": "joli(e)",
+      "de": "hübsch",
+      "pos": "adjective",
+      "exampleFR": "Ta chambre est très jolie.",
+      "exampleDE": "Dein Zimmer ist sehr hübsch.",
+      "note": "Steht oft vor dem Nomen: une jolie maison."
+    },
+    {
+      "id": "v_moderne",
+      "fr": "moderne",
+      "de": "modern",
+      "pos": "adjective",
+      "exampleFR": "La cuisine est moderne.",
+      "exampleDE": "Die Küche ist modern."
+    },
+    {
+      "id": "v_propre",
+      "fr": "propre",
+      "de": "sauber",
+      "pos": "adjective",
+      "exampleFR": "La salle de bains est propre.",
+      "exampleDE": "Das Badezimmer ist sauber.",
+      "note": "Vor dem Nomen heißt propre „eigen“: ma propre chambre (mein eigenes Zimmer)."
+    },
+    {
+      "id": "v_sale_2",
+      "fr": "sale",
+      "de": "schmutzig",
+      "pos": "adjective",
+      "exampleFR": "Le canapé est sale.",
+      "exampleDE": "Das Sofa ist schmutzig.",
+      "note": "Nicht verwechseln mit salé (salzig)."
+    },
+    {
+      "id": "v_confortable",
+      "fr": "confortable",
+      "de": "bequem",
+      "pos": "adjective",
+      "exampleFR": "Ce canapé est très confortable.",
+      "exampleDE": "Dieses Sofa ist sehr bequem."
+    },
+    {
+      "id": "v_clair",
+      "fr": "clair(e)",
+      "de": "hell",
+      "pos": "adjective",
+      "exampleFR": "La chambre est grande et claire.",
+      "exampleDE": "Das Zimmer ist groß und hell."
+    },
+    {
+      "id": "v_avec",
+      "fr": "avec",
+      "de": "mit",
+      "pos": "preposition",
+      "exampleFR": "Tu viens avec moi ?",
+      "exampleDE": "Kommst du mit mir?"
+    },
+    {
+      "id": "v_sans",
+      "fr": "sans",
+      "de": "ohne",
+      "pos": "preposition",
+      "exampleFR": "Je bois mon café sans sucre.",
+      "exampleDE": "Ich trinke meinen Kaffee ohne Zucker."
+    },
+    {
+      "id": "v_pour",
+      "fr": "pour",
+      "de": "für",
+      "pos": "preposition",
+      "exampleFR": "Ce café est pour toi.",
+      "exampleDE": "Dieser Kaffee ist für dich."
+    },
+    {
+      "id": "v_le_voisin",
+      "fr": "le voisin / la voisine",
+      "de": "der Nachbar / die Nachbarin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Ma voisine est très sympa.",
+      "exampleDE": "Meine Nachbarin ist sehr nett."
+    },
+    {
+      "id": "v_seul",
+      "fr": "seul(e)",
+      "de": "allein",
+      "pos": "adjective",
+      "exampleFR": "J'habite seul.",
+      "exampleDE": "Ich wohne allein.",
+      "note": "Wird angeglichen: Elle habite seule."
+    },
+    {
+      "id": "v_lui",
+      "fr": "lui",
+      "de": "er, ihn, ihm (betont)",
+      "pos": "pronoun",
+      "exampleFR": "Je vais au cinéma avec lui.",
+      "exampleDE": "Ich gehe mit ihm ins Kino.",
+      "note": "Betonte Form von il: chez lui, avec lui, c'est lui."
+    },
+    {
+      "id": "v_eux",
+      "fr": "eux",
+      "de": "sie, ihnen (betont, m Plural)",
+      "pos": "pronoun",
+      "exampleFR": "Ce soir, je mange chez eux.",
+      "exampleDE": "Heute Abend esse ich bei ihnen.",
+      "note": "Betonte Form von ils. Für rein weibliche Gruppen: elles."
+    },
+    {
+      "id": "v_moi_non_plus",
+      "fr": "moi non plus",
+      "de": "ich auch nicht",
+      "pos": "phrase",
+      "exampleFR": "Je n'aime pas le thé. — Moi non plus.",
+      "exampleDE": "Ich mag keinen Tee. — Ich auch nicht.",
+      "note": "Antwort auf einen verneinten Satz. Auf einen bejahten Satz: moi aussi."
+    },
+    {
+      "id": "v_le_t_shirt",
+      "fr": "le t-shirt",
+      "de": "das T-Shirt",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il porte un t-shirt et un pantalon.",
+      "exampleDE": "Er trägt ein T-Shirt und eine Hose.",
+      "note": "Auch geschrieben: le tee-shirt."
+    },
+    {
+      "id": "v_la_couleur",
+      "fr": "la couleur",
+      "de": "die Farbe",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "De quelle couleur est ta robe ?",
+      "exampleDE": "Welche Farbe hat dein Kleid?"
+    },
+    {
+      "id": "v_rouge",
+      "fr": "rouge",
+      "de": "rot",
+      "pos": "adjective",
+      "exampleFR": "J'ai une robe rouge.",
+      "exampleDE": "Ich habe ein rotes Kleid.",
+      "note": "Endet schon auf -e: un pull rouge, une robe rouge — Plural mit -s: des robes rouges."
+    },
+    {
+      "id": "v_bleu",
+      "fr": "bleu(e)",
+      "de": "blau",
+      "pos": "adjective",
+      "exampleFR": "Il porte un pantalon bleu.",
+      "exampleDE": "Er trägt eine blaue Hose.",
+      "note": "Plural mit -s (nicht -x): des pulls bleus, des robes bleues."
+    },
+    {
+      "id": "v_vert",
+      "fr": "vert(e)",
+      "de": "grün",
+      "pos": "adjective",
+      "exampleFR": "Elle a une veste verte.",
+      "exampleDE": "Sie hat eine grüne Jacke.",
+      "note": "vert, verte, verts, vertes — das t hört man nur in verte(s)."
+    },
+    {
+      "id": "v_jaune",
+      "fr": "jaune",
+      "de": "gelb",
+      "pos": "adjective",
+      "exampleFR": "Elle porte une jupe jaune.",
+      "exampleDE": "Sie trägt einen gelben Rock."
+    },
+    {
+      "id": "v_noir",
+      "fr": "noir(e)",
+      "de": "schwarz",
+      "pos": "adjective",
+      "exampleFR": "Paul porte des chaussures noires.",
+      "exampleDE": "Paul trägt schwarze Schuhe."
+    },
+    {
+      "id": "v_blanc",
+      "fr": "blanc / blanche",
+      "de": "weiß",
+      "pos": "adjective",
+      "exampleFR": "Il porte une chemise blanche.",
+      "exampleDE": "Er trägt ein weißes Hemd.",
+      "note": "Feminin unregelmäßig: un pull blanc, une chemise blanche."
+    },
+    {
+      "id": "v_gris",
+      "fr": "gris(e)",
+      "de": "grau",
+      "pos": "adjective",
+      "exampleFR": "Mon manteau est gris.",
+      "exampleDE": "Mein Mantel ist grau.",
+      "note": "Maskulin Plural bleibt gleich: des pulls gris."
+    },
+    {
+      "id": "v_marron",
+      "fr": "marron",
+      "de": "braun",
+      "pos": "adjective",
+      "exampleFR": "J'aime ces chaussures marron.",
+      "exampleDE": "Ich mag diese braunen Schuhe.",
+      "note": "Unveränderlich: des chaussures marron — kein -e, kein -s."
+    },
+    {
+      "id": "v_rose",
+      "fr": "rose",
+      "de": "rosa",
+      "pos": "adjective",
+      "exampleFR": "Julie porte un t-shirt rose.",
+      "exampleDE": "Julie trägt ein rosa T-Shirt.",
+      "note": "Wie rouge: une jupe rose, Plural mit -s: des jupes roses."
+    },
+    {
+      "id": "v_orange",
+      "fr": "orange",
+      "de": "orange",
+      "pos": "adjective",
+      "exampleFR": "Elle a deux t-shirts orange.",
+      "exampleDE": "Sie hat zwei orangefarbene T-Shirts.",
+      "note": "Unveränderlich wie marron: des pulls orange."
+    },
+    {
+      "id": "v_leuro",
+      "fr": "l'euro",
+      "de": "der Euro",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le café coûte deux euros.",
+      "exampleDE": "Der Kaffee kostet zwei Euro.",
+      "note": "Preise: 2,50 € = deux euros cinquante."
+    },
+    {
+      "id": "v_bon_marche",
+      "fr": "bon marché",
+      "de": "billig, günstig",
+      "pos": "adjective",
+      "exampleFR": "Ce t-shirt est bon marché : cinq euros !",
+      "exampleDE": "Dieses T-Shirt ist günstig: fünf Euro!",
+      "note": "Unveränderlich: une robe bon marché, des chaussures bon marché."
+    },
+    {
+      "id": "v_la_carte_bancaire",
+      "fr": "la carte bancaire",
+      "de": "die Bankkarte",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je paie par carte bancaire.",
+      "exampleDE": "Ich zahle mit der Bankkarte.",
+      "note": "payer par carte = mit Karte zahlen."
+    },
+    {
+      "id": "v_en_especes",
+      "fr": "en espèces",
+      "de": "bar (zahlen)",
+      "pos": "phrase",
+      "exampleFR": "Vous payez en espèces ?",
+      "exampleDE": "Zahlen Sie bar?",
+      "note": "Umgangssprachlich auch: en liquide."
+    },
+    {
+      "id": "v_la_pomme",
+      "fr": "la pomme",
+      "de": "der Apfel",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je mange une pomme.",
+      "exampleDE": "Ich esse einen Apfel."
+    },
+    {
+      "id": "v_la_banane",
+      "fr": "la banane",
+      "de": "die Banane",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Les bananes sont jaunes.",
+      "exampleDE": "Die Bananen sind gelb."
+    },
+    {
+      "id": "v_la_tomate",
+      "fr": "la tomate",
+      "de": "die Tomate",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je voudrais un kilo de tomates.",
+      "exampleDE": "Ich hätte gern ein Kilo Tomaten."
+    },
+    {
+      "id": "v_loeuf",
+      "fr": "l'œuf",
+      "de": "das Ei",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je voudrais six œufs.",
+      "exampleDE": "Ich hätte gern sechs Eier.",
+      "note": "Plural les œufs — dort ist das f stumm."
+    },
+    {
+      "id": "v_le_beurre",
+      "fr": "le beurre",
+      "de": "die Butter",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Tu achètes du beurre ?",
+      "exampleDE": "Kaufst du Butter?",
+      "note": "Maskulin: le beurre — anders als die Butter."
+    },
+    {
+      "id": "v_la_liste",
+      "fr": "la liste",
+      "de": "die Liste",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Voilà ma liste de courses.",
+      "exampleDE": "Hier ist mein Einkaufszettel."
+    },
+    {
+      "id": "v_le_bus",
+      "fr": "le bus",
+      "de": "der Bus",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je prends le bus pour aller au travail.",
+      "exampleDE": "Ich nehme den Bus zur Arbeit.",
+      "note": "en bus — mit dem Bus"
+    },
+    {
+      "id": "v_la_voiture",
+      "fr": "la voiture",
+      "de": "das Auto",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Ma voiture est petite.",
+      "exampleDE": "Mein Auto ist klein.",
+      "note": "en voiture — mit dem Auto"
+    },
+    {
+      "id": "v_a_pied",
+      "fr": "à pied",
+      "de": "zu Fuß",
+      "pos": "phrase",
+      "exampleFR": "Tu viens à pied ?",
+      "exampleDE": "Kommst du zu Fuß?"
+    },
+    {
+      "id": "v_le_ticket",
+      "fr": "le ticket",
+      "de": "der Fahrschein (Bus, Metro)",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Un ticket de bus, s'il vous plaît.",
+      "exampleDE": "Ein Busticket, bitte.",
+      "note": "Für Zug und Flugzeug sagt man meist le billet."
+    },
+    {
+      "id": "v_le_temps",
+      "fr": "le temps",
+      "de": "das Wetter",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Quel temps fait-il ?",
+      "exampleDE": "Wie ist das Wetter?",
+      "note": "le temps heißt auch „die Zeit“."
+    },
+    {
+      "id": "v_il_fait_beau",
+      "fr": "il fait beau",
+      "de": "es ist schönes Wetter",
+      "pos": "phrase",
+      "exampleFR": "Il fait beau aujourd'hui.",
+      "exampleDE": "Heute ist schönes Wetter."
+    },
+    {
+      "id": "v_il_fait_chaud",
+      "fr": "il fait chaud",
+      "de": "es ist warm / heiß",
+      "pos": "phrase",
+      "exampleFR": "Il fait chaud aujourd'hui !",
+      "exampleDE": "Heute ist es heiß!"
+    },
+    {
+      "id": "v_il_fait_froid",
+      "fr": "il fait froid",
+      "de": "es ist kalt",
+      "pos": "phrase",
+      "exampleFR": "Il fait froid ce matin.",
+      "exampleDE": "Heute Morgen ist es kalt."
+    },
+    {
+      "id": "v_il_pleut",
+      "fr": "il pleut",
+      "de": "es regnet",
+      "pos": "phrase",
+      "exampleFR": "Il pleut, je prends le bus.",
+      "exampleDE": "Es regnet, ich nehme den Bus."
+    },
+    {
+      "id": "v_il_neige",
+      "fr": "il neige",
+      "de": "es schneit",
+      "pos": "phrase",
+      "exampleFR": "Regarde, il neige !",
+      "exampleDE": "Schau, es schneit!"
+    },
+    {
+      "id": "v_le_soleil",
+      "fr": "le soleil",
+      "de": "die Sonne",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il y a du soleil.",
+      "exampleDE": "Die Sonne scheint.",
+      "note": "Maskulin! Il y a du soleil — wörtlich: Es gibt Sonne."
+    },
+    {
+      "id": "v_la_pluie",
+      "fr": "la pluie",
+      "de": "der Regen",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je n'aime pas la pluie.",
+      "exampleDE": "Ich mag keinen Regen."
+    },
+    {
+      "id": "v_la_saison",
+      "fr": "la saison",
+      "de": "die Jahreszeit",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il y a quatre saisons.",
+      "exampleDE": "Es gibt vier Jahreszeiten."
+    },
+    {
+      "id": "v_le_printemps",
+      "fr": "le printemps",
+      "de": "der Frühling",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Au printemps, il fait beau.",
+      "exampleDE": "Im Frühling ist schönes Wetter.",
+      "note": "au printemps — aber: en été, en automne, en hiver"
+    },
+    {
+      "id": "v_lete",
+      "fr": "l'été",
+      "de": "der Sommer",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "En été, il fait chaud.",
+      "exampleDE": "Im Sommer ist es heiß.",
+      "note": "en été — im Sommer"
+    },
+    {
+      "id": "v_lautomne",
+      "fr": "l'automne",
+      "de": "der Herbst",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "En automne, il pleut souvent.",
+      "exampleDE": "Im Herbst regnet es oft.",
+      "note": "Das m wird nicht gesprochen: „o-tonn“."
+    },
+    {
+      "id": "v_lhiver",
+      "fr": "l'hiver",
+      "de": "der Winter",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "En hiver, il neige.",
+      "exampleDE": "Im Winter schneit es.",
+      "note": "en hiver — im Winter"
+    },
+    {
+      "id": "v_janvier",
+      "fr": "janvier",
+      "de": "Januar",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "En janvier, il fait froid.",
+      "exampleDE": "Im Januar ist es kalt.",
+      "note": "Monate sind maskulin und werden kleingeschrieben."
+    },
+    {
+      "id": "v_fevrier",
+      "fr": "février",
+      "de": "Februar",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_mars",
+      "fr": "mars",
+      "de": "März",
+      "pos": "noun",
+      "gender": "m",
+      "note": "Das s wird gesprochen: „marss“."
+    },
+    {
+      "id": "v_avril",
+      "fr": "avril",
+      "de": "April",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_mai",
+      "fr": "mai",
+      "de": "Mai",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le premier mai, on ne travaille pas.",
+      "exampleDE": "Am 1. Mai arbeitet man nicht."
+    },
+    {
+      "id": "v_juin",
+      "fr": "juin",
+      "de": "Juni",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_juillet",
+      "fr": "juillet",
+      "de": "Juli",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le 14 juillet, c'est la fête nationale.",
+      "exampleDE": "Der 14. Juli ist der Nationalfeiertag."
+    },
+    {
+      "id": "v_aout",
+      "fr": "août",
+      "de": "August",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "En août, il fait chaud.",
+      "exampleDE": "Im August ist es heiß.",
+      "note": "Das a ist stumm: „u“ oder „ut“."
+    },
+    {
+      "id": "v_septembre",
+      "fr": "septembre",
+      "de": "September",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_octobre",
+      "fr": "octobre",
+      "de": "Oktober",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_novembre",
+      "fr": "novembre",
+      "de": "November",
+      "pos": "noun",
+      "gender": "m"
+    },
+    {
+      "id": "v_decembre",
+      "fr": "décembre",
+      "de": "Dezember",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Noël, c'est le 25 décembre.",
+      "exampleDE": "Weihnachten ist am 25. Dezember."
+    },
+    {
+      "id": "v_lanniversaire",
+      "fr": "l'anniversaire",
+      "de": "der Geburtstag",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Bon anniversaire !",
+      "exampleDE": "Alles Gute zum Geburtstag!",
+      "note": "C'est quand, ton anniversaire ? — Wann hast du Geburtstag?"
+    },
+    {
+      "id": "v_detester",
+      "fr": "détester",
+      "de": "hassen, gar nicht mögen",
+      "pos": "verb",
+      "exampleFR": "Je déteste la pluie.",
+      "exampleDE": "Ich hasse Regen."
+    },
+    {
+      "id": "v_preferer",
+      "fr": "préférer",
+      "de": "lieber mögen, vorziehen",
+      "pos": "verb",
+      "exampleFR": "Nous préférons la montagne.",
+      "exampleDE": "Wir mögen die Berge lieber.",
+      "note": "je préfère, tu préfères, il préfère, ils préfèrent — aber: nous préférons, vous préférez."
+    },
+    {
+      "id": "v_la_mer",
+      "fr": "la mer",
+      "de": "das Meer",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "J'adore nager dans la mer.",
+      "exampleDE": "Ich schwimme sehr gern im Meer.",
+      "note": "Klingt genau wie la mère (die Mutter)."
+    },
+    {
+      "id": "v_la_montagne",
+      "fr": "la montagne",
+      "de": "der Berg; die Berge",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "En hiver, nous allons à la montagne.",
+      "exampleDE": "Im Winter fahren wir in die Berge.",
+      "note": "à la montagne — in den Bergen / in die Berge"
+    },
+    {
+      "id": "v_la_promenade",
+      "fr": "la promenade",
+      "de": "der Spaziergang",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "On fait une promenade dans le parc ?",
+      "exampleDE": "Machen wir einen Spaziergang im Park?",
+      "note": "faire une promenade — spazieren gehen"
+    },
+    {
+      "id": "v_ouvrir",
+      "fr": "ouvrir",
+      "de": "öffnen, aufmachen",
+      "pos": "verb",
+      "exampleFR": "Ouvre la fenêtre, s'il te plaît !",
+      "exampleDE": "Mach bitte das Fenster auf!",
+      "note": "Konjugiert wie ein -er-Verb: j'ouvre, tu ouvres."
+    },
+    {
+      "id": "v_fermer",
+      "fr": "fermer",
+      "de": "schließen, zumachen",
+      "pos": "verb",
+      "exampleFR": "Le magasin ferme à dix-neuf heures.",
+      "exampleDE": "Das Geschäft schließt um 19 Uhr."
+    },
+    {
+      "id": "v_attendre",
+      "fr": "attendre",
+      "de": "warten",
+      "pos": "verb",
+      "exampleFR": "J'attends le bus.",
+      "exampleDE": "Ich warte auf den Bus.",
+      "note": "Ohne „auf“: attendre quelqu'un = auf jemanden warten."
+    },
+    {
+      "id": "v_entrer",
+      "fr": "entrer",
+      "de": "hineingehen, hereinkommen",
+      "pos": "verb",
+      "exampleFR": "Il entre dans la maison.",
+      "exampleDE": "Er geht ins Haus.",
+      "note": "Entrez ! = Herein!"
+    },
+    {
+      "id": "v_rentrer",
+      "fr": "rentrer",
+      "de": "nach Hause gehen/kommen, zurückkommen",
+      "pos": "verb",
+      "exampleFR": "Je rentre à la maison à six heures.",
+      "exampleDE": "Ich gehe um sechs Uhr nach Hause."
+    },
+    {
+      "id": "v_oublier",
+      "fr": "oublier",
+      "de": "vergessen",
+      "pos": "verb",
+      "exampleFR": "J'oublie toujours mes clés.",
+      "exampleDE": "Ich vergesse immer meine Schlüssel."
+    },
+    {
+      "id": "v_mettre",
+      "fr": "mettre",
+      "de": "legen, stellen, setzen",
+      "pos": "verb",
+      "exampleFR": "Je mets le pain sur la table.",
+      "exampleDE": "Ich lege das Brot auf den Tisch.",
+      "note": "Auch: anziehen (mettre un pull) und einschalten."
+    },
+    {
+      "id": "v_descendre",
+      "fr": "descendre",
+      "de": "hinuntergehen, aussteigen",
+      "pos": "verb",
+      "exampleFR": "Je descends à la gare.",
+      "exampleDE": "Ich steige am Bahnhof aus."
+    },
+    {
+      "id": "v_monter",
+      "fr": "monter",
+      "de": "hinaufgehen, einsteigen",
+      "pos": "verb",
+      "exampleFR": "Il monte dans le bus.",
+      "exampleDE": "Er steigt in den Bus ein."
+    },
+    {
+      "id": "v_vivre",
+      "fr": "vivre",
+      "de": "leben",
+      "pos": "verb",
+      "exampleFR": "Ils vivent à Paris.",
+      "exampleDE": "Sie leben in Paris."
+    },
+    {
+      "id": "v_repeter",
+      "fr": "répéter",
+      "de": "wiederholen",
+      "pos": "verb",
+      "exampleFR": "Vous pouvez répéter, s'il vous plaît ?",
+      "exampleDE": "Können Sie das bitte wiederholen?"
+    },
+    {
+      "id": "v_perdre",
+      "fr": "perdre",
+      "de": "verlieren",
+      "pos": "verb",
+      "exampleFR": "Elle perd souvent son téléphone.",
+      "exampleDE": "Sie verliert oft ihr Handy."
+    },
+    {
+      "id": "v_facile",
+      "fr": "facile",
+      "de": "einfach",
+      "pos": "adjective",
+      "exampleFR": "Le français n'est pas facile.",
+      "exampleDE": "Französisch ist nicht einfach."
+    },
+    {
+      "id": "v_difficile",
+      "fr": "difficile",
+      "de": "schwierig",
+      "pos": "adjective",
+      "exampleFR": "Cet exercice est difficile.",
+      "exampleDE": "Diese Übung ist schwierig."
+    },
+    {
+      "id": "v_bon_bonne",
+      "fr": "bon / bonne",
+      "de": "gut",
+      "pos": "adjective",
+      "exampleFR": "Le gâteau est très bon.",
+      "exampleDE": "Der Kuchen ist sehr gut.",
+      "note": "Vor dem Nomen: un bon café. Gegenteil: mauvais."
+    },
+    {
+      "id": "v_mauvais",
+      "fr": "mauvais(e)",
+      "de": "schlecht, schlimm",
+      "pos": "adjective",
+      "exampleFR": "Il fait mauvais aujourd'hui.",
+      "exampleDE": "Heute ist schlechtes Wetter."
+    },
+    {
+      "id": "v_chaud",
+      "fr": "chaud(e)",
+      "de": "heiß, warm",
+      "pos": "adjective",
+      "exampleFR": "Le café est chaud.",
+      "exampleDE": "Der Kaffee ist heiß."
+    },
+    {
+      "id": "v_froid",
+      "fr": "froid(e)",
+      "de": "kalt",
+      "pos": "adjective",
+      "exampleFR": "L'eau est froide.",
+      "exampleDE": "Das Wasser ist kalt."
+    },
+    {
+      "id": "v_long_longue",
+      "fr": "long / longue",
+      "de": "lang",
+      "pos": "adjective",
+      "exampleFR": "La rue est très longue.",
+      "exampleDE": "Die Straße ist sehr lang."
+    },
+    {
+      "id": "v_court",
+      "fr": "court(e)",
+      "de": "kurz",
+      "pos": "adjective",
+      "exampleFR": "La jupe est trop courte.",
+      "exampleDE": "Der Rock ist zu kurz."
+    },
+    {
+      "id": "v_rapide",
+      "fr": "rapide",
+      "de": "schnell",
+      "pos": "adjective",
+      "exampleFR": "Le train est rapide.",
+      "exampleDE": "Der Zug ist schnell."
+    },
+    {
+      "id": "v_lent",
+      "fr": "lent(e)",
+      "de": "langsam",
+      "pos": "adjective",
+      "exampleFR": "Le bus est lent.",
+      "exampleDE": "Der Bus ist langsam."
+    },
+    {
+      "id": "v_plein",
+      "fr": "plein(e)",
+      "de": "voll",
+      "pos": "adjective",
+      "exampleFR": "Le bus est plein.",
+      "exampleDE": "Der Bus ist voll."
+    },
+    {
+      "id": "v_vide",
+      "fr": "vide",
+      "de": "leer",
+      "pos": "adjective",
+      "exampleFR": "Le frigo est vide.",
+      "exampleDE": "Der Kühlschrank ist leer.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_lourd",
+      "fr": "lourd(e)",
+      "de": "schwer (Gewicht)",
+      "pos": "adjective",
+      "exampleFR": "Ma valise est lourde.",
+      "exampleDE": "Mein Koffer ist schwer."
+    },
+    {
+      "id": "v_leger_legere",
+      "fr": "léger / légère",
+      "de": "leicht (Gewicht)",
+      "pos": "adjective",
+      "exampleFR": "Ce sac est léger.",
+      "exampleDE": "Diese Tasche ist leicht."
+    },
+    {
+      "id": "v_fort",
+      "fr": "fort(e)",
+      "de": "stark",
+      "pos": "adjective",
+      "exampleFR": "Le café est très fort.",
+      "exampleDE": "Der Kaffee ist sehr stark."
+    },
+    {
+      "id": "v_faible",
+      "fr": "faible",
+      "de": "schwach",
+      "pos": "adjective",
+      "exampleFR": "Il est faible en maths.",
+      "exampleDE": "Er ist schwach in Mathe."
+    },
+    {
+      "id": "v_haut",
+      "fr": "haut(e)",
+      "de": "hoch",
+      "pos": "adjective",
+      "exampleFR": "La tour Eiffel est très haute.",
+      "exampleDE": "Der Eiffelturm ist sehr hoch."
+    },
+    {
+      "id": "v_bas_basse",
+      "fr": "bas / basse",
+      "de": "niedrig, tief",
+      "pos": "adjective",
+      "exampleFR": "Le prix est bas.",
+      "exampleDE": "Der Preis ist niedrig."
+    },
+    {
+      "id": "v_occupe",
+      "fr": "occupé(e)",
+      "de": "besetzt, beschäftigt",
+      "pos": "adjective",
+      "exampleFR": "Je suis occupé ce soir.",
+      "exampleDE": "Ich bin heute Abend beschäftigt."
+    },
+    {
+      "id": "v_le_visage",
+      "fr": "le visage",
+      "de": "das Gesicht",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle a un joli visage.",
+      "exampleDE": "Sie hat ein hübsches Gesicht."
+    },
+    {
+      "id": "v_loeil",
+      "fr": "l'œil",
+      "de": "das Auge",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il a les yeux bleus.",
+      "exampleDE": "Er hat blaue Augen.",
+      "note": "Plural: les yeux (unregelmäßig)."
+    },
+    {
+      "id": "v_le_nez",
+      "fr": "le nez",
+      "de": "die Nase",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "J'ai le nez rouge.",
+      "exampleDE": "Meine Nase ist rot."
+    },
+    {
+      "id": "v_la_bouche",
+      "fr": "la bouche",
+      "de": "der Mund",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Ouvre la bouche, s'il te plaît.",
+      "exampleDE": "Mach bitte den Mund auf."
+    },
+    {
+      "id": "v_loreille",
+      "fr": "l'oreille",
+      "de": "das Ohr",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il a mal à l'oreille.",
+      "exampleDE": "Er hat Ohrenschmerzen."
+    },
+    {
+      "id": "v_les_cheveux",
+      "fr": "les cheveux",
+      "de": "die Haare",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle a les cheveux noirs.",
+      "exampleDE": "Sie hat schwarze Haare.",
+      "note": "Immer Plural: les cheveux."
+    },
+    {
+      "id": "v_la_dent",
+      "fr": "la dent",
+      "de": "der Zahn",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je me brosse les dents.",
+      "exampleDE": "Ich putze mir die Zähne."
+    },
+    {
+      "id": "v_le_doigt",
+      "fr": "le doigt",
+      "de": "der Finger",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "J'ai mal au doigt.",
+      "exampleDE": "Mein Finger tut weh."
+    },
+    {
+      "id": "v_le_sel",
+      "fr": "le sel",
+      "de": "das Salz",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Tu me passes le sel, s'il te plaît ?",
+      "exampleDE": "Gibst du mir bitte das Salz?"
+    },
+    {
+      "id": "v_le_poulet",
+      "fr": "le poulet",
+      "de": "das Hähnchen",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je mange du poulet avec du riz.",
+      "exampleDE": "Ich esse Hähnchen mit Reis."
+    },
+    {
+      "id": "v_le_jambon",
+      "fr": "le jambon",
+      "de": "der Schinken",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Un sandwich au jambon, s'il vous plaît.",
+      "exampleDE": "Ein Schinkensandwich, bitte."
+    },
+    {
+      "id": "v_les_pates",
+      "fr": "les pâtes",
+      "de": "die Nudeln",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "J'adore les pâtes.",
+      "exampleDE": "Ich liebe Nudeln.",
+      "note": "Als „Nudeln“ immer Plural und weiblich: les pâtes."
+    },
+    {
+      "id": "v_la_pomme_de_terre",
+      "fr": "la pomme de terre",
+      "de": "die Kartoffel",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je prends du poulet et des pommes de terre.",
+      "exampleDE": "Ich nehme Hähnchen und Kartoffeln."
+    },
+    {
+      "id": "v_la_soupe",
+      "fr": "la soupe",
+      "de": "die Suppe",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La soupe est chaude.",
+      "exampleDE": "Die Suppe ist heiß."
+    },
+    {
+      "id": "v_la_carotte",
+      "fr": "la carotte",
+      "de": "die Karotte, die Möhre",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je mange une carotte.",
+      "exampleDE": "Ich esse eine Karotte."
+    },
+    {
+      "id": "v_la_fraise",
+      "fr": "la fraise",
+      "de": "die Erdbeere",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "J'aime les fraises.",
+      "exampleDE": "Ich mag Erdbeeren."
+    },
+    {
+      "id": "v_lorange",
+      "fr": "l'orange",
+      "de": "die Orange",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je prends une orange.",
+      "exampleDE": "Ich nehme eine Orange.",
+      "note": "Als Obst weiblich: une orange. Als Farbe unveränderlich: orange."
+    },
+    {
+      "id": "v_le_chocolat",
+      "fr": "le chocolat",
+      "de": "die Schokolade",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Les enfants aiment le chocolat.",
+      "exampleDE": "Die Kinder mögen Schokolade."
+    },
+    {
+      "id": "v_le_gateau",
+      "fr": "le gâteau",
+      "de": "der Kuchen",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je fais un gâteau pour ton anniversaire.",
+      "exampleDE": "Ich backe einen Kuchen für deinen Geburtstag."
+    },
+    {
+      "id": "v_la_glace",
+      "fr": "la glace",
+      "de": "das Eis, die Eiscreme",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je voudrais une glace.",
+      "exampleDE": "Ich hätte gern ein Eis."
+    },
+    {
+      "id": "v_le_jus",
+      "fr": "le jus",
+      "de": "der Saft",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Un jus d'orange, s'il vous plaît.",
+      "exampleDE": "Einen Orangensaft, bitte."
+    },
+    {
+      "id": "v_la_biere",
+      "fr": "la bière",
+      "de": "das Bier",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il boit une bière.",
+      "exampleDE": "Er trinkt ein Bier."
+    },
+    {
+      "id": "v_le_yaourt",
+      "fr": "le yaourt",
+      "de": "der Joghurt",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je mange un yaourt le matin.",
+      "exampleDE": "Morgens esse ich einen Joghurt."
+    },
+    {
+      "id": "v_la_boisson",
+      "fr": "la boisson",
+      "de": "das Getränk",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Quelle boisson voulez-vous ?",
+      "exampleDE": "Welches Getränk möchten Sie?"
+    },
+    {
+      "id": "v_le_sandwich",
+      "fr": "le sandwich",
+      "de": "das Sandwich, das belegte Brötchen",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je prends un sandwich.",
+      "exampleDE": "Ich nehme ein Sandwich."
+    },
+    {
+      "id": "v_la_pizza",
+      "fr": "la pizza",
+      "de": "die Pizza",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Nous commandons une pizza.",
+      "exampleDE": "Wir bestellen eine Pizza."
+    },
+    {
+      "id": "v_la_banque",
+      "fr": "la banque",
+      "de": "die Bank",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La banque est à côté de la poste.",
+      "exampleDE": "Die Bank ist neben der Post."
+    },
+    {
+      "id": "v_lhopital",
+      "fr": "l'hôpital",
+      "de": "das Krankenhaus",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle travaille à l'hôpital.",
+      "exampleDE": "Sie arbeitet im Krankenhaus."
+    },
+    {
+      "id": "v_le_restaurant",
+      "fr": "le restaurant",
+      "de": "das Restaurant",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Nous dînons au restaurant.",
+      "exampleDE": "Wir essen im Restaurant zu Abend."
+    },
+    {
+      "id": "v_le_centre_ville",
+      "fr": "le centre-ville",
+      "de": "die Innenstadt, das Stadtzentrum",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le musée est au centre-ville.",
+      "exampleDE": "Das Museum ist in der Innenstadt."
+    },
+    {
+      "id": "v_le_centre_commercial",
+      "fr": "le centre commercial",
+      "de": "das Einkaufszentrum",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il y a un cinéma dans le centre commercial.",
+      "exampleDE": "Im Einkaufszentrum gibt es ein Kino."
+    },
+    {
+      "id": "v_le_frigo",
+      "fr": "le frigo",
+      "de": "der Kühlschrank",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il y a du lait dans le frigo.",
+      "exampleDE": "Im Kühlschrank ist Milch.",
+      "note": "Kurzform von le réfrigérateur."
+    },
+    {
+      "id": "v_la_douche",
+      "fr": "la douche",
+      "de": "die Dusche",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Je prends une douche le matin.",
+      "exampleDE": "Ich dusche morgens."
+    },
+    {
+      "id": "v_lassiette",
+      "fr": "l'assiette",
+      "de": "der Teller",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Une assiette et un verre, s'il vous plaît.",
+      "exampleDE": "Einen Teller und ein Glas, bitte."
+    },
+    {
+      "id": "v_le_verre",
+      "fr": "le verre",
+      "de": "das Glas",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je voudrais un verre d'eau.",
+      "exampleDE": "Ich hätte gern ein Glas Wasser."
+    },
+    {
+      "id": "v_la_tasse",
+      "fr": "la tasse",
+      "de": "die Tasse",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Une tasse de café, s'il vous plaît.",
+      "exampleDE": "Eine Tasse Kaffee, bitte."
+    },
+    {
+      "id": "v_la_poubelle",
+      "fr": "la poubelle",
+      "de": "der Mülleimer",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La poubelle est dans la cuisine.",
+      "exampleDE": "Der Mülleimer ist in der Küche."
+    },
+    {
+      "id": "v_la_machine_a_laver",
+      "fr": "la machine à laver",
+      "de": "die Waschmaschine",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La machine à laver est dans la salle de bains.",
+      "exampleDE": "Die Waschmaschine steht im Badezimmer."
+    },
+    {
+      "id": "v_lordinateur",
+      "fr": "l'ordinateur",
+      "de": "der Computer",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon ordinateur est sur le bureau.",
+      "exampleDE": "Mein Computer steht auf dem Schreibtisch."
+    },
+    {
+      "id": "v_la_chine",
+      "fr": "la Chine",
+      "de": "China",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Mon ami vient de Chine.",
+      "exampleDE": "Mein Freund kommt aus China.",
+      "note": "Weiblich: en Chine, de Chine."
+    },
+    {
+      "id": "v_la_russie",
+      "fr": "la Russie",
+      "de": "Russland",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Elle habite en Russie.",
+      "exampleDE": "Sie wohnt in Russland."
+    },
+    {
+      "id": "v_langleterre",
+      "fr": "l'Angleterre",
+      "de": "England",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Londres est en Angleterre.",
+      "exampleDE": "London liegt in England."
+    },
+    {
+      "id": "v_le_maroc",
+      "fr": "le Maroc",
+      "de": "Marokko",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Nous voyageons au Maroc.",
+      "exampleDE": "Wir reisen nach Marokko.",
+      "note": "Männlich: au Maroc, du Maroc."
+    },
+    {
+      "id": "v_la_turquie",
+      "fr": "la Turquie",
+      "de": "die Türkei",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Ils vivent en Turquie.",
+      "exampleDE": "Sie leben in der Türkei."
+    },
+    {
+      "id": "v_le_bresil",
+      "fr": "le Brésil",
+      "de": "Brasilien",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le football est important au Brésil.",
+      "exampleDE": "Fußball ist in Brasilien wichtig."
+    },
+    {
+      "id": "v_linde",
+      "fr": "l'Inde",
+      "de": "Indien",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il voyage en Inde.",
+      "exampleDE": "Er reist nach Indien."
+    },
+    {
+      "id": "v_leurope",
+      "fr": "l'Europe",
+      "de": "Europa",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La France est en Europe.",
+      "exampleDE": "Frankreich liegt in Europa."
+    },
+    {
+      "id": "v_lafrique",
+      "fr": "l'Afrique",
+      "de": "Afrika",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Le Maroc est en Afrique.",
+      "exampleDE": "Marokko liegt in Afrika."
+    },
+    {
+      "id": "v_lamerique",
+      "fr": "l'Amérique",
+      "de": "Amerika",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Il part en Amérique.",
+      "exampleDE": "Er fährt nach Amerika."
+    },
+    {
+      "id": "v_chinois",
+      "fr": "chinois(e)",
+      "de": "chinesisch",
+      "pos": "adjective",
+      "exampleFR": "Il est chinois.",
+      "exampleDE": "Er ist Chinese.",
+      "note": "Als Sprache: le chinois. Als Person großgeschrieben: un Chinois, une Chinoise."
+    },
+    {
+      "id": "v_russe",
+      "fr": "russe",
+      "de": "russisch",
+      "pos": "adjective",
+      "exampleFR": "Elle est russe.",
+      "exampleDE": "Sie ist Russin.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_anglais_adj",
+      "fr": "anglais(e)",
+      "de": "englisch",
+      "pos": "adjective",
+      "exampleFR": "Mon voisin est anglais.",
+      "exampleDE": "Mein Nachbar ist Engländer."
+    },
+    {
+      "id": "v_americain",
+      "fr": "américain(e)",
+      "de": "amerikanisch",
+      "pos": "adjective",
+      "exampleFR": "Ma collègue est américaine.",
+      "exampleDE": "Meine Kollegin ist Amerikanerin."
+    },
+    {
+      "id": "v_marocain",
+      "fr": "marocain(e)",
+      "de": "marokkanisch",
+      "pos": "adjective",
+      "exampleFR": "Il est marocain.",
+      "exampleDE": "Er ist Marokkaner."
+    },
+    {
+      "id": "v_turc_turque",
+      "fr": "turc / turque",
+      "de": "türkisch",
+      "pos": "adjective",
+      "exampleFR": "Mon ami est turc.",
+      "exampleDE": "Mein Freund ist Türke."
+    },
+    {
+      "id": "v_bresilien",
+      "fr": "brésilien(ne)",
+      "de": "brasilianisch",
+      "pos": "adjective",
+      "exampleFR": "Elle est brésilienne.",
+      "exampleDE": "Sie ist Brasilianerin."
+    },
+    {
+      "id": "v_indien",
+      "fr": "indien(ne)",
+      "de": "indisch",
+      "pos": "adjective",
+      "exampleFR": "C'est un restaurant indien.",
+      "exampleDE": "Das ist ein indisches Restaurant."
+    },
+    {
+      "id": "v_japonais",
+      "fr": "japonais(e)",
+      "de": "japanisch",
+      "pos": "adjective",
+      "exampleFR": "Il est japonais.",
+      "exampleDE": "Er ist Japaner."
+    },
+    {
+      "id": "v_portugais",
+      "fr": "portugais(e)",
+      "de": "portugiesisch",
+      "pos": "adjective",
+      "exampleFR": "Elle est portugaise.",
+      "exampleDE": "Sie ist Portugiesin."
+    },
+    {
+      "id": "v_canadien",
+      "fr": "canadien(ne)",
+      "de": "kanadisch",
+      "pos": "adjective",
+      "exampleFR": "Il est canadien.",
+      "exampleDE": "Er ist Kanadier."
+    },
+    {
+      "id": "v_le_boulanger_la_boulangere",
+      "fr": "le boulanger / la boulangère",
+      "de": "der Bäcker / die Bäckerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le boulanger ouvre à sept heures.",
+      "exampleDE": "Der Bäcker öffnet um sieben Uhr."
+    },
+    {
+      "id": "v_le_coiffeur_la_coiffeuse",
+      "fr": "le coiffeur / la coiffeuse",
+      "de": "der Friseur / die Friseurin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Ma sœur est coiffeuse.",
+      "exampleDE": "Meine Schwester ist Friseurin."
+    },
+    {
+      "id": "v_lavocat_lavocate",
+      "fr": "l'avocat / l'avocate",
+      "de": "der Anwalt / die Anwältin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon père est avocat.",
+      "exampleDE": "Mein Vater ist Anwalt.",
+      "note": "Vorsicht: l'avocat ist auch die Avocado."
+    },
+    {
+      "id": "v_le_chauffeur_la_chauffeuse",
+      "fr": "le chauffeur / la chauffeuse",
+      "de": "der Fahrer / die Fahrerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il est chauffeur de bus.",
+      "exampleDE": "Er ist Busfahrer."
+    },
+    {
+      "id": "v_lacteur_lactrice",
+      "fr": "l'acteur / l'actrice",
+      "de": "der Schauspieler / die Schauspielerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle est actrice.",
+      "exampleDE": "Sie ist Schauspielerin."
+    },
+    {
+      "id": "v_le_directeur_la_directrice",
+      "fr": "le directeur / la directrice",
+      "de": "der Direktor / die Direktorin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "La directrice est dans son bureau.",
+      "exampleDE": "Die Direktorin ist in ihrem Büro."
+    },
+    {
+      "id": "v_le_pharmacien_la_pharmacienne",
+      "fr": "le pharmacien / la pharmacienne",
+      "de": "der Apotheker / die Apothekerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le pharmacien est très gentil.",
+      "exampleDE": "Der Apotheker ist sehr nett."
+    },
+    {
+      "id": "v_le_dentiste",
+      "fr": "le dentiste",
+      "de": "der Zahnarzt / die Zahnärztin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Je vais chez le dentiste.",
+      "exampleDE": "Ich gehe zum Zahnarzt.",
+      "note": "Männlich und weiblich gleich: le / la dentiste."
+    },
+    {
+      "id": "v_lartiste",
+      "fr": "l'artiste",
+      "de": "der Künstler / die Künstlerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Mon oncle est artiste.",
+      "exampleDE": "Mein Onkel ist Künstler.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_le_musicien_la_musicienne",
+      "fr": "le musicien / la musicienne",
+      "de": "der Musiker / die Musikerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Il est musicien.",
+      "exampleDE": "Er ist Musiker."
+    },
+    {
+      "id": "v_le_photographe",
+      "fr": "le photographe",
+      "de": "der Fotograf / die Fotografin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle est photographe.",
+      "exampleDE": "Sie ist Fotografin.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_larchitecte",
+      "fr": "l'architecte",
+      "de": "der Architekt / die Architektin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Elle est architecte.",
+      "exampleDE": "Sie ist Architektin.",
+      "note": "Männlich und weiblich gleich."
+    },
+    {
+      "id": "v_le_boucher_la_bouchere",
+      "fr": "le boucher / la bouchère",
+      "de": "der Metzger / die Metzgerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le boucher vend de la viande.",
+      "exampleDE": "Der Metzger verkauft Fleisch."
+    },
+    {
+      "id": "v_le_facteur_la_factrice",
+      "fr": "le facteur / la factrice",
+      "de": "der Briefträger / die Briefträgerin",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "Le facteur arrive à dix heures.",
+      "exampleDE": "Der Briefträger kommt um zehn Uhr."
+    },
+    {
+      "id": "v_commencer",
+      "fr": "commencer",
+      "de": "anfangen, beginnen",
+      "pos": "verb",
+      "exampleFR": "Le film commence à huit heures.",
+      "exampleDE": "Der Film fängt um acht Uhr an.",
+      "note": "Mit ç vor a und o: nous commençons."
+    },
+    {
+      "id": "v_avoir_chaud",
+      "fr": "avoir chaud",
+      "de": "(mir) ist warm / heiß",
+      "pos": "phrase",
+      "exampleFR": "J'ai chaud !",
+      "exampleDE": "Mir ist warm!",
+      "note": "Mit avoir, nicht mit être: j'ai chaud (nicht: je suis chaud)."
+    },
+    {
+      "id": "v_avoir_froid",
+      "fr": "avoir froid",
+      "de": "frieren, (mir) ist kalt",
+      "pos": "phrase",
+      "exampleFR": "Tu as froid ?",
+      "exampleDE": "Ist dir kalt?"
+    },
+    {
+      "id": "v_avoir_sommeil",
+      "fr": "avoir sommeil",
+      "de": "müde sein (schläfrig)",
+      "pos": "phrase",
+      "exampleFR": "Les enfants ont sommeil.",
+      "exampleDE": "Die Kinder sind müde."
+    },
+    {
+      "id": "v_la_station_de_metro",
+      "fr": "la station de métro",
+      "de": "die U-Bahn-Station",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "La station de métro est devant la gare.",
+      "exampleDE": "Die U-Bahn-Station ist vor dem Bahnhof."
     }
   ]
 }

@@ -99,6 +99,34 @@
       "typicalMistake": "*septante* oder *neunzig-artige* Bildungen — septante/nonante sagt man in Belgien und der Schweiz, in Frankreich heißt es soixante-dix und quatre-vingt-dix."
     },
     {
+      "id": "g_pays_villes",
+      "title": "Länder & Städte: à, en, au, aux — venir de",
+      "level": "A1",
+      "explanation": "Für „in“ und „nach“ hängt die Präposition vom Ort ab:\n\n- **à** + Stadt: J'habite **à** Paris. Je suis **à** Berlin.\n- **en** + weibliches Land: **en** France, **en** Suisse, **en** Italie — Länder auf **-e** sind fast immer weiblich.\n- **en** auch vor männlichen Ländern mit Vokal am Anfang: **en** Iran, **en** Irak\n- **au** + männliches Land (à + le): **au** Canada, **au** Japon, **au** Portugal\n- **aux** + Land im Plural (à + les): **aux** États-Unis\n\nWoher? Mit **venir de** (kommen aus) — de verschmilzt genauso:\n- **de** + Stadt oder weibliches Land: Je viens **de** Lyon. Je viens **de** France.\n- **d'** vor Vokal: Tu viens **d'**Allemagne ?\n- **du** + männliches Land: Il vient **du** Canada.\n- **des** + Plural: Elle vient **des** États-Unis.\n\n**venir** ist unregelmäßig: je viens, tu viens, il vient, nous venons, vous venez, ils viennent. „Woher kommst du?“ heißt **D'où viens-tu ?** oder **Tu viens d'où ?**",
+      "examples": [
+        {"fr": "J'habite à Berlin, en Allemagne.", "de": "Ich wohne in Berlin, in Deutschland."},
+        {"fr": "Mon frère habite au Canada.", "de": "Mein Bruder wohnt in Kanada."},
+        {"fr": "Ma sœur est aux États-Unis.", "de": "Meine Schwester ist in den USA."},
+        {"fr": "Je viens d'Autriche.", "de": "Ich komme aus Österreich."},
+        {"fr": "Yuki vient du Japon.", "de": "Yuki kommt aus Japan."}
+      ],
+      "typicalMistake": "*J'habite en Paris.* — richtig: **J'habite à Paris.** Vor Städten steht immer à, en nur vor Ländern.",
+      "verbTables": ["venir"]
+    },
+    {
+      "id": "g_cest_il_est",
+      "title": "C'est … oder il/elle est …?",
+      "level": "A1",
+      "explanation": "Beides heißt oft „das ist / er ist / sie ist“ — entscheidend ist, was danach kommt.\n\n**C'est** + Begleiter (un, une, le, mon …) + Nomen oder + Name:\n- **C'est** un médecin. **C'est** mon professeur.\n- **C'est** Paul. **C'est** Madame Martin.\n\n**Il est / Elle est** + Beruf, Nationalität oder Adjektiv — **ohne Artikel**:\n- **Il est** médecin. **Elle est** étudiante.\n- **Elle est** italienne. **Il est** très gentil.\n\nAlso: **Il est médecin.** oder **C'est un médecin.** Aber nie *Il est un médecin.*\n\nViele Berufe und Nationalitäten haben eine weibliche Form: étudiant → **étudiante**, vendeur → **vendeuse**, cuisinier → **cuisinière**, infirmier → **infirmière**, italien → **italienne**. Gleich bleiben z. B. **médecin**, **suisse** und **belge**.\n\nNationalitäten schreibt man klein: il est **français**. Groß nur das Nomen für die Person: c'est un **Français**.",
+      "examples": [
+        {"fr": "C'est Léa. Elle est étudiante.", "de": "Das ist Léa. Sie ist Studentin."},
+        {"fr": "C'est un cuisinier. Il est italien.", "de": "Das ist ein Koch. Er ist Italiener."},
+        {"fr": "Mon père est ingénieur.", "de": "Mein Vater ist Ingenieur."},
+        {"fr": "C'est mon professeur de français.", "de": "Das ist mein Französischlehrer."}
+      ],
+      "typicalMistake": "*Il est un médecin.* — richtig: **Il est médecin.** oder **C'est un médecin.**"
+    },
+    {
       "id": "g_er_verbs",
       "title": "Verben auf -er (1. Gruppe)",
       "level": "A1",
@@ -122,6 +150,48 @@
         {"fr": "Elle achète des fruits.", "de": "Sie kauft Obst."}
       ],
       "typicalMistake": "Den Artikel ganz weglassen wie im Deutschen: *Je mange pain.* — richtig: Je mange **du** pain."
+    },
+    {
+      "id": "g_heure",
+      "title": "Die Uhrzeit: Il est … heure(s)",
+      "level": "A1",
+      "explanation": "Nach der Uhrzeit fragt man **Quelle heure est-il ?** (locker: Il est quelle heure ?). Die Antwort beginnt mit **Il est …** — und **heure(s)** darf nie fehlen (außer bei midi und minuit):\n\n- 1.00 Uhr: Il est **une heure** · 3.00 Uhr: Il est trois **heures**\n- 3.10 Uhr: Il est trois heures **dix**\n- 3.15 Uhr: Il est trois heures **et quart**\n- 3.30 Uhr: Il est trois heures **et demie**\n- 3.45 Uhr: Il est quatre heures **moins le quart**\n- 3.50 Uhr: Il est quatre heures **moins dix**\n- 12.00 Uhr: Il est **midi** · 0.00 Uhr: Il est **minuit** · 12.30 Uhr: Il est midi et **demi** (ohne -e)\n\nVorsicht bei „halb“: halb vier = trois heures et demie — man zählt von der **vergangenen** Stunde aus.\n\n**À quelle heure … ?** fragt nach dem Zeitpunkt: Tu manges à quelle heure ? — **À** midi.\n\nBei Öffnungszeiten und im Fahrplan nimmt man oft die **offizielle Uhrzeit** (0–24 Uhr): 14 h 30 = **quatorze heures trente**. Ab 13 Uhr sagt man dann nicht et quart / et demie, sondern quinze / trente.",
+      "examples": [
+        {"fr": "Quelle heure est-il ? — Il est huit heures et quart.", "de": "Wie spät ist es? — Es ist Viertel nach acht."},
+        {"fr": "Il est dix heures et demie.", "de": "Es ist halb elf."},
+        {"fr": "Il est midi moins le quart.", "de": "Es ist Viertel vor zwölf."},
+        {"fr": "Tu manges à quelle heure ? — À une heure.", "de": "Um wie viel Uhr isst du? — Um eins."},
+        {"fr": "Le café est ouvert de sept heures à dix-neuf heures trente.", "de": "Das Café hat von 7 bis 19.30 Uhr geöffnet."}
+      ],
+      "typicalMistake": "Für „halb neun“ *Il est neuf heures et demie* — richtig: **Il est huit heures et demie** (8.30 Uhr). Und heure(s) nie weglassen: *Il est huit.* — richtig: **Il est huit heures.**"
+    },
+    {
+      "id": "g_reflexive",
+      "title": "Reflexive Verben",
+      "level": "A1",
+      "explanation": "Reflexive Verben beschreiben, was man **mit sich selbst** tut — vor allem die tägliche Routine: se lever (aufstehen), se laver (sich waschen), s'habiller (sich anziehen).\n\nDas Reflexivpronomen steht **vor** dem Verb und passt sich der Person an:\n\nje **me** lève · tu **te** lèves · il/elle **se** lève · nous **nous** levons · vous **vous** levez · ils/elles **se** lèvent\n\nVor Vokal wird me/te/se zu **m'/t'/s'**: je **m'**habille, il **s'**habille.\n\nViele Verben sind im Französischen reflexiv, im Deutschen aber nicht: s'appeler (heißen), se coucher (ins Bett gehen), se réveiller (aufwachen).\n\nSpäter, mit der Verneinung: **ne … pas** umklammert Pronomen + Verb — Je **ne** me lève **pas** tôt.",
+      "examples": [
+        {"fr": "Je me lève à sept heures.", "de": "Ich stehe um sieben Uhr auf."},
+        {"fr": "Tu t'habilles vite !", "de": "Du ziehst dich schnell an!"},
+        {"fr": "Nous nous couchons à onze heures.", "de": "Wir gehen um elf Uhr ins Bett."}
+      ],
+      "typicalMistake": "Das Reflexivpronomen vergessen oder nicht anpassen: *Je se lève* — richtig: Je **me** lève.",
+      "verbTables": ["se lever", "s'habiller", "se coucher"]
+    },
+    {
+      "id": "g_irreguliers",
+      "title": "Unregelmäßige Verben: faire, prendre, venir, partir, sortir, dormir",
+      "level": "A1",
+      "explanation": "Einige der wichtigsten Alltagsverben folgen keinem festen Muster — lerne sie als Tabelle.\n\n**faire, prendre, venir** haben ganz eigene Formen:\n- faire (machen): je **fais**, il **fait**, nous **faisons**, vous **faites**, ils **font**\n- prendre (nehmen): je **prends**, il **prend**, nous **prenons**, ils **prennent**\n- venir (kommen): je **viens**, il **vient**, nous **venons**, ils **viennent**\n\n**partir, sortir, dormir** folgen einem Muster: Im Singular fällt der Konsonant vor -ir weg (Endungen -s, -s, -t), im Plural ist er wieder da.\n- partir (losgehen, abfahren): je **pars**, il **part** · nous **partons**, ils **partent**\n- sortir (ausgehen): je **sors** · nous **sortons** — dormir (schlafen): je **dors** · nous **dormons**\n\nMit **faire** bildest du viele Alltagsausdrücke: faire les courses (einkaufen), faire le ménage (putzen), faire les devoirs (Hausaufgaben machen).",
+      "examples": [
+        {"fr": "Le samedi, je fais les courses.", "de": "Samstags kaufe ich ein."},
+        {"fr": "Vous faites le ménage ?", "de": "Putzt ihr? / Putzen Sie?"},
+        {"fr": "Nous prenons le petit déjeuner à sept heures.", "de": "Wir frühstücken um sieben Uhr."},
+        {"fr": "Tu viens à quelle heure ?", "de": "Um wie viel Uhr kommst du?"},
+        {"fr": "Les enfants dorment.", "de": "Die Kinder schlafen."}
+      ],
+      "typicalMistake": "*vous faisez* — richtig: **vous faites** (wie vous êtes). Ebenso *je dorms* — richtig: **je dors**.",
+      "verbTables": ["faire", "prendre", "venir", "partir", "sortir", "dormir"]
     },
     {
       "id": "g_negation",
@@ -186,6 +256,48 @@
       "typicalMistake": "Wörtlich „es gibt\" mit donner (geben) bauen: *Il donne…* — es heißt immer **il y a**."
     },
     {
+      "id": "g_demonstratifs",
+      "title": "Demonstrativbegleiter: ce, cet, cette, ces",
+      "level": "A1",
+      "explanation": "Mit **ce, cet, cette, ces** zeigst du auf etwas — auf Deutsch „dieser, diese, dieses“ oder einfach „der/die/das da“. Die Form richtet sich nach dem Nomen:\n\n- **ce** + männliches Nomen mit Konsonant: **ce** lit, **ce** canapé\n- **cet** + männliches Nomen mit Vokal oder stummem h: **cet** appartement, **cet** étage, **cet** homme\n- **cette** + weibliches Nomen: **cette** chambre, **cette** armoire\n- **ces** + alle Nomen im Plural: **ces** chaises, **ces** appartements\n\n**cet** und **cette** klingen gleich — beim Schreiben entscheidet das Geschlecht: **cet** appartement (m), aber **cette** armoire (f), auch vor Vokal.\n\nDu kennst die Form schon aus **ce soir** (heute Abend) und **ce week-end** (dieses Wochenende). Achtung: Das Geschlecht ist oft anders als im Deutschen — **cette** chambre = **dieses** Zimmer.",
+      "examples": [
+        {"fr": "Cet appartement a trois pièces.", "de": "Diese Wohnung hat drei Zimmer."},
+        {"fr": "J'aime bien ce canapé.", "de": "Ich mag dieses Sofa."},
+        {"fr": "Cette chambre est très claire.", "de": "Dieses Zimmer ist sehr hell."},
+        {"fr": "Ces chaises sont sales.", "de": "Diese Stühle sind schmutzig."},
+        {"fr": "Cet homme est très sympa.", "de": "Dieser Mann ist sehr nett."}
+      ],
+      "typicalMistake": "*ce appartement* — vor Vokal und stummem h heißt es **cet appartement**, **cet homme**."
+    },
+    {
+      "id": "g_pronoms_toniques",
+      "title": "Betonte Pronomen: moi, toi, lui …",
+      "level": "A1",
+      "explanation": "Die betonten Pronomen stehen vor allem **allein** oder **nach einer Präposition** — also dort, wo je, tu, il … nicht stehen können.\n\n**moi** – ich/mich/mir · **toi** – du/dich/dir · **lui** – er/ihn/ihm · **elle** – sie/ihr · **nous** – wir/uns · **vous** – ihr/euch/Sie · **eux** – sie/ihnen (m oder gemischt) · **elles** – sie/ihnen (nur f)\n\nSo benutzt du sie:\n- nach Präpositionen: **chez moi** (bei mir, zu mir), **avec toi**, **sans lui**, **pour elle**\n- zur Betonung: **Moi**, j'habite à Lyon. Et **toi** ?\n- in Kurzantworten: **Moi aussi.** (Ich auch.) — nach einem verneinten Satz: **Moi non plus.** (Ich auch nicht.)\n- nach c'est: **C'est moi !** (Ich bin's!)\n\n**chez** + Person heißt „bei/zu jemandem“: chez Léa, chez mes parents, chez nous.",
+      "examples": [
+        {"fr": "Tu viens chez moi samedi ?", "de": "Kommst du am Samstag zu mir?"},
+        {"fr": "Je vais au cinéma avec lui.", "de": "Ich gehe mit ihm ins Kino."},
+        {"fr": "Ce café est pour toi.", "de": "Dieser Kaffee ist für dich."},
+        {"fr": "Je n'aime pas le thé. — Moi non plus.", "de": "Ich mag keinen Tee. — Ich auch nicht."},
+        {"fr": "Qui est à la porte ? — C'est moi, Paul !", "de": "Wer ist an der Tür? — Ich bin's, Paul!"}
+      ],
+      "typicalMistake": "*avec je* oder *chez tu* — nach Präpositionen steht immer die betonte Form: **avec moi**, **chez toi**."
+    },
+    {
+      "id": "g_quel",
+      "title": "quel, quelle, quels, quelles — welcher?",
+      "level": "A1",
+      "explanation": "**quel** fragt nach „welcher? welche? welches?“ — oft auch „was für ein?“. Es steht direkt vor dem Nomen und richtet sich wie ein Adjektiv nach Geschlecht und Zahl. Alle vier Formen klingen gleich (nur im Plural vor Vokal hört man ein „z“: quels amis), geschrieben siehst du den Unterschied:\n\n- **quel** + maskulin Singular: **Quel** pull ?\n- **quelle** + feminin Singular: **Quelle** taille ?\n- **quels** + maskulin Plural: **Quels** vêtements ?\n- **quelles** + feminin Plural: **Quelles** chaussures ?\n\nMit **être** steht quel vor dem Verb und richtet sich nach dem Nomen dahinter: **Quel** est le prix ? · **Quelle** est ta taille ?\n\nIm Gespräch steht quel + Nomen oft am Satzende: Vous faites **quelle** taille ? · Tu prends **quel** pull ?\n\n**Ausruf:** quel + Nomen **ohne Artikel** heißt „Was für …!“: **Quelle** belle robe ! · **Quel** prix !",
+      "examples": [
+        {"fr": "Vous faites quelle taille ?", "de": "Welche Größe haben Sie?"},
+        {"fr": "Quel pull est-ce que tu prends ?", "de": "Welchen Pullover nimmst du?"},
+        {"fr": "Quelles chaussures est-ce que tu portes ce soir ?", "de": "Welche Schuhe trägst du heute Abend?"},
+        {"fr": "Quel est le prix de ce manteau ?", "de": "Was kostet dieser Mantel?"},
+        {"fr": "Quelle belle robe !", "de": "Was für ein schönes Kleid!"}
+      ],
+      "typicalMistake": "Nach dem Klang schreiben — alle Formen klingen gleich: *Quel taille ?* — richtig: **Quelle taille ?** (la taille). Und beim Ausruf kein Artikel: *Quelle une belle robe !* — richtig: **Quelle belle robe !**"
+    },
+    {
       "id": "g_modal_verbs",
       "title": "pouvoir, vouloir, devoir",
       "level": "A1",
@@ -223,6 +335,48 @@
       ],
       "typicalMistake": "Den Infinitiv statt des Partizips schreiben (klingt gleich!): *J'ai manger.* — richtig: J'ai mang**é**.",
       "verbTables": ["manger", "finir"]
+    },
+    {
+      "id": "g_imperatif",
+      "title": "Imperativ — Aufforderungen & Wegbeschreibungen",
+      "level": "A1",
+      "explanation": "Mit dem **Imperativ** gibst du Anweisungen, Tipps und Wegbeschreibungen. Es gibt drei Formen, alle **ohne Subjektpronomen** — sie kommen aus dem Präsens:\n\n- **tu**: **Prends** le bus ! (Nimm den Bus!)\n- **nous**: **Allons** au parc ! (Lass uns in den Park gehen!)\n- **vous**: **Tournez** à gauche ! (Biegen Sie links ab! / Biegt links ab!)\n\n**Achtung, -er-Verben:** In der tu-Form fällt das **-s** weg: tu tournes → **Tourne** à droite ! Das gilt auch für **aller**: tu vas → **Va** tout droit ! (Ausnahme: die feste Wendung **Vas-y !** — Los!) Andere Verben behalten das -s: **Prends**, **Fais**, **Viens**.\n\nUnregelmäßig sind:\n- **être**: sois, soyons, soyez\n- **avoir**: aie, ayons, ayez\n\n**Verneinung:** ne … pas umklammert den Imperativ: **Ne traverse pas** ici ! **Ne prenez pas** la voiture !",
+      "examples": [
+        {"fr": "Tourne à droite après la gare.", "de": "Bieg nach dem Bahnhof rechts ab."},
+        {"fr": "Prenez le bus numéro cinq.", "de": "Nehmen Sie den Bus Nummer fünf."},
+        {"fr": "Allons au parc !", "de": "Lass uns in den Park gehen!"},
+        {"fr": "Ne traverse pas ici !", "de": "Geh hier nicht über die Straße!"},
+        {"fr": "Soyez gentils avec Paul !", "de": "Seid nett zu Paul!"}
+      ],
+      "typicalMistake": "Das -s in der tu-Form bei -er-Verben: *Tournes à gauche !* — richtig: **Tourne** à gauche ! (Aber mit -s: **Prends** le bus !)"
+    },
+    {
+      "id": "g_meteo_date",
+      "title": "Wetter, Jahreszeiten & Datum",
+      "level": "A1",
+      "explanation": "**Das Wetter** beschreibt man mit unpersönlichem **il**:\n\n- **il fait** + Adjektiv: il fait **beau**, il fait **chaud**, il fait **froid**\n- eigene Verben: **il pleut** (es regnet), **il neige** (es schneit)\n- **il y a du soleil** (die Sonne scheint)\n- Frage: **Quel temps fait-il ?**\n\n**Jahreszeiten:** **au** printemps — aber **en** été, **en** automne, **en** hiver.\n\n**Monate** (maskulin, klein geschrieben): **en** mai, **en** juillet (oder: au mois de juillet).\n\n**Datum:** **le** + Grundzahl + Monat — „am“ heißt einfach **le**: **le 14 juillet** (am 14. Juli), **le 3 mai**. Nur der Erste heißt **le premier**: **le premier janvier** (geschrieben auch le 1er janvier). Mit Wochentag: **le samedi 12 avril**.\n\nNach dem Datum fragen: **On est le combien ?** — **On est le 8 décembre.** (auch: Nous sommes le 8 décembre.)",
+      "examples": [
+        {"fr": "Il fait beau aujourd'hui.", "de": "Heute ist schönes Wetter."},
+        {"fr": "En hiver, il neige souvent.", "de": "Im Winter schneit es oft."},
+        {"fr": "Au printemps, il y a du soleil.", "de": "Im Frühling scheint die Sonne."},
+        {"fr": "Mon anniversaire, c'est le 14 juillet.", "de": "Mein Geburtstag ist am 14. Juli."},
+        {"fr": "On est le premier mai.", "de": "Heute ist der 1. Mai."}
+      ],
+      "typicalMistake": "Beim Wetter *Il est froid.* — richtig: **Il fait froid.** Und beim Datum keine Ordnungszahl: *le quatorzième juillet* — richtig: **le 14 (quatorze) juillet**; nur der Erste: **le premier mai**."
+    },
+    {
+      "id": "g_aimer_article",
+      "title": "aimer, adorer, préférer, détester + bestimmter Artikel",
+      "level": "A1",
+      "explanation": "Nach den Verben des Mögens — **aimer**, **adorer**, **préférer**, **détester** — steht der **bestimmte Artikel**, denn man spricht über eine Sache **allgemein**:\n\n- J'aime **le** café. (nicht *du* café)\n- Tu adores **la** mer ?\n- Paul déteste **les** légumes.\n\nVergleiche: Je bois **du** café. (eine Menge, jetzt) — J'aime **le** café. (Kaffee ganz allgemein)\n\nAuch in der Verneinung bleibt der bestimmte Artikel: Je n'aime pas **le** poisson.\n\nStatt eines Nomens kann ein **Infinitiv** folgen: J'aime **nager**. Elle adore **lire**.\n\n**préférer** ändert den Akzent: je préf**è**re, tu préf**è**res, il préf**è**re, ils préf**è**rent — aber nous préf**é**rons, vous préf**é**rez.",
+      "examples": [
+        {"fr": "J'aime le fromage.", "de": "Ich mag Käse."},
+        {"fr": "Paul déteste le football.", "de": "Paul hasst Fußball."},
+        {"fr": "Nous adorons la plage.", "de": "Wir lieben den Strand."},
+        {"fr": "Je préfère lire.", "de": "Ich lese lieber."},
+        {"fr": "Elle n'aime pas le poisson.", "de": "Sie mag keinen Fisch."}
+      ],
+      "typicalMistake": "Teilungsartikel nach aimer: *J'aime du café.* — richtig: J'aime **le** café. (Aber: Je bois **du** café.)"
     },
     {
       "id": "g_prepositions_place",
@@ -297,19 +451,6 @@
         {"fr": "Il ne faut pas arriver en retard.", "de": "Man darf nicht zu spät kommen."}
       ],
       "typicalMistake": "*il ne faut pas* als „man muss nicht\" verstehen — es heißt „man **darf** nicht\"! „Man muss nicht\" = ce n'est pas nécessaire."
-    },
-    {
-      "id": "g_reflexive",
-      "title": "Reflexive Verben",
-      "level": "A2",
-      "explanation": "Reflexive Verben beschreiben, was man **mit sich selbst** tut — vor allem die tägliche Routine: se lever (aufstehen), se laver (sich waschen), s'habiller (sich anziehen).\n\nDas Reflexivpronomen steht **vor** dem Verb und passt sich der Person an:\n\nje **me** lève · tu **te** lèves · il/elle **se** lève · nous **nous** levons · vous **vous** levez · ils/elles **se** lèvent\n\nVor Vokal wird me/te/se zu **m'/t'/s'**: je **m'**habille, il **s'**habille.\n\n**Verneinung** umklammert Pronomen + Verb: Je **ne** me lève **pas** tôt.\n\nViele Verben sind im Französischen reflexiv, im Deutschen aber nicht: s'appeler (heißen), se reposer (sich ausruhen ✓), se coucher (ins Bett gehen).",
-      "examples": [
-        {"fr": "Je me lève à sept heures.", "de": "Ich stehe um sieben Uhr auf."},
-        {"fr": "Tu t'habilles vite !", "de": "Du ziehst dich schnell an!"},
-        {"fr": "Nous ne nous couchons pas tard.", "de": "Wir gehen nicht spät ins Bett."}
-      ],
-      "typicalMistake": "Das Reflexivpronomen vergessen oder nicht anpassen: *Je se lève* — richtig: Je **me** lève.",
-      "verbTables": ["se lever", "s'habiller", "se coucher"]
     },
     {
       "id": "g_jouer_faire",
