@@ -13364,6 +13364,16 @@
       "gender": "f",
       "exampleFR": "La station de métro est devant la gare.",
       "exampleDE": "Die U-Bahn-Station ist vor dem Bahnhof."
+    },
+    {
+      "id": "v_la_voie",
+      "fr": "la voie",
+      "de": "das Gleis",
+      "pos": "noun",
+      "gender": "f",
+      "exampleFR": "Le train pour Vienne part de la voie 6.",
+      "exampleDE": "Der Zug nach Wien fährt von Gleis 6 ab.",
+      "note": "Am Bahnhof: la voie = das Gleis, le quai = der Bahnsteig."
     }
   ]
 }

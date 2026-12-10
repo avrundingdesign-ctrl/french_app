@@ -58,13 +58,14 @@ final class GermanCourseTests: XCTestCase {
 
     // MARK: - Kursstruktur
 
-    func testGermanCourseHas72LessonsAcrossA1A2AndB1() {
-        XCTAssertEqual(german.orderedLessons.count, 72)
+    func testGermanCourseHas92LessonsAcrossA1A2AndB1() {
+        // A1 ausgebaut: 24 alte + 20 Lektionen aus fünf neuen Einheiten.
+        XCTAssertEqual(german.orderedLessons.count, 92)
         XCTAssertEqual(german.levels, [.a1, .a2, .b1])
         XCTAssertTrue(german.orderedLessons.allSatisfy { $0.id.hasPrefix("de_") })
         // A1 kommt im Pfad vor A2, A2 vor B1.
-        XCTAssertTrue(german.orderedLessons.prefix(24).allSatisfy { $0.id.hasPrefix("de_a1_") })
-        XCTAssertTrue(german.orderedLessons[24..<48].allSatisfy { $0.id.hasPrefix("de_a2_") })
+        XCTAssertTrue(german.orderedLessons.prefix(44).allSatisfy { $0.id.hasPrefix("de_a1_") })
+        XCTAssertTrue(german.orderedLessons[44..<68].allSatisfy { $0.id.hasPrefix("de_a2_") })
         XCTAssertTrue(german.orderedLessons.suffix(24).allSatisfy { $0.id.hasPrefix("de_b1_") })
         // Kein Überschneiden mit den Lektions-IDs des Französisch-Kurses.
         let frenchIDs = Set(french.orderedLessons.map(\.id))
@@ -178,15 +179,18 @@ final class GermanCourseTests: XCTestCase {
             let exam = try XCTUnwrap(german.examByLevel[level], "\(level.rawValue)-Prüfung fehlt")
             let session = ExamSession(exam: exam, content: german)
             XCTAssertEqual(session.direction, .german)
-            XCTAssertEqual(session.questions.count, 30, "\(level.rawValue): alle 30 Fragen müssen baubar sein")
+            let specCount = exam.sections.flatMap(\.tasks).flatMap(\.questions).count
+            XCTAssertGreaterThanOrEqual(specCount, 30, "\(level.rawValue): Prüfung zu kurz")
+            XCTAssertEqual(session.questions.count, specCount, "\(level.rawValue): alle Fragen müssen baubar sein")
         }
     }
 
     func testMirroredPacksResolveAndPrefixCorrectly() throws {
-        XCTAssertEqual(german.packs.count, 4, "Vier gespiegelte A2-Pakete")
+        XCTAssertEqual(german.packs.count, 12, "Acht gespiegelte A1- und vier A2-Pakete")
+        XCTAssertEqual(german.packs.filter { $0.level == .a1 }.count, 8)
         for pack in german.packs {
             XCTAssertTrue(pack.id.hasPrefix("de_pack_"))
-            XCTAssertEqual(pack.level, .a2)
+            XCTAssertTrue([CEFRLevel.a1, .a2].contains(pack.level), pack.id)
             for vocabID in pack.vocab {
                 XCTAssertNotNil(german.vocab(vocabID), "\(pack.id): \(vocabID) fehlt")
             }

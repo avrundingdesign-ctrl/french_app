@@ -3,107 +3,146 @@
     {
       "id": "de_exam_a1",
       "level": "A1",
-      "durationMinutes": 30,
+      "durationMinutes": 45,
       "sections": [
         {
           "kind": "listening",
-          "intro": "Tu entends chaque annonce deux fois au maximum. Choisis la bonne réponse.",
+          "intro": "Tu entends cinq enregistrements courts. Tu peux écouter chaque enregistrement deux fois. Réponds aux questions.",
           "tasks": [
             {
-              "context": "Tu entends un message sur le répondeur.",
-              "audioScript": "Hallo Marie, hier ist Thomas. Wir gehen heute Abend um sieben Uhr ins Restaurant. Das Restaurant ist neben dem Bahnhof. Bis heute Abend!",
+              "context": "Monsieur Wagner écoute un message sur son répondeur.",
+              "audioScript": "Guten Tag, Herr Wagner, hier ist die Praxis Doktor Hoffmann. Ihr Termin am Dienstag geht leider nicht, die Ärztin ist krank. Können Sie am Donnerstag um halb neun kommen? Bitte rufen Sie bis morgen Mittag an. Danke!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qui a laissé le message ?",
-                  "answer": "Thomas",
+                  "question": "Pourquoi le rendez-vous de mardi n'est-il pas possible ?",
+                  "answer": "La médecin est malade.",
                   "distractors": [
-                    "Marie",
-                    "Paul"
+                    "Monsieur Wagner est malade.",
+                    "Monsieur Wagner travaille mardi."
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "À quelle heure se retrouvent-ils ?",
-                  "answer": "À sept heures du soir",
+                  "question": "Quel nouveau rendez-vous le cabinet propose-t-il ?",
+                  "answer": "Jeudi à 8 h 30",
                   "distractors": [
-                    "À cinq heures du soir",
-                    "À neuf heures du matin"
+                    "Jeudi à 9 h 30",
+                    "Mardi à 8 h 30"
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Où est le restaurant ?",
-                  "answer": "À côté de la gare",
+                  "question": "Que doit faire Monsieur Wagner ?",
+                  "answer": "Téléphoner au cabinet avant demain midi.",
                   "distractors": [
-                    "À côté de l'école",
-                    "Dans le parc"
+                    "Venir au cabinet demain midi.",
+                    "Aller chez la médecin mardi."
                   ]
                 }
               ]
             },
             {
               "context": "Tu entends une annonce à la gare.",
-              "audioScript": "Achtung an Gleis drei: Der Zug nach München fährt heute nicht um zehn Uhr, sondern um elf Uhr. Wir bitten um Entschuldigung.",
+              "audioScript": "Achtung, eine Durchsage: Der Zug nach Hamburg fährt heute nicht von Gleis vier. Er fährt heute von Gleis sieben. Die Abfahrt ist wie immer um zehn Uhr fünfzehn. Wir wünschen Ihnen eine gute Reise!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Où va le train ?",
-                  "answer": "À Munich",
+                  "question": "De quelle voie part le train pour Hambourg aujourd'hui ?",
+                  "answer": "De la voie 7",
                   "distractors": [
-                    "À Berlin",
-                    "À Hambourg"
+                    "De la voie 4",
+                    "De la voie 10"
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Quand part le train aujourd'hui ?",
-                  "answer": "À onze heures",
+                  "question": "À quelle heure part le train ?",
+                  "answer": "À 10 h 15",
                   "distractors": [
-                    "À dix heures",
-                    "À midi"
-                  ]
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Quel est le problème ?",
-                  "answer": "Le train part plus tard",
-                  "distractors": [
-                    "Le train ne part pas",
-                    "Le train est complet"
+                    "À 10 h 50",
+                    "À 7 h 15"
                   ]
                 }
               ]
             },
             {
-              "context": "Tu entends un dialogue à la boulangerie.",
-              "audioScript": "Guten Tag! Ich möchte zwei Brötchen und einen Kaffee, bitte. — Gerne. Das macht drei Euro fünfzig. — Danke, auf Wiedersehen!",
+              "context": "Tu entends une annonce dans un grand magasin.",
+              "audioScript": "Liebe Kundinnen und Kunden! Heute kosten alle Pullover nur neunzehn Euro neunundneunzig. Sie finden die Pullover im zweiten Stock. Unser Café im vierten Stock ist heute bis zwanzig Uhr geöffnet.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'est-ce que le client achète ?",
-                  "answer": "Deux petits pains et un café",
+                  "question": "Combien coûtent les pulls aujourd'hui ?",
+                  "answer": "19,99 euros",
                   "distractors": [
-                    "Un pain et deux cafés",
-                    "Deux croissants et un thé"
+                    "90,19 euros",
+                    "29,99 euros"
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Combien ça coûte ?",
-                  "answer": "3,50 euros",
+                  "question": "Où trouve-t-on les pulls ?",
+                  "answer": "Au deuxième étage",
                   "distractors": [
-                    "2,50 euros",
-                    "5,30 euros"
+                    "Au quatrième étage",
+                    "Au premier étage"
+                  ]
+                }
+              ]
+            },
+            {
+              "context": "Deux collègues parlent du week-end.",
+              "audioScript": "Hallo Jonas, was machst du am Wochenende? — Am Samstag spiele ich Fußball. Am Sonntag regnet es, dann gehe ich ins Kino. Kommst du mit? — Gern! Um wie viel Uhr? — Der Film beginnt um Viertel nach sieben.",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Que fait Jonas samedi ?",
+                  "answer": "Il joue au football.",
+                  "distractors": [
+                    "Il va au cinéma.",
+                    "Il reste à la maison à cause de la pluie."
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Où se passe la scène ?",
-                  "answer": "À la boulangerie",
+                  "question": "À quelle heure commence le film ?",
+                  "answer": "À 19 h 15",
                   "distractors": [
-                    "Au restaurant",
-                    "À la gare"
+                    "À 18 h 45",
+                    "À 19 h 45"
+                  ]
+                }
+              ]
+            },
+            {
+              "context": "Tu t'appelles Sara. Ton amie Mia t'a laissé un message vocal.",
+              "audioScript": "Hallo Sara, hier ist Mia. Wir wollen doch morgen zusammen einkaufen. Um zehn Uhr kann ich leider nicht, ich muss arbeiten. Geht es um drei Uhr am Nachmittag? Wir treffen uns am Eingang vom Einkaufszentrum. Ich brauche eine neue Jacke. Ruf mich bitte an! Tschüs!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Pourquoi Mia ne peut-elle pas venir à dix heures ?",
+                  "answer": "Elle doit travailler.",
+                  "distractors": [
+                    "Elle est malade.",
+                    "Elle doit faire les courses."
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Où les deux amies se retrouvent-elles ?",
+                  "answer": "À l'entrée du centre commercial",
+                  "distractors": [
+                    "Au café du centre commercial",
+                    "Devant le bureau de Mia"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Qu'est-ce que Mia veut acheter ?",
+                  "answer": "Une veste",
+                  "distractors": [
+                    "Des chaussures",
+                    "Un pull"
                   ]
                 }
               ]
@@ -112,106 +151,131 @@
         },
         {
           "kind": "reading",
-          "intro": "Lis les textes et réponds aux questions.",
+          "intro": "Lis les quatre textes et réponds aux questions. Le texte reste visible pour chaque question.",
           "tasks": [
             {
-              "context": "Tu lis un panneau à l'entrée d'un magasin.",
-              "passageTitle": "Öffnungszeiten",
-              "passage": "Supermarkt Müller — Öffnungszeiten: Montag bis Freitag 8–20 Uhr, Samstag 8–18 Uhr. Sonntag geschlossen.",
+              "context": "Sandra écrit un e-mail à sa collègue Petra.",
+              "passageTitle": "E-Mail von Sandra",
+              "passage": "Liebe Petra,\nich bin heute krank und komme nicht ins Büro. Ich habe Fieber und Kopfschmerzen. Um elf Uhr gehe ich zum Arzt.\nUnser Termin mit Herrn Krause ist heute um 15 Uhr. Kannst du bitte Herrn Krause anrufen?\nMorgen arbeite ich zu Hause.\nViele Grüße\nSandra",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quand le supermarché est-il fermé ?",
-                  "answer": "Le dimanche",
+                  "question": "Pourquoi Sandra ne vient-elle pas au bureau aujourd'hui ?",
+                  "answer": "Elle est malade.",
                   "distractors": [
-                    "Le samedi",
-                    "Le lundi"
+                    "Elle travaille aujourd'hui à la maison.",
+                    "Elle est en vacances."
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Jusqu'à quelle heure est-il ouvert le samedi ?",
-                  "answer": "Jusqu'à 18 heures",
+                  "question": "Quand Sandra va-t-elle chez le médecin ?",
+                  "answer": "Aujourd'hui à 11 heures",
                   "distractors": [
-                    "Jusqu'à 20 heures",
-                    "Jusqu'à 8 heures"
+                    "Aujourd'hui à 15 heures",
+                    "Demain matin"
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "À quelle heure ouvre-t-il en semaine ?",
-                  "answer": "À 8 heures",
+                  "question": "Qu'est-ce que Petra doit faire ?",
+                  "answer": "Téléphoner à Monsieur Krause.",
                   "distractors": [
-                    "À 20 heures",
-                    "À 18 heures"
+                    "Téléphoner au médecin.",
+                    "Apporter un médicament à Sandra."
                   ]
                 }
               ]
             },
             {
-              "context": "Tu lis un e-mail d'une amie.",
-              "passageTitle": "E-Mail von Julia",
-              "passage": "Hallo! Am Samstag mache ich eine Party. Wir feiern meinen Geburtstag — ich werde 25! Die Party beginnt um 19 Uhr bei mir zu Hause. Bringst du einen Salat mit? Deine Julia",
+              "context": "Tu lis deux petites annonces sur Internet.",
+              "passageTitle": "Kleinanzeigen",
+              "passage": "A) Helle 3-Zimmer-Wohnung im Stadtzentrum, 3. Stock, mit Balkon, aber ohne Aufzug. Miete: 950 Euro. Frei ab 1. März. Telefon: 0176 554433 (bitte nur abends).\nB) Verkaufe Winterjacke, rot, Größe 38, sehr warm, nur zweimal getragen. Preis: 40 Euro. Bitte abholen in Köln. E-Mail: jacke38@mail.de",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Pourquoi Julia fait-elle une fête ?",
-                  "answer": "C'est son anniversaire",
+                  "question": "Comment est l'appartement ?",
+                  "answer": "Clair, avec un balcon, mais sans ascenseur",
                   "distractors": [
-                    "Elle a un nouveau travail",
-                    "Elle déménage"
+                    "Clair, avec un balcon et un ascenseur",
+                    "Calme, avec un jardin"
                   ]
                 },
                 {
                   "type": "mcSentence",
-                  "question": "Quand commence la fête ?",
-                  "answer": "Samedi à 19 heures",
-                  "distractors": [
-                    "Samedi à 15 heures",
-                    "Dimanche à 19 heures"
-                  ]
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Que doit apporter l'invité ?",
-                  "answer": "Une salade",
-                  "distractors": [
-                    "Un gâteau",
-                    "Du vin"
-                  ]
-                }
-              ]
-            },
-            {
-              "context": "Tu lis une petite annonce.",
-              "passageTitle": "Anzeige",
-              "passage": "Suche Wohnung in Berlin! 2 Zimmer, mit Küche und Balkon, maximal 800 Euro. Telefon: 030 123456. Anrufe bitte nur am Abend.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que cherche la personne ?",
-                  "answer": "Un appartement",
-                  "distractors": [
-                    "Une voiture",
-                    "Un travail"
-                  ]
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Combien veut-elle payer au maximum ?",
-                  "answer": "800 euros",
-                  "distractors": [
-                    "600 euros",
-                    "1000 euros"
-                  ]
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Quand peut-on appeler ?",
+                  "question": "Quand peut-on téléphoner pour l'appartement ?",
                   "answer": "Le soir",
                   "distractors": [
                     "Le matin",
-                    "À midi"
+                    "Seulement à partir du 1er mars"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Combien coûte la veste ?",
+                  "answer": "40 euros",
+                  "distractors": [
+                    "38 euros",
+                    "14 euros"
+                  ]
+                }
+              ]
+            },
+            {
+              "context": "Tu lis un panneau à la porte d'un cabinet médical.",
+              "passageTitle": "Praxis Dr. Klein",
+              "passage": "Praxis Dr. Klein — Hausärztin\nÖffnungszeiten:\nMontag, Dienstag, Donnerstag: 8–12 Uhr und 15–18 Uhr\nMittwoch und Freitag: 8–12 Uhr\nVom 22. bis 26. Juli ist die Praxis geschlossen (Urlaub). Bitte gehen Sie dann zu Dr. Yilmaz, Bahnhofstraße 5.",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Le mercredi après-midi, le cabinet est…",
+                  "answer": "fermé.",
+                  "distractors": [
+                    "ouvert de 15 h à 18 h.",
+                    "ouvert jusqu'à 18 h."
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Le jeudi, à quelle heure le cabinet ouvre-t-il l'après-midi ?",
+                  "answer": "À 15 heures",
+                  "distractors": [
+                    "À 12 heures",
+                    "À 18 heures"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Tu es malade le 24 juillet. Chez quel médecin vas-tu ?",
+                  "answer": "Chez le docteur Yilmaz",
+                  "distractors": [
+                    "Chez le docteur Klein",
+                    "Chez aucun médecin : tous les cabinets sont fermés."
+                  ]
+                }
+              ]
+            },
+            {
+              "context": "Tu lis un texte dans le journal d'une école de langues.",
+              "passageTitle": "Unsere Schüler: Carlos aus Madrid",
+              "passage": "Ich heiße Carlos und komme aus Spanien, aus Madrid. Jetzt wohne ich in Leipzig.\nIch bin Koch von Beruf und arbeite in einem Restaurant am Markt. Meine Frau ist Lehrerin. Wir haben eine Tochter, sie ist vier Jahre alt.\nMeine Eltern wohnen noch in Madrid. Im Sommer besuchen wir sie oft.",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Quel est le métier de Carlos ?",
+                  "answer": "Il est cuisinier.",
+                  "distractors": [
+                    "Il est professeur.",
+                    "Il est vendeur au marché."
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Où habitent les parents de Carlos ?",
+                  "answer": "À Madrid",
+                  "distractors": [
+                    "À Leipzig",
+                    "Chez Carlos"
                   ]
                 }
               ]
@@ -220,88 +284,138 @@
         },
         {
           "kind": "language",
-          "intro": "Complète les phrases — grammaire et vocabulaire.",
+          "intro": "Grammaire et structures : choisis la bonne forme, corrige la phrase ou écris la forme toi-même.",
           "tasks": [
             {
-              "context": "Choisis ou écris la forme correcte.",
+              "context": "Choisis, corrige ou écris la forme correcte.",
               "questions": [
                 {
-                  "type": "cloze",
-                  "text": "Ich ___ aus Frankreich.",
-                  "answer": "komme",
-                  "choices": [
-                    "komme",
-                    "kommst",
-                    "kommt"
+                  "type": "errorCorrection",
+                  "text": "Am Freitag ich fahre nach Köln.",
+                  "answer": "Am Freitag fahre ich nach Köln.",
+                  "distractors": [
+                    "Am Freitag ich nach Köln fahre.",
+                    "Am Freitag fahre nach Köln ich."
                   ],
-                  "translation": "Je viens de France."
+                  "translation": "Vendredi, je vais à Cologne.",
+                  "hint": "Le verbe conjugué est toujours en deuxième position."
                 },
                 {
-                  "type": "cloze",
-                  "text": "___ du einen Bruder?",
-                  "answer": "Hast",
-                  "choices": [
-                    "Hast",
-                    "Habe",
-                    "Hat"
+                  "type": "errorCorrection",
+                  "text": "Ich muss gehen heute zum Arzt.",
+                  "answer": "Ich muss heute zum Arzt gehen.",
+                  "distractors": [
+                    "Ich gehe muss heute zum Arzt.",
+                    "Ich muss heute gehen zum Arzt."
                   ],
-                  "translation": "As-tu un frère ?"
+                  "translation": "Je dois aller chez le médecin aujourd'hui.",
+                  "hint": "Avec un verbe modal, l'infinitif va à la fin."
                 },
                 {
-                  "type": "cloze",
-                  "text": "Er ___ gern Fisch.",
-                  "answer": "isst",
-                  "choices": [
-                    "isst",
-                    "esst",
-                    "essen"
+                  "type": "errorCorrection",
+                  "text": "Gestern habe ich gekauft einen Mantel.",
+                  "answer": "Gestern habe ich einen Mantel gekauft.",
+                  "distractors": [
+                    "Gestern ich habe einen Mantel gekauft.",
+                    "Gestern habe ich einen Mantel kaufen."
                   ],
-                  "translation": "Il aime manger du poisson."
-                },
-                {
-                  "type": "conjugation",
-                  "verb": "sein",
-                  "person": 3,
-                  "translation": "nous sommes"
-                },
-                {
-                  "type": "conjugation",
-                  "verb": "arbeiten",
-                  "person": 1,
-                  "translation": "tu travailles"
+                  "translation": "Hier, j'ai acheté un manteau.",
+                  "hint": "Au parfait, le participe va à la fin."
                 },
                 {
                   "type": "cloze",
-                  "text": "Ich habe ___ Auto.",
-                  "answer": "kein",
+                  "text": "Wir suchen ___ Schrank für das Schlafzimmer.",
+                  "answer": "einen",
                   "choices": [
+                    "einen",
+                    "ein",
+                    "eine"
+                  ],
+                  "translation": "Nous cherchons une armoire pour la chambre."
+                },
+                {
+                  "type": "cloze",
+                  "text": "Die Wohnung ist schön, aber sie hat ___ Balkon.",
+                  "answer": "keinen",
+                  "choices": [
+                    "keinen",
                     "kein",
-                    "keine",
                     "nicht"
                   ],
-                  "translation": "Je n'ai pas de voiture."
+                  "translation": "L'appartement est beau, mais il n'a pas de balcon."
                 },
                 {
                   "type": "cloze",
-                  "text": "Wir möchten einen Kaffee ___.",
-                  "answer": "trinken",
+                  "text": "Die Jacke ist ___ teuer.",
+                  "answer": "nicht",
                   "choices": [
-                    "trinken",
-                    "trinkt",
-                    "trinke"
+                    "nicht",
+                    "kein",
+                    "keine"
                   ],
-                  "translation": "Nous voudrions boire un café."
+                  "translation": "La veste n'est pas chère."
                 },
                 {
                   "type": "cloze",
-                  "text": "Ich stehe um sieben Uhr ___.",
-                  "answer": "auf",
+                  "text": "Letztes Jahr ___ ich nach Wien geflogen.",
+                  "answer": "bin",
                   "choices": [
-                    "auf",
-                    "an",
-                    "ein"
+                    "bin",
+                    "habe",
+                    "ist"
                   ],
-                  "translation": "Je me lève à sept heures."
+                  "translation": "L'année dernière, je suis allé(e) à Vienne en avion."
+                },
+                {
+                  "type": "cloze",
+                  "text": "Wann ___ der Zug in Berlin an?",
+                  "answer": "kommt",
+                  "choices": [
+                    "kommt",
+                    "ankommt",
+                    "kommen"
+                  ],
+                  "translation": "Quand le train arrive-t-il à Berlin ?"
+                },
+                {
+                  "type": "cloze",
+                  "text": "Wir treffen uns heute ___ halb acht.",
+                  "answer": "um",
+                  "choices": [
+                    "um",
+                    "am",
+                    "im"
+                  ],
+                  "translation": "On se retrouve aujourd'hui à sept heures et demie."
+                },
+                {
+                  "type": "cloze",
+                  "text": "Mein Geburtstag ist ___ Mai.",
+                  "answer": "im",
+                  "choices": [
+                    "im",
+                    "am",
+                    "um"
+                  ],
+                  "translation": "Mon anniversaire est en mai."
+                },
+                {
+                  "type": "cloze",
+                  "text": "Nächste Woche fliegt Sara ___ Spanien.",
+                  "answer": "nach",
+                  "choices": [
+                    "nach",
+                    "zu",
+                    "im"
+                  ],
+                  "translation": "La semaine prochaine, Sara prend l'avion pour l'Espagne."
+                },
+                {
+                  "type": "conjugation",
+                  "verb": "fahren",
+                  "person": 3,
+                  "tense": "perfekt",
+                  "translation": "nous sommes allés (en voiture)"
                 }
               ]
             }
@@ -309,53 +423,127 @@
         },
         {
           "kind": "writing",
-          "intro": "Écris les phrases demandées — en allemand.",
+          "intro": "Écrire : remplis le formulaire et écris de courts messages en allemand — comme au Goethe A1, mais sans texte libre.",
           "tasks": [
             {
-              "context": "Présente-toi par écrit.",
+              "context": "Tu es Luca Rossi, tu viens d'Italie et tu t'inscris à un cours d'allemand. Remplis le formulaire en allemand.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Name: Rossi — Vorname: Luca — Land: ___ (Italie)",
+                  "answer": "Italien",
+                  "translation": "Nom : Rossi — Prénom : Luca — Pays : Italie"
+                },
+                {
+                  "type": "cloze",
+                  "text": "Beruf: ___ (cuisinier)",
+                  "answer": "Koch",
+                  "translation": "Profession : cuisinier",
+                  "hint": "En allemand, la profession s'écrit sans article."
+                },
+                {
+                  "type": "cloze",
+                  "text": "Familienstand: ___ (marié)",
+                  "answer": "verheiratet",
+                  "translation": "Situation de famille : marié"
+                },
+                {
+                  "type": "cloze",
+                  "text": "Sprachen: Italienisch und ___ (anglais)",
+                  "answer": "Englisch",
+                  "translation": "Langues : italien et anglais"
+                }
+              ]
+            },
+            {
+              "context": "Tu invites ton ami Max à ta fête. Écris-lui de courtes phrases (tutoiement).",
               "questions": [
                 {
                   "type": "translate",
-                  "fr": "Je m'appelle Anna et j'habite à Lyon.",
-                  "de": "Ich heiße Anna und ich wohne in Lyon.",
+                  "fr": "Samedi, c'est mon anniversaire.",
+                  "de": "Am Samstag ist mein Geburtstag.",
                   "altAnswers": [
-                    "Ich heiße Anna und wohne in Lyon."
+                    "Mein Geburtstag ist am Samstag.",
+                    "Samstag ist mein Geburtstag.",
+                    "Mein Geburtstag ist Samstag.",
+                    "Am Samstag habe ich Geburtstag.",
+                    "Ich habe am Samstag Geburtstag.",
+                    "Samstag habe ich Geburtstag.",
+                    "Ich habe Samstag Geburtstag."
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Apporte une salade, s'il te plaît !",
+                  "de": "Bring bitte einen Salat mit!",
+                  "altAnswers": [
+                    "Bitte bring einen Salat mit!",
+                    "Bring einen Salat mit, bitte!",
+                    "Bringe bitte einen Salat mit!",
+                    "Bitte bringe einen Salat mit!",
+                    "Bringe einen Salat mit, bitte!",
+                    "Bring bitte einen Salat!",
+                    "Bitte bring einen Salat!",
+                    "Bring einen Salat mit bitte!"
                   ]
                 }
               ]
             },
             {
-              "context": "Remets la phrase dans le bon ordre.",
-              "questions": [
-                {
-                  "type": "wordOrder",
-                  "de": "Heute gehe ich ins Kino.",
-                  "fr": "Aujourd'hui, je vais au cinéma."
-                }
-              ]
-            },
-            {
-              "context": "Réponds à l'invitation de Julia.",
+              "context": "Tu ne peux pas aller à ton rendez-vous chez le dentiste. Écris un message au cabinet (vouvoiement).",
               "questions": [
                 {
                   "type": "translate",
-                  "fr": "Merci, je viens samedi !",
-                  "de": "Danke, ich komme am Samstag!",
+                  "fr": "Je ne peux pas venir lundi.",
+                  "de": "Ich kann am Montag nicht kommen.",
                   "altAnswers": [
-                    "Danke, ich komme Samstag!"
+                    "Am Montag kann ich nicht kommen.",
+                    "Ich kann Montag nicht kommen.",
+                    "Montag kann ich nicht kommen."
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Je suis malade et je dois rester à la maison.",
+                  "de": "Ich bin krank und muss zu Hause bleiben.",
+                  "altAnswers": [
+                    "Ich bin krank und ich muss zu Hause bleiben.",
+                    "Ich bin krank und muss zuhause bleiben.",
+                    "Ich bin krank und ich muss zuhause bleiben.",
+                    "Ich bin krank, ich muss zu Hause bleiben.",
+                    "Ich bin krank, ich muss zuhause bleiben."
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Est-ce que je peux venir jeudi ?",
+                  "de": "Kann ich am Donnerstag kommen?",
+                  "altAnswers": [
+                    "Kann ich Donnerstag kommen?",
+                    "Darf ich am Donnerstag kommen?",
+                    "Darf ich Donnerstag kommen?",
+                    "Kann ich am Donnerstag vorbeikommen?"
                   ]
                 }
               ]
             },
             {
-              "context": "Raconte au passé.",
+              "context": "Tu as passé le week-end à Hambourg. Écris une carte postale à ton amie Clara.",
               "questions": [
                 {
                   "type": "translate",
-                  "fr": "Hier, j'ai joué au football.",
-                  "de": "Gestern habe ich Fußball gespielt.",
+                  "fr": "Il a plu, mais c'était beau.",
+                  "de": "Es hat geregnet, aber es war schön.",
+                  "altAnswers": []
+                },
+                {
+                  "type": "translate",
+                  "fr": "Dimanche, j'ai mangé du poisson.",
+                  "de": "Am Sonntag habe ich Fisch gegessen.",
                   "altAnswers": [
-                    "Ich habe gestern Fußball gespielt."
+                    "Ich habe am Sonntag Fisch gegessen.",
+                    "Sonntag habe ich Fisch gegessen.",
+                    "Ich habe Sonntag Fisch gegessen."
                   ]
                 }
               ]

@@ -390,6 +390,9 @@
         }
       }
     },
+    "abgeschlossen, noch nicht fehlerfrei" : {
+
+    },
     "Ablehnen" : {
 
     },
@@ -742,6 +745,9 @@
           }
         }
       }
+    },
+    "Bester Lauf %lld %% · erst bei 100 %% gibt's den Haken" : {
+
     },
     "Bester Lauf: %lld %% · %lld Aufgaben" : {
       "localizations" : {
@@ -1243,6 +1249,9 @@
     "Fehler üben (%lld)" : {
 
     },
+    "Fehlerfrei gelöst · %@" : {
+
+    },
     "Fehlerübersicht" : {
       "localizations" : {
         "fr" : {
@@ -1655,6 +1664,16 @@
         }
       }
     },
+    "Hörtext" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document audio"
+          }
+        }
+      }
+    },
     "Hörtraining" : {
       "localizations" : {
         "fr" : {
@@ -1975,6 +1994,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apprendre"
+          }
+        }
+      }
+    },
+    "Lesetext" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texte"
           }
         }
       }
@@ -2565,11 +2594,22 @@
 
     },
     "Richtig — achte auf die Akzente!" : {
+      "extractionState" : "stale",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Correct — attention aux accents !"
+          }
+        }
+      }
+    },
+    "Richtig — achte auf die Schreibweise!" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correct — attention à l'orthographe !"
           }
         }
       }
@@ -3214,6 +3254,16 @@
         }
       }
     },
+    "Was hörst du?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qu'est-ce que tu entends ?"
+          }
+        }
+      }
+    },
     "Was ist passiert? (optional)" : {
 
     },
@@ -3472,46 +3522,6 @@
     },
     "Zweit" : {
 
-    },
-    "Lesetext" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Texte"
-          }
-        }
-      }
-    },
-    "Hörtext" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Document audio"
-          }
-        }
-      }
-    },
-    "Was hörst du?" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qu'est-ce que tu entends ?"
-          }
-        }
-      }
-    },
-    "Richtig — achte auf die Schreibweise!" : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Correct — attention à l'orthographe !"
-          }
-        }
-      }
     }
   },
   "version" : "1.0"

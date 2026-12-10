@@ -331,6 +331,68 @@
       "typicalMistake": "nicht vs kein : « Ich habe nicht Zeit » est faux — on dit « Ich habe **keine** Zeit ». nicht pour les verbes et adjectifs, kein pour les noms."
     },
     {
+      "id": "de_g_konnektoren",
+      "title": "und, aber, oder, denn : position zéro",
+      "level": "A1",
+      "explanation": "**und** (et), **aber** (mais) et **oder** (ou) relient deux mots ou deux phrases ; **denn** (car) relie toujours deux phrases. Aucune ne change **l'ordre des mots** : elles occupent la « position zéro ». Elles ne comptent pas, et la phrase qui suit garde son ordre normal, avec le verbe en **2e position**.\n\n- Die Küche ist neu, **aber** sie ist nicht sauber.\n- Marie ist froh, **denn** die Wohnung ist ruhig.\n- Das Bad ist alt **und** sehr hübsch.\n- Wir kaufen ein Sofa **oder** zwei Stühle.\n\nSi un autre élément ouvre la deuxième phrase, le verbe vient juste après lui : « Ich bin müde, aber **heute kommt** Lena. »\n\n**Virgule** : toujours devant aber et denn ; devant und et oder, elle est facultative entre deux phrases (et absente entre deux mots : hell und ruhig).\n\nPlus tard (A2) : **weil**, **dass** et **wenn** envoient le verbe à la fin de la phrase — und, aber, oder et denn, jamais !",
+      "examples": [
+        {
+          "de": "Die Wohnung ist alt, aber sie ist sehr hell.",
+          "fr": "L'appartement est ancien, mais il est très clair."
+        },
+        {
+          "de": "Wir nehmen die Wohnung, denn sie ist ruhig.",
+          "fr": "Nous prenons l'appartement, car il est calme."
+        },
+        {
+          "de": "Am Abend trinke ich Tee oder Wasser.",
+          "fr": "Le soir, je bois du thé ou de l'eau."
+        },
+        {
+          "de": "Das Sofa ist neu und sehr bequem.",
+          "fr": "Le canapé est neuf et très confortable."
+        },
+        {
+          "de": "Marie wohnt in Berlin, und am Samstag kommt ihre Familie.",
+          "fr": "Marie habite à Berlin, et samedi, sa famille vient la voir."
+        }
+      ],
+      "typicalMistake": "Après **aber** et **denn**, l'ordre ne change pas : « Ich nehme das Zimmer, denn ist es hell » et « …, denn es hell ist » sont faux — on dit « …, **denn es ist** hell ». Attention aussi au pronom : das Zimmer → **es**, der Stuhl → **er**, même si le mot français est féminin (la chambre, la chaise)."
+    },
+    {
+      "id": "de_g_gern",
+      "title": "gern, lieber, am liebsten : dire ce qu'on aime",
+      "level": "A1",
+      "explanation": "**gern** (ou **gerne**) + verbe = aimer faire quelque chose. Il se place **après le verbe conjugué** : « Ich trage **gern** Röcke » (j'aime porter des jupes). Négation : « Ich trage **nicht gern** Röcke ».\n\nPour dire ce qu'on préfère : **gern → lieber → am liebsten** (jamais « mehr gern »).\n- « Ich trage **lieber** Hosen » (je préfère porter des pantalons)\n- « **Am liebsten** trinke ich Tee » (ce que je préfère boire, c'est le thé) — le verbe reste en 2e position !\n\n**mögen** + nom = aimer (bien), en général. Il se conjugue comme un modal : ich **mag**, du **magst**, er **mag**, wir **mögen**, ihr **mögt**, sie **mögen**. « Ich **mag** Blau », « Ich mag **keine** Bananen ». « Ich mag Äpfel » = « Ich esse **gern** Äpfel ».\n\n**möchten** (ich möchte = je voudrais) sert à demander quelque chose maintenant : « Ich **möchte** ein Kilo Äpfel ». Pour accepter une offre : « Ja, **gern**! » (oui, volontiers).",
+      "examples": [
+        {
+          "de": "Ich trage gern Röcke.",
+          "fr": "J'aime porter des jupes."
+        },
+        {
+          "de": "Ich trage lieber Hosen.",
+          "fr": "Je préfère porter des pantalons."
+        },
+        {
+          "de": "Am liebsten trinke ich Tee.",
+          "fr": "Ce que je préfère boire, c'est le thé."
+        },
+        {
+          "de": "Ich mag keine Bananen.",
+          "fr": "Je n'aime pas les bananes."
+        },
+        {
+          "de": "Möchtest du einen Kaffee? — Ja, gern!",
+          "fr": "Tu veux un café ? — Oui, volontiers !"
+        }
+      ],
+      "typicalMistake": "Placer gern avant le verbe ou dire « mehr gern » : « Ich gern trage Rot » et « Ich trage mehr gern Blau » sont faux — on dit « Ich trage **gern** Rot », « Ich trage **lieber** Blau ». Et ne pas confondre **ich mag** (j'aime bien) et **ich möchte** (je voudrais) : au marché, on dit « Ich **möchte** ein Kilo Tomaten ».",
+      "verbTables": [
+        "mögen",
+        "möchten"
+      ]
+    },
+    {
       "id": "de_g_praesens_stark",
       "title": "Verbes forts : du fährst, er isst",
       "level": "A1",
@@ -439,6 +501,64 @@
       ]
     },
     {
+      "id": "de_g_temporal",
+      "title": "am, im, um : les indications de temps",
+      "level": "A1",
+      "explanation": "Pour dire **quand**, l'allemand utilise trois petites prépositions :\n\n- **um** + heure précise : « um 8 Uhr », « um halb drei », « um Mitternacht ». Question : **Um wie viel Uhr?**\n- **am** + jour ou moment de la journée : « am Montag », « am Morgen », « am Nachmittag », « am Abend », « am Wochenende ».\n- **im** + mois, saison ou année : « im Mai », « im Winter », « im Jahr 2026 ».\n\nException : « **in der** Nacht » (la nuit).\n\nSans préposition : **heute**, **morgen**, **jetzt**, **jeden Tag** — « Heute arbeite ich nicht. »\n\n**bis** = jusqu'à : « Montag bis Freitag », « bis 18 Uhr ».\n\nOrdre des mots : si l'indication de temps ouvre la phrase, le verbe reste en **2e position** et le sujet passe derrière : « **Am Montag gehe** ich … », « **Um sieben Uhr stehe** ich auf. » Le jour vient avant l'heure : « am Freitag um zehn Uhr ».",
+      "examples": [
+        {
+          "de": "Lena kommt um halb acht.",
+          "fr": "Lena arrive à sept heures et demie."
+        },
+        {
+          "de": "Am Samstag gehen wir einkaufen.",
+          "fr": "Samedi, nous faisons les courses."
+        },
+        {
+          "de": "Am Abend koche ich.",
+          "fr": "Le soir, je fais la cuisine."
+        },
+        {
+          "de": "Heute arbeite ich bis 18 Uhr.",
+          "fr": "Aujourd'hui, je travaille jusqu'à 18 heures."
+        },
+        {
+          "de": "Im Mai ist Marie in Lyon.",
+          "fr": "En mai, Marie est à Lyon."
+        }
+      ],
+      "typicalMistake": "« le lundi » = **am** Montag, « à 8 heures » = **um** 8 Uhr, « en mai » = **im** Mai — l'allemand met une préposition là où le français n'en a parfois aucune. Et après une indication de temps en tête, le verbe vient tout de suite : « Am Montag ich gehe … » est faux → « Am Montag **gehe ich** … »."
+    },
+    {
+      "id": "de_g_dativ_wendungen",
+      "title": "zu Hause, zum Arzt, mit dem Bus : expressions toutes faites",
+      "level": "A1",
+      "explanation": "Au quotidien, certaines petites expressions reviennent sans cesse. Apprends-les **en bloc**, comme un seul mot :\n\n- **zu Hause** : à la maison, on y **est** — « Ich bin zu Hause. »\n- **nach Hause** : à la maison, on y **va** — « Ich gehe nach Hause. »\n- **beim Arzt** : chez le médecin, on y **est** — « Lena ist beim Arzt. »\n- **zum Arzt** : chez le médecin, on y **va** — « Ich gehe zum Arzt. »\n- **zur Arbeit** : au travail, on y **va** — « Ich fahre zur Arbeit. »\n- **mit dem Bus**, **mit dem Auto**, **mit der Bahn** : en bus, en voiture, en train\n\nAstuce pour « aller à / chez » : **zum** devant un nom en *der* ou *das* (zum Arzt, zum Supermarkt), **zur** devant un nom en *die* (zur Arbeit, zur Apotheke, zur Schule). Devant un nom de personne, simplement **zu** : « Ich gehe zu Dr. Weber. »\n\nCes formes viennent du **datif**, que tu étudieras en A2. Pour l'instant, retiens les blocs !",
+      "examples": [
+        {
+          "de": "Ich bin heute zu Hause.",
+          "fr": "Je suis à la maison aujourd'hui."
+        },
+        {
+          "de": "Am Abend fahre ich nach Hause.",
+          "fr": "Le soir, je rentre à la maison."
+        },
+        {
+          "de": "Lena ist heute beim Arzt.",
+          "fr": "Lena est chez le médecin aujourd'hui."
+        },
+        {
+          "de": "Ich gehe zum Arzt und dann zur Apotheke.",
+          "fr": "Je vais chez le médecin, puis à la pharmacie."
+        },
+        {
+          "de": "Paul fährt mit dem Bus zur Arbeit.",
+          "fr": "Paul va au travail en bus."
+        }
+      ],
+      "typicalMistake": "« Ich gehe zu Hause » est faux : avec un mouvement (gehen, fahren, kommen), c'est **nach Hause** — « Ich gehe **nach Hause** ». Sans mouvement (sein, bleiben) : « Ich bin **zu Hause** ». Même logique : **zum Arzt** gehen, mais **beim Arzt** sein."
+    },
+    {
       "id": "de_g_perfekt_haben",
       "title": "Le parfait avec haben",
       "level": "A1",
@@ -536,6 +656,35 @@
         }
       ],
       "typicalMistake": "Traduire mot à mot « il y a » : « es hat » n'existe pas — c'est toujours **es gibt**, avec l'objet à l'accusatif : « es gibt ein**en** Park »."
+    },
+    {
+      "id": "de_g_lokal",
+      "title": "aus, in, nach : d'où ? où ? vers où ?",
+      "level": "A1",
+      "explanation": "Avec les villes et la plupart des pays, trois petites prépositions suffisent. Choisis-les d'après la question :\n\n- **Woher?** (d'où ?) → **aus** : « Ich komme **aus** Lyon. »\n- **Wo?** (où ? — on y est) → **in** : « Ich wohne **in** Berlin. »\n- **Wohin?** (où ? — on y va) → **nach** : « Ich fahre **nach** Wien. »\n\nLe français dit « à Berlin » ou « en Autriche » pour *être* comme pour *aller*. L'allemand fait la différence : **in** Berlin sein, mais **nach** Berlin fahren.\n\nLa plupart des pays n'ont pas d'article : Frankreich, Deutschland, Österreich, Italien, Spanien, Kanada, Japan. Quelques-uns en ont un : **die Schweiz**, **die Türkei**, **die USA** (pluriel). Avec eux, jamais *nach* — apprends-les en bloc :\n\n- aus **der** Schweiz · in **der** Schweiz · in **die** Schweiz\n- aus **den** USA · in **den** USA · in **die** USA\n\nÀ retenir aussi : **nach Hause** (on rentre) ≠ **zu Hause** (on y est). Et sur un billet : **von** Berlin **nach** Wien.",
+      "examples": [
+        {
+          "de": "Marie kommt aus Frankreich.",
+          "fr": "Marie vient de France."
+        },
+        {
+          "de": "Jetzt wohnt sie in Berlin.",
+          "fr": "Maintenant, elle habite à Berlin."
+        },
+        {
+          "de": "Am Freitag fährt sie nach Wien.",
+          "fr": "Vendredi, elle va à Vienne."
+        },
+        {
+          "de": "Frau Keller wohnt in der Schweiz.",
+          "fr": "Madame Keller habite en Suisse."
+        },
+        {
+          "de": "Morgen fliegt Jenny in die USA.",
+          "fr": "Demain, Jenny prend l'avion pour les États-Unis."
+        }
+      ],
+      "typicalMistake": "« Je vais à Berlin » ne se dit pas « Ich fahre in Berlin » (ça veut dire « je roule dans Berlin ») : pour aller vers une ville ou un pays, c'est **nach** — « Ich fahre **nach** Berlin ». Avec **in**, on y est déjà : « Ich bin **in** Berlin ». Et pour l'origine, « je viens de France », c'est « Ich komme **aus** Frankreich », pas « von Frankreich »."
     },
     {
       "id": "de_g_dativ",
@@ -876,48 +1025,6 @@
         "vergessen",
         "verlieren"
       ]
-    },
-    {
-      "id": "de_g_konnektoren",
-      "title": "und, aber, oder, denn : position zéro",
-      "level": "A2",
-      "explanation": "Quatre conjonctions relient deux phrases **sans changer l'ordre des mots** — on dit qu'elles occupent la « position zéro » :\n\n**und** (et), **aber** (mais), **oder** (ou), **denn** (car).\n\n« Ich bin müde, **aber** ich arbeite weiter » (je suis fatigué, mais je continue à travailler) — après aber, le sujet reste devant le verbe.\n\nContraste avec weil/dass/wenn qui envoient le verbe à la fin !",
-      "examples": [
-        {
-          "de": "Ich bin müde, aber ich arbeite weiter.",
-          "fr": "Je suis fatigué, mais je continue à travailler."
-        },
-        {
-          "de": "Kommst du mit, oder bleibst du hier?",
-          "fr": "Tu viens avec nous ou tu restes ici ?"
-        },
-        {
-          "de": "Er bleibt zu Hause, denn er ist krank.",
-          "fr": "Il reste à la maison, car il est malade."
-        }
-      ],
-      "typicalMistake": "**denn** (position zéro : « denn er ist krank ») et **weil** (verbe à la fin : « weil er krank ist ») signifient presque pareil mais construisent la phrase différemment."
-    },
-    {
-      "id": "de_g_temporal",
-      "title": "am, im, um : les indications de temps",
-      "level": "A2",
-      "explanation": "Trois petites prépositions à ne pas mélanger :\n\n**um** + heure : « um 8 Uhr » (à 8 heures).\n**am** + jour/moment de la journée : « am Montag », « am Morgen », « am Wochenende ».\n**im** + mois/saison/année : « im Juli », « im Winter », « im Jahr 2026 ».\n\nException : « **in der** Nacht » (la nuit).",
-      "examples": [
-        {
-          "de": "Der Kurs beginnt um neun Uhr.",
-          "fr": "Le cours commence à neuf heures."
-        },
-        {
-          "de": "Am Samstag gehen wir einkaufen.",
-          "fr": "Samedi, nous faisons les courses."
-        },
-        {
-          "de": "Im Sommer fahren wir ans Meer.",
-          "fr": "En été, nous allons à la mer."
-        }
-      ],
-      "typicalMistake": "« le lundi » = **am** Montag, « en juillet » = **im** Juli, « à 8 heures » = **um** 8 Uhr — trois prépositions là où le français n'en a parfois aucune."
     },
     {
       "id": "de_g_man",

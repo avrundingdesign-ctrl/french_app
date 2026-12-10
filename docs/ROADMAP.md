@@ -297,6 +297,12 @@ Befund vorher: A1 hatte 203 Wörter (DELF/Goethe A1 ≈ 650), 18 Grammatik-Stati
   zweiten Durchgang lektoriert.
 - **Folge:** Viele Grundwörter wanderten aus A2 nach A1 — A2 führt nur noch 61 neue
   Lektionswörter ein und braucht einen eigenen Ausbau.
-- **Offen:** DE-Kurs A1 (gleiches Vorgehen), Figuren (Paul, Léa, Julie, Thomas) über alle
+- **DE-Kurs A1 (fertig, 2026-12-10):** 11 Einheiten / 44 Lektionen (neu: Wohnen, Einkaufen,
+  Termine & Gesundheit, Leute & Länder, Freizeit & Wetter; die 24 alten Lektionen aufgewertet,
+  Fragen und Kontexte auf Französisch), 28 Stationen mit je 26–69 Übungen (neu nach A1:
+  Konnektoren, am/im/um, gern/lieber, Dativ-Wendungen, aus/in/nach), 593 Wörter (410 in
+  Lektionen, 183 in 8 gespiegelten A1-Paketen), Lektionsübungen zu 52 % getippt, jede Lektion
+  mit Lese- und Höraufgabe, Goethe-A1-Prüfung 46 Fragen / 45 Minuten. Alles lektoriert.
+- **Offen:** Figuren (Paul, Léa, Julie, Thomas) über alle
   Texte hinweg vereinheitlichen, Satzbau-Aufgaben mit mehreren richtigen Reihenfolgen
   (z. B. „un chat et un chien“) — braucht Alternativen im Typ `wordOrder`.

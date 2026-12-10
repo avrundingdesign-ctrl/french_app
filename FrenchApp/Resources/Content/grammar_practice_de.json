@@ -1,4 +1,4217 @@
 {
   "_hinweis": "Übungsbank der Grammatik-Stationen, Deutsch-Kurs (Regel-IDs de_g_*). Format: \"exercises\": { \"<Regel-ID>\": [ ExerciseSpec, ... ] } – gleiche Felder wie die Übungen in course_de.json. Erlaubte Typen: cloze, conjugation, mcSentence, errorCorrection, wordOrder, translate. Die Übungen kommen zusätzlich zu den Grammatik-Übungen der verknüpften Lektionen und den Beispielsätzen in die Station. Prüfen: python3 tools/validate_content.py --grammar-report",
-  "exercises": {}
+  "exercises": {
+    "de_g_konnektoren": [
+      {
+        "type": "cloze",
+        "text": "Das Bett ist neu, ___ der Schrank ist alt.",
+        "answer": "aber",
+        "translation": "Le lit est neuf, mais l'armoire est vieille.",
+        "vocab": [
+          "v_nouveau"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich kaufe die Lampe, ___ sie ist sehr hübsch.",
+        "answer": "denn",
+        "translation": "J'achète la lampe, car elle est très jolie.",
+        "vocab": [
+          "v_joli"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul trinkt Kaffee ___ Tee.",
+        "answer": "oder",
+        "translation": "Paul boit du café ou du thé.",
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Die Küche ist sauber ___ hell.",
+        "answer": "und",
+        "translation": "La cuisine est propre et claire.",
+        "vocab": [
+          "v_propre"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich nehme das Sofa, denn ___ ist bequem.",
+        "answer": "es",
+        "translation": "Je prends le canapé, car il est confortable.",
+        "hint": "das Sofa → quel pronom ?",
+        "vocab": [
+          "v_confortable"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Die Wohnung ist neu, aber ___ ist nicht ruhig.",
+        "answer": "sie",
+        "translation": "L'appartement est neuf, mais il n'est pas calme.",
+        "hint": "die Wohnung → quel pronom ?",
+        "vocab": [
+          "v_calme"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Das Zimmer ist hell, ___ es hat zwei Fenster.",
+        "answer": "denn",
+        "translation": "La chambre est claire, car elle a deux fenêtres.",
+        "vocab": [
+          "v_clair"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie ist müde, aber heute ___ sie Sport.",
+        "answer": "macht",
+        "translation": "Marie est fatiguée, mais aujourd'hui, elle fait du sport.",
+        "hint": "(machen) — après « heute », le verbe est en 2e position.",
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "La fenêtre est vieille, mais elle est propre.",
+        "de": "Das Fenster ist alt, aber es ist sauber.",
+        "altAnswers": [
+          "Das Fenster ist alt, aber sauber."
+        ],
+        "hint": "das Fenster → es",
+        "vocab": [
+          "v_propre"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena a besoin d'une armoire ou d'une étagère.",
+        "de": "Lena braucht einen Schrank oder ein Regal.",
+        "vocab": [
+          "v_larmoire"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Der Schrank ist klein, aber ___ ist neu.",
+        "answer": "er",
+        "translation": "L'armoire est petite, mais elle est neuve.",
+        "hint": "der Schrank → quel pronom ?",
+        "vocab": [
+          "v_petit"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "La cuisine est petite, mais elle est claire.",
+        "de": "Die Küche ist klein, aber sie ist hell.",
+        "altAnswers": [
+          "Die Küche ist klein, aber hell."
+        ],
+        "vocab": [
+          "v_petit"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena et Paul prennent l'appartement, car il a un balcon.",
+        "de": "Lena und Paul nehmen die Wohnung, denn sie hat einen Balkon.",
+        "vocab": [
+          "v_le_balcon"
+        ],
+        "afterLesson": "de_a1_wohnen_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich nehme den Stuhl, denn er bequem ist.",
+        "answer": "Ich nehme den Stuhl, denn er ist bequem.",
+        "distractors": [
+          "Ich nehme den Stuhl, denn ist er bequem.",
+          "Ich nehme den Stuhl, denn es ist bequem."
+        ],
+        "translation": "Je prends la chaise, car elle est confortable.",
+        "hint": "Après denn : sujet + verbe, comme d'habitude. der Stuhl → er.",
+        "vocab": [
+          "v_confortable"
+        ],
+        "afterLesson": "de_a1_wohnen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom wohnt allein, ___ Lena und Paul wohnen zusammen.",
+        "answer": "aber",
+        "choices": [
+          "aber",
+          "denn",
+          "oder"
+        ],
+        "translation": "Tom habite seul, mais Lena et Paul habitent ensemble.",
+        "vocab": [
+          "v_ensemble"
+        ],
+        "afterLesson": "de_a1_wohnen_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wir wohnen zusammen, und wir haben eine Katze.",
+        "fr": "Nous habitons ensemble et nous avons un chat.",
+        "vocab": [
+          "v_ensemble"
+        ],
+        "afterLesson": "de_a1_wohnen_l4"
+      }
+    ],
+    "de_g_akkusativ": [
+      {
+        "type": "cloze",
+        "text": "Wir brauchen ___ Kühlschrank.",
+        "answer": "einen",
+        "translation": "Nous avons besoin d'un frigo.",
+        "vocab": [
+          "v_avoir_besoin_de",
+          "v_le_frigo"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul nimmt ___ Stuhl.",
+        "answer": "den",
+        "translation": "Paul prend la chaise.",
+        "hint": "article défini à l'accusatif",
+        "vocab": [
+          "v_la_chaise"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom kauft ___ Sofa.",
+        "answer": "ein",
+        "choices": [
+          "ein",
+          "einen",
+          "eine"
+        ],
+        "translation": "Tom achète un canapé.",
+        "hint": "das Sofa est neutre : ein ne change pas.",
+        "vocab": [
+          "v_le_canape"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Je n'ai pas de lit.",
+        "de": "Ich habe kein Bett.",
+        "vocab": [
+          "v_le_lit"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena achète une armoire et une lampe.",
+        "de": "Lena kauft einen Schrank und eine Lampe.",
+        "vocab": [
+          "v_larmoire"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Wir haben keine Tisch.",
+        "answer": "Wir haben keinen Tisch.",
+        "distractors": [
+          "Wir haben kein Tisch.",
+          "Wir haben nicht Tisch."
+        ],
+        "translation": "Nous n'avons pas de table.",
+        "hint": "der Tisch est masculin → accusatif : keinen.",
+        "afterLesson": "de_a1_u4_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich nehme ___ Pullover.",
+        "answer": "den",
+        "translation": "Je prends le pull.",
+        "hint": "le pull = der Pullover → accusatif",
+        "vocab": [
+          "v_le_pull"
+        ],
+        "afterLesson": "de_a1_einkaufen_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "J'achète un manteau.",
+        "de": "Ich kaufe einen Mantel.",
+        "hint": "der Mantel → accusatif",
+        "vocab": [
+          "v_acheter"
+        ],
+        "afterLesson": "de_a1_einkaufen_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Tom trägt ein Mantel.",
+        "answer": "Tom trägt einen Mantel.",
+        "distractors": [
+          "Tom trägt eine Mantel.",
+          "Tom trägt einer Mantel."
+        ],
+        "translation": "Tom porte un manteau.",
+        "hint": "der Mantel → accusatif : einen",
+        "vocab": [
+          "v_le_manteau"
+        ],
+        "afterLesson": "de_a1_einkaufen_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Die Butter ist für ___ Vater.",
+        "answer": "meinen",
+        "choices": [
+          "meinen",
+          "mein",
+          "meine"
+        ],
+        "translation": "Le beurre est pour mon père.",
+        "hint": "für + accusatif : der Vater → meinen",
+        "vocab": [
+          "v_pour"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "C'est pour mon frère.",
+        "de": "Das ist für meinen Bruder.",
+        "altAnswers": [
+          "Es ist für meinen Bruder."
+        ],
+        "hint": "für + accusatif",
+        "vocab": [
+          "v_pour"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie hat ___ Bruder und eine Schwester.",
+        "answer": "einen",
+        "translation": "Marie a un frère et une sœur.",
+        "hint": "(ein) — der Bruder",
+        "vocab": [
+          "v_le_frere",
+          "v_la_soeur"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena n'a pas de thé.",
+        "de": "Lena hat keinen Tee.",
+        "vocab": [
+          "v_le_the"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Paul kauft der Käse.",
+        "answer": "Paul kauft den Käse.",
+        "distractors": [
+          "Paul kauft dem Käse.",
+          "Paul kauft die Käse."
+        ],
+        "translation": "Paul achète le fromage.",
+        "hint": "der Käse → accusatif",
+        "vocab": [
+          "v_le_fromage"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Satz ist richtig?",
+        "answer": "Tom hat einen Hund.",
+        "distractors": [
+          "Tom hat ein Hund.",
+          "Tom hat eine Hund."
+        ],
+        "translation": "Tom a un chien.",
+        "hint": "der Hund → accusatif masculin",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      }
+    ],
+    "de_g_artikel": [
+      {
+        "type": "cloze",
+        "text": "Wo ist ___ Bett?",
+        "answer": "das",
+        "translation": "Où est le lit ?",
+        "vocab": [
+          "v_le_lit"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Hier ist ___ Stuhl.",
+        "answer": "der",
+        "translation": "Voici la chaise.",
+        "vocab": [
+          "v_la_chaise"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Artikel? ___ Fenster",
+        "answer": "das",
+        "distractors": [
+          "der",
+          "die"
+        ],
+        "translation": "Quel article pour « Fenster » ?",
+        "vocab": [
+          "v_la_fenetre"
+        ],
+        "afterLesson": "de_a1_wohnen_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Der Sofa ist hier.",
+        "answer": "Das Sofa ist hier.",
+        "distractors": [
+          "Die Sofa ist hier.",
+          "Den Sofa ist hier."
+        ],
+        "translation": "Le canapé est ici.",
+        "hint": "le canapé est masculin, mais das Sofa est neutre.",
+        "vocab": [
+          "v_le_canape"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Où est l'armoire ?",
+        "de": "Wo ist der Schrank?",
+        "altAnswers": [
+          "Wo ist der Kleiderschrank?"
+        ],
+        "vocab": [
+          "v_larmoire"
+        ],
+        "afterLesson": "de_a1_wohnen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Katze heißt Mimi.",
+        "answer": "Die",
+        "translation": "Le chat s'appelle Mimi.",
+        "hint": "(article défini)",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Hund heißt Bello.",
+        "answer": "Der",
+        "translation": "Le chien s'appelle Bello.",
+        "hint": "(article défini)",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Woche hat sieben Tage.",
+        "answer": "Die",
+        "translation": "La semaine a sept jours.",
+        "hint": "(article défini)",
+        "vocab": [
+          "v_la_semaine"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Wo ist ___ Wasser?",
+        "answer": "das",
+        "translation": "Où est l'eau ?",
+        "hint": "(article défini)",
+        "vocab": [
+          "v_leau"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Le père et la mère sont ici.",
+        "de": "Der Vater und die Mutter sind hier.",
+        "vocab": [
+          "v_le_pere",
+          "v_la_mere"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "L'enfant s'appelle Max.",
+        "de": "Das Kind heißt Max.",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Artikel? ___ Käse",
+        "answer": "der",
+        "distractors": [
+          "die",
+          "das"
+        ],
+        "translation": "Quel article pour « Käse » (le fromage) ?",
+        "vocab": [
+          "v_le_fromage"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Junge ist zehn Jahre alt.",
+        "answer": "Der",
+        "choices": [
+          "Der",
+          "Die",
+          "Das"
+        ],
+        "translation": "Le garçon a dix ans.",
+        "vocab": [
+          "v_un_garcon"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Der Milch ist hier.",
+        "answer": "Die Milch ist hier.",
+        "distractors": [
+          "Das Milch ist hier.",
+          "Den Milch ist hier."
+        ],
+        "translation": "Le lait est ici.",
+        "hint": "Attention : le genre ne suit pas le français (« le lait »).",
+        "vocab": [
+          "v_le_lait"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      }
+    ],
+    "de_g_gern": [
+      {
+        "type": "cloze",
+        "text": "Ich trinke ___ Tee.",
+        "answer": "gern",
+        "altAnswers": [
+          "gerne"
+        ],
+        "translation": "J'aime boire du thé.",
+        "hint": "(volontiers)",
+        "vocab": [
+          "v_volontiers"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom ___ Braun.",
+        "answer": "mag",
+        "translation": "Tom aime le marron.",
+        "hint": "(mögen)",
+        "vocab": [
+          "v_marron"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ Blau und Weiß.",
+        "answer": "mögen",
+        "translation": "Nous aimons le bleu et le blanc.",
+        "hint": "(mögen)",
+        "vocab": [
+          "v_bleu"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "mögen",
+        "person": 2,
+        "translation": "il aime (bien)",
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich trage gern Rot, aber ___ trage ich Schwarz.",
+        "answer": "am liebsten",
+        "choices": [
+          "am liebsten",
+          "am liebste",
+          "am gernsten"
+        ],
+        "translation": "J'aime porter du rouge, mais ce que je préfère, c'est le noir.",
+        "hint": "gern → lieber → am liebsten",
+        "vocab": [
+          "v_noir"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Ce que j'aime le plus, c'est le vert.",
+        "de": "Ich mag Grün am liebsten.",
+        "altAnswers": [
+          "Am liebsten mag ich Grün.",
+          "Grün mag ich am liebsten.",
+          "Ich mag am liebsten Grün.",
+          "Meine Lieblingsfarbe ist Grün."
+        ],
+        "hint": "avec « am liebsten »",
+        "vocab": [
+          "v_vert"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich trage Blau mehr gern.",
+        "answer": "Ich trage lieber Blau.",
+        "distractors": [
+          "Ich trage gerner Blau.",
+          "Ich trage mehr lieber Blau."
+        ],
+        "translation": "Je préfère porter du bleu.",
+        "hint": "gern → lieber (jamais « mehr gern »)",
+        "vocab": [
+          "v_preferer"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Möchtest du einen Tee?",
+        "answer": "Ja, gern!",
+        "distractors": [
+          "Ja, ich gern.",
+          "Ja, am gernsten."
+        ],
+        "translation": "Tu veux un thé ? — Oui, volontiers !",
+        "vocab": [
+          "v_volontiers"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Magst du Rot? — Nein, ich trage ___ gern Rot.",
+        "answer": "nicht",
+        "translation": "Tu aimes le rouge ? — Non, je n'aime pas porter du rouge.",
+        "hint": "(ne … pas)",
+        "vocab": [
+          "v_rouge"
+        ],
+        "afterLesson": "de_a1_einkaufen_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "___ du eine Banane? — Nein, danke.",
+        "answer": "Möchtest",
+        "translation": "Tu veux une banane ? — Non, merci.",
+        "hint": "(möchten)",
+        "vocab": [
+          "v_la_banane"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu aimes les bananes ?",
+        "de": "Magst du Bananen?",
+        "altAnswers": [
+          "Isst du gern Bananen?",
+          "Isst du gerne Bananen?",
+          "Isst du Bananen gern?",
+          "Isst du Bananen gerne?"
+        ],
+        "vocab": [
+          "v_la_banane"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagt man « j'aime bien les pommes »?",
+        "answer": "Ich mag Äpfel.",
+        "distractors": [
+          "Ich möchte Äpfel.",
+          "Ich mögen Äpfel."
+        ],
+        "translation": "Comment dit-on « j'aime bien les pommes » ?",
+        "hint": "mögen = aimer (en général) ; möchten = vouloir (maintenant)",
+        "vocab": [
+          "v_la_pomme"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Möchten Sie Tomaten? — Nein, danke. Ich mag ___ Tomaten.",
+        "answer": "keine",
+        "choices": [
+          "keine",
+          "nicht",
+          "kein"
+        ],
+        "translation": "Vous voulez des tomates ? — Non, merci. Je n'aime pas les tomates.",
+        "hint": "nom au pluriel sans article → keine",
+        "vocab": [
+          "v_la_tomate"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Was isst du am liebsten?",
+        "fr": "Qu'est-ce que tu préfères manger ?",
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena préfère les pommes.",
+        "de": "Lena mag lieber Äpfel.",
+        "altAnswers": [
+          "Lena mag Äpfel lieber.",
+          "Lena isst lieber Äpfel.",
+          "Lena isst Äpfel lieber."
+        ],
+        "hint": "avec « lieber »",
+        "vocab": [
+          "v_la_pomme"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Am liebsten ich esse Tomaten.",
+        "answer": "Am liebsten esse ich Tomaten.",
+        "distractors": [
+          "Am liebsten esse Tomaten ich.",
+          "Am liebsten ich Tomaten esse."
+        ],
+        "translation": "Ce que je préfère manger, ce sont les tomates.",
+        "hint": "Le verbe reste en 2e position.",
+        "vocab": [
+          "v_la_tomate"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "J'aime faire les courses.",
+        "de": "Ich gehe gern einkaufen.",
+        "altAnswers": [
+          "Ich gehe gerne einkaufen.",
+          "Ich kaufe gern ein.",
+          "Ich kaufe gerne ein."
+        ],
+        "hint": "avec « gern »",
+        "vocab": [
+          "v_faire_les_courses"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Meine Kinder ___ keine Tomaten.",
+        "answer": "mögen",
+        "translation": "Mes enfants n'aiment pas les tomates.",
+        "hint": "(mögen)",
+        "vocab": [
+          "v_la_tomate"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welche Jahreszeit magst du am liebsten?",
+        "answer": "Am liebsten mag ich den Herbst.",
+        "distractors": [
+          "Am liebsten ich mag den Herbst.",
+          "Am liebsten mag ich der Herbst."
+        ],
+        "translation": "Quelle saison préfères-tu ?",
+        "vocab": [
+          "v_lautomne"
+        ],
+        "afterLesson": "de_a1_freizeit_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Je préfère l'hiver.",
+        "de": "Ich mag den Winter lieber.",
+        "altAnswers": [
+          "Ich mag lieber den Winter.",
+          "Den Winter mag ich lieber."
+        ],
+        "hint": "avec « lieber »",
+        "vocab": [
+          "v_lhiver"
+        ],
+        "afterLesson": "de_a1_freizeit_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Im Sommer schwimme ich ___.",
+        "answer": "gern",
+        "altAnswers": [
+          "gerne"
+        ],
+        "translation": "En été, j'aime nager.",
+        "hint": "(aimer faire)",
+        "vocab": [
+          "v_nager"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich lese gern nicht.",
+        "answer": "Ich lese nicht gern.",
+        "distractors": [
+          "Ich nicht lese gern.",
+          "Ich lese kein gern."
+        ],
+        "translation": "Je n'aime pas lire.",
+        "hint": "ne pas aimer faire = nicht gern",
+        "vocab": [
+          "v_lire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Wochenende ___ Lena gern.",
+        "answer": "liest",
+        "translation": "Le week-end, Lena aime lire.",
+        "hint": "(lesen)",
+        "vocab": [
+          "v_lire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu aimes nager ?",
+        "de": "Schwimmst du gern?",
+        "altAnswers": [
+          "Schwimmst du gerne?"
+        ],
+        "vocab": [
+          "v_nager"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      }
+    ],
+    "de_g_modalverben": [
+      {
+        "type": "cloze",
+        "text": "___ ich die Jacke anprobieren?",
+        "answer": "Kann",
+        "translation": "Je peux essayer la veste ?",
+        "hint": "(können)",
+        "vocab": [
+          "v_essayer"
+        ],
+        "afterLesson": "de_a1_einkaufen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena möchte einen Rock ___.",
+        "answer": "kaufen",
+        "translation": "Lena voudrait acheter une jupe.",
+        "hint": "(acheter) — l'infinitif à la fin",
+        "vocab": [
+          "v_acheter"
+        ],
+        "afterLesson": "de_a1_einkaufen_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Vous voulez payer par carte ? (vouvoiement)",
+        "de": "Möchten Sie mit Karte bezahlen?",
+        "altAnswers": [
+          "Möchten Sie mit Karte zahlen?",
+          "Wollen Sie mit Karte bezahlen?",
+          "Wollen Sie mit Karte zahlen?",
+          "Möchten Sie mit der Karte bezahlen?",
+          "Möchten Sie mit der Karte zahlen?",
+          "Wollen Sie mit der Karte bezahlen?",
+          "Wollen Sie mit der Karte zahlen?"
+        ],
+        "vocab": [
+          "v_la_carte_bancaire"
+        ],
+        "afterLesson": "de_a1_einkaufen_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Kannst du anprobieren den Rock?",
+        "answer": "Kannst du den Rock anprobieren?",
+        "distractors": [
+          "Kannst du den Rock anprobierst?",
+          "Du kannst anprobieren den Rock?"
+        ],
+        "translation": "Tu peux essayer la jupe ?",
+        "hint": "Avec un modal, l'infinitif va à la fin.",
+        "vocab": [
+          "v_essayer"
+        ],
+        "afterLesson": "de_a1_einkaufen_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ heute einkaufen.",
+        "answer": "müssen",
+        "choices": [
+          "müssen",
+          "muss",
+          "müsst"
+        ],
+        "translation": "Nous devons faire les courses aujourd'hui.",
+        "vocab": [
+          "v_faire_les_courses"
+        ],
+        "afterLesson": "de_a1_einkaufen_l4"
+      },
+      {
+        "type": "conjugation",
+        "verb": "dürfen",
+        "person": 0,
+        "tense": "praesens",
+        "translation": "j'ai le droit de / je peux",
+        "afterLesson": "de_a1_u6_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena ___ heute Abend ins Kino gehen.",
+        "answer": "will",
+        "translation": "Ce soir, Lena veut aller au cinéma.",
+        "hint": "(wollen)",
+        "vocab": [
+          "v_ce_soir",
+          "v_le_cinema"
+        ],
+        "afterLesson": "de_a1_u5_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Paul muss gehen nach Hause.",
+        "answer": "Paul muss nach Hause gehen.",
+        "distractors": [
+          "Paul muss nach Hause geht.",
+          "Paul müssen nach Hause gehen."
+        ],
+        "translation": "Paul doit rentrer à la maison.",
+        "hint": "l'infinitif va à la fin",
+        "afterLesson": "de_a1_u5_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wann musst du morgen arbeiten?",
+        "fr": "Quand est-ce que tu dois travailler demain ?",
+        "afterLesson": "de_a1_u5_l4"
+      }
+    ],
+    "de_g_praesens_stark": [
+      {
+        "type": "conjugation",
+        "verb": "tragen",
+        "person": 2,
+        "translation": "il porte",
+        "afterLesson": "de_a1_einkaufen_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Trägst du heute ein Kleid? — Nein, ich ___ eine Hose.",
+        "answer": "trage",
+        "choices": [
+          "trage",
+          "trägst",
+          "trägt"
+        ],
+        "translation": "Tu portes une robe aujourd'hui ? — Non, je porte un pantalon.",
+        "vocab": [
+          "v_porter"
+        ],
+        "afterLesson": "de_a1_einkaufen_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Marie porte une veste et un pull.",
+        "de": "Marie trägt eine Jacke und einen Pullover.",
+        "altAnswers": [
+          "Marie trägt eine Jacke und einen Pulli.",
+          "Marie trägt einen Pullover und eine Jacke.",
+          "Marie trägt einen Pulli und eine Jacke."
+        ],
+        "vocab": [
+          "v_la_veste"
+        ],
+        "afterLesson": "de_a1_einkaufen_l1"
+      },
+      {
+        "type": "conjugation",
+        "verb": "sehen",
+        "person": 1,
+        "tense": "praesens",
+        "translation": "tu vois",
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "schlafen",
+        "person": 2,
+        "tense": "praesens",
+        "translation": "il/elle dort",
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "lesen",
+        "person": 2,
+        "tense": "praesens",
+        "translation": "il/elle lit",
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Du ___ sehr gut Französisch!",
+        "answer": "sprichst",
+        "translation": "Tu parles très bien français !",
+        "hint": "(sprechen)",
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Tom prend le poisson.",
+        "de": "Tom nimmt den Fisch.",
+        "vocab": [
+          "v_prendre",
+          "v_le_poisson"
+        ],
+        "afterLesson": "de_a1_u4_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ heute nach Hamburg.",
+        "answer": "fahren",
+        "choices": [
+          "fahren",
+          "fähren",
+          "fährt"
+        ],
+        "translation": "Nous allons à Hambourg aujourd'hui.",
+        "hint": "le ä seulement avec du et er/sie/es",
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Marie esst einen Salat.",
+        "answer": "Marie isst einen Salat.",
+        "distractors": [
+          "Marie isst ein Salat.",
+          "Marie essen einen Salat."
+        ],
+        "translation": "Marie mange une salade.",
+        "hint": "essen : e → i avec er/sie/es",
+        "vocab": [
+          "v_manger",
+          "v_la_salade"
+        ],
+        "afterLesson": "de_a1_u4_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Ihr ___ bis acht Uhr.",
+        "answer": "schlaft",
+        "distractors": [
+          "schläft",
+          "schlafst"
+        ],
+        "translation": "Vous dormez jusqu'à huit heures. (à deux amis)",
+        "hint": "ihr : pas de changement de voyelle",
+        "afterLesson": "de_a1_u4_l2"
+      }
+    ],
+    "de_g_temporal": [
+      {
+        "type": "cloze",
+        "text": "Wir essen ___ halb eins.",
+        "answer": "um",
+        "translation": "Nous mangeons à midi et demi.",
+        "hint": "am, um ou im ?",
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Freitag arbeite ich nicht.",
+        "answer": "Am",
+        "translation": "Vendredi, je ne travaille pas.",
+        "hint": "am, um ou im ?",
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena kommt ___ Mitternacht nach Hause.",
+        "answer": "um",
+        "translation": "Lena rentre à la maison à minuit.",
+        "hint": "am, um ou im ?",
+        "vocab": [
+          "v_minuit"
+        ],
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Der Supermarkt ist ___ Sonntag geschlossen.",
+        "answer": "am",
+        "translation": "Le supermarché est fermé le dimanche.",
+        "hint": "am, um ou im ?",
+        "vocab": [
+          "v_ferme"
+        ],
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Nachmittag ist die Bäckerei geschlossen.",
+        "answer": "Am",
+        "choices": [
+          "Am",
+          "Um",
+          "Im"
+        ],
+        "translation": "L'après-midi, la boulangerie est fermée.",
+        "vocab": [
+          "v_lapres_midi"
+        ],
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Le bus arrive à huit heures et demie.",
+        "de": "Der Bus kommt um halb neun.",
+        "altAnswers": [
+          "Um halb neun kommt der Bus.",
+          "Der Bus kommt um 8.30 Uhr.",
+          "Um 8.30 Uhr kommt der Bus.",
+          "Der Bus kommt um acht Uhr dreißig.",
+          "Um acht Uhr dreißig kommt der Bus."
+        ],
+        "vocab": [
+          "v_et_demie"
+        ],
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu as le temps mercredi ?",
+        "de": "Hast du am Mittwoch Zeit?",
+        "altAnswers": [
+          "Hast du Mittwoch Zeit?",
+          "Hast du Zeit am Mittwoch?"
+        ],
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich komme um Montag.",
+        "answer": "Ich komme am Montag.",
+        "distractors": [
+          "Ich komme im Montag.",
+          "Ich komme an Montag."
+        ],
+        "translation": "Je viens lundi.",
+        "hint": "Devant un jour : am",
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Um wie viel Uhr ist der Termin?",
+        "answer": "Um Viertel nach zehn.",
+        "distractors": [
+          "Am Viertel nach zehn.",
+          "Im Viertel nach zehn."
+        ],
+        "translation": "À quelle heure est le rendez-vous ?",
+        "vocab": [
+          "v_a_quelle_heure"
+        ],
+        "afterLesson": "de_a1_termine_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Le samedi, je me lève tard.",
+        "de": "Am Samstag stehe ich spät auf.",
+        "altAnswers": [
+          "Ich stehe am Samstag spät auf.",
+          "Samstags stehe ich spät auf.",
+          "Ich stehe samstags spät auf."
+        ],
+        "vocab": [
+          "v_se_lever",
+          "v_tard"
+        ],
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "À quelle heure est-ce que tu te lèves ?",
+        "de": "Um wie viel Uhr stehst du auf?",
+        "altAnswers": [
+          "Wann stehst du auf?"
+        ],
+        "vocab": [
+          "v_a_quelle_heure",
+          "v_se_lever"
+        ],
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Am Abend gehe ich früh ins Bett.",
+        "fr": "Le soir, je me couche tôt.",
+        "vocab": [
+          "v_se_coucher",
+          "v_tot"
+        ],
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie fährt ___ Frühling nach Lyon.",
+        "answer": "im",
+        "translation": "Au printemps, Marie va à Lyon.",
+        "hint": "am, um ou im ?",
+        "vocab": [
+          "v_le_printemps"
+        ],
+        "afterLesson": "de_a1_freizeit_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "En hiver, je bois souvent du thé.",
+        "de": "Im Winter trinke ich oft Tee.",
+        "altAnswers": [
+          "Ich trinke im Winter oft Tee."
+        ],
+        "vocab": [
+          "v_lhiver"
+        ],
+        "afterLesson": "de_a1_freizeit_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir fahren ___ September nach Italien.",
+        "answer": "im",
+        "choices": [
+          "im",
+          "am",
+          "um"
+        ],
+        "translation": "En septembre, nous allons en Italie.",
+        "vocab": [
+          "v_septembre"
+        ],
+        "afterLesson": "de_a1_freizeit_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "___ August ist das Büro geschlossen.",
+        "answer": "Im",
+        "translation": "En août, le bureau est fermé.",
+        "hint": "am, um ou im ?",
+        "vocab": [
+          "v_aout"
+        ],
+        "afterLesson": "de_a1_freizeit_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Am Mai fahre ich nach Spanien.",
+        "answer": "Im Mai fahre ich nach Spanien.",
+        "distractors": [
+          "Um Mai fahre ich nach Spanien.",
+          "Im Mai ich fahre nach Spanien."
+        ],
+        "translation": "En mai, je vais en Espagne.",
+        "hint": "Devant un mois : im",
+        "vocab": [
+          "v_mai"
+        ],
+        "afterLesson": "de_a1_freizeit_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Im Januar fahren wir nach Österreich.",
+        "fr": "En janvier, nous allons en Autriche.",
+        "vocab": [
+          "v_janvier"
+        ],
+        "afterLesson": "de_a1_freizeit_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena hat ___ Juni Geburtstag.",
+        "answer": "im",
+        "translation": "L'anniversaire de Lena est en juin.",
+        "hint": "am, um ou im ?",
+        "vocab": [
+          "v_juin",
+          "v_lanniversaire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Mon anniversaire est en avril.",
+        "de": "Ich habe im April Geburtstag.",
+        "altAnswers": [
+          "Im April habe ich Geburtstag.",
+          "Mein Geburtstag ist im April."
+        ],
+        "vocab": [
+          "v_avril",
+          "v_lanniversaire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wann hast du Geburtstag?",
+        "answer": "Am ersten Mai.",
+        "distractors": [
+          "Im ersten Mai.",
+          "Um ersten Mai."
+        ],
+        "translation": "C'est quand, ton anniversaire ? — Le premier mai.",
+        "hint": "Une date précise : am",
+        "vocab": [
+          "v_mai",
+          "v_lanniversaire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Mon anniversaire, c'est le premier mai.",
+        "de": "Mein Geburtstag ist am ersten Mai.",
+        "altAnswers": [
+          "Ich habe am ersten Mai Geburtstag.",
+          "Am ersten Mai habe ich Geburtstag.",
+          "Mein Geburtstag ist am 1. Mai.",
+          "Ich habe am 1. Mai Geburtstag.",
+          "Am 1. Mai habe ich Geburtstag."
+        ],
+        "hint": "le premier mai = am ersten Mai",
+        "vocab": [
+          "v_mai",
+          "v_lanniversaire"
+        ],
+        "afterLesson": "de_a1_freizeit_l3"
+      }
+    ],
+    "de_g_dativ_wendungen": [
+      {
+        "type": "cloze",
+        "text": "Heute arbeite ich zu ___.",
+        "answer": "Hause",
+        "translation": "Aujourd'hui, je travaille à la maison.",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Morgen bin ich nicht ___ Hause.",
+        "answer": "zu",
+        "translation": "Demain, je ne suis pas à la maison.",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena geht ___ Arbeit.",
+        "answer": "zur",
+        "translation": "Lena va au travail.",
+        "hint": "die Arbeit",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir gehen ___ Supermarkt.",
+        "answer": "zum",
+        "altAnswers": [
+          "in den"
+        ],
+        "translation": "Nous allons au supermarché.",
+        "hint": "der Supermarkt",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich fahre mit ___ Bahn.",
+        "answer": "der",
+        "translation": "Je prends le train.",
+        "hint": "die Bahn (le train)",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Die Kinder gehen ___ Schule.",
+        "answer": "zur",
+        "choices": [
+          "zur",
+          "zum",
+          "nach"
+        ],
+        "translation": "Les enfants vont à l'école.",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich bin nach Hause.",
+        "answer": "Ich bin zu Hause.",
+        "distractors": [
+          "Ich bin zum Hause.",
+          "Ich bin in Hause."
+        ],
+        "translation": "Je suis à la maison.",
+        "hint": "pas de mouvement → zu Hause",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Je vais au travail en voiture.",
+        "de": "Ich fahre mit dem Auto zur Arbeit.",
+        "altAnswers": [
+          "Mit dem Auto fahre ich zur Arbeit.",
+          "Ich fahre zur Arbeit mit dem Auto.",
+          "Zur Arbeit fahre ich mit dem Auto."
+        ],
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wann kommst du nach Hause?",
+        "fr": "Quand rentres-tu à la maison ?",
+        "afterLesson": "de_a1_termine_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Je suis chez le médecin.",
+        "de": "Ich bin beim Arzt.",
+        "altAnswers": [
+          "Ich bin bei der Ärztin."
+        ],
+        "vocab": [
+          "v_le_medecin"
+        ],
+        "afterLesson": "de_a1_termine_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Je vais chez le médecin avec Lena.",
+        "de": "Ich gehe mit Lena zum Arzt.",
+        "altAnswers": [
+          "Mit Lena gehe ich zum Arzt.",
+          "Ich gehe zum Arzt mit Lena.",
+          "Ich gehe mit Lena zur Ärztin.",
+          "Mit Lena gehe ich zur Ärztin."
+        ],
+        "hint": "(gehen)",
+        "vocab": [
+          "v_le_medecin",
+          "v_avec"
+        ],
+        "afterLesson": "de_a1_termine_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Ich brauche ein Medikament. Ich gehe ___.",
+        "answer": "zur Apotheke",
+        "distractors": [
+          "zum Apotheke",
+          "nach Apotheke"
+        ],
+        "translation": "J'ai besoin d'un médicament. Je vais à la pharmacie.",
+        "vocab": [
+          "v_la_pharmacie"
+        ],
+        "afterLesson": "de_a1_termine_l4"
+      }
+    ],
+    "de_g_lokal": [
+      {
+        "type": "cloze",
+        "text": "Lena wohnt ___ Berlin, aber sie fährt oft nach Hamburg.",
+        "answer": "in",
+        "translation": "Lena habite à Berlin, mais elle va souvent à Hambourg.",
+        "hint": "wo ? (on y est)",
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Morgen fährt Tom ___ Hamburg.",
+        "answer": "nach",
+        "translation": "Demain, Tom va à Hambourg.",
+        "hint": "wohin ? (on y va)",
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Meine Freundin Sofia kommt ___ den USA.",
+        "answer": "aus",
+        "translation": "Mon amie Sofia vient des États-Unis.",
+        "hint": "woher ?",
+        "vocab": [
+          "v_les_etats_unis"
+        ],
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Nächste Woche fahren wir ___ die Schweiz.",
+        "answer": "in",
+        "choices": [
+          "in",
+          "nach",
+          "aus"
+        ],
+        "translation": "La semaine prochaine, nous allons en Suisse.",
+        "vocab": [
+          "v_la_suisse"
+        ],
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Je viens d'Allemagne, mais j'habite en France.",
+        "de": "Ich komme aus Deutschland, aber ich wohne in Frankreich.",
+        "altAnswers": [
+          "Ich bin aus Deutschland, aber ich wohne in Frankreich.",
+          "Ich bin aus Deutschland, aber ich lebe in Frankreich.",
+          "Ich komme aus Deutschland, aber wohne in Frankreich.",
+          "Ich komme aus Deutschland, aber ich lebe in Frankreich.",
+          "Ich komme aus Deutschland, aber lebe in Frankreich."
+        ],
+        "vocab": [
+          "v_lallemagne",
+          "v_la_france"
+        ],
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu vas en Autriche ?",
+        "de": "Fährst du nach Österreich?",
+        "altAnswers": [
+          "Gehst du nach Österreich?",
+          "Reist du nach Österreich?",
+          "Fliegst du nach Österreich?"
+        ],
+        "vocab": [
+          "v_lautriche"
+        ],
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Toms Eltern wohnen nach Hamburg.",
+        "answer": "Toms Eltern wohnen in Hamburg.",
+        "distractors": [
+          "Toms Eltern wohnen aus Hamburg.",
+          "Toms Eltern wohnen zu Hamburg."
+        ],
+        "translation": "Les parents de Tom habitent à Hambourg.",
+        "hint": "wo ? → in",
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Nous allons en Italie en train.",
+        "de": "Wir fahren mit dem Zug nach Italien.",
+        "altAnswers": [
+          "Mit dem Zug fahren wir nach Italien.",
+          "Wir fahren nach Italien mit dem Zug.",
+          "Nach Italien fahren wir mit dem Zug.",
+          "Wir fahren mit der Bahn nach Italien.",
+          "Mit der Bahn fahren wir nach Italien."
+        ],
+        "vocab": [
+          "v_litalie"
+        ],
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wohin fährt der Zug?",
+        "answer": "Nach Wien.",
+        "distractors": [
+          "In Wien.",
+          "Aus Wien."
+        ],
+        "translation": "Où va le train ?",
+        "afterLesson": "de_a1_leute_l1"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Fliegt ihr nach Japan oder nach Kanada?",
+        "fr": "Vous prenez l'avion pour le Japon ou pour le Canada ?",
+        "vocab": [
+          "v_le_japon",
+          "v_le_canada"
+        ],
+        "afterLesson": "de_a1_leute_l3"
+      }
+    ],
+    "de_g_sein": [
+      {
+        "type": "conjugation",
+        "verb": "sein",
+        "person": 2,
+        "translation": "il/elle est",
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "conjugation",
+        "verb": "sein",
+        "person": 5,
+        "translation": "ils/elles sont",
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Frau Schmidt ___ sehr müde.",
+        "answer": "ist",
+        "translation": "Madame Schmidt est très fatiguée.",
+        "hint": "(sein)",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena und ich ___ hier.",
+        "answer": "sind",
+        "translation": "Lena et moi, nous sommes ici.",
+        "hint": "(sein) — Lena und ich = wir",
+        "vocab": [
+          "v_ici"
+        ],
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Bist du Tom? — Ja, ich ___ Tom.",
+        "answer": "bin",
+        "translation": "Tu es Tom ? — Oui, je suis Tom.",
+        "hint": "(sein)",
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu es fatigué, Paul ?",
+        "de": "Bist du müde, Paul?",
+        "altAnswers": [
+          "Paul, bist du müde?"
+        ],
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Nous sommes très contents.",
+        "de": "Wir sind sehr froh.",
+        "altAnswers": [
+          "Wir sind sehr zufrieden."
+        ],
+        "vocab": [
+          "v_content",
+          "v_tres"
+        ],
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Moi, je suis Marie. Et toi ?",
+        "de": "Ich bin Marie. Und du?",
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul! Tom! ___ ihr hier?",
+        "answer": "Seid",
+        "choices": [
+          "Seid",
+          "Sind",
+          "Bist"
+        ],
+        "translation": "Paul ! Tom ! Vous êtes là ?",
+        "hint": "On parle à deux amis.",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Herr Meier, ___ zufrieden?",
+        "answer": "sind Sie",
+        "distractors": [
+          "bist du",
+          "ist Sie"
+        ],
+        "translation": "Monsieur Meier, vous êtes content ? (vouvoiement)",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Wir ist hier.",
+        "answer": "Wir sind hier.",
+        "distractors": [
+          "Wir bist hier.",
+          "Wir seid hier."
+        ],
+        "translation": "Nous sommes ici.",
+        "hint": "Le verbe s'accorde avec wir.",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ist sehr müde.",
+        "answer": "Sie ist sehr müde.",
+        "distractors": [
+          "Sie bin sehr müde.",
+          "Sie bist sehr müde."
+        ],
+        "translation": "Elle est très fatiguée.",
+        "hint": "Le pronom sujet est obligatoire en allemand.",
+        "afterLesson": "de_a1_u1_l4"
+      }
+    ],
+    "de_g_heissen": [
+      {
+        "type": "conjugation",
+        "verb": "heißen",
+        "person": 2,
+        "translation": "il/elle s'appelle",
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "heißen",
+        "person": 5,
+        "translation": "ils/elles s'appellent",
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Hallo, wie ___ du? — Ich heiße Lena.",
+        "answer": "heißt",
+        "translation": "Salut, comment tu t'appelles ? — Je m'appelle Lena.",
+        "hint": "(heißen)",
+        "vocab": [
+          "v_tu_tappelles"
+        ],
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena und Paul ___ in Berlin.",
+        "answer": "wohnen",
+        "translation": "Lena et Paul habitent à Berlin.",
+        "hint": "(wohnen)",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ aus Frankreich.",
+        "answer": "kommen",
+        "translation": "Nous venons de France.",
+        "hint": "(kommen)",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Il s'appelle Tom et il vient de Hambourg.",
+        "de": "Er heißt Tom und kommt aus Hamburg.",
+        "altAnswers": [
+          "Er heißt Tom und er kommt aus Hamburg."
+        ],
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Comment s'appelle-t-elle ?",
+        "de": "Wie heißt sie?",
+        "vocab": [
+          "v_comment"
+        ],
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich mich heiße Marie.",
+        "answer": "Ich heiße Marie.",
+        "distractors": [
+          "Ich heißt Marie.",
+          "Mich heiße Marie."
+        ],
+        "translation": "Je m'appelle Marie.",
+        "hint": "Pas de pronom réfléchi avec heißen.",
+        "vocab": [
+          "v_je_mappelle"
+        ],
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Du ___ Tom, oder?",
+        "answer": "heißt",
+        "distractors": [
+          "heißst",
+          "heiße"
+        ],
+        "translation": "Tu t'appelles Tom, c'est ça ?",
+        "hint": "Le radical heiß- finit déjà par ß.",
+        "afterLesson": "de_a1_u1_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wo wohnt Frau Schmidt?",
+        "fr": "Où habite Madame Schmidt ?",
+        "afterLesson": "de_a1_u1_l3"
+      }
+    ],
+    "de_g_wfragen": [
+      {
+        "type": "cloze",
+        "text": "___ kommt Tom? — Aus Hamburg.",
+        "answer": "Woher",
+        "translation": "D'où vient Tom ? — De Hambourg.",
+        "hint": "(d'où ?)",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "___ alt ist deine Katze? — Sie ist drei.",
+        "answer": "Wie",
+        "translation": "Quel âge a ton chat ? — Il a trois ans.",
+        "hint": "(quel âge → … alt)",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ ist Paul? — Er ist hier.",
+        "answer": "Wo",
+        "translation": "Où est Paul ? — Il est ici.",
+        "hint": "(où ?)",
+        "vocab": [
+          "v_ici"
+        ],
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "___ ist das? — Das ist ein Hund.",
+        "answer": "Was",
+        "translation": "Qu'est-ce que c'est ? — C'est un chien.",
+        "hint": "(quoi ?)",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ kommt Lena? — Am Montag.",
+        "answer": "Wann",
+        "translation": "Quand est-ce que Lena vient ? — Lundi.",
+        "hint": "(quand ?)",
+        "vocab": [
+          "v_lundi"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ kostet der Kaffee? — Drei Euro.",
+        "answer": "Wie viel",
+        "translation": "Combien coûte le café ? — Trois euros.",
+        "hint": "(combien ? — deux mots)",
+        "vocab": [
+          "v_combien"
+        ],
+        "altAnswers": [
+          "Wieviel"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "conjugation",
+        "verb": "kommen",
+        "person": 2,
+        "translation": "il/elle vient",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "kommen",
+        "person": 5,
+        "translation": "ils/elles viennent",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Où habitez-vous, Madame Schmidt ? (vouvoiement)",
+        "de": "Wo wohnen Sie, Frau Schmidt?",
+        "altAnswers": [
+          "Frau Schmidt, wo wohnen Sie?"
+        ],
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Comment s'appelle le garçon ?",
+        "de": "Wie heißt der Junge?",
+        "vocab": [
+          "v_un_garcon"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Comment va Madame Schmidt ?",
+        "de": "Wie geht es Frau Schmidt?",
+        "altAnswers": [
+          "Wie geht's Frau Schmidt?"
+        ],
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "D'où viennent Paul et Lena ?",
+        "de": "Woher kommen Paul und Lena?",
+        "altAnswers": [
+          "Woher kommen Lena und Paul?"
+        ],
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "___ sind Paul und Lena? — In Hamburg.",
+        "answer": "Wo",
+        "choices": [
+          "Wo",
+          "Wer",
+          "Woher"
+        ],
+        "translation": "Où sont Paul et Lena ? — À Hambourg.",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "„Wo bist du?“ — Was antwortet man?",
+        "answer": "Ich bin hier.",
+        "distractors": [
+          "Ich bin Tom.",
+          "Ich bin müde."
+        ],
+        "translation": "« Wo bist du ? » — Que répond-on ?",
+        "hint": "wo = où",
+        "afterLesson": "de_a1_u1_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welche Frage passt zu „Das ist meine Schwester.“?",
+        "answer": "Wer ist das?",
+        "distractors": [
+          "Wo ist das?",
+          "Wie ist das?"
+        ],
+        "translation": "Quelle question va avec « C'est ma sœur » ?",
+        "hint": "wer = qui",
+        "vocab": [
+          "v_la_soeur"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Wo du wohnst?",
+        "answer": "Wo wohnst du?",
+        "distractors": [
+          "Wo wohnt du?",
+          "Wohnst wo du?"
+        ],
+        "translation": "Où habites-tu ?",
+        "hint": "mot en W + verbe + sujet",
+        "afterLesson": "de_a1_u1_l3"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Woher kommen deine Eltern?",
+        "fr": "D'où viennent tes parents ?",
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Was machst du heute Abend?",
+        "fr": "Qu'est-ce que tu fais ce soir ?",
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ kommst du nicht? — Ich bin sehr müde.",
+        "answer": "Warum",
+        "choices": [
+          "Warum",
+          "Wer",
+          "Woher"
+        ],
+        "translation": "Pourquoi tu ne viens pas ? — Je suis très fatigué.",
+        "vocab": [
+          "v_pourquoi"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      }
+    ],
+    "de_g_haben": [
+      {
+        "type": "conjugation",
+        "verb": "haben",
+        "person": 3,
+        "translation": "nous avons",
+        "afterLesson": "de_a1_u2_l1"
+      },
+      {
+        "type": "conjugation",
+        "verb": "haben",
+        "person": 5,
+        "translation": "ils/elles ont",
+        "afterLesson": "de_a1_u2_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Dr. Weber ___ drei Kinder.",
+        "answer": "hat",
+        "translation": "La docteure Weber a trois enfants.",
+        "hint": "(haben)",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ ein Kind.",
+        "answer": "haben",
+        "translation": "Nous avons un enfant.",
+        "hint": "(haben)",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "___ ihr Hunger?",
+        "answer": "Habt",
+        "translation": "Vous avez faim ? (à deux enfants)",
+        "hint": "(haben)",
+        "vocab": [
+          "v_avoir_faim"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Meine Mutter ___ fünfzig Jahre alt.",
+        "answer": "ist",
+        "translation": "Ma mère a cinquante ans.",
+        "hint": "(sein ou haben ?)",
+        "vocab": [
+          "v_cinquante"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu as un chat ?",
+        "de": "Hast du eine Katze?",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Madame Schmidt a un chien.",
+        "de": "Frau Schmidt hat einen Hund.",
+        "hint": "der Hund est masculin.",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Nous avons faim et soif.",
+        "de": "Wir haben Hunger und Durst.",
+        "altAnswers": [
+          "Wir haben Durst und Hunger."
+        ],
+        "vocab": [
+          "v_avoir_faim",
+          "v_avoir_soif"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul und Lena ___ keine Kinder.",
+        "answer": "haben",
+        "choices": [
+          "haben",
+          "hat",
+          "habt"
+        ],
+        "translation": "Paul et Lena n'ont pas d'enfants.",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagt man « Nous avons une fille » ?",
+        "answer": "Wir haben eine Tochter.",
+        "distractors": [
+          "Wir sind eine Tochter.",
+          "Wir habt eine Tochter."
+        ],
+        "translation": "Comment dit-on « Nous avons une fille » ?",
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Er habt eine Schwester.",
+        "answer": "Er hat eine Schwester.",
+        "distractors": [
+          "Er hast eine Schwester.",
+          "Er haben eine Schwester."
+        ],
+        "translation": "Il a une sœur.",
+        "hint": "haben est irrégulier à la 3e personne.",
+        "vocab": [
+          "v_la_soeur"
+        ],
+        "afterLesson": "de_a1_u2_l1"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Hat Frau Schmidt eine Tochter?",
+        "fr": "Madame Schmidt a une fille ?",
+        "afterLesson": "de_a1_u2_l1"
+      }
+    ],
+    "de_g_kein": [
+      {
+        "type": "cloze",
+        "text": "Das ist ___ Hund, das ist eine Katze!",
+        "answer": "kein",
+        "translation": "Ce n'est pas un chien, c'est un chat !",
+        "hint": "(négation)",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom hat ___ Kinder.",
+        "answer": "keine",
+        "translation": "Tom n'a pas d'enfants.",
+        "hint": "(négation)",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul ist ___ Freund von Tom.",
+        "answer": "ein",
+        "translation": "Paul est un ami de Tom.",
+        "hint": "(article indéfini)",
+        "vocab": [
+          "v_un_ami"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Danke, wir haben ___ Hunger.",
+        "answer": "keinen",
+        "translation": "Merci, nous n'avons pas faim.",
+        "hint": "(négation) — der Hunger, accusatif",
+        "vocab": [
+          "v_avoir_faim"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Das ist ___ Kaffee, das ist Tee.",
+        "answer": "kein",
+        "translation": "Ce n'est pas du café, c'est du thé.",
+        "hint": "(négation)",
+        "vocab": [
+          "v_le_cafe",
+          "v_le_the"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Hier wohnt ___ Familie aus Lyon.",
+        "answer": "eine",
+        "translation": "Ici habite une famille de Lyon.",
+        "hint": "(article indéfini)",
+        "vocab": [
+          "v_la_famille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Je n'ai pas de frère.",
+        "de": "Ich habe keinen Bruder.",
+        "hint": "der Bruder → accusatif",
+        "vocab": [
+          "v_le_frere"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Je ne suis pas un enfant !",
+        "de": "Ich bin kein Kind!",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Tom n'a pas de famille ici.",
+        "de": "Tom hat keine Familie hier.",
+        "altAnswers": [
+          "Tom hat hier keine Familie."
+        ],
+        "vocab": [
+          "v_la_famille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Nous n'avons pas de lait.",
+        "de": "Wir haben keine Milch.",
+        "vocab": [
+          "v_le_lait"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Lena est une amie de Marie.",
+        "de": "Lena ist eine Freundin von Marie.",
+        "vocab": [
+          "v_une_amie"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich habe ___ Brot.",
+        "answer": "kein",
+        "choices": [
+          "kein",
+          "keine",
+          "keinen"
+        ],
+        "translation": "Je n'ai pas de pain.",
+        "hint": "das Brot est neutre.",
+        "vocab": [
+          "v_le_pain"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom ist ___ müde.",
+        "answer": "nicht",
+        "choices": [
+          "nicht",
+          "kein",
+          "keine"
+        ],
+        "translation": "Tom n'est pas fatigué.",
+        "hint": "müde est un adjectif, pas un nom.",
+        "vocab": [
+          "v_fatigue",
+          "v_ne_pas"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Das ist ___ Mädchen.",
+        "answer": "ein",
+        "choices": [
+          "ein",
+          "eine",
+          "einen"
+        ],
+        "translation": "C'est une fille.",
+        "hint": "das Mädchen est neutre.",
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagt man « Nous n'avons pas de fille » ?",
+        "answer": "Wir haben keine Tochter.",
+        "distractors": [
+          "Wir haben nicht Tochter.",
+          "Wir haben kein Tochter."
+        ],
+        "translation": "Comment dit-on « Nous n'avons pas de fille » ?",
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich habe nicht ein Kind.",
+        "answer": "Ich habe kein Kind.",
+        "distractors": [
+          "Ich habe keine Kind.",
+          "Ich habe nicht Kind."
+        ],
+        "translation": "Je n'ai pas d'enfant.",
+        "hint": "« pas de » → kein",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Das ist ein Katze.",
+        "answer": "Das ist eine Katze.",
+        "distractors": [
+          "Das ist einen Katze.",
+          "Das ist ein Katzen."
+        ],
+        "translation": "C'est un chat.",
+        "hint": "die Katze est féminin.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Paul isst kein Fleisch.",
+        "fr": "Paul ne mange pas de viande.",
+        "vocab": [
+          "v_la_viande"
+        ],
+        "afterLesson": "de_a1_u4_l2"
+      }
+    ],
+    "de_g_plural": [
+      {
+        "type": "cloze",
+        "text": "Paul hat zwei ___.",
+        "answer": "Brüder",
+        "translation": "Paul a deux frères.",
+        "hint": "(der Bruder → pluriel)",
+        "vocab": [
+          "v_le_frere"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Herr Wolf hat drei ___.",
+        "answer": "Söhne",
+        "translation": "Monsieur Wolf a trois fils.",
+        "hint": "(der Sohn → pluriel)",
+        "vocab": [
+          "v_le_fils"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Julie hat zwei ___: Mimi und Leo.",
+        "answer": "Katzen",
+        "translation": "Julie a deux chats : Mimi et Leo.",
+        "hint": "(die Katze → pluriel)",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Les enfants ont faim.",
+        "de": "Die Kinder haben Hunger.",
+        "vocab": [
+          "v_lenfant",
+          "v_avoir_faim"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Les hommes et les femmes sont ici.",
+        "de": "Die Männer und die Frauen sind hier.",
+        "altAnswers": [
+          "Die Männer und Frauen sind hier."
+        ],
+        "vocab": [
+          "v_un_homme",
+          "v_une_femme"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie hat drei ___ in Berlin.",
+        "answer": "Freunde",
+        "choices": [
+          "Freunde",
+          "Freunds",
+          "Freunden"
+        ],
+        "translation": "Marie a trois amis à Berlin.",
+        "vocab": [
+          "v_un_ami"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Die Kinds sind hier.",
+        "answer": "Die Kinder sind hier.",
+        "distractors": [
+          "Die Kinde sind hier.",
+          "Die Kindern sind hier."
+        ],
+        "translation": "Les enfants sont ici.",
+        "hint": "Pas de « -s » automatique : das Kind → die Kinder.",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Was ist der Plural von „das Mädchen“?",
+        "answer": "die Mädchen",
+        "distractors": [
+          "die Mädchens",
+          "das Mädchen"
+        ],
+        "translation": "Quel est le pluriel de « das Mädchen » (la fille) ?",
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Die Mädchen sind sehr müde.",
+        "fr": "Les filles sont très fatiguées.",
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l2"
+      }
+    ],
+    "de_g_possessiv": [
+      {
+        "type": "cloze",
+        "text": "Das ist Tom. ___ Schwester heißt Anna.",
+        "answer": "Seine",
+        "translation": "C'est Tom. Sa sœur s'appelle Anna.",
+        "hint": "(possessif : sa — la sœur de Tom)",
+        "vocab": [
+          "v_sa"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Das ist Marie. ___ Bruder wohnt in Lyon.",
+        "answer": "Ihr",
+        "translation": "C'est Marie. Son frère habite à Lyon.",
+        "hint": "(possessif : son — le frère de Marie)",
+        "vocab": [
+          "v_son"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie, ist das ___ Katze?",
+        "answer": "deine",
+        "translation": "Marie, c'est ton chat ?",
+        "hint": "(possessif : ton)",
+        "vocab": [
+          "v_ta"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir haben eine Katze. ___ Katze ist sehr alt.",
+        "answer": "Unsere",
+        "translation": "Nous avons un chat. Notre chat est très vieux.",
+        "hint": "(possessif : notre)",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Herr Meier, ist das ___ Hund?",
+        "answer": "Ihr",
+        "translation": "Monsieur Meier, c'est votre chien ?",
+        "hint": "(vouvoiement : votre)",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Kinder, wo ist ___ Mutter?",
+        "answer": "eure",
+        "translation": "Les enfants, où est votre mère ?",
+        "hint": "(possessif : votre — à plusieurs enfants)",
+        "vocab": [
+          "v_la_mere"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Son frère s'appelle Luc. (le frère de Marie)",
+        "de": "Ihr Bruder heißt Luc.",
+        "vocab": [
+          "v_son"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Sa mère est très contente. (la mère de Tom)",
+        "de": "Seine Mutter ist sehr froh.",
+        "altAnswers": [
+          "Seine Mutter ist sehr zufrieden."
+        ],
+        "vocab": [
+          "v_sa"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Mes frères habitent à Hambourg.",
+        "de": "Meine Brüder wohnen in Hamburg.",
+        "vocab": [
+          "v_mes"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Quel âge a ton chien ?",
+        "de": "Wie alt ist dein Hund?",
+        "vocab": [
+          "v_ton"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Où est votre fille, Madame Schmidt ? (vouvoiement)",
+        "de": "Wo ist Ihre Tochter, Frau Schmidt?",
+        "altAnswers": [
+          "Frau Schmidt, wo ist Ihre Tochter?"
+        ],
+        "vocab": [
+          "v_la_fille"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul und Lena, ist das ___ Hund?",
+        "answer": "euer",
+        "choices": [
+          "euer",
+          "eure",
+          "dein"
+        ],
+        "translation": "Paul et Lena, c'est votre chien ?",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie und ___ Freundin Lena sind hier.",
+        "answer": "ihre",
+        "choices": [
+          "ihre",
+          "seine",
+          "ihr"
+        ],
+        "translation": "Marie et son amie Lena sont ici.",
+        "vocab": [
+          "v_une_amie"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Das ist der Vater von Paul. Das ist ___ Vater.",
+        "answer": "sein",
+        "distractors": [
+          "ihr",
+          "seine"
+        ],
+        "translation": "C'est le père de Paul. C'est son père.",
+        "vocab": [
+          "v_le_pere"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Meine Vater ist sehr müde.",
+        "answer": "Mein Vater ist sehr müde.",
+        "distractors": [
+          "Meinen Vater ist sehr müde.",
+          "Meiner Vater ist sehr müde."
+        ],
+        "translation": "Mon père est très fatigué.",
+        "hint": "der Vater est masculin.",
+        "vocab": [
+          "v_mon"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Tom und ihre Schwester sind hier.",
+        "answer": "Tom und seine Schwester sind hier.",
+        "distractors": [
+          "Tom und sein Schwester sind hier.",
+          "Tom und ihr Schwester sind hier."
+        ],
+        "translation": "Tom et sa sœur sont ici.",
+        "hint": "Qui est le possesseur ?",
+        "vocab": [
+          "v_sa"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wie heißt deine Mutter?",
+        "fr": "Comment s'appelle ta mère ?",
+        "vocab": [
+          "v_ta"
+        ],
+        "afterLesson": "de_a1_u2_l3"
+      }
+    ],
+    "de_g_zahlen": [
+      {
+        "type": "cloze",
+        "text": "Ich bin ___ Jahre alt. (24)",
+        "answer": "vierundzwanzig",
+        "altAnswers": [
+          "24"
+        ],
+        "translation": "J'ai vingt-quatre ans.",
+        "hint": "unité + und + dizaine",
+        "vocab": [
+          "v_vingt"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena ist ___ Jahre alt. (32)",
+        "answer": "zweiunddreißig",
+        "altAnswers": [
+          "32"
+        ],
+        "translation": "Lena a trente-deux ans.",
+        "hint": "unité + und + dizaine",
+        "vocab": [
+          "v_trente"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Das kostet ___ Euro. (70)",
+        "answer": "siebzig",
+        "altAnswers": [
+          "70"
+        ],
+        "translation": "Ça coûte soixante-dix euros.",
+        "vocab": [
+          "v_soixante_dix"
+        ],
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Zehn plus sechs ist ___.",
+        "answer": "sechzehn",
+        "altAnswers": [
+          "16"
+        ],
+        "translation": "Dix plus six font seize.",
+        "vocab": [
+          "v_seize"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Hundert minus eins ist ___.",
+        "answer": "neunundneunzig",
+        "altAnswers": [
+          "99"
+        ],
+        "translation": "Cent moins un font quatre-vingt-dix-neuf.",
+        "vocab": [
+          "v_cent",
+          "v_quatre_vingt_dix"
+        ],
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Das Hotel kostet ___ Euro. (85)",
+        "answer": "fünfundachtzig",
+        "altAnswers": [
+          "85"
+        ],
+        "translation": "L'hôtel coûte quatre-vingt-cinq euros.",
+        "vocab": [
+          "v_quatre_vingts"
+        ],
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "J'ai trente et un ans.",
+        "de": "Ich bin einunddreißig Jahre alt.",
+        "altAnswers": [
+          "Ich bin 31 Jahre alt.",
+          "Ich bin einunddreißig.",
+          "Ich bin 31."
+        ],
+        "vocab": [
+          "v_trente"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Nous sommes quinze personnes.",
+        "de": "Wir sind fünfzehn Personen.",
+        "altAnswers": [
+          "Wir sind 15 Personen."
+        ],
+        "vocab": [
+          "v_quinze",
+          "v_une_personne"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Le café coûte trois euros cinquante.",
+        "de": "Der Kaffee kostet drei Euro fünfzig.",
+        "altAnswers": [
+          "Der Kaffee kostet 3,50 Euro.",
+          "Der Kaffee kostet 3 Euro 50."
+        ],
+        "vocab": [
+          "v_le_cafe"
+        ],
+        "afterLesson": "de_a1_u4_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Une année a trois cent soixante-cinq jours.",
+        "de": "Ein Jahr hat dreihundertfünfundsechzig Tage.",
+        "altAnswers": [
+          "Ein Jahr hat 365 Tage.",
+          "Das Jahr hat dreihundertfünfundsechzig Tage.",
+          "Das Jahr hat 365 Tage."
+        ],
+        "vocab": [
+          "v_un_an",
+          "v_cent"
+        ],
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Mon père a cinquante-huit ans.",
+        "de": "Mein Vater ist achtundfünfzig Jahre alt.",
+        "altAnswers": [
+          "Mein Vater ist 58 Jahre alt.",
+          "Mein Vater ist achtundfünfzig.",
+          "Mein Vater ist 58."
+        ],
+        "vocab": [
+          "v_cinquante"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Zwanzig plus sieben ist ___.",
+        "answer": "siebenundzwanzig",
+        "choices": [
+          "siebenundzwanzig",
+          "zwanzigsieben",
+          "siebzehn"
+        ],
+        "translation": "Vingt plus sept font vingt-sept.",
+        "vocab": [
+          "v_vingt"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagt man 67?",
+        "answer": "siebenundsechzig",
+        "distractors": [
+          "sechsundsiebzig",
+          "sechzigsieben"
+        ],
+        "translation": "Comment dit-on 67 ?",
+        "vocab": [
+          "v_soixante"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagt man 30?",
+        "answer": "dreißig",
+        "distractors": [
+          "dreizig",
+          "dreizehn"
+        ],
+        "translation": "Comment dit-on 30 ?",
+        "vocab": [
+          "v_trente"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Elf, zwölf, ___, vierzehn.",
+        "answer": "dreizehn",
+        "choices": [
+          "dreizehn",
+          "dreißig",
+          "zehndrei"
+        ],
+        "translation": "Onze, douze, treize, quatorze.",
+        "vocab": [
+          "v_treize"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Dr. Weber ist fünfzigzwei Jahre alt.",
+        "answer": "Dr. Weber ist zweiundfünfzig Jahre alt.",
+        "distractors": [
+          "Dr. Weber ist zweifünfzig Jahre alt.",
+          "Dr. Weber ist fünfzigundzwei Jahre alt."
+        ],
+        "translation": "Le docteur Weber a cinquante-deux ans.",
+        "hint": "L'unité d'abord : zwei + und + fünfzig.",
+        "vocab": [
+          "v_cinquante"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich bin siebenzehn Jahre alt.",
+        "answer": "Ich bin siebzehn Jahre alt.",
+        "distractors": [
+          "Ich habe siebzehn Jahre alt.",
+          "Ich bin zehnsieben Jahre alt."
+        ],
+        "translation": "J'ai dix-sept ans.",
+        "hint": "17 = siebzehn (sans « -en »)",
+        "vocab": [
+          "v_dix_sept"
+        ],
+        "afterLesson": "de_a1_u3_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Das Kind ist sieben Jahre alt.",
+        "fr": "L'enfant a sept ans.",
+        "vocab": [
+          "v_lenfant",
+          "v_sept"
+        ],
+        "afterLesson": "de_a1_u3_l1"
+      }
+    ],
+    "de_g_uhrzeit": [
+      {
+        "type": "cloze",
+        "text": "Es ist 10.15 Uhr. Es ist Viertel ___ zehn.",
+        "answer": "nach",
+        "translation": "Il est 10 h 15. Il est dix heures et quart.",
+        "hint": "« et quart »",
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Il est sept heures et demie.",
+        "de": "Es ist halb acht.",
+        "altAnswers": [
+          "Es ist halb 8.",
+          "Es ist sieben Uhr dreißig.",
+          "Es ist 7.30 Uhr.",
+          "Es ist 7:30 Uhr.",
+          "Es ist 7 Uhr 30."
+        ],
+        "vocab": [
+          "v_lheure"
+        ],
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Marie kommt um halb sieben. Wie viel Uhr ist das?",
+        "answer": "6:30 Uhr",
+        "distractors": [
+          "7:30 Uhr",
+          "6:15 Uhr"
+        ],
+        "translation": "Marie vient à « halb sieben ». Quelle heure est-ce ?",
+        "hint": "halb + l'heure qui vient",
+        "afterLesson": "de_a1_u3_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Es ist 9.30 Uhr. Es ist halb neun.",
+        "answer": "Es ist 9.30 Uhr. Es ist halb zehn.",
+        "distractors": [
+          "Es ist 9.30 Uhr. Es ist halb elf.",
+          "Es ist 9.30 Uhr. Es ist Viertel nach neun."
+        ],
+        "translation": "Il est 9 h 30. Il est neuf heures et demie.",
+        "hint": "halb + l'heure qui vient",
+        "afterLesson": "de_a1_u3_l3"
+      }
+    ],
+    "de_g_verbzweit": [
+      {
+        "type": "cloze",
+        "text": "Am Montag ___ Marie in Berlin.",
+        "answer": "ist",
+        "translation": "Lundi, Marie est à Berlin.",
+        "hint": "(sein)",
+        "vocab": [
+          "v_lundi"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Abend ___ ich Hunger.",
+        "answer": "habe",
+        "translation": "Le soir, j'ai faim.",
+        "hint": "(haben)",
+        "vocab": [
+          "v_le_soir",
+          "v_avoir_faim"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Um acht Uhr ___ Lena.",
+        "answer": "kommt",
+        "translation": "Lena vient à huit heures.",
+        "hint": "(kommen)",
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Donnerstag ___ ihr in Lyon.",
+        "answer": "seid",
+        "translation": "Jeudi, vous êtes à Lyon.",
+        "hint": "(sein)",
+        "vocab": [
+          "v_jeudi"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Demain, je suis à Lyon.",
+        "de": "Morgen bin ich in Lyon.",
+        "altAnswers": [
+          "Ich bin morgen in Lyon."
+        ],
+        "vocab": [
+          "v_demain"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Aujourd'hui, ma sœur a vingt ans.",
+        "de": "Heute ist meine Schwester zwanzig Jahre alt.",
+        "altAnswers": [
+          "Heute ist meine Schwester zwanzig.",
+          "Meine Schwester ist heute zwanzig Jahre alt.",
+          "Meine Schwester ist heute zwanzig.",
+          "Heute ist meine Schwester 20 Jahre alt.",
+          "Heute ist meine Schwester 20.",
+          "Meine Schwester ist heute 20 Jahre alt.",
+          "Meine Schwester ist heute 20."
+        ],
+        "vocab": [
+          "v_aujourdhui",
+          "v_la_soeur"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Mercredi, Lena vient à huit heures.",
+        "de": "Am Mittwoch kommt Lena um acht Uhr.",
+        "altAnswers": [
+          "Lena kommt am Mittwoch um acht Uhr.",
+          "Am Mittwoch kommt Lena um 8 Uhr.",
+          "Lena kommt am Mittwoch um 8 Uhr.",
+          "Mittwoch kommt Lena um acht Uhr.",
+          "Mittwoch kommt Lena um 8 Uhr.",
+          "Lena kommt Mittwoch um acht Uhr.",
+          "Lena kommt Mittwoch um 8 Uhr."
+        ],
+        "vocab": [
+          "v_mercredi"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Le dimanche, nous sommes à la maison.",
+        "de": "Am Sonntag sind wir zu Hause.",
+        "altAnswers": [
+          "Wir sind am Sonntag zu Hause.",
+          "Sonntags sind wir zu Hause.",
+          "Wir sind sonntags zu Hause.",
+          "Am Sonntag sind wir zuhause.",
+          "Wir sind am Sonntag zuhause.",
+          "Sonntags sind wir zuhause.",
+          "Wir sind sonntags zuhause."
+        ],
+        "vocab": [
+          "v_dimanche"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Morgen ___ Deutsch.",
+        "answer": "lerne ich",
+        "choices": [
+          "lerne ich",
+          "ich lerne",
+          "lernt ich"
+        ],
+        "translation": "Le matin, j'apprends l'allemand.",
+        "hint": "complément de temps en tête → verbe en 2e position",
+        "vocab": [
+          "v_le_matin"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Satz ist richtig?",
+        "answer": "Am Freitag kommt Tom.",
+        "distractors": [
+          "Am Freitag Tom kommt.",
+          "Am Freitag kommen Tom."
+        ],
+        "translation": "Tom vient vendredi.",
+        "hint": "verbe conjugué en 2e position",
+        "vocab": [
+          "v_vendredi"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Am Abend wir sind müde.",
+        "answer": "Am Abend sind wir müde.",
+        "distractors": [
+          "Am Abend wir müde sind.",
+          "Am Abend sind müde wir."
+        ],
+        "translation": "Le soir, nous sommes fatigués.",
+        "hint": "verbe en 2e position, sujet après le verbe",
+        "vocab": [
+          "v_le_soir",
+          "v_fatigue"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Um halb acht Lena kommt.",
+        "answer": "Um halb acht kommt Lena.",
+        "distractors": [
+          "Um halb acht kommen Lena.",
+          "Um halb acht Lena kommen."
+        ],
+        "translation": "Lena vient à sept heures et demie.",
+        "hint": "heure en tête → verbe en 2e position",
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Morgen ___ in Berlin.",
+        "answer": "sind meine Eltern",
+        "choices": [
+          "sind meine Eltern",
+          "meine Eltern sind",
+          "ist meine Eltern"
+        ],
+        "translation": "Demain, mes parents sont à Berlin.",
+        "vocab": [
+          "v_demain",
+          "v_les_parents"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wo seid ihr am Sonntag?",
+        "fr": "Où êtes-vous dimanche ?",
+        "vocab": [
+          "v_dimanche"
+        ],
+        "afterLesson": "de_a1_u3_l4"
+      }
+    ],
+    "de_g_nicht": [
+      {
+        "type": "cloze",
+        "text": "Tom kommt heute ___.",
+        "answer": "nicht",
+        "translation": "Tom ne vient pas aujourd'hui.",
+        "hint": "on nie le verbe",
+        "vocab": [
+          "v_ne_pas"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom hat ___ Katze.",
+        "answer": "keine",
+        "translation": "Tom n'a pas de chat.",
+        "hint": "on nie un nom sans article défini — die Katze",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul ist heute ___ zufrieden.",
+        "answer": "nicht",
+        "translation": "Paul n'est pas content aujourd'hui.",
+        "hint": "on nie un adjectif",
+        "vocab": [
+          "v_content",
+          "v_ne_pas"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir trinken ___ Kaffee.",
+        "answer": "keinen",
+        "translation": "Nous ne buvons pas de café.",
+        "hint": "der Kaffee — accusatif",
+        "vocab": [
+          "v_le_cafe",
+          "v_boire"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Paul ne chante pas.",
+        "de": "Paul singt nicht.",
+        "vocab": [
+          "v_chanter"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Je ne mange pas le fromage.",
+        "de": "Ich esse den Käse nicht.",
+        "vocab": [
+          "v_le_fromage"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Ce n'est pas mon chat.",
+        "de": "Das ist nicht meine Katze.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Ich trinke ___ Milch.",
+        "answer": "keine",
+        "choices": [
+          "keine",
+          "nicht",
+          "kein"
+        ],
+        "translation": "Je ne bois pas de lait.",
+        "hint": "die Milch",
+        "vocab": [
+          "v_le_lait"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Satz ist richtig?",
+        "answer": "Ich kaufe das Brot nicht.",
+        "distractors": [
+          "Ich nicht kaufe das Brot.",
+          "Ich kaufe das Brot kein."
+        ],
+        "translation": "Je n'achète pas le pain.",
+        "hint": "nicht après le verbe et l'objet défini",
+        "vocab": [
+          "v_le_pain"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ich tanze kein.",
+        "answer": "Ich tanze nicht.",
+        "distractors": [
+          "Ich tanze keine.",
+          "Ich nicht tanze."
+        ],
+        "translation": "Je ne danse pas.",
+        "hint": "On nie un verbe, pas un nom.",
+        "vocab": [
+          "v_danser"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Mein Bruder tanzt nicht.",
+        "fr": "Mon frère ne danse pas.",
+        "vocab": [
+          "v_danser",
+          "v_ne_pas"
+        ],
+        "afterLesson": "de_a1_u4_l4"
+      }
+    ],
+    "de_g_janein_fragen": [
+      {
+        "type": "cloze",
+        "text": "___ Tom aus Hamburg?",
+        "answer": "Kommt",
+        "translation": "Tom vient de Hambourg ?",
+        "hint": "(kommen)",
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ Sie Deutsch?",
+        "answer": "Sprechen",
+        "translation": "Vous parlez allemand ?",
+        "hint": "(sprechen)",
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ du müde? — Nein, ich bin nicht müde.",
+        "answer": "Bist",
+        "translation": "Tu es fatigué ? — Non, je ne suis pas fatigué.",
+        "hint": "(sein)",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Est-ce que Tom a un chien ?",
+        "de": "Hat Tom einen Hund?",
+        "vocab": [
+          "v_est_ce_que",
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Marie, tu travailles aujourd'hui ?",
+        "de": "Marie, arbeitest du heute?",
+        "altAnswers": [
+          "Arbeitest du heute, Marie?",
+          "Arbeitest du heute?"
+        ],
+        "vocab": [
+          "v_travailler"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Vous buvez du thé ? (vouvoiement)",
+        "de": "Trinken Sie Tee?",
+        "vocab": [
+          "v_boire",
+          "v_le_the"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ ihr heute Fisch?",
+        "answer": "Esst",
+        "choices": [
+          "Esst",
+          "Isst",
+          "Essen"
+        ],
+        "translation": "Vous mangez du poisson aujourd'hui ? (à deux amis)",
+        "hint": "verbe en 1re position — ihr",
+        "vocab": [
+          "v_le_poisson"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Trinkst du keinen Kaffee? — ___, ich trinke Kaffee.",
+        "answer": "Doch",
+        "distractors": [
+          "Ja",
+          "Nein"
+        ],
+        "translation": "Tu ne bois pas de café ? — Si, je bois du café.",
+        "hint": "réponse positive à une question négative",
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Spielt du Tennis?",
+        "answer": "Spielst du Tennis?",
+        "distractors": [
+          "Spielst Tennis du?",
+          "Spielen du Tennis?"
+        ],
+        "translation": "Tu joues au tennis ?",
+        "hint": "verbe en 1re position, terminaison de du",
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Hat deine Schwester ein Kind?",
+        "fr": "Ta sœur a un enfant ?",
+        "vocab": [
+          "v_la_soeur",
+          "v_lenfant"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welche Frage passt? — Ja, ich habe einen Bruder.",
+        "answer": "Hast du einen Bruder?",
+        "distractors": [
+          "Wo ist dein Bruder?",
+          "Du einen Bruder hast?"
+        ],
+        "translation": "Quelle question convient ? — Oui, j'ai un frère.",
+        "hint": "question oui/non : verbe en 1re position",
+        "vocab": [
+          "v_le_frere"
+        ],
+        "afterLesson": "de_a1_u5_l1"
+      }
+    ],
+    "de_g_trennbar": [
+      {
+        "type": "conjugation",
+        "verb": "anrufen",
+        "person": 0,
+        "tense": "praesens",
+        "translation": "j'appelle (au téléphone)",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "mitkommen",
+        "person": 1,
+        "tense": "praesens",
+        "translation": "tu viens (avec nous)",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul kommt heute nicht ___.",
+        "answer": "mit",
+        "translation": "Paul ne vient pas avec nous aujourd'hui.",
+        "hint": "venir avec (nous)",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom ___ seine Schwester an.",
+        "answer": "ruft",
+        "translation": "Tom appelle sa sœur.",
+        "hint": "(anrufen)",
+        "vocab": [
+          "v_la_soeur"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "À quelle heure est-ce que tu te lèves ?",
+        "de": "Um wie viel Uhr stehst du auf?",
+        "altAnswers": [
+          "Wann stehst du auf?",
+          "Um wieviel Uhr stehst du auf?"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir ___ heute Abend fern.",
+        "answer": "sehen",
+        "choices": [
+          "sehen",
+          "fernsehen",
+          "seht"
+        ],
+        "translation": "Ce soir, nous regardons la télé.",
+        "hint": "verbe à particule séparable",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Wir einkaufen am Samstag.",
+        "answer": "Wir kaufen am Samstag ein.",
+        "distractors": [
+          "Wir kaufen am Samstag.",
+          "Wir einkaufen am Samstag ein."
+        ],
+        "translation": "Nous faisons les courses samedi.",
+        "hint": "la particule ein va à la fin",
+        "vocab": [
+          "v_samedi"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Musst du morgen um sechs Uhr aufstehen?",
+        "fr": "Tu dois te lever à six heures demain ?",
+        "vocab": [
+          "v_demain"
+        ],
+        "afterLesson": "de_a1_u5_l4"
+      }
+    ],
+    "de_g_praesens_schwach": [
+      {
+        "type": "conjugation",
+        "verb": "wohnen",
+        "person": 4,
+        "tense": "praesens",
+        "translation": "vous habitez (ihr)",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "arbeiten",
+        "person": 1,
+        "tense": "praesens",
+        "translation": "tu travailles",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "conjugation",
+        "verb": "suchen",
+        "person": 2,
+        "tense": "praesens",
+        "translation": "il/elle cherche",
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul ___ Lena sehr.",
+        "answer": "liebt",
+        "translation": "Paul aime beaucoup Lena.",
+        "hint": "(lieben)",
+        "vocab": [
+          "v_aimer"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Abend ___ wir Musik.",
+        "answer": "hören",
+        "translation": "Le soir, nous écoutons de la musique.",
+        "hint": "(hören)",
+        "vocab": [
+          "v_ecouter",
+          "v_la_musique"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Marie travaille à Berlin.",
+        "de": "Marie arbeitet in Berlin.",
+        "vocab": [
+          "v_travailler"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "translate",
+        "fr": "Qu'est-ce que tu cherches ?",
+        "de": "Was suchst du?",
+        "vocab": [
+          "v_chercher"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena ___ heute bis acht Uhr.",
+        "answer": "arbeitet",
+        "choices": [
+          "arbeitet",
+          "arbeit",
+          "arbeitt"
+        ],
+        "translation": "Aujourd'hui, Lena travaille jusqu'à huit heures.",
+        "hint": "radical en -t → e inséré",
+        "vocab": [
+          "v_travailler"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Mein Bruder wohne in Lyon.",
+        "answer": "Mein Bruder wohnt in Lyon.",
+        "distractors": [
+          "Mein Bruder wohnst in Lyon.",
+          "Mein Bruder wohnen in Lyon."
+        ],
+        "translation": "Mon frère habite à Lyon.",
+        "hint": "Terminaison de la 3e personne du singulier ?",
+        "vocab": [
+          "v_habiter"
+        ],
+        "afterLesson": "de_a1_u5_l2"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Was kochst du heute?",
+        "fr": "Qu'est-ce que tu cuisines aujourd'hui ?",
+        "afterLesson": "de_a1_u5_l4"
+      }
+    ],
+    "de_g_imperativ": [
+      {
+        "type": "conjugation",
+        "verb": "sprechen",
+        "person": 4,
+        "tense": "imperativ",
+        "translation": "parlez ! (à plusieurs amis)",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "geben",
+        "person": 1,
+        "tense": "imperativ",
+        "translation": "donne !",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "lesen",
+        "person": 1,
+        "tense": "imperativ",
+        "translation": "lis !",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "warten",
+        "person": 5,
+        "tense": "imperativ",
+        "translation": "attendez ! (vouvoiement)",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Lena, ___ bitte mit!",
+        "answer": "komm",
+        "altAnswers": [
+          "komme"
+        ],
+        "translation": "Lena, viens avec nous, s'il te plaît !",
+        "hint": "(mitkommen)",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Tom, ___ bitte Brot!",
+        "answer": "kauf",
+        "altAnswers": [
+          "kaufe"
+        ],
+        "translation": "Tom, achète du pain, s'il te plaît !",
+        "hint": "(kaufen)",
+        "vocab": [
+          "v_le_pain"
+        ],
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Bois de l'eau !",
+        "de": "Trink Wasser!",
+        "altAnswers": [
+          "Trinke Wasser!"
+        ],
+        "vocab": [
+          "v_leau",
+          "v_boire"
+        ],
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Mangez le poisson ! (à deux amis)",
+        "de": "Esst den Fisch!",
+        "vocab": [
+          "v_le_poisson"
+        ],
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Frau Schmidt, ___ Sie bitte!",
+        "answer": "kommen",
+        "choices": [
+          "kommen",
+          "komm",
+          "kommt"
+        ],
+        "translation": "Madame Schmidt, venez, s'il vous plaît !",
+        "hint": "vouvoiement : infinitif + Sie",
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Nimmst den Bus!",
+        "answer": "Nimm den Bus!",
+        "distractors": [
+          "Nehm den Bus!",
+          "Nehmst den Bus!"
+        ],
+        "translation": "Prends le bus !",
+        "hint": "impératif du : pas de -st, mais e → i",
+        "vocab": [
+          "v_prendre"
+        ],
+        "afterLesson": "de_a1_u5_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Paul sagt zu Lena: „___ das Brot!“",
+        "answer": "Iss",
+        "distractors": [
+          "Isst",
+          "Esst"
+        ],
+        "translation": "Paul dit à Lena : « Mange le pain ! »",
+        "hint": "Paul parle à une seule personne.",
+        "vocab": [
+          "v_le_pain"
+        ],
+        "afterLesson": "de_a1_u5_l3"
+      }
+    ],
+    "de_g_es_gibt": [
+      {
+        "type": "cloze",
+        "text": "In der Stadt gibt es ___ Bahnhof.",
+        "answer": "einen",
+        "translation": "Dans la ville, il y a une gare.",
+        "hint": "(un/une) — der Bahnhof",
+        "vocab": [
+          "v_la_ville",
+          "v_la_gare"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Gibt es hier ___ U-Bahn?",
+        "answer": "eine",
+        "translation": "Il y a un métro ici ?",
+        "hint": "(un/une) — die U-Bahn",
+        "vocab": [
+          "v_le_metro"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "In der Straße gibt es ___ Bäckerei.",
+        "answer": "keine",
+        "translation": "Dans la rue, il n'y a pas de boulangerie.",
+        "hint": "(pas de) — die Bäckerei",
+        "vocab": [
+          "v_la_rue",
+          "v_la_boulangerie"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Il y a une boulangerie ici ?",
+        "de": "Gibt es hier eine Bäckerei?",
+        "altAnswers": [
+          "Gibt es eine Bäckerei hier?"
+        ],
+        "vocab": [
+          "v_il_y_a",
+          "v_la_boulangerie"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Il y a un hôtel à la gare.",
+        "de": "Am Bahnhof gibt es ein Hotel.",
+        "altAnswers": [
+          "Es gibt ein Hotel am Bahnhof.",
+          "Es gibt am Bahnhof ein Hotel."
+        ],
+        "vocab": [
+          "v_lhotel",
+          "v_la_gare"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Il y a beaucoup de restaurants à Berlin.",
+        "de": "In Berlin gibt es viele Restaurants.",
+        "altAnswers": [
+          "Es gibt viele Restaurants in Berlin.",
+          "Es gibt in Berlin viele Restaurants."
+        ],
+        "vocab": [
+          "v_il_y_a"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "translate",
+        "fr": "Il n'y a pas de supermarché ici.",
+        "de": "Hier gibt es keinen Supermarkt.",
+        "altAnswers": [
+          "Es gibt hier keinen Supermarkt.",
+          "Es gibt keinen Supermarkt hier."
+        ],
+        "vocab": [
+          "v_le_supermarche"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "In Berlin ___ viele Parks.",
+        "answer": "gibt es",
+        "choices": [
+          "gibt es",
+          "es gibt",
+          "geben es"
+        ],
+        "translation": "À Berlin, il y a beaucoup de parcs.",
+        "hint": "es gibt est invariable ; lieu en tête → verbe en 2e position",
+        "vocab": [
+          "v_il_y_a",
+          "v_le_parc"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Es hat hier einen Park.",
+        "answer": "Es gibt hier einen Park.",
+        "distractors": [
+          "Es gibt hier ein Park.",
+          "Es ist hier einen Park."
+        ],
+        "translation": "Il y a un parc ici.",
+        "hint": "« il y a » ne se traduit pas mot à mot.",
+        "vocab": [
+          "v_le_parc"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Es gibt ein Supermarkt in der Straße.",
+        "answer": "Es gibt einen Supermarkt in der Straße.",
+        "distractors": [
+          "Es gibt eine Supermarkt in der Straße.",
+          "Es gibt ein Supermarkt in die Straße."
+        ],
+        "translation": "Il y a un supermarché dans la rue.",
+        "hint": "der Supermarkt — accusatif après es gibt",
+        "vocab": [
+          "v_le_supermarche",
+          "v_la_rue"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Satz ist richtig?",
+        "answer": "Gibt es hier ein Kino?",
+        "distractors": [
+          "Gibt es hier einen Kino?",
+          "Gibt hier ein Kino?"
+        ],
+        "translation": "Il y a un cinéma ici ?",
+        "hint": "das Kino est neutre.",
+        "vocab": [
+          "v_le_cinema",
+          "v_il_y_a"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wo gibt es einen Supermarkt?",
+        "fr": "Où est-ce qu'il y a un supermarché ?",
+        "vocab": [
+          "v_il_y_a",
+          "v_le_supermarche"
+        ],
+        "afterLesson": "de_a1_u6_l1"
+      }
+    ],
+    "de_g_perfekt_haben": [
+      {
+        "type": "conjugation",
+        "verb": "kaufen",
+        "person": 1,
+        "tense": "perfekt",
+        "translation": "tu as acheté",
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "treffen",
+        "person": 2,
+        "tense": "perfekt",
+        "translation": "il/elle a rencontré",
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Wochenende haben wir viel ___.",
+        "answer": "getanzt",
+        "translation": "Ce week-end, nous avons beaucoup dansé.",
+        "hint": "(tanzen)",
+        "vocab": [
+          "v_le_weekend",
+          "v_danser"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "___ du schon Brot gekauft?",
+        "answer": "Hast",
+        "translation": "Tu as déjà acheté du pain ?",
+        "hint": "auxiliaire",
+        "vocab": [
+          "v_deja",
+          "v_le_pain"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "Hier, Tom a cuisiné du poisson.",
+        "de": "Gestern hat Tom Fisch gekocht.",
+        "altAnswers": [
+          "Tom hat gestern Fisch gekocht."
+        ],
+        "vocab": [
+          "v_hier",
+          "v_le_poisson"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir haben ein Hotel ___.",
+        "answer": "gefunden",
+        "choices": [
+          "gefunden",
+          "gefindet",
+          "finden"
+        ],
+        "translation": "Nous avons trouvé un hôtel.",
+        "hint": "finden → participe irrégulier en -en",
+        "vocab": [
+          "v_trouver",
+          "v_lhotel"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Marie hat getrunken einen Tee.",
+        "answer": "Marie hat einen Tee getrunken.",
+        "distractors": [
+          "Marie hat einen Tee getrinkt.",
+          "Marie ist einen Tee getrunken."
+        ],
+        "translation": "Marie a bu un thé.",
+        "hint": "le participe va à la fin",
+        "vocab": [
+          "v_le_the"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Hat Tom gestern viel gearbeitet?",
+        "fr": "Tom a beaucoup travaillé hier ?",
+        "vocab": [
+          "v_hier"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      }
+    ],
+    "de_g_praeteritum_sein_haben": [
+      {
+        "type": "conjugation",
+        "verb": "sein",
+        "person": 5,
+        "tense": "praeteritum",
+        "translation": "ils/elles étaient",
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "haben",
+        "person": 1,
+        "tense": "praeteritum",
+        "translation": "tu avais",
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Gestern ___ wir in Hamburg.",
+        "answer": "waren",
+        "translation": "Hier, nous étions à Hambourg.",
+        "hint": "(sein)",
+        "vocab": [
+          "v_hier"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Am Montag ___ Lena eine Prüfung.",
+        "answer": "hatte",
+        "translation": "Lundi, Lena avait un examen.",
+        "hint": "(haben)",
+        "vocab": [
+          "v_lexamen"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "translate",
+        "fr": "La fête était très belle.",
+        "de": "Das Fest war sehr schön.",
+        "altAnswers": [
+          "Die Party war sehr schön."
+        ],
+        "vocab": [
+          "v_la_fete",
+          "v_beau"
+        ],
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Tu avais un chien ?",
+        "de": "Hattest du einen Hund?",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Wo ___ ihr gestern?",
+        "answer": "wart",
+        "choices": [
+          "wart",
+          "war",
+          "waren"
+        ],
+        "translation": "Où étiez-vous hier ? (à deux amis)",
+        "hint": "ihr",
+        "vocab": [
+          "v_hier"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Gestern Paul war im Park.",
+        "answer": "Gestern war Paul im Park.",
+        "distractors": [
+          "Gestern Paul ist im Park.",
+          "Gestern waren Paul im Park."
+        ],
+        "translation": "Hier, Paul était au parc.",
+        "hint": "verbe en 2e position",
+        "vocab": [
+          "v_hier",
+          "v_le_parc"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Wart ihr am Wochenende zu Hause?",
+        "fr": "Vous étiez à la maison ce week-end ? (à deux amis)",
+        "vocab": [
+          "v_le_weekend"
+        ],
+        "afterLesson": "de_a1_u6_l3"
+      }
+    ],
+    "de_g_perfekt_sein": [
+      {
+        "type": "conjugation",
+        "verb": "fliegen",
+        "person": 0,
+        "tense": "perfekt",
+        "translation": "je suis allé(e) en avion",
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "conjugation",
+        "verb": "gehen",
+        "person": 4,
+        "tense": "perfekt",
+        "translation": "vous êtes allés (ihr)",
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Marie ___ nach Berlin gefahren.",
+        "answer": "ist",
+        "translation": "Marie est allée à Berlin.",
+        "hint": "auxiliaire — déplacement",
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Wir sind gestern zu Hause ___.",
+        "answer": "geblieben",
+        "translation": "Hier, nous sommes restés à la maison.",
+        "hint": "(bleiben)",
+        "vocab": [
+          "v_rester",
+          "v_hier"
+        ],
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "translate",
+        "fr": "Je suis allé(e) à Hambourg en train.",
+        "de": "Ich bin mit dem Zug nach Hamburg gefahren.",
+        "altAnswers": [
+          "Ich bin nach Hamburg mit dem Zug gefahren."
+        ],
+        "vocab": [
+          "v_le_train"
+        ],
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Meine Eltern ___ nach Berlin gekommen.",
+        "answer": "sind",
+        "choices": [
+          "sind",
+          "haben",
+          "ist"
+        ],
+        "translation": "Mes parents sont venus à Berlin.",
+        "hint": "déplacement + pluriel",
+        "vocab": [
+          "v_les_parents"
+        ],
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Lena hat um sieben Uhr aufgestanden.",
+        "answer": "Lena ist um sieben Uhr aufgestanden.",
+        "distractors": [
+          "Lena ist um sieben Uhr aufgesteht.",
+          "Lena hat um sieben Uhr aufgestehen."
+        ],
+        "translation": "Lena s'est levée à sept heures.",
+        "hint": "aufstehen : changement de position",
+        "afterLesson": "de_a1_u6_l4"
+      },
+      {
+        "type": "wordOrder",
+        "de": "Seid ihr mit dem Zug gefahren?",
+        "fr": "Vous y êtes allés en train ? (à deux amis)",
+        "vocab": [
+          "v_le_train"
+        ],
+        "afterLesson": "de_a1_u6_l4"
+      }
+    ]
+  }
 }
