@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Pro Sprache: \"Originaltext\": \"so vorlesen\" | false (nicht vertonen, iOS-Stimme) | true (trotz Sprach-Verdacht oder fehlgeschlagener Prüfung so übernehmen). Siehe docs/AUDIO.md.",
+  "fr-FR": {
+    "ne … pas": "ne pas",
+    "ne … jamais": "ne jamais",
+    "ne … que": "ne que",
+    "ne … rien": "ne rien",
+    "ne … personne": "ne personne",
+    "ne … plus": "ne plus",
+    "d'une part … d'autre part": "d'une part, d'autre part",
+    "après avoir/être + Partizip": "après avoir, après être"
+  },
+  "de-DE": {
+    "(macht einen Satz zur Frage)": false,
+    "das (Schlaf-)Zimmer": "das Zimmer, das Schlafzimmer",
+    "die (Umwelt-)Verschmutzung": "die Verschmutzung, die Umweltverschmutzung",
+    "es ist nötig, dass; … muss": "es ist nötig, dass",
+    "Lust haben auf/zu": "Lust haben auf, Lust haben zu"
+  }
+}
