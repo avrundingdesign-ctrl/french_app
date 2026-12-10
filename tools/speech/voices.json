@@ -3,7 +3,7 @@
   "tts_model": "gemini-3.8-flash-tts",
   "verify_model": "gemini-3.8-flash",
   "bitrate": 32000,
-  "requests_per_minute": 60,
+  "requests_per_minute": 400,
   "verify_threshold": 0.8,
   "attempts": 2,
   "default_max_usd": 5,
@@ -74,5 +74,5 @@
     ]
   },
   "batch_size": 200,
-  "batch_parallel": 4
+  "batch_parallel": 8
 }
