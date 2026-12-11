@@ -115,4 +115,54 @@ final class VocabPresentationTests: XCTestCase {
         XCTAssertEqual(session.summary.score, 1.0, accuracy: 0.001)
         XCTAssertTrue(try context.fetch(FetchDescriptor<MistakeRecord>()).isEmpty)
     }
+
+    /// Beim Wiederholen lassen sich die Karten überspringen: Es bleiben genau die
+    /// bewerteten Übungen, in derselben Reihenfolge und mit denselben Refs.
+    func testSkippingCardsKeepsExactlyTheScoredExercises() {
+        for content in [french!, german!] {
+            let factory = ExerciseFactory(content: content)
+            for lesson in content.orderedLessons {
+                let withCards = factory.exercises(for: lesson)
+                let withoutCards = factory.exercises(for: lesson, presentingVocab: false)
+                XCTAssertTrue(withoutCards.allSatisfy(\.kind.isScored), "\(lesson.id): Karte trotz Überspringen")
+                XCTAssertEqual(
+                    withoutCards.map(\.ref),
+                    withCards.filter(\.kind.isScored).map(\.ref),
+                    "\(lesson.id): bewertete Übungen weichen ab"
+                )
+                XCTAssertEqual(
+                    factory.presentsVocab(lesson),
+                    withCards.contains { !$0.kind.isScored },
+                    "\(lesson.id): presentsVocab passt nicht zu den Karten"
+                )
+            }
+        }
+    }
+
+    func testRepeatWithoutCardsScoresLikeWithCards() throws {
+        let schema = Schema([
+            ReviewState.self, ReviewLogEntry.self, LessonProgress.self,
+            MistakeRecord.self, UserSettings.self,
+            ExamAttempt.self, EarnedCertificate.self, ChallengeProgress.self, GrammarProgress.self,
+        ])
+        let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        let context = ModelContext(try ModelContainer(for: schema, configurations: config))
+
+        let lesson = french.orderedLessons[0]
+        XCTAssertTrue(ExerciseFactory(content: french).presentsVocab(lesson))
+        let scored = LessonSession(mode: .lesson(lesson), content: french)
+            .exercises.filter(\.kind.isScored).count
+
+        let session = LessonSession(mode: .lesson(lesson), content: french, presentVocab: false)
+        XCTAssertEqual(session.exercises.count, scored)
+        let first = try XCTUnwrap(session.current)
+        XCTAssertTrue(first.kind.isScored, "Ohne Karten beginnt Lektion 1 direkt mit einer Abfrage")
+
+        while session.phase == .active, session.current != nil {
+            session.record(AnswerOutcome(correct: true))
+            session.advance(context: context)
+        }
+        XCTAssertEqual(session.summary.total, scored)
+        XCTAssertEqual(session.summary.score, 1.0, accuracy: 0.001)
+    }
 }

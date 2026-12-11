@@ -77,14 +77,16 @@ final class LessonSession {
     /// Für den Fehler-Übungsmodus: Referenz → zugehörige Protokolleinträge.
     private var recordsByRef: [ExerciseRef: [MistakeRecord]] = [:]
 
-    init(mode: SessionMode, content: ContentStore = .shared) {
+    /// `presentVocab: false` überspringt die Vorstellkarten (Wiederholung einer
+    /// geschafften Lektion, auf Wunsch).
+    init(mode: SessionMode, content: ContentStore = .shared, presentVocab: Bool = true) {
         self.mode = mode
         self.content = content
         self.factory = ExerciseFactory(content: content)
 
         switch mode {
         case .lesson(let lesson):
-            self.exercises = factory.exercises(for: lesson)
+            self.exercises = factory.exercises(for: lesson, presentingVocab: presentVocab)
         case .mistakes(let records):
             var built: [RuntimeExercise] = []
             var seen = Set<ExerciseRef>()

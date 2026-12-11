@@ -16,6 +16,10 @@ struct HomePathView: View {
     @Environment(\.modelContext) private var modelContext
 
     @State private var activeLesson: CourseLesson?
+    /// Vorstellkarten in der nächsten Lektion zeigen? Beim Wiederholen einer
+    /// geschafften Lektion fragt `lessonToRepeat` vorher nach.
+    @State private var presentVocab = true
+    @State private var lessonToRepeat: CourseLesson?
     @State private var activeExam: ExamDefinition?
     @State private var activeChallenge: ChallengeChapter?
     @State private var activeStation: GrammarRule?
@@ -93,7 +97,22 @@ struct HomePathView: View {
         .background(Theme.background)
         .task { await runDemoFlags(map) }
         .fullScreenCover(item: $activeLesson) { lesson in
-            LessonSessionView(mode: .lesson(lesson), content: content)
+            LessonSessionView(mode: .lesson(lesson), content: content, presentVocab: presentVocab)
+        }
+        .confirmationDialog(
+            "Neue Wörter nochmal vorstellen?",
+            isPresented: Binding(
+                get: { lessonToRepeat != nil },
+                set: { if !$0 { lessonToRepeat = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: lessonToRepeat
+        ) { lesson in
+            Button("Ja, Wörter zeigen") { startLesson(lesson, presentVocab: true) }
+            Button("Nein, direkt üben") { startLesson(lesson, presentVocab: false) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { _ in
+            Text("Du hast diese Lektion schon geschafft.")
         }
         .fullScreenCover(item: $activeExam) { exam in
             ExamSessionView(exam: exam, content: content)
@@ -173,6 +192,12 @@ struct HomePathView: View {
             let index = arguments.firstIndex(of: "--demo-lesson").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil } ?? 0
             let lessons = content.orderedLessons
             activeLesson = lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson
+        }
+        if let index = number(after: "--demo-repeat") {
+            // Fragt wie „Wiederholen“ nach, ob die Vorstellkarten nochmal kommen.
+            try? await Task.sleep(for: .seconds(1))
+            let lessons = content.orderedLessons
+            if lessons.indices.contains(index) { lessonToRepeat = lessons[index] }
         }
         if arguments.contains("--demo-review") {
             try? await Task.sleep(for: .seconds(1))
@@ -430,11 +455,23 @@ struct HomePathView: View {
 
     private func start(_ stop: RoadStop) {
         switch stop.kind {
-        case .lesson(let lesson): activeLesson = lesson
+        case .lesson(let lesson):
+            // Wer die Lektion schon geschafft hat, entscheidet, ob die Wörter
+            // nochmal vorgestellt werden oder ob es direkt mit den Übungen losgeht.
+            if stop.state == .completed, ExerciseFactory(content: content).presentsVocab(lesson) {
+                lessonToRepeat = lesson
+            } else {
+                startLesson(lesson, presentVocab: true)
+            }
         case .challenge(let chapter): activeChallenge = chapter
         case .exam(let exam): activeExam = exam
         case .grammar(let rule): activeStation = rule
         }
+    }
+
+    private func startLesson(_ lesson: CourseLesson, presentVocab: Bool) {
+        self.presentVocab = presentVocab
+        activeLesson = lesson
     }
 
     private func examSubtitle(

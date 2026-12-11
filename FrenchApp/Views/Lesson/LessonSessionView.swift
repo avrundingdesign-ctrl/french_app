@@ -8,8 +8,8 @@ struct LessonSessionView: View {
     @State private var session: LessonSession
     @State private var showQuitConfirm = false
 
-    init(mode: SessionMode, content: ContentStore = .shared) {
-        _session = State(initialValue: LessonSession(mode: mode, content: content))
+    init(mode: SessionMode, content: ContentStore = .shared, presentVocab: Bool = true) {
+        _session = State(initialValue: LessonSession(mode: mode, content: content, presentVocab: presentVocab))
     }
 
     var body: some View {

@@ -324,12 +324,14 @@ struct ExerciseFactory {
     /// Alle Übungen einer Lektion in Reihenfolge. Vor der ersten Kartengruppe
     /// (vocabIntro/vocabProd/matching), in der ein neues Lektionswort steht, kommt
     /// seine Vorstellkarte: erst zeigen, dann abfragen, dann frei verwenden.
-    func exercises(for lesson: CourseLesson) -> [RuntimeExercise] {
+    /// `presentingVocab: false` lässt die Karten weg (Wiederholung einer geschafften
+    /// Lektion) — die bewerteten Übungen und ihre Refs bleiben dieselben.
+    func exercises(for lesson: CourseLesson, presentingVocab: Bool = true) -> [RuntimeExercise] {
         let newWords = Set(lesson.newVocab)
         var presented = Set<String>()
         return lesson.exercises.enumerated().flatMap { index, spec -> [RuntimeExercise] in
             let built = build(spec: spec, lesson: lesson, exerciseIndex: index)
-            guard spec.type.introducesVocab, !built.isEmpty else { return built }
+            guard presentingVocab, spec.type.introducesVocab, !built.isEmpty else { return built }
             let ids = (spec.vocab ?? Array(lesson.newVocab.prefix(6)))
                 .filter { newWords.contains($0) && !presented.contains($0) }
             presented.formUnion(ids)
@@ -345,6 +347,12 @@ struct ExerciseFactory {
             }
             return cards + built
         }
+    }
+
+    /// Hat die Lektion Vorstellkarten? Nur dann lohnt beim Wiederholen die Frage,
+    /// ob sie nochmal kommen sollen.
+    func presentsVocab(_ lesson: CourseLesson) -> Bool {
+        exercises(for: lesson).contains { !$0.kind.isScored }
     }
 
     /// Baut eine einzelne Übung anhand ihrer Referenz wieder auf (Fehler üben).
