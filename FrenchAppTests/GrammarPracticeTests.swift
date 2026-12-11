@@ -112,7 +112,11 @@ final class GrammarPracticeTests: XCTestCase {
     }
 
     func testRuleWithoutSectionsKeepsLegacyStation() throws {
-        let rule = try XCTUnwrap(content.grammarByID["g_pronouns"])
+        // Eine noch nicht überarbeitete Regel mit Bank und verknüpfter Lektion.
+        let rule = try XCTUnwrap(content.grammarRules.first {
+            !GrammarPractice.usesBankOnly($0) && !content.practiceExercises(for: $0.id).isEmpty
+                && !content.lessons(covering: $0.id).isEmpty
+        })
         let exercises = practice.allExercises(for: rule)
         XCTAssertTrue(exercises.contains { !$0.ref.lessonID.hasPrefix(GrammarPractice.practiceRefPrefix) },
                       "Nicht überarbeitete Regeln behalten Lektionsaufgaben + Beispielsätze")

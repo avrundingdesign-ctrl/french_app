@@ -4,26 +4,76 @@
       "id": "g_pronouns",
       "title": "Subjektpronomen",
       "level": "A1",
-      "explanation": "Die Subjektpronomen sind die Wörter für „ich, du, er…\" — im Französischen stehen sie **immer** beim Verb, sie dürfen (anders als im Spanischen oder Italienischen) nicht wegfallen.\n\n**je** – ich · **tu** – du · **il/elle** – er/sie · **nous** – wir · **vous** – ihr/Sie · **ils/elles** – sie (Plural)\n\nBesonderheiten:\n- **vous** ist zugleich die Höflichkeitsform („Sie\") — auch für eine einzelne Person.\n- **je** wird vor Vokal und stummem h zu **j'**: j'aime, j'habite.\n- **elles** nur für rein weibliche Gruppen; sobald ein Mann dabei ist: **ils**.",
+      "explanation": "Subjektpronomen sind die kleinen Wörter für „ich, du, er, sie …“. Sie sagen, **wer** etwas tut oder ist.\n\nIm Französischen brauchst du sie in **jedem** Satz: Vor dem Verb steht immer ein Pronomen oder ein Nomen – es darf nie wegfallen.",
       "examples": [
-        {"fr": "Je suis fatigué.", "de": "Ich bin müde."},
-        {"fr": "Vous parlez allemand ?", "de": "Sprechen Sie Deutsch?"},
-        {"fr": "J'habite à Berlin.", "de": "Ich wohne in Berlin."}
+        {"fr": "Je suis allemand.", "de": "Ich bin Deutscher."},
+        {"fr": "Tu es fatiguée ?", "de": "Bist du müde? (zu einer Frau)"},
+        {"fr": "Il a un chien.", "de": "Er hat einen Hund."},
+        {"fr": "Elle est française.", "de": "Sie ist Französin."},
+        {"fr": "Nous sommes ici.", "de": "Wir sind hier."},
+        {"fr": "Vous avez faim, madame ?", "de": "Haben Sie Hunger?"},
+        {"fr": "Ils sont contents.", "de": "Sie sind zufrieden."},
+        {"fr": "Elles ont soif.", "de": "Sie haben Durst. (nur Frauen)"}
       ],
-      "typicalMistake": "Das Pronomen weglassen: *Suis fatigué.* — Im Französischen heißt es immer **Je suis** fatigué."
+      "typicalMistake": "Das Pronomen weglassen: *Suis fatigué.* — richtig: **Je suis** fatigué.\n*Je ai faim.* — vor Vokal wird je zu j': **J'ai** faim.\nHöflich mit *elle* fragen: *Elle a faim, madame ?* — richtig: **Vous** avez faim, madame ?",
+      "opensAfter": "a1_u1_l4",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Sechs Personen, wie im Deutschen. In der dritten Person unterscheidest du männlich und weiblich – auch im Plural.",
+          "table": {
+            "headers": ["Französisch", "Deutsch", "mit être"],
+            "rows": [
+              ["**je** (j')", "ich", "je suis"],
+              ["**tu**", "du", "tu es"],
+              ["**il** / **elle**", "er / sie", "il est / elle est"],
+              ["**nous**", "wir", "nous sommes"],
+              ["**vous**", "ihr / Sie", "vous êtes"],
+              ["**ils** / **elles**", "sie (Plural)", "ils sont / elles sont"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- Das Pronomen steht **vor dem Verb**: **Je** suis fatigué. **Tu** as un chat ?\n- **il** steht für einen Mann oder ein männliches Nomen, **elle** für eine Frau oder ein weibliches Nomen: Paul ? **Il** est ici. – Léa ? **Elle** est ici. – Le chien ? **Il** a faim. – La famille (die Familie) ? **Elle** est contente.\n- **ils** / **elles** stehen für mehrere: Paul et Léa ? **Ils** sont contents. – Léa et Julie ? **Elles** sont fatiguées.\n- Statt des Pronomens kann auch ein Nomen stehen: **Paul** est ici. = **Il** est ici."},
+        {"title": "Besonderheiten", "text": "- **je → j'** vor einem Vokal oder stummen h: **j'ai** faim (ich habe Hunger), **j'habite** à Lyon (ich wohne in Lyon).\n- **vous** hat zwei Bedeutungen: **ihr** (mehrere Personen, die du duzt) und **Sie** (höflich, für eine oder mehrere Personen): Paul et Léa, **vous** êtes contents ? – Madame Martin, **vous** êtes ici ?\n- **elles** nur, wenn **alle** weiblich sind. Ist auch nur ein Mann oder ein männliches Nomen dabei, heißt es **ils**: Paul et Léa → **ils**. Léa et le chien → **ils**.\n- Allein oder nach **et** stehen nicht *je* und *tu*, sondern **moi** und **toi**: Je m'appelle Paul. Et **toi** ? – Ich heiße Paul. Und du? Mehr dazu später im Thema „Betonte Pronomen“."},
+        {"title": "Anders als im Deutschen", "text": "- Das deutsche **sie** hat drei Bedeutungen, das Französische trennt sie: sie (eine Frau) = **elle** · sie (mehrere) = **ils** / **elles** · Sie (höflich) = **vous**.\n- Höflich sprichst du mit **vous** an, nicht mit der 3. Person: Haben Sie Hunger? = **Vous** avez faim ?\n- **ihr** und **Sie** sind beide **vous** – der Zusammenhang zeigt, was gemeint ist.\n- Es zählt das Geschlecht des **französischen** Nomens: die Katze = le chat → **il**: Le chat ? **Il** a faim."}
+      ]
     },
     {
       "id": "g_etre",
       "title": "être — sein",
       "level": "A1",
-      "explanation": "**être** (sein) ist das wichtigste Verb im Französischen — und komplett unregelmäßig. Die Formen musst du auswendig lernen.\n\nDu brauchst être für Beschreibungen (Je suis grand), Herkunft (Elle est française), Berufe und vieles mehr. Später bildet être auch zusammengesetzte Zeiten.",
+      "explanation": "**être** heißt „sein“. Es ist das wichtigste Verb im Französischen und komplett unregelmäßig – die sechs Formen lernst du am besten als Ganzes auswendig.\n\nMit être sagst du, **wer** oder **wie** jemand ist, welche **Nationalität** er hat und **wo** er ist.",
       "examples": [
         {"fr": "Je suis allemand.", "de": "Ich bin Deutscher."},
-        {"fr": "Nous sommes fatigués.", "de": "Wir sind müde."},
-        {"fr": "C'est ma sœur.", "de": "Das ist meine Schwester."}
+        {"fr": "Tu es fatigué ?", "de": "Bist du müde?"},
+        {"fr": "Léa est française.", "de": "Léa ist Französin."},
+        {"fr": "Nous sommes contents.", "de": "Wir sind zufrieden."},
+        {"fr": "Vous êtes ici ?", "de": "Seid ihr hier? / Sind Sie hier?"},
+        {"fr": "Paul et Julie sont ici aussi.", "de": "Paul und Julie sind auch hier."},
+        {"fr": "Elles sont fatiguées.", "de": "Sie sind müde. (nur Frauen)"}
       ],
-      "typicalMistake": "Beim Alter être benutzen: *Je suis 30 ans.* — Richtig ist **J'ai 30 ans** (wörtlich: „Ich habe 30 Jahre\").",
-      "verbTables": ["être"]
+      "typicalMistake": "*Nous sont ici.* — jede Person hat ihre eigene Form: **Nous sommes** ici.\n*Tu est fatigué ?* — zu tu gehört **es** (ohne t): Tu **es** fatigué ?\n*Je suis 30 ans.* — Alter mit avoir: **J'ai** 30 ans.",
+      "verbTables": ["être"],
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Jede Person hat ihre eigene Form. Achtung: **es** und **est** klingen gleich, werden aber verschieden geschrieben.",
+          "table": {
+            "headers": ["Französisch", "Deutsch"],
+            "rows": [
+              ["je **suis**", "ich bin"],
+              ["tu **es**", "du bist"],
+              ["il / elle **est**", "er / sie ist"],
+              ["nous **sommes**", "wir sind"],
+              ["vous **êtes**", "ihr seid / Sie sind"],
+              ["ils / elles **sont**", "sie sind"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- **Nationalität**: Je **suis** allemand. – Elle **est** française.\n- **Wie jemand ist oder sich fühlt**: Tu **es** fatigué ? – Nous **sommes** contents.\n- **Wo jemand oder etwas ist**: Paul **est** ici.\n- Steht ein Nomen statt eines Pronomens, nimmst du die passende Form: Paul **est** ici. – Paul et Léa **sont** ici. – Les enfants **sont** contents. (Die Kinder sind zufrieden.)\n- Das Adjektiv nach être passt sich an: Léa est content**e**. – Ils sont fatigué**s**. (Mehr dazu im Thema „Adjektive angleichen“.)"},
+        {"title": "Besonderheiten", "text": "- **tu es** schreibt sich ohne -t, **il est** mit -t.\n- **vous êtes** schreibt sich mit **ê**.\n- **Verneinung**: être steht zwischen **ne** und **pas**: Je **ne** suis **pas** fatigué. (Ich bin nicht müde.) Vor Vokal wird ne zu **n'**: Il **n'est pas** ici. (Er ist nicht hier.) (Mehr dazu im Thema „Verneinung“.)\n- **Alter** sagst du nicht mit être, sondern mit **avoir**: J'**ai** quarante ans. (Ich bin vierzig Jahre alt.)"},
+        {"title": "Anders als im Deutschen", "text": "- Nationalitäten sind **Adjektive**: klein geschrieben und angeglichen: Je suis **allemand**. (Ich bin Deutscher.) – Elle est **allemande**. (Sie ist Deutsche.) Wie im Deutschen steht kein Artikel, auch nicht beim Beruf: Nous sommes étudiants. (Wir sind Studenten.)\n- **ihr seid** und **Sie sind** heißen beide **vous êtes**."}
+      ]
     },
     {
       "id": "g_avoir",
@@ -78,13 +128,52 @@
       "id": "g_adjectives",
       "title": "Adjektive angleichen",
       "level": "A1",
-      "explanation": "Adjektive passen sich an das Nomen an:\n\n- **feminin: +e** — grand → grand**e**, fatigué → fatigué**e** (endet das Adjektiv schon auf -e, ändert sich nichts: jeune → jeune)\n- **Plural: +s** — grands, grandes\n- Einige verdoppeln den Konsonanten: gentil → gentil**le**\n- Ganz unregelmäßig: beau/belle, vieux/vieille\n\n**Stellung:** Die meisten Adjektive stehen **nach** dem Nomen (un vin français). Einige kurze, häufige stehen davor: grand, petit, jeune, vieux, beau (une petite maison).",
+      "explanation": "Adjektive beschreiben Personen und Dinge: groß, klein, nett, rot …\n\nIm Französischen passt sich das Adjektiv an das Nomen an, zu dem es gehört – an sein **Geschlecht** (maskulin/feminin) und seine **Zahl** (Singular/Plural). Oft hört man das nicht, aber man schreibt es immer.",
       "examples": [
-        {"fr": "Ma mère est grande.", "de": "Meine Mutter ist groß."},
-        {"fr": "Ils sont contents.", "de": "Sie sind zufrieden."},
-        {"fr": "C'est une belle ville.", "de": "Das ist eine schöne Stadt."}
+        {"fr": "Mon frère est grand.", "de": "Mein Bruder ist groß."},
+        {"fr": "Ma sœur est grande.", "de": "Meine Schwester ist groß."},
+        {"fr": "Mes parents sont gentils.", "de": "Meine Eltern sind nett."},
+        {"fr": "Les filles sont contentes.", "de": "Die Mädchen sind zufrieden."},
+        {"fr": "C'est une petite fille.", "de": "Das ist ein kleines Mädchen."},
+        {"fr": "Madame Martin est très gentille.", "de": "Frau Martin ist sehr nett."},
+        {"fr": "Paul et Léa sont jeunes.", "de": "Paul und Léa sind jung."}
       ],
-      "typicalMistake": "Die Angleichung vergessen, weil man sie nicht hört: *Elle est grand.* — geschrieben braucht es das -e: Elle est **grande**."
+      "typicalMistake": "Die Angleichung vergessen, weil man sie nicht hört: *Elle est grand.* — richtig: Elle est **grande**.\nDie Farbe vor das Nomen stellen: *une rouge robe* — richtig: une robe **rouge**.",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Grundregel: feminin **+e**, Plural **+s**. Feminin Plural bekommt beides: **-es**.",
+          "table": {
+            "headers": ["", "Singular", "Plural"],
+            "rows": [
+              ["maskulin", "petit", "petit**s**"],
+              ["feminin", "petit**e**", "petit**es**"]
+            ]
+          },
+          "examples": [
+            {"fr": "Le garçon est petit. – Les garçons sont petits.", "de": "Der Junge ist klein. – Die Jungen sind klein."},
+            {"fr": "La fille est petite. – Les filles sont petites.", "de": "Das Mädchen ist klein. – Die Mädchen sind klein."}
+          ]
+        },
+        {"title": "So benutzt du es", "text": "- **Nach être**: Ma sœur est grand**e**. – Mes parents sont gentil**s**.\n- **Direkt beim Nomen**: un ami content – une amie content**e**.\n- **Gemischte Gruppe** (Männer und Frauen): maskulin Plural – Paul et Léa sont content**s**.\n- **Stellung**: Die meisten Adjektive stehen **nach** dem Nomen, auch alle Farben: une robe rouge (ein rotes Kleid), un pull bleu (ein blauer Pullover). Einige kurze, häufige stehen **davor**: grand, petit, jeune, vieux, beau, joli (hübsch), nouveau – une **petite** fille, un **grand** garçon."},
+        {
+          "title": "Besonderheiten",
+          "text": "Manche Adjektive bilden die weibliche Form anders (siehe Tabelle). Im Plural gilt: Endet das Adjektiv schon auf **-s** oder **-x**, bleibt es gleich: Le chat est vieux. – Les chats sont vieux. **beau** und **nouveau** bekommen **-x**: Les enfants sont **beaux**.",
+          "table": {
+            "headers": ["Endung", "maskulin → feminin", "genauso / Hinweis"],
+            "rows": [
+              ["endet auf -e (und sympa)", "jeune → jeune", "rouge (rot), jaune (gelb), rose (rosa), calme (ruhig), propre (sauber), sympa"],
+              ["-é", "fatigué → fatigué**e**", "marié (verheiratet) → mariée"],
+              ["-il", "gentil → gentil**le**", "–"],
+              ["-ien", "italien (italienisch) → italien**ne**", "ancien (alt) → ancienne"],
+              ["-er", "cher (teuer) → ch**ère**", "–"],
+              ["unregelmäßig", "beau → **belle** · vieux → **vieille** · nouveau (neu) → **nouvelle** · blanc (weiß) → **blanche**", "–"],
+              ["bleibt immer gleich", "marron (braun) · orange · bon marché (billig)", "auch im Plural"]
+            ]
+          }
+        },
+        {"title": "Anders als im Deutschen", "text": "- Im Deutschen ändert sich das Adjektiv nur vor dem Nomen (ein klein**es** Kind), nach „sein“ nie (das Kind ist klein). Im Französischen passt es sich **immer** an – auch nach être: La fille est petit**e**.\n- Im Deutschen steht das Adjektiv vor dem Nomen, im Französischen meist **dahinter**: ein rotes Kleid = une robe **rouge**."}
+      ]
     },
     {
       "id": "g_numbers70",

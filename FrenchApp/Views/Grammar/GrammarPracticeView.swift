@@ -132,8 +132,10 @@ struct GrammarPracticeView: View {
             }
             .buttonStyle(.chunky(Theme.grammar))
             .padding(.horizontal)
+            .padding(.top, 12)
             .padding(.bottom, 8)
-            .background(Theme.background.opacity(0.001))
+            // Deckend: Der Text darf unter dem Knopf nicht durchscheinen.
+            .background(Theme.background.ignoresSafeArea(edges: .bottom))
         }
     }
 

@@ -1161,7 +1161,7 @@
       },
       {
         "type": "mcSentence",
-        "question": "„ein roter Pullover“ heißt …",
+        "question": "«ein roter Pullover» heißt …",
         "answer": "un pull rouge",
         "distractors": [
           "un rouge pull",
@@ -1177,7 +1177,7 @@
         "type": "cloze",
         "text": "J'aime les pulls ___.",
         "answer": "bleus",
-        "hint": "(blau)",
+        "hint": "(bleu)",
         "translation": "Ich mag blaue Pullover.",
         "vocab": [
           "v_bleu"
@@ -1222,7 +1222,10 @@
         "vocab": [
           "v_trop"
         ],
-        "afterLesson": "a1_courses_l3"
+        "afterLesson": "a1_courses_l3",
+        "altAnswers": [
+          "Les chaussures coûtent trop cher."
+        ]
       },
       {
         "type": "cloze",
@@ -1293,9 +1296,9 @@
       },
       {
         "type": "cloze",
-        "text": "Maria est ___.",
+        "text": "Anna est ___.",
         "answer": "italienne",
-        "translation": "Maria ist Italienerin.",
+        "translation": "Anna ist Italienerin.",
         "hint": "(italien)",
         "vocab": [
           "v_italien"
@@ -1351,6 +1354,122 @@
           "v_gris"
         ],
         "afterLesson": "a1_courses_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Ma sœur est ___.",
+        "answer": "grande",
+        "choices": [
+          "grande",
+          "grand",
+          "grands"
+        ],
+        "translation": "Meine Schwester ist groß.",
+        "hint": "la sœur ist feminin.",
+        "vocab": [
+          "v_grand"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Le chat est très ___.",
+        "answer": "petit",
+        "choices": [
+          "petit",
+          "petite",
+          "petits"
+        ],
+        "translation": "Die Katze ist sehr klein.",
+        "hint": "le chat ist maskulin.",
+        "vocab": [
+          "v_petit"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Mes parents sont ___.",
+        "answer": "gentils",
+        "translation": "Meine Eltern sind nett.",
+        "hint": "(gentil) — maskulin Plural",
+        "vocab": [
+          "v_gentil"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Madame Martin est ___.",
+        "answer": "vieille",
+        "choices": [
+          "vieille",
+          "vieux",
+          "vieilles"
+        ],
+        "translation": "Frau Martin ist alt.",
+        "hint": "vieux hat eine unregelmäßige weibliche Form.",
+        "vocab": [
+          "v_vieux"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«ein kleines Mädchen» heißt …",
+        "answer": "une petite fille",
+        "distractors": [
+          "une fille petite",
+          "un petit fille"
+        ],
+        "translation": "petit steht vor dem Nomen und wird angeglichen.",
+        "vocab": [
+          "v_petit"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Mes sœurs sont grands.",
+        "answer": "Mes sœurs sont grandes.",
+        "distractors": [
+          "Mes sœurs sont grande.",
+          "Mes sœurs sont grand."
+        ],
+        "translation": "Meine Schwestern sind groß.",
+        "hint": "feminin Plural: -es",
+        "vocab": [
+          "v_grand"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "translate",
+        "de": "Die Freundin ist sehr nett.",
+        "fr": "L'amie est très gentille.",
+        "altAnswers": [
+          "L'amie est très sympa."
+        ],
+        "vocab": [
+          "v_gentil"
+        ],
+        "afterLesson": "a1_u2_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Les enfants sont ___.",
+        "answer": "beaux",
+        "choices": [
+          "beaux",
+          "beaus",
+          "belles"
+        ],
+        "translation": "Die Kinder sind schön.",
+        "hint": "beau bekommt im Plural -x.",
+        "vocab": [
+          "v_beau"
+        ],
+        "afterLesson": "a1_u2_l4"
       }
     ],
     "g_pronoms_toniques": [
@@ -2293,7 +2412,7 @@
           "ils",
           "il"
         ],
-        "translation": "La famille est contente. → Elle est contente. (la famille ist feminin Singular)",
+        "translation": "La famille est contente. → Elle est contente. (la famille ist ein weibliches Nomen)",
         "vocab": [
           "v_la_famille"
         ],
@@ -2366,12 +2485,11 @@
       },
       {
         "type": "translate",
-        "de": "Wir sprechen Deutsch.",
-        "fr": "Nous parlons allemand.",
+        "de": "Sprecht ihr Französisch? (zu Paul und Léa)",
+        "fr": "Vous parlez français ?",
         "altAnswers": [
-          "On parle allemand.",
-          "Nous parlons l'allemand.",
-          "On parle l'allemand."
+          "Parlez-vous français ?",
+          "Est-ce que vous parlez français ?"
         ],
         "vocab": [
           "v_parler"
@@ -2386,6 +2504,120 @@
           "v_habiter"
         ],
         "afterLesson": "a1_u4_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Le chien ? ___ a faim.",
+        "answer": "Il",
+        "choices": [
+          "Il",
+          "Elle",
+          "Ils"
+        ],
+        "translation": "Der Hund? Er hat Hunger.",
+        "hint": "le chien ist männlich.",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Madame Martin ? ___ est française.",
+        "answer": "Elle",
+        "translation": "Frau Martin? Sie ist Französin.",
+        "hint": "(Frau Martin)",
+        "vocab": [
+          "v_madame"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Du sprichst Frau Martin höflich an: «Sind Sie müde?»",
+        "answer": "Vous êtes fatiguée ?",
+        "distractors": [
+          "Elle est fatiguée ?",
+          "Tu es fatiguée ?"
+        ],
+        "translation": "Sind Sie müde? — höflich immer mit vous. Sprichst du eine Person an, steht das Adjektiv im Singular: fatiguée.",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Sommes ici.",
+        "answer": "Nous sommes ici.",
+        "distractors": [
+          "Vous sommes ici.",
+          "Ils sommes ici."
+        ],
+        "translation": "Wir sind hier.",
+        "hint": "Das Pronomen fällt nie weg — sommes gehört zu nous.",
+        "vocab": [
+          "v_ici"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul, ___ as un chat ?",
+        "answer": "tu",
+        "choices": [
+          "tu",
+          "vous",
+          "il"
+        ],
+        "translation": "Paul, hast du eine Katze?",
+        "hint": "Du duzt Paul.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "translate",
+        "de": "Sie (Léa und Julie) haben Hunger.",
+        "fr": "Elles ont faim.",
+        "altAnswers": [
+          "Léa et Julie ont faim."
+        ],
+        "vocab": [
+          "v_avoir_faim"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "Le chat et le chien ? ___ ont soif.",
+        "answer": "Ils",
+        "choices": [
+          "Ils",
+          "Elles",
+          "Il"
+        ],
+        "translation": "Die Katze und der Hund? Sie haben Durst.",
+        "hint": "le chat und le chien sind männlich.",
+        "vocab": [
+          "v_avoir_soif"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welches Pronomen ersetzt «Léa et le chien»?",
+        "answer": "ils",
+        "distractors": [
+          "elles",
+          "il"
+        ],
+        "translation": "Ist auch nur ein männliches Nomen dabei: ils.",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "a1_u1_l4"
       }
     ],
     "g_etre": [
@@ -2553,11 +2785,93 @@
           "êtes"
         ],
         "translation": "Die Toilette ist neben der Küche.",
-        "hint": "les toilettes ist im Französischen Plural → sont",
+        "hint": "les toilettes steht im Französischen immer im Plural → sont",
         "vocab": [
           "v_les_toilettes"
         ],
         "afterLesson": "a1_maison_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Vous ___ allemand, monsieur ?",
+        "answer": "êtes",
+        "choices": [
+          "êtes",
+          "est",
+          "sont"
+        ],
+        "translation": "Sind Sie Deutscher?",
+        "hint": "Zu vous gehört êtes (mit ê).",
+        "vocab": [
+          "v_allemand"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Léa ___ contente.",
+        "answer": "est",
+        "translation": "Léa ist zufrieden.",
+        "hint": "Léa = elle",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Thomas et Julie ___ fatigués.",
+        "answer": "sont",
+        "translation": "Thomas und Julie sind müde.",
+        "hint": "Thomas und Julie = ils",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagst du «Wir sind Deutsche»?",
+        "answer": "Nous sommes allemands.",
+        "distractors": [
+          "Nous êtes allemands.",
+          "Nous sont allemands."
+        ],
+        "translation": "Zu nous gehört sommes.",
+        "vocab": [
+          "v_allemand"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Tu est fatigué ?",
+        "answer": "Tu es fatigué ?",
+        "distractors": [
+          "Tu sont fatigué ?",
+          "Tu suis fatigué ?"
+        ],
+        "translation": "Bist du müde?",
+        "hint": "tu es — ohne t",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "de": "Sie ist auch Französin.",
+        "fr": "Elle est française aussi.",
+        "altAnswers": [
+          "Elle aussi est française.",
+          "Elle est aussi française.",
+          "Elle aussi, elle est française."
+        ],
+        "vocab": [
+          "v_francais_adj",
+          "v_aussi"
+        ],
+        "afterLesson": "a1_u1_l3"
       }
     ],
     "g_avoir": [

@@ -166,9 +166,13 @@ final class RoadMapTests: XCTestCase {
         XCTAssertTrue(fresh.grammarStops.allSatisfy { $0.state == .locked }, "Ohne Lektion ist keine Station offen")
         XCTAssertEqual(fresh.pigSlot, fresh.grammarStops[0].slot - RoadMap.parkingOffset)
 
-        // Bis einschließlich der ersten Lektion, die ein Grammatik-Thema einführt.
-        let firstWithGrammar = try XCTUnwrap(content.orderedLessons.firstIndex { !($0.grammar ?? []).isEmpty })
-        let started = makeMap(content, completed: Array(content.orderedLessons.prefix(firstWithGrammar + 1)))
+        // Bis einschließlich der ersten Lektion, nach der sich eine Station öffnet
+        // (erste verknüpfte Lektion bzw. opensAfter).
+        let openings = content.grammarRules.compactMap { rule in
+            content.openingLesson(for: rule).flatMap { opening in content.orderedLessons.firstIndex { $0.id == opening.id } }
+        }
+        let firstOpening = try XCTUnwrap(openings.min())
+        let started = makeMap(content, completed: Array(content.orderedLessons.prefix(firstOpening + 1)))
         let open = started.grammarStops.filter { $0.state != .locked }
         XCTAssertFalse(open.isEmpty)
         let pigIndex = try XCTUnwrap(started.pigStopIndex)

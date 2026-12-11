@@ -92,13 +92,30 @@ final class GrammarProgressTests: XCTestCase {
 
     func testCoveredRulesOpenStationsButAreNotMastered() throws {
         let rule = try XCTUnwrap(content.grammarRules(for: .a1).first)
-        let lesson = try XCTUnwrap(content.lessons(covering: rule.id).first)
+        let lesson = try XCTUnwrap(content.openingLesson(for: rule))
         let snapshot = ProgressSnapshot(
             progress: [LessonProgress(lessonID: lesson.id, bestScore: 1.0)],
             content: content
         )
         XCTAssertTrue(snapshot.isGrammarCovered(rule.id))
         XCTAssertFalse(snapshot.isGrammarMastered(rule.id))
+    }
+
+    func testStationWaitsForItsOpeningLesson() throws {
+        // opensAfter verschiebt die Station hinter eine spätere Lektion (mehr Stoff).
+        let rule = try XCTUnwrap(content.grammarRules.first { $0.opensAfter != nil })
+        let first = try XCTUnwrap(content.lessons(covering: rule.id).first)
+        let opening = try XCTUnwrap(content.openingLesson(for: rule))
+        XCTAssertNotEqual(first.id, opening.id)
+
+        func done(through lesson: CourseLesson) -> [LessonProgress] {
+            let index = content.orderedLessons.firstIndex { $0.id == lesson.id } ?? 0
+            return content.orderedLessons.prefix(index + 1).map { LessonProgress(lessonID: $0.id, bestScore: 1.0) }
+        }
+        let early = ProgressSnapshot(progress: done(through: first), content: content)
+        XCTAssertFalse(early.isGrammarCovered(rule.id), "\(rule.id): Station darf nach \(first.id) noch nicht offen sein")
+        let later = ProgressSnapshot(progress: done(through: opening), content: content)
+        XCTAssertTrue(later.isGrammarCovered(rule.id))
     }
 
     // MARK: - Speichern
