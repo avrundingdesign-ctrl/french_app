@@ -179,6 +179,19 @@ final class RoadMapTests: XCTestCase {
         XCTAssertEqual(started.grammarStops[pigIndex].state, .current, "Pralines nächste Station ist markiert")
     }
 
+    func testPronounsComeBeforeEtreOnTheRoad() throws {
+        // être wird mit je/tu/il … konjugiert: die Pronomen-Station muss vorher dran sein,
+        // auch wenn opensAfter sie verschiebt.
+        let map = makeMap(ContentStore.shared)
+        let order = map.grammarStops.compactMap { stop -> String? in
+            if case .grammar(let rule) = stop.kind { return rule.id }
+            return nil
+        }
+        let pronouns = try XCTUnwrap(order.firstIndex(of: "g_pronouns"))
+        let etre = try XCTUnwrap(order.firstIndex(of: "g_etre"))
+        XCTAssertLessThan(pronouns, etre)
+    }
+
     func testPigWaitsAtTheGoalUntilFilouArrives() throws {
         let content = ContentStore.shared
         let a1 = content.lessons(for: .a1)
