@@ -81,6 +81,74 @@ struct MCExerciseView: View {
     }
 }
 
+// MARK: - Vorstellkarte (neues Wort zeigen, bevor es abgefragt wird)
+
+struct VocabCardView: View {
+    let card: VocabCard
+    let onContinue: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            ExerciseHeader(
+                instruction: card.instruction,
+                prompt: card.word,
+                detail: card.detail,
+                audio: card.wordAudio
+            )
+
+            VStack(alignment: .leading, spacing: 14) {
+                Text(card.translation)
+                    .font(.title2.weight(.black))
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let example = card.example {
+                    Divider()
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(example)
+                            .font(.body.weight(.semibold))
+                            .fixedSize(horizontal: false, vertical: true)
+                        Spacer(minLength: 0)
+                        if let audio = card.exampleAudio {
+                            SpeakerButton(speech: audio, level: .a1, font: .body)
+                        }
+                    }
+                    if let translation = card.exampleTranslation {
+                        Text(translation)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                } else if let note = card.note, !note.isEmpty {
+                    Divider()
+                    Text(note)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .panelBackground()
+            .bounceIn(delay: 0.12)
+
+            Button(action: onContinue) {
+                Text("Weiter")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+            }
+            .buttonStyle(.chunky())
+            .bounceIn(delay: 0.2)
+        }
+        .onAppear {
+            // Ein neues Wort hört man gleich einmal.
+            if let audio = card.wordAudio {
+                SpeechService.shared.speak(audio, level: .a1)
+            }
+        }
+    }
+}
+
 // MARK: - Matching (Wortpaare zuordnen)
 
 struct MatchingExerciseView: View {

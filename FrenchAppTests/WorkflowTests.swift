@@ -42,7 +42,7 @@ final class WorkflowTests: XCTestCase {
                 "\(exercise.id): Musterlösung «\(input.answer)» wird nicht akzeptiert"
             )
             return AnswerOutcome(correct: true, userAnswer: input.answer)
-        case .matching, .wordOrder:
+        case .matching, .wordOrder, .vocabCard:
             return AnswerOutcome(correct: true)
         }
     }
@@ -53,7 +53,11 @@ final class WorkflowTests: XCTestCase {
         XCTAssertFalse(session.exercises.isEmpty, "\(lesson.id): keine Übungen")
         while session.phase == .active, let exercise = session.current {
             session.record(outcome(for: exercise, correct: correct))
-            XCTAssertNotNil(session.feedback, "\(exercise.id): kein Feedback")
+            if exercise.kind.isScored {
+                XCTAssertNotNil(session.feedback, "\(exercise.id): kein Feedback")
+            } else {
+                XCTAssertNil(session.feedback, "\(exercise.id): Vorstellkarte ohne Bewertung")
+            }
             session.advance(context: context)
         }
         XCTAssertEqual(session.phase, .finished, lesson.id)
@@ -140,11 +144,15 @@ final class WorkflowTests: XCTestCase {
 
         // 2. Lektion wiederholen — alles falsch.
         let failed = play(lesson, correct: false)
-        XCTAssertEqual(failed.summary.mistakes, failed.exercises.count)
+        let scored = failed.exercises.filter(\.kind.isScored)
+        XCTAssertLessThan(scored.count, failed.exercises.count, "Lektion 1 beginnt mit Vorstellkarten")
+        XCTAssertEqual(failed.summary.mistakes, scored.count)
         XCTAssertEqual(failed.summary.score, 0, accuracy: 0.001)
 
+        // Vorstellkarten landen nie in „Fehler üben“.
         let records = try context.fetch(FetchDescriptor<MistakeRecord>())
-        XCTAssertEqual(records.count, failed.exercises.count)
+        XCTAssertEqual(records.count, scored.count)
+        XCTAssertTrue(records.allSatisfy { $0.subIndex < ExerciseRef.vocabCardSubIndexBase })
         XCTAssertTrue(records.allSatisfy { !$0.isResolved })
 
         // Bester Score bleibt, Zähler steigt, SRS-Zustand wurde zurückgesetzt.
@@ -159,7 +167,7 @@ final class WorkflowTests: XCTestCase {
 
         // 3. „Fehler üben" — alles richtig → alle Einträge gelöst.
         let practice = LessonSession(mode: .mistakes(records), content: content)
-        XCTAssertEqual(practice.exercises.count, failed.exercises.count)
+        XCTAssertEqual(practice.exercises.count, scored.count)
         XCTAssertFalse(practice.isLessonMode)
         while practice.phase == .active, let exercise = practice.current {
             practice.record(outcome(for: exercise, correct: true))

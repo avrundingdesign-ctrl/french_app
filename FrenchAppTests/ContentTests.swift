@@ -69,6 +69,9 @@ final class ContentTests: XCTestCase {
                 case .wordOrder(let order):
                     XCTAssertGreaterThanOrEqual(order.tokens.count, 3, exercise.id)
                     XCTAssertFalse(order.de.isEmpty, exercise.id)
+                case .vocabCard(let card):
+                    XCTAssertFalse(card.word.isEmpty, exercise.id)
+                    XCTAssertFalse(card.translation.isEmpty, exercise.id)
                 }
             }
         }
@@ -107,7 +110,7 @@ final class ContentTests: XCTestCase {
     func testMistakeReferenceRebuildsExercise() throws {
         let lesson = content.orderedLessons[0]
         let exercises = factory.exercises(for: lesson)
-        let target = try XCTUnwrap(exercises.first)
+        let target = try XCTUnwrap(exercises.first(where: \.kind.isScored))
         let rebuilt = factory.exercise(for: target.ref)
         XCTAssertNotNil(rebuilt)
         XCTAssertEqual(rebuilt?.ref, target.ref)

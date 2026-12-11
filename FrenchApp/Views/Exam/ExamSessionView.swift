@@ -157,6 +157,8 @@ struct ExamSessionView: View {
             WordOrderExerciseView(exercise: order) { pendingOutcome = $0 }
         case .matching(let matching):
             MatchingExerciseView(exercise: matching) { pendingOutcome = $0 }
+        case .vocabCard:
+            EmptyView()  // nur in Lektionen
         }
     }
 

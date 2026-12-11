@@ -38,7 +38,7 @@ final class ExamTests: XCTestCase {
                 "\(question.id): Musterlösung «\(input.answer)» wird nicht akzeptiert"
             )
             return AnswerOutcome(correct: true, userAnswer: input.answer)
-        case .matching, .wordOrder:
+        case .matching, .wordOrder, .vocabCard:
             return AnswerOutcome(correct: true)
         }
     }

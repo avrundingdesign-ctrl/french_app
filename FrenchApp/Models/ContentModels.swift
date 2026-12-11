@@ -411,6 +411,12 @@ enum ExerciseSpecType: String, Codable {
     /// Diktat: der Satz (`fr`/`de`, Zielsprache je Kurs) wird vorgelesen und getippt;
     /// die Übersetzung erscheint erst im Feedback. Meist als Frage in `listening`.
     case dictation
+
+    /// Kartengruppen, die Lektionswörter abfragen. Vor der ersten Gruppe eines
+    /// neuen Worts zeigt die Lektion seine Vorstellkarte.
+    var introducesVocab: Bool {
+        self == .vocabIntro || self == .vocabProd || self == .matching
+    }
 }
 
 struct ExerciseSpec: Codable, Hashable {

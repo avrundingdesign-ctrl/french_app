@@ -127,6 +127,12 @@ struct LessonSessionView: View {
             TextInputExerciseView(exercise: input, autoFocus: exercise.context?.passage == nil) { session.record($0) }
         case .wordOrder(let order):
             WordOrderExerciseView(exercise: order) { session.record($0) }
+        case .vocabCard(let card):
+            VocabCardView(card: card) {
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+                    session.advance(context: context)
+                }
+            }
         }
     }
 

@@ -121,7 +121,8 @@ final class LessonSession {
     // MARK: - Ablauf
 
     func record(_ outcome: AnswerOutcome) {
-        guard let exercise = current, feedback == nil else { return }
+        // Vorstellkarten haben keine Antwort — „Weiter“ ruft direkt `advance`.
+        guard let exercise = current, feedback == nil, exercise.kind.isScored else { return }
         outcomes[exercise.id] = outcome
 
         let explanation: String?
@@ -129,7 +130,7 @@ final class LessonSession {
         case .multipleChoice(let mc): explanation = mc.explanation
         case .textInput(let input): explanation = input.feedbackNote ?? input.translation ?? input.hint
         case .wordOrder(let order): explanation = order.de
-        case .matching: explanation = nil
+        case .matching, .vocabCard: explanation = nil
         }
 
         feedback = Feedback(
@@ -156,16 +157,18 @@ final class LessonSession {
         case .multipleChoice(let mc): return mc.correctAnswer
         case .textInput(let input): return input.fullSolution
         case .wordOrder(let order): return order.tokens.joined(separator: " ")
-        case .matching: return exercise.answerSummary
+        case .matching, .vocabCard: return exercise.answerSummary
         }
     }
 
     // MARK: - Abschluss
 
     private func finalize(context: ModelContext, now: Date = .now) {
-        summary.total = exercises.count
-        summary.correctCount = exercises.filter { outcomes[$0.id]?.correct == true }.count
-        let wrong = exercises.filter { outcomes[$0.id]?.correct != true }
+        // Vorstellkarten zählen weder als richtig noch als Fehler.
+        let scored = exercises.filter(\.kind.isScored)
+        summary.total = scored.count
+        summary.correctCount = scored.filter { outcomes[$0.id]?.correct == true }.count
+        let wrong = scored.filter { outcomes[$0.id]?.correct != true }
         summary.mistakes = wrong.count
 
         switch mode {

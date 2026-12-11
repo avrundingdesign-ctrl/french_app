@@ -151,11 +151,36 @@ struct WordOrderExercise {
     }
 }
 
+/// Vorstellkarte für ein neues Lektionswort: zeigt Wort, Übersetzung und Beispiel,
+/// bevor es zum ersten Mal abgefragt wird. Keine Aufgabe, keine Bewertung.
+struct VocabCard {
+    let instruction: String
+    /// Das Wort in der Lernsprache (mit Artikel, wie in der Vokabelliste).
+    let word: String
+    let translation: String
+    /// Wortart und Genus („Nomen · männlich“).
+    let detail: String?
+    let example: String?
+    let exampleTranslation: String?
+    /// Hinweis, wenn es keinen Beispielsatz gibt.
+    let note: String?
+    var wordAudio: SpeechText?
+    var exampleAudio: SpeechText?
+}
+
 enum ExerciseKind {
     case multipleChoice(MCExercise)
     case matching(MatchingExercise)
     case textInput(TextInputExercise)
     case wordOrder(WordOrderExercise)
+    case vocabCard(VocabCard)
+
+    /// Vorstellkarten werden nur gezeigt, nicht beantwortet: Sie zählen nicht im
+    /// Ergebnis und landen nie in „Fehler üben“.
+    var isScored: Bool {
+        if case .vocabCard = self { return false }
+        return true
+    }
 
     /// Was der Lautsprecher-Button im Feedback-Banner vorliest: die Lösung
     /// in der Lernsprache — beim Erkennen-MC ersatzweise der Prompt (dort ist
@@ -166,6 +191,7 @@ enum ExerciseKind {
         case .textInput(let input): return input.solutionAudio
         case .wordOrder(let order): return order.solutionAudio
         case .matching: return nil
+        case .vocabCard(let card): return card.wordAudio
         }
     }
 
@@ -185,6 +211,10 @@ enum ExerciseKind {
         case .matching(var matching):
             matching.audioLanguage = nil
             return .matching(matching)
+        case .vocabCard(var card):
+            card.wordAudio = nil
+            card.exampleAudio = nil
+            return .vocabCard(card)
         }
     }
 }
@@ -195,6 +225,11 @@ struct ExerciseRef: Hashable {
     let lessonID: String
     let exerciseIndex: Int
     let subIndex: Int
+
+    /// Vorstellkarten hängen an der Kartengruppe, vor der sie stehen, mit eigenem
+    /// Nummernbereich — so verschieben sie keine `subIndex`-Werte der bewerteten
+    /// Übungen, die „Fehler üben“ gespeichert hat.
+    static let vocabCardSubIndexBase = 1000
 }
 
 /// Text oder Hörtext, der über den Fragen einer Lese-/Höraufgabe stehen bleibt.
@@ -286,9 +321,29 @@ struct ExerciseFactory {
         return direction == .german ? german >= french : french >= german
     }
 
+    /// Alle Übungen einer Lektion in Reihenfolge. Vor der ersten Kartengruppe
+    /// (vocabIntro/vocabProd/matching), in der ein neues Lektionswort steht, kommt
+    /// seine Vorstellkarte: erst zeigen, dann abfragen, dann frei verwenden.
     func exercises(for lesson: CourseLesson) -> [RuntimeExercise] {
-        lesson.exercises.enumerated().flatMap { index, spec in
-            build(spec: spec, lesson: lesson, exerciseIndex: index)
+        let newWords = Set(lesson.newVocab)
+        var presented = Set<String>()
+        return lesson.exercises.enumerated().flatMap { index, spec -> [RuntimeExercise] in
+            let built = build(spec: spec, lesson: lesson, exerciseIndex: index)
+            guard spec.type.introducesVocab, !built.isEmpty else { return built }
+            let ids = (spec.vocab ?? Array(lesson.newVocab.prefix(6)))
+                .filter { newWords.contains($0) && !presented.contains($0) }
+            presented.formUnion(ids)
+            let cards = ids.enumerated().compactMap { offset, vocabID in
+                vocabCard(
+                    vocabID: vocabID,
+                    ref: ExerciseRef(
+                        lessonID: lesson.id,
+                        exerciseIndex: index,
+                        subIndex: ExerciseRef.vocabCardSubIndexBase + offset
+                    )
+                )
+            }
+            return cards + built
         }
     }
 
@@ -607,6 +662,31 @@ struct ExerciseFactory {
             vocabID: spec.vocab?.first,
             promptSummary: faulty,
             answerSummary: answer
+        )
+    }
+
+    private func vocabCard(vocabID: String, ref: ExerciseRef) -> RuntimeExercise? {
+        guard let item = content.vocab(vocabID) else { return nil }
+        var detailParts: [String] = [item.pos.label]
+        if let genderDetail = pair.genderDetail(item) { detailParts.append(genderDetail) }
+        let example = pair.targetExample(item)
+        let card = VocabCard(
+            instruction: String(localized: "Neues Wort"),
+            word: pair.target(item),
+            translation: pair.native(item),
+            detail: detailParts.joined(separator: " · "),
+            example: example,
+            exampleTranslation: example == nil ? nil : pair.nativeExample(item),
+            note: pair.note(item),
+            wordAudio: speech(pair.target(item)),
+            exampleAudio: speech(example)
+        )
+        return RuntimeExercise(
+            ref: ref,
+            kind: .vocabCard(card),
+            vocabID: item.id,
+            promptSummary: card.word,
+            answerSummary: card.translation
         )
     }
 

@@ -166,6 +166,10 @@ final class PronunciationTests: XCTestCase {
                 for pair in matching.pairs {
                     XCTAssertEqual(matching.speech(for: pair)?.text, pair.fr)
                 }
+            case .vocabCard(let card):
+                let audio = try XCTUnwrap(card.wordAudio, "\(exercise.id): neues Wort muss hörbar sein")
+                XCTAssertEqual(audio.text, card.word)
+                XCTAssertEqual(audio.language, "fr-FR")
             }
         }
     }
