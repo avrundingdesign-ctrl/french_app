@@ -33,7 +33,7 @@
           "grammar": ["g_pronouns"],
           "newVocab": ["v_je_mappelle", "v_tu_tappelles", "v_comment", "v_monsieur", "v_madame", "v_et", "v_moi", "v_toi", "v_enchante"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_je_mappelle", "v_comment", "v_et"]},
+            {"type": "vocabIntro", "vocab": ["v_je_mappelle", "v_comment", "v_et", "v_tu_tappelles"]},
             {"type": "cloze", "text": "Je ___ Marie.", "answer": "m'appelle", "choices": ["m'appelle", "t'appelles", "appelle"], "translation": "Ich heiße Marie.", "vocab": ["v_je_mappelle"]},
             {"type": "vocabIntro", "vocab": ["v_monsieur", "v_madame", "v_enchante"]},
             {"type": "matching", "vocab": ["v_moi", "v_toi", "v_et", "v_comment", "v_madame"]},
@@ -83,7 +83,7 @@
             {"type": "conjugation", "verb": "avoir", "person": 0, "translation": "ich habe"},
             {"type": "cloze", "text": "Tu ___ un chien ?", "answer": "as", "choices": ["as", "a", "ai"], "translation": "Hast du einen Hund?", "vocab": ["v_avoir"]},
             {"type": "conjugation", "verb": "avoir", "person": 2, "translation": "er/sie hat"},
-            {"type": "vocabIntro", "vocab": ["v_lage", "v_un_an", "v_avoir_faim"]},
+            {"type": "vocabIntro", "vocab": ["v_lage", "v_un_an", "v_avoir_faim", "v_quel"]},
             {"type": "mcSentence", "question": "Wie fragst du nach dem Alter?", "answer": "Quel âge as-tu ?", "distractors": ["Comment tu t'appelles ?", "Ça va ?"], "translation": "Wie alt bist du?", "vocab": ["v_quel"]},
             {"type": "conjugation", "verb": "avoir", "person": 4, "translation": "ihr habt / Sie haben"},
             {"type": "wordOrder", "fr": "J'ai un chat et un chien", "de": "Ich habe eine Katze und einen Hund", "vocab": ["v_avoir"]},

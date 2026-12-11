@@ -66,7 +66,7 @@ GRAMMAR_REWORKED_LEVELS = {"": {"A1"}, "_de": set()}
 GRAMMAR_MIN_EXAMPLES = 6
 # Freitext-Regel (tools/freetext_check.py, KONZEPT.md §2): In diesen Einheiten bzw.
 # Niveaus sind Verstöße Fehler, sonst eine Sammelwarnung. Wächst mit dem Umbau.
-FREETEXT_STRICT = {"": set(), "_de": set()}
+FREETEXT_STRICT = {"": {"a1_u1"}, "_de": set()}
 
 
 def load(name):
