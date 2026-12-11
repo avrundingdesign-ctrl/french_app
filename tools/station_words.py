@@ -39,6 +39,7 @@ NAMES = {
     "paul", "léa", "julie", "thomas", "marie", "léo", "sophie", "emma", "marco", "ana",
     "martin", "lena", "tom", "meier", "anna", "max", "paris", "lyon", "berlin", "marseille",
     "nice", "bordeaux", "toulouse", "genève", "bruxelles", "rome", "tokyo", "madrid", "londres",
+    "monet",
 }
 
 
@@ -68,7 +69,7 @@ class Course:
         t = self.target
         if isinstance(spec.get("text"), str):
             out.append(spec["text"].replace("___", spec.get("answer") or ""))
-        for key in (t, "passage", "audioScript"):
+        for key in (t, "passage", "passageTitle", "audioScript"):
             if isinstance(spec.get(key), str):
                 out.append(spec[key])
         if spec.get("type") in ("cloze", "errorCorrection", "mcSentence") and spec.get("answer"):
@@ -139,7 +140,39 @@ class Course:
             for ending in ("e", "es", "ons", "ez", "ent", "é", "ée", "és", "ées", "ais", "ait", "aient"):
                 if word.endswith(ending) and len(word) > len(ending) + 2:
                     stem = word[: -len(ending)]
-                    out |= {stem + "er", stem + "ir", stem + "re"}
+                    stems = {stem}
+                    # Stammwechsel: achète ← acheter, préfère ← préférer, appelle ← appeler.
+                    if "è" in stem:
+                        i = stem.rindex("è")
+                        stems |= {stem[:i] + "e" + stem[i + 1:], stem[:i] + "é" + stem[i + 1:]}
+                    if stem[-2:] in ("ll", "tt"):
+                        stems.add(stem[:-1])
+                    # mangeons ← manger, commençons ← commencer.
+                    if stem.endswith("ge") and ending[0] in "oa":
+                        stems.add(stem[:-1])
+                    if stem.endswith("ç"):
+                        stems.add(stem[:-1] + "c")
+                    for s in stems:
+                        out |= {s + "er", s + "ir", s + "re"}
+            # Futur/Conditionnel regelmäßiger Verben: travaillerai ← travailler, prendrait ← prendre.
+            for ending in ("ai", "as", "a", "ons", "ez", "ont", "ais", "ait", "ions", "iez", "aient"):
+                stem = word[: -len(ending)]
+                if word.endswith(ending) and len(stem) > 3 and stem.endswith("r"):
+                    out |= {stem, stem + "e"}
+            # Partizip der Verben auf -indre: atteint ← atteindre, craint ← craindre.
+            for ending in ("int", "ints", "inte", "intes"):
+                if word.endswith(ending) and len(word) > len(ending) + 2:
+                    out.add(word[: -len(ending)] + "indre")
+            # Partizip der Verben auf -ir: réussi ← réussir, fini ← finir.
+            if word.endswith("i") and len(word) > 3:
+                out.add(word + "r")
+            # Männliche Form einer bekannten weiblichen: prochain ← (la semaine) prochaine.
+            if len(word) > 3:
+                out.add(word + "e")
+            # Verben auf -ir mit -iss-: finis, finit, finissons, finissez, finissent.
+            for ending in ("is", "it", "issons", "issez", "issent", "isse", "isses", "issais", "issait", "issaient"):
+                if word.endswith(ending) and len(word) > len(ending) + 2:
+                    out.add(word[: -len(ending)] + "ir")
         else:
             for ending in ("e", "en", "n", "er", "es", "s", "st", "t", "et", "est"):
                 if word.endswith(ending) and len(word) > len(ending) + 2:

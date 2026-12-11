@@ -78,6 +78,12 @@ class Checker:
             for key in ("present", "subjonctif", "praeteritum", "konjunktivII", "imperative"):
                 for form in verb.get(key) or []:
                     add(form, inf)
+            # Participe présent aus der nous-Form: lisant ← lisons ← lire.
+            present = verb.get("present") or []
+            if self.target == "fr" and len(present) > 3:
+                nous = (self.c.tokens(present[3]) or [""])[-1]
+                if nous.endswith("ons"):
+                    add(nous[:-3] + "ant", inf)
             add(verb.get("participle"), inf)
             if verb.get("futurStem"):
                 for ending in FUTUR_ENDINGS:
@@ -90,8 +96,21 @@ class Checker:
                     add(verb["praeteritumStem"] + ending, inf)
         return out
 
+    # Unregelmäßige Formen von Verben ohne Tabelle in verbs.json, die als feste
+    # Wendung bekannt sind: il a plu ← il pleut.
+    EXTRA_FORMS = {"fr": {"plu": {"pleut"}}, "de": {}}
+
     def candidates(self, word):
-        return self.c.lemma_candidates(word) | self.irregular.get(word, set())
+        out = (self.c.lemma_candidates(word) | self.irregular.get(word, set())
+               | self.EXTRA_FORMS[self.target].get(word, set()))
+        # Vorsilbe + unregelmäßiges Verb: souviens ← viens (venir) → souvenir,
+        # comprends ← prends (prendre) → comprendre.
+        if self.target == "fr":
+            for cut in range(1, 5):
+                rest = word[cut:]
+                if len(rest) >= 4:
+                    out |= {word[:cut] + inf for inf in self.irregular.get(rest, ())}
+        return out
 
     def known_in(self, word, pool):
         return word in NAMES or any(x in pool for x in self.candidates(word))
