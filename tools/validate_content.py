@@ -64,6 +64,9 @@ GRAMMAR_REPORT = "--grammar-report" in sys.argv
 # Kurs-Suffix → Niveaus. Wächst mit jedem überarbeiteten Niveau.
 GRAMMAR_REWORKED_LEVELS = {"": {"A1"}, "_de": set()}
 GRAMMAR_MIN_EXAMPLES = 6
+# Freitext-Regel (tools/freetext_check.py, KONZEPT.md §2): In diesen Einheiten bzw.
+# Niveaus sind Verstöße Fehler, sonst eine Sammelwarnung. Wächst mit dem Umbau.
+FREETEXT_STRICT = {"": set(), "_de": set()}
 
 
 def load(name):
@@ -710,6 +713,16 @@ def main() -> int:
 
     # Gegenrichtung (Frankophone lernen Deutsch) — eigenes Dateiset.
     german_vocab = validate_german_course(vocab, errors, warnings)
+
+    # Freitext-Regel: neue Wörter erst vorstellen, dann frei schreiben.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import freetext_check
+    for suffix, target, label in (("", "fr", "FR"), ("_de", "de", "DE")):
+        strict, other = freetext_check.strict_findings(target, FREETEXT_STRICT.get(suffix, set()))
+        for f in strict:
+            errors.append(f"{label} {f.lesson} {f.where()} {f.kind}: {', '.join(f.words)} — {f.reason} (Freitext-Regel)")
+        if other:
+            warnings.append(f"{label}: {other} Freitext-Befunde in noch nicht umgebauten Einheiten (tools/freetext_check.py)")
 
     unused = vocab - set(all_new_vocab) - set(pack_vocab) - german_vocab
     if unused:

@@ -18,12 +18,17 @@ Sichten da, kein harter Fehler.
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-CONTENT = Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+# FRENCHAPP_CONTENT_DIR: eine Kopie prüfen (merge_content.py --check), wie im Validator.
+CONTENT = Path(
+    os.environ.get("FRENCHAPP_CONTENT_DIR")
+    or Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
+)
 GRAMMAR_TYPES = {"cloze", "conjugation", "mcSentence", "errorCorrection", "wordOrder", "translate"}
 TOKEN = {
     "fr": re.compile(r"[a-zàâäçéèêëîïôöûùüÿœæ]+", re.I),

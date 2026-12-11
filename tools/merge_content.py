@@ -15,6 +15,8 @@ Schlüssel enthalten (alle optional):
     "moveRules":       [{"id", "level", "after"}, …]      Regel auf anderes Niveau / an andere Stelle
     "units":           [Einheit (+ "after": Einheits-ID), …]  neue Einheiten im Kurs
     "appendExercises": {Lektions-ID: [Spec, …]}           Übungen hinten an eine Lektion
+    "exerciseUpdates": {Lektions-ID: {Index: Spec}}       Übung an Ort und Stelle ersetzen (Refs bleiben stabil)
+    "lessonVocab":     {Lektions-ID: [Vokabel-ID, …]}     Wörter hinten an newVocab einer Lektion
     "lessonGrammar":   {Lektions-ID: [Regel-ID, …]}       Regeln zusätzlich an eine Lektion binden
     "practice":        {Regel-ID: [Spec, …]}              Übungsbank grammar_practice(_de).json (anhängen)
     "practiceReplace": {Regel-ID: [Spec, …]}              Übungsbank einer Regel komplett ersetzen
@@ -22,6 +24,11 @@ Schlüssel enthalten (alle optional):
     "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
     "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren (auch sections, opensAfter)
     "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
+
+exerciseUpdates: „Fehler üben“ merkt sich Übungen als Lektion + Index + Unterindex.
+Darum nie löschen oder umsortieren — nur ersetzen, und zwar mit gleich vielen
+Teilaufgaben: reading/listening behalten ihre Fragenzahl, Kartengruppen
+(vocabIntro/vocabProd) dürfen nur hinten wachsen, alles andere bleibt eine Aufgabe.
 
 Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — Niveau für Niveau,
 erst Lektionen, dann Pakete. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
@@ -147,6 +154,26 @@ def merge(fragment, files, log):
             raise SystemExit(f"appendExercises: Lektion {lesson_id} fehlt")
         lessons[lesson_id]["exercises"].extend(specs)
         log.append(f"+ {len(specs)} Übungen an {lesson_id}")
+    for lesson_id, updates in fragment.get("exerciseUpdates", {}).items():
+        if lesson_id not in lessons:
+            raise SystemExit(f"exerciseUpdates: Lektion {lesson_id} fehlt")
+        exercises = lessons[lesson_id]["exercises"]
+        for key, spec in updates.items():
+            index = int(key)
+            if not 0 <= index < len(exercises):
+                raise SystemExit(f"exerciseUpdates: {lesson_id} hat keine Übung #{index}")
+            check_stable_slots(exercises[index], spec, f"{lesson_id} #{index}")
+            exercises[index] = spec
+            log.append(f"~ {lesson_id} #{index}: {spec['type']}")
+    for lesson_id, vocab_ids in fragment.get("lessonVocab", {}).items():
+        if lesson_id not in lessons:
+            raise SystemExit(f"lessonVocab: Lektion {lesson_id} fehlt")
+        for vocab_id in vocab_ids:
+            if vocab_id not in by_id:
+                raise SystemExit(f"lessonVocab: Vokabel {vocab_id} fehlt")
+            if vocab_id not in lessons[lesson_id]["newVocab"]:
+                lessons[lesson_id]["newVocab"].append(vocab_id)
+                log.append(f"+ {vocab_id} in {lesson_id}.newVocab")
     for lesson_id, rule_ids in fragment.get("lessonGrammar", {}).items():
         if lesson_id not in lessons:
             raise SystemExit(f"lessonGrammar: Lektion {lesson_id} fehlt")
@@ -200,6 +227,30 @@ def merge(fragment, files, log):
             if key in change:
                 exam[key] = change[key]
         log.append(f"~ Prüfung {exam_id} geändert ({', '.join(change)})")
+
+
+def slots(spec):
+    """Unterindizes, die ExerciseFactory für einen Spec vergibt."""
+    t = spec["type"]
+    if t in ("vocabIntro", "vocabProd"):
+        return len(spec.get("vocab") or [])
+    if t in ("reading", "listening"):
+        return len(spec.get("questions") or [])
+    return 1
+
+
+def check_stable_slots(old, new, where):
+    """Ein Ersatz darf keine gespeicherten Refs (Index + Unterindex) verschieben."""
+    if old["type"] in ("vocabIntro", "vocabProd") or new["type"] in ("vocabIntro", "vocabProd"):
+        before, after = old.get("vocab") or [], new.get("vocab") or []
+        if new["type"] != old["type"] or after[: len(before)] != before:
+            raise SystemExit(f"exerciseUpdates {where}: Kartengruppe darf nur hinten wachsen ({before} → {after})")
+        return
+    if slots(new) != slots(old):
+        raise SystemExit(
+            f"exerciseUpdates {where}: {old['type']} mit {slots(old)} Teilaufgaben → "
+            f"{new['type']} mit {slots(new)} — Refs von „Fehler üben“ würden verrutschen"
+        )
 
 
 LEVEL_ORDER = ["A1", "A2", "B1", "B2", "C1"]
@@ -307,6 +358,7 @@ def main():
             fragment = json.load(f)
         touched |= {l["id"] for u in fragment.get("units", []) for l in u["lessons"]}
         touched |= set(fragment.get("appendExercises", {}))
+        touched |= set(fragment.get("exerciseUpdates", {})) | set(fragment.get("lessonVocab", {}))
         merge(fragment, files, log)
     dedupe_introductions(files, log)
     print("\n".join(log), flush=True)
