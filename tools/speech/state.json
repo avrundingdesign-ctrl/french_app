@@ -4635,15 +4635,19 @@
   },
   "Dr. Weber: Guten Tag! Wie geht es Ihnen?\nMarie: Nicht gut. Ich habe Fieber und Kopfschmerzen.\nDr. Weber: Haben Sie oft Kopfschmerzen?\nMarie: Nein, manchmal.\nDr. Weber: Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend.\nMarie: Danke, Frau Doktor!": {
    "backend": "gemini",
-   "duration": 27.07,
+   "cast": {
+    "Dr. Weber": "de-de-techagent-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 23.7,
    "file": "de/b57d7100b6c8a9e45578.m4a",
-   "fingerprint": "cbacb5fd3f4f3a1a",
+   "fingerprint": "530bd6838e8d15c0",
    "source": "Lektion de_a1_termine_l4",
-   "spoken": "Dr. Weber: Guten Tag! Wie geht es Ihnen?\nMarie: Nicht gut. Ich habe Fieber und Kopfschmerzen.\nDr. Weber: Haben Sie oft Kopfschmerzen?\nMarie: Nein, manchmal.\nDr. Weber: Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend.\nMarie: Danke, Frau Doktor!",
+   "spoken": "Guten Tag! Wie geht es Ihnen? Nicht gut. Ich habe Fieber und Kopfschmerzen. Haben Sie oft Kopfschmerzen? Nein, manchmal. Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend. Danke, Frau Doktor!",
    "status": "ok",
-   "transcript": "Doktor Weber: Guten Tag! Wie geht es Ihnen?\nMarie: Nicht gut. Ich habe Fieber und Kopfschmerzen.\nDoktor Weber: Haben Sie oft Kopfschmerzen?\nMarie: Nein, manchmal.\nDoktor Weber: Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend.\nMarie: Danke, Frau Doktor.",
-   "updated": "2026-12-10",
-   "verify": 0.962,
+   "transcript": "Guten Tag! Wie geht es Ihnen? / Nicht gut. Ich habe Fieber und Kopfschmerzen. / Haben Sie oft Kopfschmerzen? / Nein, manchmal. / Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend. / Danke, Frau Doktor.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Dreißig plus zehn ist vierzig.": {
@@ -12839,15 +12843,21 @@
   },
   "Kellner: Guten Tag! Hier ist die Speisekarte.\nLena: Danke! Ich möchte einen Salat, bitte.\nMarie: Ich nehme das Menü mit Fisch.\nKellner: Und was möchten Sie trinken?\nLena: Ein Wasser, bitte.\nMarie: Und ich möchte einen Tee.\nAm Ende sagt Lena: „Die Rechnung, bitte!“": {
    "backend": "gemini",
-   "duration": 24.18,
+   "cast": {
+    "Erzähler": "de-de-advisor-6",
+    "Kellner": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 19.67,
    "file": "de/aa6d3c099d4c4c1d2af4.m4a",
-   "fingerprint": "25124dabb7cf80bf",
+   "fingerprint": "a84ce647b2cb13bd",
    "source": "Lektion de_a1_u4_l3",
-   "spoken": "Kellner: Guten Tag! Hier ist die Speisekarte.\nLena: Danke! Ich möchte einen Salat, bitte.\nMarie: Ich nehme das Menü mit Fisch.\nKellner: Und was möchten Sie trinken?\nLena: Ein Wasser, bitte.\nMarie: Und ich möchte einen Tee.\nAm Ende sagt Lena: „Die Rechnung, bitte!“",
+   "spoken": "Guten Tag! Hier ist die Speisekarte. Danke! Ich möchte einen Salat, bitte. Ich nehme das Menü mit Fisch. Und was möchten Sie trinken? Ein Wasser, bitte. Und ich möchte einen Tee. Am Ende sagt Lena: „Die Rechnung, bitte!“",
    "status": "ok",
-   "transcript": "Kellner: Guten Tag. Hier ist die Speisekarte. Lena: Danke. Ich möchte einen Salat, bitte. Marie: Ich nehme das Menü mit Fisch. Und was möchten Sie trinken? Lena: Ein Wasser, bitte. Und ich möchte einen Tee. Am Ende sagt Lena: Die Rechnung, bitte.",
-   "updated": "2026-12-10",
-   "verify": 0.942,
+   "transcript": "Guten Tag, hier ist die Speisekarte. / Danke, ich möchte einen Salat, bitte. / Ich nehme das Menü mit Fisch. / Und was möchten Sie trinken? / Ein Wasser, bitte. / Und ich möchte einen Tee / Am Ende sagt Lena: die Rechnung bitte.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Kennst du den kleinen Laden hier?": {
@@ -13672,53 +13682,73 @@
   },
   "Lena: Hallo!\nDer Kellner: Guten Tag! Ein Kaffee?\nLena: Ja, bitte.\nDer Kellner: Bitte schön.\nLena: Danke! Tschüs!": {
    "backend": "gemini",
-   "duration": 11.28,
+   "cast": {
+    "Der Kellner": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9"
+   },
+   "duration": 7.52,
    "file": "de/ad599f8e284cf5212b93.m4a",
-   "fingerprint": "43b7a27adc275ec7",
+   "fingerprint": "6f2489ea84f489d8",
    "source": "Lektion de_a1_u1_l1",
-   "spoken": "Lena: Hallo!\nDer Kellner: Guten Tag! Ein Kaffee?\nLena: Ja, bitte.\nDer Kellner: Bitte schön.\nLena: Danke! Tschüs!",
+   "spoken": "Hallo! Guten Tag! Ein Kaffee? Ja, bitte. Bitte schön. Danke! Tschüs!",
    "status": "ok",
-   "transcript": "Hallo. Der Kellner: Guten Tag. Ein Kaffee? Ja, bitte. Der Kellner: Bitte schön. Danke. Tschüss.",
-   "updated": "2026-12-10",
-   "verify": 0.838,
+   "transcript": "Hallo / Guten Tag. Ein Kaffee? / Ja, bitte. / Bitte schön. / Danke. Tschüss.",
+   "updated": "2026-12-11",
+   "verify": 0.923,
    "voice": "de-de-advisor-10"
   },
   "Lena: Hallo! Ich bin Lena. Und wie heißt du?\nMarie: Hallo, Lena! Ich heiße Marie.\nHerr Meier: Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie?\nMarie: Guten Tag, Herr Meier! Ich heiße Marie.\nHerr Meier: Wie bitte?\nMarie: Marie. Ich heiße Marie.": {
    "backend": "gemini",
-   "duration": 19.52,
+   "cast": {
+    "Herr Meier": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 18.93,
    "file": "de/ae761942eeed8f944d47.m4a",
-   "fingerprint": "cfc10d806561e0ae",
+   "fingerprint": "b6864c03011977b1",
    "source": "Lektion de_a1_u1_l2",
-   "spoken": "Lena: Hallo! Ich bin Lena. Und wie heißt du?\nMarie: Hallo, Lena! Ich heiße Marie.\nHerr Meier: Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie?\nMarie: Guten Tag, Herr Meier! Ich heiße Marie.\nHerr Meier: Wie bitte?\nMarie: Marie. Ich heiße Marie.",
+   "spoken": "Hallo! Ich bin Lena. Und wie heißt du? Hallo, Lena! Ich heiße Marie. Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie? Guten Tag, Herr Meier! Ich heiße Marie. Wie bitte? Marie. Ich heiße Marie.",
    "status": "ok",
-   "transcript": "Hallo! Ich bin Lena. Und wie heißt du? Hallo Lena, ich heiße Marie. Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie? Guten Tag, Herr Meier, ich heiße Marie. Wie bitte? Marie. Ich heiße Marie.",
-   "updated": "2026-12-10",
-   "verify": 0.803,
+   "transcript": "Hallo. Ich bin Lena. Und wie heißt du? / Hallo Lena, ich heiße Marie. / Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie? / Guten Tag, Herr Meier. Ich heiße Marie. / Wie bitte? / Marie. Ich heiße Marie.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Lena: Hallo, Marie! Wie geht's?\nMarie: Ach, ich bin sehr müde. Und du?\nLena: Mir geht es gut, danke. Ein Kaffee?\nMarie: Ja, bitte!\nHerr Meier: Guten Tag! Wie geht es Ihnen?\nMarie: Danke, gut. Und Ihnen?\nHerr Meier: Sehr gut, danke!": {
    "backend": "gemini",
-   "duration": 17.49,
+   "cast": {
+    "Herr Meier": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 18.67,
    "file": "de/1301b38af996aeeb8ef0.m4a",
-   "fingerprint": "191f095a559385bf",
+   "fingerprint": "4b08c4fa6de9a61d",
    "source": "Lektion de_a1_u1_l4",
-   "spoken": "Lena: Hallo, Marie! Wie geht's?\nMarie: Ach, ich bin sehr müde. Und du?\nLena: Mir geht es gut, danke. Ein Kaffee?\nMarie: Ja, bitte!\nHerr Meier: Guten Tag! Wie geht es Ihnen?\nMarie: Danke, gut. Und Ihnen?\nHerr Meier: Sehr gut, danke!",
+   "spoken": "Hallo, Marie! Wie geht's? Ach, ich bin sehr müde. Und du? Mir geht es gut, danke. Ein Kaffee? Ja, bitte! Guten Tag! Wie geht es Ihnen? Danke, gut. Und Ihnen? Sehr gut, danke!",
    "status": "ok",
-   "transcript": "Lena. Hallo Marie, wie geht's? Ach, ich bin sehr müde. Und du? Mir geht es gut, danke. Einen Kaffee? Ja, bitte. Herr Meier, guten Tag. Wie geht es Ihnen? Danke, gut. Und Ihnen? Sehr gut, danke.",
-   "updated": "2026-12-10",
-   "verify": 0.825,
+   "transcript": "Hallo Marie, wie geht's? / Ah, ich bin sehr müde. Und du? / Mir geht es gut. Danke. Ein Kaffee? / Ja, bitte. / Guten Tag, wie geht es Ihnen? / Danke, gut. Und Ihnen? / Sehr gut. Danke.",
+   "updated": "2026-12-11",
+   "verify": 0.964,
    "voice": "de-de-advisor-10"
   },
   "Lena: Ich fahre mit dem Auto.\nMarie: Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße.\nHerr Schulz: Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad.\nFrau Yilmaz: Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.": {
    "backend": "gemini",
-   "duration": 24.52,
+   "cast": {
+    "Frau Yilmaz": "de-de-techagent-9",
+    "Herr Schulz": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 23.1,
    "file": "de/57196117a93c1d2dccab.m4a",
-   "fingerprint": "7b8242159ec003f7",
+   "fingerprint": "91156755a67e2fa0",
    "source": "Lektion de_a1_leute_l3",
-   "spoken": "Lena: Ich fahre mit dem Auto.\nMarie: Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße.\nHerr Schulz: Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad.\nFrau Yilmaz: Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.",
+   "spoken": "Ich fahre mit dem Auto. Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße. Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad. Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.",
    "status": "ok",
-   "transcript": "Lena: Ich fahre mit dem Auto.\nMarie: Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße.\nHerr Schulz: Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad.\nFrau Yilmaz: Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.",
-   "updated": "2026-12-10",
+   "transcript": "Ich fahre mit dem Auto. / Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße. / Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad. / Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.",
+   "updated": "2026-12-11",
    "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
@@ -13737,28 +13767,36 @@
   },
   "Lena: Ist das deine Familie?\nMarie: Ja! Das ist mein Vater, und das ist meine Mutter.\nLena: Und wer ist das?\nMarie: Das ist meine Schwester Julie und ihr Mann Marc. Und das ist ihre Tochter Emma.\nLena: Und dein Bruder?\nMarie: Mein Bruder Luc wohnt auch in Lyon.": {
    "backend": "gemini",
-   "duration": 19.52,
+   "cast": {
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 19.8,
    "file": "de/1183700fcc7ecd066e1c.m4a",
-   "fingerprint": "bb70bff62c431e26",
+   "fingerprint": "7cbed03ea0ac41e3",
    "source": "Lektion de_a1_u2_l3",
-   "spoken": "Lena: Ist das deine Familie?\nMarie: Ja! Das ist mein Vater, und das ist meine Mutter.\nLena: Und wer ist das?\nMarie: Das ist meine Schwester Julie und ihr Mann Marc. Und das ist ihre Tochter Emma.\nLena: Und dein Bruder?\nMarie: Mein Bruder Luc wohnt auch in Lyon.",
+   "spoken": "Ist das deine Familie? Ja! Das ist mein Vater, und das ist meine Mutter. Und wer ist das? Das ist meine Schwester Julie und ihr Mann Marc. Und das ist ihre Tochter Emma. Und dein Bruder? Mein Bruder Luc wohnt auch in Lyon.",
    "status": "ok",
-   "transcript": "Lena, ist das deine Familie?\nJa, das ist mein Vater und das ist meine Mutter.\nUnd wer ist das?\nDas ist meine Schwester Julie und ihr Mann Marc und das ist ihre Tochter Emma.\nUnd dein Bruder?\nMein Bruder Luc wohnt auch in Lyon.",
-   "updated": "2026-12-10",
-   "verify": 0.886,
+   "transcript": "Ist das deine Familie? / Ja, das ist mein Vater, und das ist meine Mutter. / Und wer ist das? / Das ist meine Schwester Julie und ihr Mann Mark. Und das ist ihre Tochter Emma. / Und dein Bruder? / Mein Bruder Luc wohnt auch in Lyon.",
+   "updated": "2026-12-11",
+   "verify": 0.987,
    "voice": "de-de-advisor-10"
   },
   "Lena: Marie, welche Farbe magst du am liebsten?\nMarie: Ich mag Blau, aber am liebsten trage ich Schwarz.\nLena: Ich trage nicht gern Schwarz. Ich mag Rot und Gelb!\nMarie: Und Paul?\nLena: Paul mag Grün, aber er trägt lieber Grau.": {
    "backend": "gemini",
-   "duration": 20.21,
+   "cast": {
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 19.69,
    "file": "de/4a7ac825fffd789caa7d.m4a",
-   "fingerprint": "15ca79cccc826653",
+   "fingerprint": "58ab71efc356b4d0",
    "source": "Lektion de_a1_einkaufen_l2",
-   "spoken": "Lena: Marie, welche Farbe magst du am liebsten?\nMarie: Ich mag Blau, aber am liebsten trage ich Schwarz.\nLena: Ich trage nicht gern Schwarz. Ich mag Rot und Gelb!\nMarie: Und Paul?\nLena: Paul mag Grün, aber er trägt lieber Grau.",
+   "spoken": "Marie, welche Farbe magst du am liebsten? Ich mag Blau, aber am liebsten trage ich Schwarz. Ich trage nicht gern Schwarz. Ich mag Rot und Gelb! Und Paul? Paul mag Grün, aber er trägt lieber Grau.",
    "status": "ok",
-   "transcript": "Lena. Marie, welche Farbe magst du am liebsten? Marie. Ich mag blau, aber am liebsten trage ich schwarz. Lena. Ich trage nicht gern schwarz, ich mag rot und gelb. Und Paul? Lena. Paul mag grün, aber er trägt lieber grau.",
-   "updated": "2026-12-10",
-   "verify": 0.972,
+   "transcript": "Marie, welche Farbe magst du am liebsten? / Ich mag blau, aber am liebsten trage ich schwarz. / Ich trage nicht gern Schwarz. Ich mag Rot und Gelb. / Und Paul? / Paul mag grün, aber er trägt lieber grau.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Lena: Mir geht es gut, danke.": {
@@ -13789,15 +13827,20 @@
   },
   "Lena: Wie viel kostet die Pizza?\nKellner: Vierzehn Euro.\nLena: Und die Pasta?\nKellner: Sechzehn Euro.\nPaul: Und eine Cola?\nKellner: Drei Euro.\nPaul: Gut! Eine Pizza, eine Pasta und zwei Cola, bitte.\nLena: Das sind sechsunddreißig Euro, Paul!": {
    "backend": "gemini",
-   "duration": 26.49,
+   "cast": {
+    "Kellner": "de-de-advisor-10",
+    "Lena": "de-de-tutor-9",
+    "Paul": "de-de-advisor-6"
+   },
+   "duration": 20.33,
    "file": "de/675c3a62089f1c055efe.m4a",
-   "fingerprint": "9dd567e3ec4801c4",
+   "fingerprint": "a7e3e8d9211aa9b5",
    "source": "Lektion de_a1_u3_l2",
-   "spoken": "Lena: Wie viel kostet die Pizza?\nKellner: Vierzehn Euro.\nLena: Und die Pasta?\nKellner: Sechzehn Euro.\nPaul: Und eine Cola?\nKellner: Drei Euro.\nPaul: Gut! Eine Pizza, eine Pasta und zwei Cola, bitte.\nLena: Das sind sechsunddreißig Euro, Paul!",
+   "spoken": "Wie viel kostet die Pizza? Vierzehn Euro. Und die Pasta? Sechzehn Euro. Und eine Cola? Drei Euro. Gut! Eine Pizza, eine Pasta und zwei Cola, bitte. Das sind sechsunddreißig Euro, Paul!",
    "status": "ok",
-   "transcript": "Lena: Wie viel kostet die Pizza?\nKellner: vierzehn Euro.\nLena: Und die Pasta?\nsechzehn Euro.\nPaul: Und eine Cola?\nKellner: drei Euro.\nPaul: Gut, eine Pizza, eine Pasta und zwei Cola, bitte.\nLena: Das sind sechsunddreißig Euro, Paul.",
-   "updated": "2026-12-10",
-   "verify": 0.964,
+   "transcript": "Wie viel kostet die Pizza? / Vierzehn Euro / Und die Pasta? / sechzehn Euro / Und eine Cola? / Drei Euro / Gut. Eine Pizza, eine Pasta und zwei Cola bitte. / Das sind sechsunddreißig Euro, Paul.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Lernt ihr Deutsch?": {
@@ -14764,53 +14807,72 @@
   },
   "Marie: Entschuldigung, wie spät ist es?\nEin Mann: Es ist Viertel nach zehn.\nMarie: Danke! Und wann kommt der Zug aus Lyon?\nDer Mann: Um halb elf. Das ist in fünfzehn Minuten.\nMarie: Super! Mein Bruder ist im Zug.": {
    "backend": "gemini",
-   "duration": 17.76,
+   "cast": {
+    "Der Mann": "de-de-advisor-10",
+    "Ein Mann": "de-de-advisor-10",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 17.71,
    "file": "de/101ee8a76ca4e8bdef39.m4a",
-   "fingerprint": "b9f33f51f50abb35",
+   "fingerprint": "2dcba4d8871a6e7f",
    "source": "Lektion de_a1_u3_l3",
-   "spoken": "Marie: Entschuldigung, wie spät ist es?\nEin Mann: Es ist Viertel nach zehn.\nMarie: Danke! Und wann kommt der Zug aus Lyon?\nDer Mann: Um halb elf. Das ist in fünfzehn Minuten.\nMarie: Super! Mein Bruder ist im Zug.",
+   "spoken": "Entschuldigung, wie spät ist es? Es ist Viertel nach zehn. Danke! Und wann kommt der Zug aus Lyon? Um halb elf. Das ist in fünfzehn Minuten. Super! Mein Bruder ist im Zug.",
    "status": "ok",
-   "transcript": "Entschuldigung, wie spät ist es?\n\nEin Mann:\nEs ist Viertel nach zehn.\n\nDanke. Und wann kommt der Zug aus Lyon?\n\nDer Mann:\nUm halb elf. Das ist in fünfzehn Minuten.\n\nSuper. Mein Bruder ist im Zug.",
-   "updated": "2026-12-10",
-   "verify": 0.909,
+   "transcript": "Entschuldigung, wie spät ist es? / Es ist Viertel nach zehn. / Danke. Und wann kommt der Zug aus Lyon? / Um halb elf? Das ist in fünfzehn Minuten. / Super. Mein Bruder ist im Zug.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Marie: Hallo, Tom! Ist das dein Hund?\nTom: Ja! Er heißt Bello.\nMarie: Wie alt ist Bello?\nTom: Er ist sehr alt.\nMarie: Hat er Hunger?\nTom: Nein, er hat Durst. Und du, Marie? Hast du eine Katze?\nMarie: Nein, ich habe keine Katze.": {
    "backend": "gemini",
-   "duration": 17.26,
+   "cast": {
+    "Marie": "de-de-csagent-4",
+    "Tom": "de-de-advisor-6"
+   },
+   "duration": 20.34,
    "file": "de/501f545a4f6ee6d28890.m4a",
-   "fingerprint": "79fb2243b1b652f7",
+   "fingerprint": "6d981cd225029153",
    "source": "Lektion de_a1_u2_l4",
-   "spoken": "Marie: Hallo, Tom! Ist das dein Hund?\nTom: Ja! Er heißt Bello.\nMarie: Wie alt ist Bello?\nTom: Er ist sehr alt.\nMarie: Hat er Hunger?\nTom: Nein, er hat Durst. Und du, Marie? Hast du eine Katze?\nMarie: Nein, ich habe keine Katze.",
+   "spoken": "Hallo, Tom! Ist das dein Hund? Ja! Er heißt Bello. Wie alt ist Bello? Er ist sehr alt. Hat er Hunger? Nein, er hat Durst. Und du, Marie? Hast du eine Katze? Nein, ich habe keine Katze.",
    "status": "ok",
-   "transcript": "Hallo Tom! Ist das dein Hund?\nJa, er heißt Bello.\nWie alt ist Bello?\nEr ist sehr alt.\nHat er Hunger?\nNein, er hat Durst.\nUnd du, Marie? Hast du eine Katze?\nNein, ich habe keine Katze.",
-   "updated": "2026-12-10",
-   "verify": 0.824,
+   "transcript": "Hallo Tom! Ist das dein Hund? / Ja, er heißt Bello. / Wie alt ist Bello? / Er ist sehr alt. / Hat er Hunger? / Nein, er hat Durst. Und du, Marie? Hast du eine Katze? / Nein, ich habe keine Katze.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Marie: Lena, wer kommt?\nLena: Tom kommt, und Herr Meier kommt auch.\nMarie: Hat Tom eine Freundin?\nLena: Nein, Tom hat keine Freundin.\nMarie: Und Herr Meier? Hat er Kinder?\nLena: Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.": {
    "backend": "gemini",
-   "duration": 19.98,
+   "cast": {
+    "Lena": "de-de-tutor-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 21.53,
    "file": "de/a2248b97a3e3ce61f72e.m4a",
-   "fingerprint": "f3a78c2640fd4135",
+   "fingerprint": "c5010a8eabbd5432",
    "source": "Lektion de_a1_u2_l2",
-   "spoken": "Marie: Lena, wer kommt?\nLena: Tom kommt, und Herr Meier kommt auch.\nMarie: Hat Tom eine Freundin?\nLena: Nein, Tom hat keine Freundin.\nMarie: Und Herr Meier? Hat er Kinder?\nLena: Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.",
+   "spoken": "Lena, wer kommt? Tom kommt, und Herr Meier kommt auch. Hat Tom eine Freundin? Nein, Tom hat keine Freundin. Und Herr Meier? Hat er Kinder? Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.",
    "status": "ok",
-   "transcript": "Marie, Lena, wer kommt? Tom kommt. Und Herr Meier kommt auch? Marie, hat Tom eine Freundin? Nein, Tom hat keine Freundin. Und Herr Meier, hat er Kinder? Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.",
-   "updated": "2026-12-10",
-   "verify": 0.903,
+   "transcript": "Lena, wer kommt / Tom kommt und Herr Meier kommt auch. / Hat Tom eine Freundin? / Nein, Tom hat keine Freundin. / Und Herr Meier, hat er Kinder? / Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Marie: Mein Vorname ist Marie, mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin.\nCarlos: Ich heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch.\nAnna: Ich komme aus der Schweiz, aus Lugano. Ich spreche Italienisch.\nJenny: Hallo! Ich komme aus den USA. Meine Eltern wohnen in New York.": {
    "backend": "gemini",
-   "duration": 28.76,
+   "cast": {
+    "Anna": "de-de-tutor-9",
+    "Carlos": "de-de-advisor-10",
+    "Jenny": "de-de-techagent-9",
+    "Marie": "de-de-csagent-4"
+   },
+   "duration": 31.41,
    "file": "de/e17f6b427dc42488077f.m4a",
-   "fingerprint": "b15c421e3a3f0c9b",
+   "fingerprint": "99d4766444dee2a1",
    "source": "Lektion de_a1_leute_l1",
-   "spoken": "Marie: Mein Vorname ist Marie, mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin.\nCarlos: Ich heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch.\nAnna: Ich komme aus der Schweiz, aus Lugano. Ich spreche Italienisch.\nJenny: Hallo! Ich komme aus den USA. Meine Eltern wohnen in New York.",
+   "spoken": "Mein Vorname ist Marie, mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin. Ich heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch. Ich komme aus der Schweiz, aus Lugano. Ich spreche Italienisch. Hallo! Ich komme aus den USA. Meine Eltern wohnen in New York.",
    "status": "ok",
-   "transcript": "Marie.\nMein Vorname ist Marie. Mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin.\nCarlos.\nIch heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch.\nAnna.\nIch komme aus der Schweiz, aus Lugano. Ich spreche Italienisch.\nJenny.\nHallo, ich komme aus den USA. Meine Eltern wohnen in New York.",
-   "updated": "2026-12-10",
+   "transcript": "Mein Vorname ist Marie. Mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin. / Ich heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch. / Ich komme aus der Schweiz, aus Lugano. Ich spreche Italienisch. / Hallo! Ich komme aus den USA. Meine Eltern wohnen in New York.",
+   "updated": "2026-12-11",
    "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
@@ -18424,15 +18486,19 @@
   },
   "Tom: Hallo! Ich bin Tom. Ich wohne hier.\nMarie: Hallo, Tom! Ich heiße Marie. Ich wohne auch hier.\nTom: Ah, super! Woher kommst du?\nMarie: Ich komme aus Frankreich, aus Lyon. Und du?\nTom: Ich komme aus Hamburg.": {
    "backend": "gemini",
-   "duration": 18.47,
+   "cast": {
+    "Marie": "de-de-csagent-4",
+    "Tom": "de-de-advisor-6"
+   },
+   "duration": 17.41,
    "file": "de/e80351d90625d172158d.m4a",
-   "fingerprint": "da2d1b998b8c948c",
+   "fingerprint": "0cc4dac3c686bcff",
    "source": "Lektion de_a1_u1_l3",
-   "spoken": "Tom: Hallo! Ich bin Tom. Ich wohne hier.\nMarie: Hallo, Tom! Ich heiße Marie. Ich wohne auch hier.\nTom: Ah, super! Woher kommst du?\nMarie: Ich komme aus Frankreich, aus Lyon. Und du?\nTom: Ich komme aus Hamburg.",
+   "spoken": "Hallo! Ich bin Tom. Ich wohne hier. Hallo, Tom! Ich heiße Marie. Ich wohne auch hier. Ah, super! Woher kommst du? Ich komme aus Frankreich, aus Lyon. Und du? Ich komme aus Hamburg.",
    "status": "ok",
-   "transcript": "Hallo, ich bin Tom, ich wohne hier. Marie. Hallo Tom, ich heiße Marie, ich wohne auch hier. Ah, super. Woher kommst du? Marie. Ich komme aus Frankreich, aus Lyon. Und du? Tom. Ich komme aus Hamburg.",
-   "updated": "2026-12-10",
-   "verify": 0.958,
+   "transcript": "Hallo, ich bin Tom. Ich wohne hier. / Hallo Tom, ich heiße Marie. Ich wohne auch hier. / Ah, super! Woher kommst du? / Ich komme aus Frankreich, aus Lyon. Und du? / Ich komme aus Hamburg.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Toms Eltern wohnen in Hamburg.": {
@@ -18736,15 +18802,19 @@
   },
   "Verkäufer: Guten Tag! Welche Größe haben Sie?\nMarie: Größe 39. Was kosten die Schuhe in Schwarz?\nVerkäufer: Neunzig Euro.\nMarie: Oh, das ist zu teuer!\nVerkäufer: Die Schuhe in Braun sind billig: fünfundvierzig Euro.\nMarie: Gut, ich kaufe die Schuhe in Braun. Kann ich mit Karte bezahlen?\nVerkäufer: Ja, natürlich!": {
    "backend": "gemini",
-   "duration": 27.54,
+   "cast": {
+    "Marie": "de-de-csagent-4",
+    "Verkäufer": "de-de-advisor-10"
+   },
+   "duration": 24.85,
    "file": "de/e4865e47aee5e41853dd.m4a",
-   "fingerprint": "a0d1f050d90f98e8",
+   "fingerprint": "b54edabcb12f60c7",
    "source": "Lektion de_a1_einkaufen_l3",
-   "spoken": "Verkäufer: Guten Tag! Welche Größe haben Sie?\nMarie: Größe 39. Was kosten die Schuhe in Schwarz?\nVerkäufer: Neunzig Euro.\nMarie: Oh, das ist zu teuer!\nVerkäufer: Die Schuhe in Braun sind billig: fünfundvierzig Euro.\nMarie: Gut, ich kaufe die Schuhe in Braun. Kann ich mit Karte bezahlen?\nVerkäufer: Ja, natürlich!",
+   "spoken": "Guten Tag! Welche Größe haben Sie? Größe 39. Was kosten die Schuhe in Schwarz? Neunzig Euro. Oh, das ist zu teuer! Die Schuhe in Braun sind billig: fünfundvierzig Euro. Gut, ich kaufe die Schuhe in Braun. Kann ich mit Karte bezahlen? Ja, natürlich!",
    "status": "ok",
-   "transcript": "Verkäufer: Guten Tag. Welche Größe haben Sie?\nMarie: Größe neununddreißig. Was kosten die Schuhe in Schwarz?\nVerkäufer: Neunzig Euro.\nOh, das ist zu teuer.\nDie Schuhe in Braun sind billig. Fünfundvierzig Euro.\nGut, ich kaufe die Schuhe in Braun. Kann ich mit Karte bezahlen?\nVerkäufer: Ja, natürlich.",
-   "updated": "2026-12-10",
-   "verify": 0.877,
+   "transcript": "Guten Tag, welche Größe haben Sie? / Größe neununddreißig. Was kosten die Schuhe in Schwarz? / Neunzig Euro / Oh, das ist zu teuer. / Die Schuhe in Braun sind billig. Fünfundvierzig Euro. / Gut, ich kaufe die Schuhe in braun. Kann ich mit Karte bezahlen? / Ja, natürlich.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "de-de-advisor-10"
   },
   "Verstehst du?": {
@@ -47878,15 +47948,19 @@
   },
   "Julie : Voilà Marc. C'est un ami. Il est français.\nPaul : Et la femme ici ?\nJulie : C'est Anna, une amie. Elle est allemande.\nPaul : Et le garçon ?\nJulie : C'est Tom. Il a 6 ans.\nPaul : Les gens sont contents !\nJulie : Oui, et moi aussi !": {
    "backend": "gemini",
-   "duration": 19.46,
+   "cast": {
+    "Julie": "fr-fr-advisor-6",
+    "Paul": "fr-fr-podcaster-6"
+   },
+   "duration": 18.34,
    "file": "fr/90611fdeb21333c38851.m4a",
-   "fingerprint": "6797327787e2216a",
+   "fingerprint": "2da049f83433fc6e",
    "source": "Lektion a1_u2_l2",
-   "spoken": "Julie : Voilà Marc. C'est un ami. Il est français.\nPaul : Et la femme ici ?\nJulie : C'est Anna, une amie. Elle est allemande.\nPaul : Et le garçon ?\nJulie : C'est Tom. Il a 6 ans.\nPaul : Les gens sont contents !\nJulie : Oui, et moi aussi !",
+   "spoken": "Voilà Marc. C'est un ami. Il est français. Et la femme ici ? C'est Anna, une amie. Elle est allemande. Et le garçon ? C'est Tom. Il a 6 ans. Les gens sont contents ! Oui, et moi aussi !",
    "status": "ok",
-   "transcript": "Julie, voilà Marc. C'est un ami. Il est français.\nEt la femme, ici ?\nC'est Anna. Une amie. Elle est allemande.\nEt le garçon ?\nC'est Tom. Il a six ans.\nLes gens sont contents.\nOui, et moi aussi.",
-   "updated": "2026-12-10",
-   "verify": 0.826,
+   "transcript": "Voilà Marc. C'est un ami. Il est français. / Et la femme ici ? / C'est Anna, une amie. Elle est allemande. / Et le garçon ? / Cet homme, il a six ans. / Les gens sont contents / Oui, et moi aussi.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
   "Julie a des chats et un chien.": {
@@ -50192,15 +50266,19 @@
   },
   "La vendeuse : Bonjour, madame !\nJulie : Bonjour ! Je voudrais une veste bleue, s'il vous plaît.\nLa vendeuse : Vous faites quelle taille ?\nJulie : Je fais du 38.\nLa vendeuse : Voilà, une veste bleue en 38.\nJulie : Elle coûte combien ?\nLa vendeuse : Quarante-neuf euros.\nJulie : Ce n'est pas cher ! Je prends la veste.\nLa vendeuse : Vous payez en espèces ?\nJulie : Non, par carte bancaire.": {
    "backend": "gemini",
-   "duration": 34.46,
+   "cast": {
+    "Julie": "fr-fr-advisor-6",
+    "La vendeuse": "fr-fr-tutor-12"
+   },
+   "duration": 24.02,
    "file": "fr/aee8e0d5851de01649e0.m4a",
-   "fingerprint": "e33d7ac50715bdeb",
+   "fingerprint": "cc20a3f372e5dba0",
    "source": "Lektion a1_courses_l3",
-   "spoken": "La vendeuse : Bonjour, madame !\nJulie : Bonjour ! Je voudrais une veste bleue, s'il vous plaît.\nLa vendeuse : Vous faites quelle taille ?\nJulie : Je fais du 38.\nLa vendeuse : Voilà, une veste bleue en 38.\nJulie : Elle coûte combien ?\nLa vendeuse : Quarante-neuf euros.\nJulie : Ce n'est pas cher ! Je prends la veste.\nLa vendeuse : Vous payez en espèces ?\nJulie : Non, par carte bancaire.",
+   "spoken": "Bonjour, madame ! Bonjour ! Je voudrais une veste bleue, s'il vous plaît. Vous faites quelle taille ? Je fais du 38. Voilà, une veste bleue en 38. Elle coûte combien ? Quarante-neuf euros. Ce n'est pas cher ! Je prends la veste. Vous payez en espèces ? Non, par carte bancaire.",
    "status": "ok",
-   "transcript": "La vendeuse :\nBonjour madame.\nJulie :\nBonjour, je voudrais une veste bleue, s'il vous plaît.\nLa vendeuse :\nVous faites quelle taille ?\nJulie :\nJe fais du trente-huit.\nLa vendeuse :\nVoilà, une veste bleue en trente-huit.\nJulie :\nElle coûte combien ?\nLa vendeuse :\nQuarante-neuf euros.\nJulie :\nCe n'est pas cher, je prends la veste.\nLa vendeuse :\nVous payez en espèces ?\nJulie :\nNon, par carte bancaire.",
-   "updated": "2026-12-10",
-   "verify": 0.939,
+   "transcript": "Bonjour madame / Bonjour, je voudrais une veste bleue, s'il vous plaît. / Vous faites quelle taille ? / Je fais du trente-huit / Voilà, une veste bleue en trente-huit. / Elle coûte combien ? / quarante-neuf euros / Ce n'est pas cher. Je prends la veste. / Vous payez en espèces ? / Non, par carte bancaire.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
   "La vendeuse m'a donné un échantillon de parfum.": {
@@ -52415,14 +52493,19 @@
   },
   "Le serveur : Bonsoir ! Vous êtes combien ?\nJulie : Nous sommes deux.\nLe serveur : Voilà une table et la carte.\nThomas : Merci. Je prends le menu à quinze euros : salade, poisson et riz.\nJulie : Et moi, je prends la viande et des légumes.\nLe serveur : Et vous buvez du vin ?\nThomas : Non, de l'eau, s'il vous plaît.": {
    "backend": "gemini",
-   "duration": 30.89,
+   "cast": {
+    "Julie": "fr-fr-advisor-6",
+    "Le serveur": "fr-fr-podcaster-6",
+    "Thomas": "fr-fr-tutor-10"
+   },
+   "duration": 22.04,
    "file": "fr/b3f661c36a42e59b2740.m4a",
-   "fingerprint": "f8a0abd60630ac88",
+   "fingerprint": "a756dde328e22d03",
    "source": "Lektion a1_u4_l4",
-   "spoken": "Le serveur : Bonsoir ! Vous êtes combien ?\nJulie : Nous sommes deux.\nLe serveur : Voilà une table et la carte.\nThomas : Merci. Je prends le menu à quinze euros : salade, poisson et riz.\nJulie : Et moi, je prends la viande et des légumes.\nLe serveur : Et vous buvez du vin ?\nThomas : Non, de l'eau, s'il vous plaît.",
+   "spoken": "Bonsoir ! Vous êtes combien ? Nous sommes deux. Voilà une table et la carte. Merci. Je prends le menu à quinze euros : salade, poisson et riz. Et moi, je prends la viande et des légumes. Et vous buvez du vin ? Non, de l'eau, s'il vous plaît.",
    "status": "ok",
-   "transcript": "Le serveur.\nBonsoir. Vous êtes combien ?\nJulie.\nNous sommes deux.\nLe serveur.\nVoilà une table et la carte.\nThomas.\nMerci. Je prends le menu à quinze euros. Salade, poisson et riz.\nJulie.\nEt moi, je prends la viande et des légumes.\nLe serveur.\nEt vous buvez du vin ?\nThomas.\nNon, de l'eau, s'il vous plaît.",
-   "updated": "2026-12-10",
+   "transcript": "Bonsoir, vous êtes combien ? / Nous sommes deux. / Voilà, une table et la carte. / Merci, je prends le menu à quinze euros : salade, poisson et riz. / Et moi, je prends la viande et des légumes. / Et vous buvez du vin ? / Non, de l'eau, s'il vous plaît.",
+   "updated": "2026-12-11",
    "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
@@ -53897,15 +53980,20 @@
   },
   "Léa : Salut ! Je m'appelle Léa. Et toi, comment tu t'appelles ?\nPaul : Moi ? Je m'appelle Paul.\nLéa : Enchantée, Paul !\nPaul : Enchanté, Léa !\nThomas : Bonsoir ! Et moi, je m'appelle Thomas.\nPaul : Bonsoir, Thomas ! Enchanté !": {
    "backend": "gemini",
-   "duration": 16.24,
+   "cast": {
+    "Léa": "fr-fr-tutor-12",
+    "Paul": "fr-fr-podcaster-6",
+    "Thomas": "fr-fr-tutor-10"
+   },
+   "duration": 16.22,
    "file": "fr/c787fafe926631e92bba.m4a",
-   "fingerprint": "71a18fd1515d5bfa",
+   "fingerprint": "93ea383c2cc3c224",
    "source": "Lektion a1_u1_l2",
-   "spoken": "Léa : Salut ! Je m'appelle Léa. Et toi, comment tu t'appelles ?\nPaul : Moi ? Je m'appelle Paul.\nLéa : Enchantée, Paul !\nPaul : Enchanté, Léa !\nThomas : Bonsoir ! Et moi, je m'appelle Thomas.\nPaul : Bonsoir, Thomas ! Enchanté !",
+   "spoken": "Salut ! Je m'appelle Léa. Et toi, comment tu t'appelles ? Moi ? Je m'appelle Paul. Enchantée, Paul ! Enchanté, Léa ! Bonsoir ! Et moi, je m'appelle Thomas. Bonsoir, Thomas ! Enchanté !",
    "status": "ok",
-   "transcript": "Salut, je m'appelle Léa. Et toi, comment tu t'appelles ? Moi, je m'appelle Paul. Enchantée, Paul. Enchanté, Léa. Thomas ? Bonsoir, et moi, je m'appelle Thomas. Bonsoir Thomas, enchantée.",
-   "updated": "2026-12-10",
-   "verify": 0.874,
+   "transcript": "Salut, je m'appelle Léa. Et toi, comment tu t'appelles ? / Moi, je m'appelle Paul. / Enchantée, Paul. / Enchantée, Léa. / Bonsoir et moi je m'appelle Thomas. / Bonsoir Thomas. Enchantée.",
+   "updated": "2026-12-11",
+   "verify": 0.923,
    "voice": "fr-fr-advisor-6"
   },
   "Léa : « Samedi soir, à huit heures, ma famille et mes amis sont ici. »": {
@@ -54713,15 +54801,20 @@
   },
   "Madame Martin : Bonjour ! Un café ?\nLéa : Non, merci. Un thé, s'il vous plaît. Et un croissant.\nPaul : Et moi, un café et un croissant aussi.\nMadame Martin : Voilà ! Le sucre et le lait sont ici.\nPaul : Merci ! C'est combien ?\nMadame Martin : Un thé, un café et deux croissants : huit euros.": {
    "backend": "gemini",
-   "duration": 23.7,
+   "cast": {
+    "Léa": "fr-fr-tutor-12",
+    "Madame Martin": "fr-fr-advisor-6",
+    "Paul": "fr-fr-podcaster-6"
+   },
+   "duration": 21.81,
    "file": "fr/2c28a07061e78cd0dc1f.m4a",
-   "fingerprint": "24aee3ad834e32ab",
+   "fingerprint": "9b3e7519af9c94dc",
    "source": "Lektion a1_u4_l1",
-   "spoken": "Madame Martin : Bonjour ! Un café ?\nLéa : Non, merci. Un thé, s'il vous plaît. Et un croissant.\nPaul : Et moi, un café et un croissant aussi.\nMadame Martin : Voilà ! Le sucre et le lait sont ici.\nPaul : Merci ! C'est combien ?\nMadame Martin : Un thé, un café et deux croissants : huit euros.",
+   "spoken": "Bonjour ! Un café ? Non, merci. Un thé, s'il vous plaît. Et un croissant. Et moi, un café et un croissant aussi. Voilà ! Le sucre et le lait sont ici. Merci ! C'est combien ? Un thé, un café et deux croissants : huit euros.",
    "status": "ok",
-   "transcript": "Madame Martin ?\nBonjour !\nUn café ?\nNon, merci. Un thé, s'il vous plaît.\nEt un croissant.\nEt moi, un café et un croissant aussi.\nVoilà. Le sucre et le lait sont ici.\nMerci. C'est combien ?\nUn thé, un café et deux croissants, huit euros.",
-   "updated": "2026-12-10",
-   "verify": 0.837,
+   "transcript": "Bonjour, un café ? / Non, merci. Un thé, s'il vous plaît, et un croissant. / Et moi, un café et un croissant aussi. / Voilà. Le sucre et le lait sont ici. / Merci. C'est combien ? / Un thé, un café et deux croissants. Huit euros.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
   "Madame Martin a quatre-vingt-treize ans.": {
@@ -54869,15 +54962,21 @@
   },
   "Marco : Bonjour ! Je m'appelle Marco. Je viens d'Italie, de Rome. Et toi, Ana, tu viens d'où ?\nAna : Moi, je suis espagnole, de Madrid.\nSophie : Bonjour ! Je viens de Suisse, de Genève. Je parle français et allemand.\nYuki : Salut ! Je viens du Japon. Je parle anglais et je comprends le français.": {
    "backend": "gemini",
-   "duration": 25.72,
+   "cast": {
+    "Ana": "fr-fr-advisor-6",
+    "Marco": "fr-fr-podcaster-6",
+    "Sophie": "fr-fr-tutor-12",
+    "Yuki": "fr-fr-tutor-10"
+   },
+   "duration": 24.43,
    "file": "fr/1c07802628070619bed7.m4a",
-   "fingerprint": "35af496a53518315",
+   "fingerprint": "a1b90b542177744c",
    "source": "Lektion a1_pays_l2",
-   "spoken": "Marco : Bonjour ! Je m'appelle Marco. Je viens d'Italie, de Rome. Et toi, Ana, tu viens d'où ?\nAna : Moi, je suis espagnole, de Madrid.\nSophie : Bonjour ! Je viens de Suisse, de Genève. Je parle français et allemand.\nYuki : Salut ! Je viens du Japon. Je parle anglais et je comprends le français.",
+   "spoken": "Bonjour ! Je m'appelle Marco. Je viens d'Italie, de Rome. Et toi, Ana, tu viens d'où ? Moi, je suis espagnole, de Madrid. Bonjour ! Je viens de Suisse, de Genève. Je parle français et allemand. Salut ! Je viens du Japon. Je parle anglais et je comprends le français.",
    "status": "ok",
-   "transcript": "Marco ? Bonjour, je m'appelle Marco. Je viens d'Italie, de Rome. Et toi Anna, tu viens d'où ? Moi, je suis espagnole, de Madrid. Sophie ? Bonjour, je viens de Suisse, de Genève. Je parle français et allemand. Yuki ? Salut, je viens du Japon. Je parle anglais et je comprends le français.",
-   "updated": "2026-12-10",
-   "verify": 0.981,
+   "transcript": "Bonjour, je m'appelle Marco. Je viens d'Italie, de Rome. Et toi Anna, tu viens d'où ? / Moi, je suis espagnole, de Madrid. / Bonjour, je viens de Suisse, de Genève. Je parle français et allemand. / Salut, je viens du Japon. Je parle anglais et je comprends le français.",
+   "updated": "2026-12-11",
+   "verify": 0.987,
    "voice": "fr-fr-advisor-6"
   },
   "Marco est italien.": {
@@ -58509,15 +58608,19 @@
   },
   "Paul : Bonjour, madame !\nLa boulangère : Bonjour ! Un croissant ?\nPaul : Oui, s'il vous plaît.\nLa boulangère : Voilà !\nPaul : Merci ! Au revoir !": {
    "backend": "gemini",
-   "duration": 13.75,
+   "cast": {
+    "La boulangère": "fr-fr-advisor-6",
+    "Paul": "fr-fr-podcaster-6"
+   },
+   "duration": 8.29,
    "file": "fr/b1b44f4e28ed45f9cd07.m4a",
-   "fingerprint": "85a9e0fe0167d25a",
+   "fingerprint": "d8ad596c53e13710",
    "source": "Lektion a1_u1_l1",
-   "spoken": "Paul : Bonjour, madame !\nLa boulangère : Bonjour ! Un croissant ?\nPaul : Oui, s'il vous plaît.\nLa boulangère : Voilà !\nPaul : Merci ! Au revoir !",
+   "spoken": "Bonjour, madame ! Bonjour ! Un croissant ? Oui, s'il vous plaît. Voilà ! Merci ! Au revoir !",
    "status": "ok",
-   "transcript": "Paul.\nBonjour madame.\nLa boulangère.\nBonjour. Un croissant ?\nOui, s'il vous plaît.\nLe voilà.\nMerci. Au revoir.",
-   "updated": "2026-12-10",
-   "verify": 0.825,
+   "transcript": "Bonjour madame. / Bonjour, un croissant / Oui, s'il vous plaît. / Voilà / Merci. Au revoir.",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
   "Paul : Merci ! Au revoir !": {
@@ -61340,15 +61443,19 @@
   },
   "Thomas : Salut ! Tu t'appelles comment ?\nJulie : Julie. Et toi ?\nThomas : Thomas. J'ai dix-neuf ans. Et toi, tu as quel âge ?\nJulie : J'ai vingt et un ans.\nThomas : Et ton numéro ?\nJulie : C'est le zéro six, quatorze, trente et un, cinquante-deux, soixante-sept.": {
    "backend": "gemini",
-   "duration": 20.25,
+   "cast": {
+    "Julie": "fr-fr-advisor-6",
+    "Thomas": "fr-fr-tutor-10"
+   },
+   "duration": 21.73,
    "file": "fr/3e168602160038a970e6.m4a",
-   "fingerprint": "0ad003e3d79cc485",
+   "fingerprint": "9ba1d05c3d513cb8",
    "source": "Lektion a1_u3_l2",
-   "spoken": "Thomas : Salut ! Tu t'appelles comment ?\nJulie : Julie. Et toi ?\nThomas : Thomas. J'ai dix-neuf ans. Et toi, tu as quel âge ?\nJulie : J'ai vingt et un ans.\nThomas : Et ton numéro ?\nJulie : C'est le zéro six, quatorze, trente et un, cinquante-deux, soixante-sept.",
+   "spoken": "Salut ! Tu t'appelles comment ? Julie. Et toi ? Thomas. J'ai dix-neuf ans. Et toi, tu as quel âge ? J'ai vingt et un ans. Et ton numéro ? C'est le zéro six, quatorze, trente et un, cinquante-deux, soixante-sept.",
    "status": "ok",
-   "transcript": "Thomas.\nSalut ! Tu t'appelles comment ?\nJulie.\nJulie. Et toi ?\nThomas.\nJ'ai dix-neuf ans. Et toi, tu as quel âge ?\nJ'ai vingt et un ans.\nEt ton numéro ?\nC'est le zéro six, quatorze, trente et un, cinquante-deux, soixante-sept.",
-   "updated": "2026-12-10",
-   "verify": 0.887,
+   "transcript": "Salut ! Tu t'appelles comment ? / Julie. Et toi ? / Thomas, j'ai dix-neuf ans. Et toi, tu as quel âge ? / J'ai vingt et un ans / Et ton numéro ? / C'est le zéro six quatorze trente et un cinquante-deux soixante-sept",
+   "updated": "2026-12-11",
+   "verify": 1.0,
    "voice": "fr-fr-advisor-6"
   },
   "Thomas ? Il est étudiant.": {
