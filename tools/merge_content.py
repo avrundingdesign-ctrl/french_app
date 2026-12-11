@@ -16,10 +16,11 @@ Schlüssel enthalten (alle optional):
     "units":           [Einheit (+ "after": Einheits-ID), …]  neue Einheiten im Kurs
     "appendExercises": {Lektions-ID: [Spec, …]}           Übungen hinten an eine Lektion
     "lessonGrammar":   {Lektions-ID: [Regel-ID, …]}       Regeln zusätzlich an eine Lektion binden
-    "practice":        {Regel-ID: [Spec, …]}              Übungsbank grammar_practice(_de).json
+    "practice":        {Regel-ID: [Spec, …]}              Übungsbank grammar_practice(_de).json (anhängen)
+    "practiceReplace": {Regel-ID: [Spec, …]}              Übungsbank einer Regel komplett ersetzen
     "packs":           [Paket (+ "after": Paket-ID), …]   Wortschatz-Pakete in packs(_de).json
     "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
-    "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren
+    "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren (auch sections, opensAfter)
     "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
 
 Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — Niveau für Niveau,
@@ -166,6 +167,12 @@ def merge(fragment, files, log):
         lesson.update(rebuilt)
         log.append(f"~ {lesson_id} behandelt jetzt {linked}")
 
+    for rule_id, specs in fragment.get("practiceReplace", {}).items():
+        if not any(r["id"] == rule_id for r in rules):
+            raise SystemExit(f"practiceReplace: Regel {rule_id} fehlt")
+        before = len(bank.get(rule_id, []))
+        bank[rule_id] = list(specs)
+        log.append(f"~ Bank {rule_id} ersetzt: {before} → {len(specs)} Übungen")
     for rule_id, specs in fragment.get("practice", {}).items():
         bank.setdefault(rule_id, []).extend(specs)
         log.append(f"+ {len(specs)} Bank-Übungen für {rule_id}")

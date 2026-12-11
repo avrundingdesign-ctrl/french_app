@@ -270,17 +270,41 @@ struct ExamplePair: Codable, Hashable {
     let de: String
 }
 
+/// Tabelle in einer gegliederten Grammatik-Erklärung (z. B. die Formen eines Verbs).
+/// Zellen dürfen einfaches Markdown enthalten (fett via **…**).
+struct GrammarTable: Codable, Hashable {
+    let headers: [String]?
+    let rows: [[String]]
+}
+
+/// Ein Abschnitt der ausführlichen Erklärung: Überschrift, Text, optional Tabelle
+/// und Beispiele.
+struct GrammarSection: Codable, Hashable {
+    let title: String
+    let text: String?
+    let table: GrammarTable?
+    let examples: [ExamplePair]?
+}
+
 struct GrammarRule: Codable, Identifiable, Hashable {
     let id: String
     let title: String
     let level: CEFRLevel
-    /// Erklärung auf Deutsch, einfaches Markdown (fett via **…**).
+    /// Erklärung auf Deutsch, einfaches Markdown (fett via **…**). Mit `sections`
+    /// ist das der kurze Einstieg („worum geht es, wozu brauche ich das“).
     let explanation: String
     let examples: [ExamplePair]
     /// Typischer Fehler deutschsprachiger Lernender.
     let typicalMistake: String?
     /// Infinitive, deren Konjugationstabellen auf der Detailseite gezeigt werden.
     let verbTables: [String]?
+    /// Ausführliche Erklärung in Abschnitten (Formen, Gebrauch, Besonderheiten …).
+    /// Fehlt sie, zeigt die Detailseite nur `explanation`.
+    let sections: [GrammarSection]?
+    /// Lektion, nach der sich die Station öffnet. Fehlt das Feld, öffnet sie nach der
+    /// ersten verknüpften Lektion — reicht deren Stoff nicht für eine sinnvolle Runde,
+    /// wandert der Öffnungspunkt hierüber nach hinten.
+    let opensAfter: String?
 }
 
 struct GrammarFile: Codable {

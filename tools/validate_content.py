@@ -59,6 +59,11 @@ DICTATION_WORDS = (2, 12)
 # und die 90-%-Hürde heißt dort praktisch „fehlerfrei“. Nur Warnung, kein Fehler.
 GRAMMAR_PRACTICE_TARGET = 10
 GRAMMAR_REPORT = "--grammar-report" in sys.argv
+# Überarbeitete Niveaus (Grammatik-Ausbau): hier muss jede Regel eine gegliederte
+# Erklärung haben und jede Station schon beim Öffnen eine volle Runde füllen.
+# Kurs-Suffix → Niveaus. Wächst mit jedem überarbeiteten Niveau.
+GRAMMAR_REWORKED_LEVELS = {"": {"A1"}, "_de": set()}
+GRAMMAR_MIN_EXAMPLES = 6
 
 
 def load(name):
@@ -107,19 +112,100 @@ def check_grammar_practice(suffix, rules, check, verbs, errors, lesson_ids=None)
 
 def grammar_practice_counts(rules, course, bank, target_key):
     """Übungen pro Station — gezählt wie GrammarPractice.allExercises in der App:
-    Grammatik-Übungen der verknüpften Lektionen + Beispielsätze (≥ 3 Wörter in der
-    Lernsprache) + Übungsbank."""
+    Überarbeitete Regeln (mit sections) nur die Übungsbank. Sonst Grammatik-Übungen
+    der verknüpften Lektionen + Beispielsätze (≥ 3 Wörter in der Lernsprache) + Bank."""
     counts = {}
     for rule_id, rule in rules.items():
-        n = 0
+        own = [ex for ex in bank.get(rule_id, []) if ex.get("type") in GRAMMAR_PRACTICE_TYPES]
+        if rule.get("sections"):
+            counts[rule_id] = len(own)
+            continue
+        n = len(own)
         for unit in course["units"]:
             for lesson in unit["lessons"]:
                 if rule_id in (lesson.get("grammar") or []):
                     n += sum(1 for ex in lesson["exercises"] if ex["type"] in GRAMMAR_PRACTICE_TYPES)
         n += sum(1 for ex in rule["examples"] if len(ex[target_key].split(" ")) >= 3)
-        n += sum(1 for ex in bank.get(rule_id, []) if ex.get("type") in GRAMMAR_PRACTICE_TYPES)
         counts[rule_id] = n
     return counts
+
+
+def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings):
+    """Gegliederte Erklärungen (sections), Öffnungspunkt (opensAfter) und — für
+    überarbeitete Niveaus — Mindestanforderungen an Erklärung und Station."""
+    lessons = [l for u in course["units"] for l in u["lessons"]]
+    order = [l["id"] for l in lessons]
+    linked = {}
+    for i, lesson in enumerate(lessons):
+        for rule_id in lesson.get("grammar") or []:
+            linked.setdefault(rule_id, []).append(i)
+    reworked = GRAMMAR_REWORKED_LEVELS.get(suffix, set())
+    missing_text, thin_opening, rows = [], [], []
+
+    for rule_id, rule in rules.items():
+        where = f"Regel {rule_id}"
+        opens = rule.get("opensAfter")
+        if opens is not None and opens not in order:
+            errors.append(f"{where}: opensAfter {opens} ist keine Lektion dieses Kurses")
+            continue
+        first = linked.get(rule_id, [None])[0]
+        if opens is not None and first is not None and order.index(opens) < first:
+            errors.append(f"{where}: opensAfter {opens} liegt vor der ersten verknüpften Lektion")
+
+        sections = rule.get("sections")
+        if sections is not None:
+            if not isinstance(sections, list) or not sections:
+                errors.append(f"{where}: sections muss eine nicht-leere Liste sein")
+                sections = []
+            for k, section in enumerate(sections):
+                if not isinstance(section.get("title"), str) or not section["title"].strip():
+                    errors.append(f"{where} Abschnitt {k}: Titel fehlt")
+                table = section.get("table")
+                if table is not None:
+                    rows_ = table.get("rows")
+                    if not isinstance(rows_, list) or not rows_ or not all(isinstance(r, list) and r for r in rows_):
+                        errors.append(f"{where} Abschnitt {k}: Tabelle braucht Zeilen")
+                        continue
+                    widths = {len(r) for r in rows_}
+                    if table.get("headers"):
+                        widths.add(len(table["headers"]))
+                    if len(widths) != 1:
+                        errors.append(f"{where} Abschnitt {k}: Tabellenzeilen unterschiedlich breit {sorted(widths)}")
+                for ex in section.get("examples") or []:
+                    if not ex.get("fr") or not ex.get("de"):
+                        errors.append(f"{where} Abschnitt {k}: Beispiel ohne fr/de")
+
+        if rule["level"] not in reworked:
+            continue
+        opening = order.index(opens) if opens else first
+        own = [ex for ex in bank.get(rule_id, []) if ex.get("type") in GRAMMAR_PRACTICE_TYPES]
+        at_open = sum(1 for ex in own
+                      if ex.get("afterLesson") is None or (ex["afterLesson"] in order and order.index(ex["afterLesson"]) <= (opening or 0)))
+        has_table = any(sec.get("table") for sec in (sections or []))
+        full_text = bool(sections) and has_table and len(rule["examples"]) >= GRAMMAR_MIN_EXAMPLES
+        if not full_text:
+            missing_text.append(rule_id)
+        if at_open < GRAMMAR_PRACTICE_TARGET:
+            thin_opening.append(rule_id)
+        rows.append((rule, order[opening] if opening is not None else "–", at_open, len(own), full_text))
+
+    for level in sorted(reworked):
+        if missing_text:
+            warnings.append(
+                f"{title} {level}: {len(missing_text)} Regeln noch ohne ausführliche Erklärung "
+                f"(sections mit Tabelle + ≥ {GRAMMAR_MIN_EXAMPLES} Beispiele; Details: --grammar-report)"
+            )
+        if thin_opening:
+            warnings.append(
+                f"{title} {level}: {len(thin_opening)} Stationen mit < {GRAMMAR_PRACTICE_TARGET} Aufgaben "
+                f"beim Öffnen (Details: --grammar-report)"
+            )
+    if GRAMMAR_REPORT and rows:
+        print(f"\n{title} — überarbeitete Stationen: Öffnung nach · Aufgaben beim Öffnen/gesamt · Erklärung")
+        for rule, opening, at_open, total, full_text in rows:
+            mark = "   " if at_open >= GRAMMAR_PRACTICE_TARGET and full_text else "⚠️ "
+            print(f"    {mark}{rule['id']:<24} {opening:<16} {at_open:3d}/{total:<3d} "
+                  f"{'ausführlich' if full_text else 'kurz'}")
 
 
 def report_grammar_practice(title, rules, counts, bank, warnings):
@@ -364,6 +450,7 @@ def validate_german_course(vocab, errors, warnings):
         errors.append(f"DE-Kurs: Vokabeln mehrfach eingeführt: {sorted(dupes)}")
 
     bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors, set(lesson_ids))
+    check_grammar_structure("_de", "DE-Kurs", rules_de, course, bank_de, errors, warnings)
     report_grammar_practice(
         "DE-Kurs", rules_de, grammar_practice_counts(rules_de, course, bank_de, "de"), bank_de, warnings
     )
@@ -515,6 +602,7 @@ def main() -> int:
                     errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
     bank = check_grammar_practice("", rules, check_spec, verbs, errors, set(lesson_ids))
+    check_grammar_structure("", "FR-Kurs", rules, course, bank, errors, warnings)
     report_grammar_practice(
         "FR-Kurs", rules, grammar_practice_counts(rules, course, bank, "fr"), bank, warnings
     )

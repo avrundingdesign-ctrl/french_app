@@ -393,7 +393,7 @@ struct HomePathView: View {
         case .grammar(let rule):
             let subtitle: String
             if stop.state == .locked {
-                let lesson = content.lessons(covering: rule.id).first?.title ?? ""
+                let lesson = content.openingLesson(for: rule)?.title ?? ""
                 subtitle = String(localized: "Öffnet sich nach der Lektion „\(lesson)“")
             } else if let best = snapshot.grammarScore(rule.id) {
                 let percent = Int((best * 100).rounded())

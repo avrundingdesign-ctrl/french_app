@@ -177,6 +177,13 @@ final class ContentStore {
         orderedLessons.filter { ($0.grammar ?? []).contains(grammarID) }
     }
 
+    /// Die Lektion, nach der sich die Station einer Regel öffnet: `opensAfter`,
+    /// sonst die erste verknüpfte Lektion.
+    func openingLesson(for rule: GrammarRule) -> CourseLesson? {
+        if let id = rule.opensAfter, let lesson = lessonByID[id] { return lesson }
+        return lessons(covering: rule.id).first
+    }
+
     /// Grammatikregeln eines Niveaus in Kursreihenfolge.
     func grammarRules(for level: CEFRLevel) -> [GrammarRule] {
         grammarRules.filter { $0.level == level }

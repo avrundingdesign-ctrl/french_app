@@ -216,7 +216,8 @@ struct RoadMap: Equatable {
             let firstSlot = levelStops.first?.slot ?? goalSlot
             let placed = content.grammarRules(for: level).enumerated()
                 .map { index, rule -> (rule: GrammarRule, slot: Double, order: Int) in
-                    let slot = content.lessons(covering: rule.id).compactMap { lessonSlots[$0.id] }.min()
+                    // Die Station steht dort, wo sie sich öffnet (`opensAfter` bzw. erste Lektion).
+                    let slot = content.openingLesson(for: rule).flatMap { lessonSlots[$0.id] }
                     return (rule, slot ?? firstSlot, index)
                 }
                 .sorted { ($0.slot, $0.order) < ($1.slot, $1.order) }

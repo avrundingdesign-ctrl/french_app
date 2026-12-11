@@ -37,6 +37,10 @@ struct GrammarPracticeView: View {
     @State private var mistakes: [Mistake] = []
     @State private var finished = false
     @State private var showRule = false
+    /// Stationsmodus, erster Besuch: erst die Erklärung lesen, dann üben.
+    @State private var showIntro = false
+    /// Erklärung während der Runde (Knopf in der Kopfzeile).
+    @State private var showRuleSheet = false
 
     private struct Mistake: Identifiable {
         let id: String
@@ -54,7 +58,9 @@ struct GrammarPracticeView: View {
 
     var body: some View {
         Group {
-            if let exercise = current, !finished {
+            if showIntro, let station {
+                introView(station)
+            } else if let exercise = current, !finished {
                 activeView(exercise)
             } else if built {
                 finishedView
@@ -66,9 +72,85 @@ struct GrammarPracticeView: View {
             guard !built else { return }
             built = true
             buildSession()
+            showIntro = station.map { !hasVisited($0) } ?? false
             #if DEBUG
             runDemoFlags()
             #endif
+        }
+        .sheet(isPresented: $showRuleSheet) {
+            if let rule = station ?? rules.first {
+                ruleSheet(rule)
+            }
+        }
+    }
+
+    /// Schon einmal an dieser Station gewesen? Dann startet die Runde direkt.
+    private func hasVisited(_ rule: GrammarRule) -> Bool {
+        let ruleID = rule.id
+        let descriptor = FetchDescriptor<GrammarProgress>(predicate: #Predicate { $0.ruleID == ruleID })
+        return ((try? modelContext.fetchCount(descriptor)) ?? 0) > 0
+    }
+
+    // MARK: - Erst lesen, dann üben
+
+    private func introView(_ rule: GrammarRule) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.body.weight(.heavy))
+                        .foregroundStyle(Color.secondary)
+                }
+                Text("Erst lesen, dann üben")
+                    .font(.subheadline.weight(.heavy))
+                    .foregroundStyle(Theme.grammar)
+                Spacer()
+            }
+            .padding(.horizontal)
+            .padding(.top, 12)
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    Text(rule.title)
+                        .font(.title2.weight(.heavy))
+                    GrammarExplanationContent(rule: rule, content: content)
+                }
+                .padding()
+                .padding(.bottom, 80)
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                withAnimation { showIntro = false }
+            } label: {
+                Text("Los geht's: \(exercises.count) Aufgaben")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.chunky(Theme.grammar))
+            .padding(.horizontal)
+            .padding(.bottom, 8)
+            .background(Theme.background.opacity(0.001))
+        }
+    }
+
+    private func ruleSheet(_ rule: GrammarRule) -> some View {
+        NavigationStack {
+            ScrollView {
+                GrammarExplanationContent(rule: rule, content: content)
+                    .padding()
+            }
+            .background(Theme.background)
+            .navigationTitle(rule.title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Fertig") { showRuleSheet = false }
+                }
+            }
         }
     }
 
@@ -98,6 +180,10 @@ struct GrammarPracticeView: View {
     /// `--demo-station-result [score]`: springt direkt zum Ergebnis (für Screenshots).
     private func runDemoFlags() {
         let arguments = ProcessInfo.processInfo.arguments
+        // `--skip-station-intro`: direkt in die Runde (Screenshots der Aufgaben).
+        if arguments.contains("--skip-station-intro") || arguments.contains("--demo-station-result") {
+            showIntro = false
+        }
         guard let flag = arguments.firstIndex(of: "--demo-station-result"), !exercises.isEmpty else { return }
         let ratio = arguments.indices.contains(flag + 1) ? Double(arguments[flag + 1]) ?? 1 : 1
         correctCount = Int((Double(exercises.count) * ratio).rounded())
@@ -125,6 +211,16 @@ struct GrammarPracticeView: View {
                 Text("\(index + 1)/\(exercises.count)")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                if rules.count == 1 {
+                    Button {
+                        showRuleSheet = true
+                    } label: {
+                        Image(systemName: "book.fill")
+                            .font(.body.weight(.heavy))
+                            .foregroundStyle(Theme.grammar)
+                    }
+                    .accessibilityLabel("Regel nachlesen")
+                }
             }
             .padding(.horizontal)
             .padding(.top, 12)

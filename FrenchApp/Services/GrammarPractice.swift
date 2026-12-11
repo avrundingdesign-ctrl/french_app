@@ -21,10 +21,18 @@ enum GrammarMastery {
     }
 }
 
-/// Baut Übungssessions zu Grammatikthemen aus drei Quellen:
-/// 1. die Grammatik-Übungen der verknüpften Lektionen,
-/// 2. Satzbau-Übungen aus den Beispielsätzen der Regel,
-/// 3. die Übungsbank (`grammar_practice*.json`) — dort kommen künftige Inhalte hinzu.
+/// Baut Übungssessions zu Grammatikthemen.
+///
+/// **Überarbeitete Regeln** (mit gegliederter Erklärung `sections`) nehmen **nur** ihre
+/// Übungsbank (`grammar_practice*.json`) in die Station: Die Bank ist eigens fürs Thema
+/// geschrieben, jede Aufgabe übt die Regel, steht in ihrer Erklärung und trägt mit
+/// `afterLesson` den Wortschatz-Riegel. Kopien der Lektionsaufgaben gehören nicht
+/// hinein — die waren oft Vokabelfragen („___ tu t'appelles ?“ → Comment) und
+/// wiederholten nur die obere Straße.
+///
+/// Noch nicht überarbeitete Regeln bauen ihre Station wie früher: Grammatik-Übungen
+/// der verknüpften Lektionen + Beispielsätze + Bank. So stellt jede Regel genau dann
+/// um, wenn Text und Bank zusammen fertig sind.
 /// Welche Regeln ins Training dürfen, entscheidet der Aufrufer über die Regelliste.
 struct GrammarPractice {
     /// Übungstypen, die Grammatik abfragen — Vokabel-Typen bleiben draußen.
@@ -49,11 +57,42 @@ struct GrammarPractice {
 
     /// Alle Übungen zu einer Regel (ungemischt, ohne Limit).
     ///
-    /// `completedLessons`: Fortschritt des Lernenden. Gesetzt, kommen nur Übungen aus
-    /// abgeschlossenen Lektionen dazu (und Bank-Übungen, deren `afterLesson` geschafft
-    /// ist) — eine Regel wie „Adjektive“ wird in späteren Einheiten mit neuem Wortschatz
-    /// wiederholt, der in der Station sonst zu früh auftauchen würde. `nil` = alles.
+    /// `completedLessons`: Fortschritt des Lernenden. Gesetzt, kommen nur Bank-Aufgaben,
+    /// deren `afterLesson` geschafft ist (bzw. ohne Bank: Übungen aus abgeschlossenen
+    /// Lektionen) — eine Regel wie „Adjektive“ wächst so mit dem Wortschatz späterer
+    /// Einheiten mit, ohne ihn zu früh abzufragen. `nil` = alles.
     func allExercises(for rule: GrammarRule, completedLessons: Set<String>? = nil) -> [RuntimeExercise] {
+        let bankSpecs = bank[rule.id] ?? []
+        let bankExercises = bankExercises(for: rule, specs: bankSpecs, completedLessons: completedLessons)
+        if Self.usesBankOnly(rule) {
+            return bankExercises
+        }
+        return legacyExercises(for: rule, completedLessons: completedLessons) + bankExercises
+    }
+
+    /// Überarbeitete Regel (gegliederte Erklärung): Die Station besteht nur aus der Bank.
+    static func usesBankOnly(_ rule: GrammarRule) -> Bool {
+        !(rule.sections ?? []).isEmpty
+    }
+
+    /// Übungsbank — mit `completedLessons` nur Aufgaben, deren `afterLesson` geschafft ist.
+    private func bankExercises(
+        for rule: GrammarRule,
+        specs: [ExerciseSpec],
+        completedLessons: Set<String>?
+    ) -> [RuntimeExercise] {
+        specs.enumerated().compactMap { index, spec in
+            guard Self.grammarSpecTypes.contains(spec.type) else { return nil }
+            if let completedLessons, let gate = spec.afterLesson, !completedLessons.contains(gate) {
+                return nil
+            }
+            let ref = ExerciseRef(lessonID: Self.practiceRefPrefix + rule.id, exerciseIndex: index, subIndex: 0)
+            return factory.standaloneExercise(spec: spec, ref: ref)
+        }
+    }
+
+    /// Alte Zusammenstellung (nicht überarbeitete Regeln): Lektionsaufgaben + Beispielsätze.
+    private func legacyExercises(for rule: GrammarRule, completedLessons: Set<String>?) -> [RuntimeExercise] {
         var result: [RuntimeExercise] = []
 
         for lesson in content.lessons(covering: rule.id)
@@ -72,18 +111,6 @@ struct GrammarPractice {
         for (index, example) in rule.examples.enumerated() {
             let spec = ExerciseSpec(type: .wordOrder, fr: example.fr, de: example.de)
             let ref = ExerciseRef(lessonID: rule.id, exerciseIndex: 1000 + index, subIndex: 0)
-            if let exercise = factory.standaloneExercise(spec: spec, ref: ref) {
-                result.append(exercise)
-            }
-        }
-
-        // Übungsbank.
-        for (index, spec) in (bank[rule.id] ?? []).enumerated()
-        where Self.grammarSpecTypes.contains(spec.type) {
-            if let completedLessons, let gate = spec.afterLesson, !completedLessons.contains(gate) {
-                continue
-            }
-            let ref = ExerciseRef(lessonID: Self.practiceRefPrefix + rule.id, exerciseIndex: index, subIndex: 0)
             if let exercise = factory.standaloneExercise(spec: spec, ref: ref) {
                 result.append(exercise)
             }

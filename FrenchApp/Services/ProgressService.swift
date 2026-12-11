@@ -85,10 +85,14 @@ struct ProgressSnapshot {
 
     // MARK: - Grammatik
 
-    /// Grammatikregeln gelten als behandelt, sobald eine verknüpfte Lektion abgeschlossen
-    /// ist — dann öffnet sich ihre Station.
+    /// Eine Grammatikregel gilt als behandelt — ihre Station ist offen —, sobald die
+    /// Lektion geschafft ist, nach der sie sich öffnet (`opensAfter`, sonst eine
+    /// verknüpfte Lektion).
     func isGrammarCovered(_ ruleID: String) -> Bool {
         if Self.unlockAllOverride { return true }
+        if let opening = content.grammarByID[ruleID]?.opensAfter {
+            return isCompleted(opening)
+        }
         return content.lessons(covering: ruleID).contains { isCompleted($0.id) }
     }
 

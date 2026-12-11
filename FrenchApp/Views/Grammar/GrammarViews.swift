@@ -127,57 +127,7 @@ struct GrammarDetailView: View {
                     }
                 }
 
-                Text(.init(rule.explanation))
-                    .font(.body)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if !rule.examples.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Beispiele")
-                            .font(.headline)
-                        ForEach(rule.examples, id: \.fr) { example in
-                            HStack(alignment: .firstTextBaseline, spacing: 10) {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(example.fr)
-                                        .font(.body.weight(.semibold))
-                                    Text(example.de)
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                if let target = content.pair.targetText(fr: example.fr, de: example.de) {
-                                    SpeakerButton(
-                                        speech: SpeechText(text: target, language: content.direction.targetLocaleID),
-                                        level: rule.level
-                                    )
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(12)
-                            .panelBackground(radius: 10)
-                        }
-                    }
-                }
-
-                if let mistake = rule.typicalMistake {
-                    HStack(alignment: .top, spacing: 10) {
-                        Image(systemName: "exclamationmark.triangle.fill")
-                            .foregroundStyle(Theme.warning)
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("Typischer Fehler")
-                                .font(.subheadline.bold())
-                            Text(.init(mistake))
-                                .font(.subheadline)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(12)
-                    .background(Theme.warning.opacity(0.10), in: RoundedRectangle(cornerRadius: 10))
-                }
-
-                if let infinitives = rule.verbTables, !infinitives.isEmpty {
-                    conjugationSection(infinitives)
-                }
+                GrammarExplanationContent(rule: rule, content: content)
 
                 practiceButton
 
@@ -209,25 +159,6 @@ struct GrammarDetailView: View {
                 .padding(.vertical, 6)
             }
             .buttonStyle(.chunky(Theme.grammar))
-        }
-    }
-
-    // MARK: - Konjugationstabellen
-
-    private func conjugationSection(_ infinitives: [String]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("Konjugation")
-                .font(.headline)
-
-            ForEach(infinitives, id: \.self) { infinitive in
-                if content.direction == .german {
-                    if let verb = content.germanConjugator.verb(infinitive) {
-                        GermanConjugationTable(verb: verb, conjugator: content.germanConjugator)
-                    }
-                } else if let verb = content.conjugator.verb(infinitive) {
-                    ConjugationTable(verb: verb, conjugator: content.conjugator)
-                }
-            }
         }
     }
 

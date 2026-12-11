@@ -87,6 +87,59 @@ final class GrammarPracticeTests: XCTestCase {
         )
     }
 
+    // MARK: - Überarbeitete Regeln: Station nur aus der Bank
+
+    /// Kopie einer Regel mit gegliederter Erklärung (= überarbeitet) und optionalem Öffnungspunkt.
+    private func reworked(_ rule: GrammarRule, opensAfter: String? = nil) -> GrammarRule {
+        GrammarRule(
+            id: rule.id, title: rule.title, level: rule.level, explanation: rule.explanation,
+            examples: rule.examples, typicalMistake: rule.typicalMistake, verbTables: rule.verbTables,
+            sections: [GrammarSection(title: "Die Formen", text: nil,
+                                      table: GrammarTable(headers: nil, rows: [["je", "ich"]]), examples: nil)],
+            opensAfter: opensAfter
+        )
+    }
+
+    func testReworkedRuleUsesOnlyItsBank() throws {
+        let rule = try XCTUnwrap(content.grammarByID["g_pronouns"])
+        let bankCount = content.practiceExercises(for: rule.id).count
+        XCTAssertGreaterThan(bankCount, 0)
+
+        let exercises = practice.allExercises(for: reworked(rule))
+        XCTAssertEqual(exercises.count, bankCount, "Nur die Bank, keine Lektionskopien oder Beispielsätze")
+        // Keine Kopien aus „Je m'appelle …“ (dort: Comment, Enchantée, toi = Vokabelfragen).
+        XCTAssertTrue(exercises.allSatisfy { $0.ref.lessonID.hasPrefix(GrammarPractice.practiceRefPrefix) })
+    }
+
+    func testRuleWithoutSectionsKeepsLegacyStation() throws {
+        let rule = try XCTUnwrap(content.grammarByID["g_pronouns"])
+        let exercises = practice.allExercises(for: rule)
+        XCTAssertTrue(exercises.contains { !$0.ref.lessonID.hasPrefix(GrammarPractice.practiceRefPrefix) },
+                      "Nicht überarbeitete Regeln behalten Lektionsaufgaben + Beispielsätze")
+        XCTAssertGreaterThan(exercises.count, content.practiceExercises(for: rule.id).count)
+    }
+
+    func testOpeningLessonPrefersOpensAfter() throws {
+        let rule = try XCTUnwrap(content.grammarByID["g_pronouns"])
+        let first = try XCTUnwrap(content.lessons(covering: rule.id).first)
+        XCTAssertEqual(content.openingLesson(for: rule)?.id, rule.opensAfter ?? first.id)
+        let later = try XCTUnwrap(content.lesson(after: first))
+        XCTAssertEqual(content.openingLesson(for: reworked(rule, opensAfter: later.id))?.id, later.id)
+    }
+
+    /// Jede überarbeitete Station füllt schon beim Öffnen eine volle Runde — mit dem
+    /// Wortschatz-Stand genau dieses Moments.
+    func testReworkedStationsFillARoundWhenTheyOpen() throws {
+        for rule in content.grammarRules where GrammarPractice.usesBankOnly(rule) {
+            let opening = try XCTUnwrap(content.openingLesson(for: rule), "\(rule.id): keine Öffnungs-Lektion")
+            let index = try XCTUnwrap(content.orderedLessons.firstIndex { $0.id == opening.id })
+            let known = Set(content.orderedLessons.prefix(index + 1).map(\.id))
+            let count = practice.allExercises(for: rule, completedLessons: known).count
+            XCTAssertGreaterThanOrEqual(count, GrammarMastery.sessionSize,
+                                        "\(rule.id): nur \(count) Aufgaben beim Öffnen nach \(opening.id)")
+        }
+    }
+
     func testBankExerciseWaitsForItsLesson() throws {
         let rule = try XCTUnwrap(content.grammarRules.first)
         let lesson = try XCTUnwrap(content.orderedLessons.last)
