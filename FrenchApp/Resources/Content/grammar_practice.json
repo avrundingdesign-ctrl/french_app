@@ -2618,6 +2618,77 @@
           "v_le_chien"
         ],
         "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ suis allemande. Et toi ?",
+        "answer": "Je",
+        "choices": [
+          "Je",
+          "Tu",
+          "Elle"
+        ],
+        "translation": "Ich bin Deutsche. Und du?",
+        "hint": "suis gehört zu je – allemande zeigt nur, dass eine Frau spricht.",
+        "vocab": [
+          "v_allemand",
+          "v_toi"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Salut Thomas ! ___ es content ?",
+        "answer": "tu",
+        "choices": [
+          "tu",
+          "toi",
+          "vous"
+        ],
+        "translation": "Hallo Thomas! Bist du zufrieden?",
+        "hint": "Vor dem Verb steht tu – toi nur allein oder nach et.",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "de": "Er ist Deutscher.",
+        "fr": "Il est allemand.",
+        "vocab": [
+          "v_allemand"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Du erzählst von Julie: «Sie ist müde.» Was sagst du?",
+        "answer": "Elle est fatiguée.",
+        "distractors": [
+          "Vous êtes fatiguée.",
+          "Elles sont fatiguées."
+        ],
+        "translation": "Sie ist müde. — sie (eine Frau) = elle. vous ist die höfliche Anrede (Sie), elles steht für mehrere Frauen.",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Léa, Julie et Thomas ? Elles sont ici.",
+        "answer": "Léa, Julie et Thomas ? Ils sont ici.",
+        "distractors": [
+          "Léa, Julie et Thomas ? Elle est ici.",
+          "Léa, Julie et Thomas ? Il est ici."
+        ],
+        "translation": "Léa, Julie und Thomas? Sie sind hier.",
+        "hint": "Ist auch nur ein Mann dabei, heißt es ils – auch wenn die Frauen in der Mehrheit sind.",
+        "vocab": [
+          "v_ici"
+        ],
+        "afterLesson": "a1_u1_l3"
       }
     ],
     "g_etre": [
