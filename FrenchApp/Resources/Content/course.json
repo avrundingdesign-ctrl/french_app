@@ -158,7 +158,7 @@
             {"type": "vocabIntro", "vocab": ["v_mon", "v_ma", "v_mes"]},
             {"type": "cloze", "text": "___ mère est fatiguée.", "answer": "Ma", "choices": ["Ma", "Mon", "Mes"], "translation": "Meine Mutter ist müde.", "vocab": ["v_ma"]},
             {"type": "cloze", "text": "___ père est content.", "answer": "Mon", "choices": ["Mon", "Ma", "Mes"], "translation": "Mein Vater ist froh.", "vocab": ["v_mon"]},
-            {"type": "vocabIntro", "vocab": ["v_ton", "v_son"]},
+            {"type": "vocabIntro", "vocab": ["v_ton", "v_son", "v_tes"]},
             {"type": "cloze", "text": "C'est ___ sœur ?", "answer": "ta", "choices": ["ta", "ton", "tes"], "translation": "Ist das deine Schwester?", "vocab": ["v_ta"]},
             {"type": "matching", "vocab": ["v_mon", "v_ta", "v_mes", "v_son", "v_sa"]},
             {"type": "cloze", "text": "C'est ___ famille.", "answer": "sa", "choices": ["sa", "son", "ses"], "translation": "Das ist seine/ihre Familie.", "vocab": ["v_sa"]},
@@ -233,7 +233,7 @@
             {"type": "matching", "vocab": ["v_vingt", "v_trente", "v_quarante", "v_cinquante", "v_soixante"]},
             {"type": "mcSentence", "question": "«vingt-cinq» ist …", "answer": "25", "distractors": ["35", "15", "52"]},
             {"type": "mcSentence", "question": "Wie sagst du «31»?", "answer": "trente et un", "distractors": ["trente-un", "vingt et onze", "trois-un"], "translation": "Bei 21/31/41/51/61: … et un"},
-            {"type": "vocabIntro", "vocab": ["v_combien"]},
+            {"type": "vocabIntro", "vocab": ["v_combien", "v_dix_sept", "v_dix_huit", "v_dix_neuf"]},
             {"type": "mcSentence", "question": "Du willst den Preis wissen. Was fragst du?", "answer": "C'est combien ?", "distractors": ["C'est comment ?", "C'est quand ?"], "translation": "Wie viel kostet das?", "vocab": ["v_combien"]},
             {"type": "mcSentence", "question": "«quarante-quatre» ist …", "answer": "44", "distractors": ["40", "54", "14"]},
             {"type": "cloze", "text": "J'ai ___ ans.", "answer": "dix-sept", "translation": "Ich bin 17 Jahre alt.", "hint": "Zahl als Wort — mit Bindestrich.", "vocab": ["v_dix_sept"]},
@@ -250,7 +250,7 @@
           "grammar": ["g_numbers70"],
           "newVocab": ["v_soixante_dix", "v_soixante_quinze", "v_quatre_vingts", "v_quatre_vingt_dix", "v_cent", "v_mille"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_soixante_dix", "v_quatre_vingts", "v_quatre_vingt_dix"]},
+            {"type": "vocabIntro", "vocab": ["v_soixante_dix", "v_quatre_vingts", "v_quatre_vingt_dix", "v_soixante_quinze"]},
             {"type": "matching", "vocab": ["v_soixante_dix", "v_quatre_vingts", "v_quatre_vingt_dix", "v_cent", "v_mille"]},
             {"type": "mcSentence", "question": "«71» heißt …", "answer": "soixante et onze", "distractors": ["soixante-dix-un", "septante et un", "soixante-onze"], "translation": "70 + 11 — mit «et»"},
             {"type": "mcSentence", "question": "«95» heißt …", "answer": "quatre-vingt-quinze", "distractors": ["quatre-vingts-quinze", "neuf-cinq", "quatre-vingt-cinq"]},
@@ -420,7 +420,7 @@
           "grammar": ["g_er_verbs"],
           "newVocab": ["v_parler", "v_aimer", "v_habiter", "v_travailler", "v_manger", "v_ecouter", "v_regarder", "v_la_musique"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_parler", "v_aimer", "v_habiter"]},
+            {"type": "vocabIntro", "vocab": ["v_parler", "v_aimer", "v_habiter", "v_travailler"]},
             {"type": "conjugation", "verb": "parler", "person": 0, "translation": "ich spreche"},
             {"type": "conjugation", "verb": "parler", "person": 1, "translation": "du sprichst"},
             {"type": "conjugation", "verb": "aimer", "person": 2, "translation": "er/sie mag"},
@@ -555,7 +555,7 @@
             {"type": "wordOrder", "fr": "Après les devoirs, les enfants sortent", "de": "Nach den Hausaufgaben gehen die Kinder raus", "vocab": ["v_apres"]},
             {"type": "translate", "de": "Ich fahre um halb acht los.", "fr": "Je pars à sept heures et demie.", "altAnswers": ["Je pars à sept heures trente.", "À sept heures et demie, je pars.", "À sept heures trente, je pars."], "vocab": ["v_partir"]},
             {"type": "reading", "context": "Julie schreibt ihrer Freundin Léa eine Nachricht.", "passageTitle": "Message de Julie", "passage": "Salut Léa !\nAujourd'hui, je fais les courses à dix heures. Après le déjeuner, je fais le ménage.\nLe soir, Paul et moi, nous sortons. Tu viens ? Le film est à vingt heures trente.\nJulie", "questions": [{"type": "mcSentence", "question": "Was macht Julie direkt nach dem Mittagessen?", "answer": "Sie putzt.", "distractors": ["Sie kauft ein.", "Sie schläft."]}, {"type": "cloze", "text": "Le soir, Paul et Julie ___.", "answer": "sortent", "translation": "Abends gehen Paul und Julie aus.", "hint": "sortir", "vocab": ["v_sortir"]}, {"type": "translate", "de": "Kommst du?", "fr": "Tu viens ?", "altAnswers": ["Est-ce que tu viens ?", "Viens-tu ?"], "vocab": ["v_venir"]}]},
-            {"type": "listening", "context": "Paul schickt dir eine Sprachnachricht.", "audioScript": "Salut, c'est Paul ! Demain, je pars du bureau à midi moins le quart. Tu viens au restaurant à midi ? À demain !", "questions": [{"type": "mcSentence", "question": "Um wie viel Uhr verlässt Paul morgen das Büro?", "answer": "um 11.45 Uhr", "distractors": ["um 12.15 Uhr", "um 12 Uhr", "um 12.45 Uhr"]}, {"type": "dictation", "fr": "Tu viens au restaurant ?", "de": "Kommst du ins Restaurant?"}, {"type": "dictation", "fr": "Nous sortons à huit heures.", "de": "Wir gehen um acht Uhr aus."}]}
+            {"type": "listening", "context": "Paul schickt dir eine Sprachnachricht.", "audioScript": "Salut, c'est Paul ! Demain, je pars du bureau à midi moins le quart. Tu viens au restaurant à midi ? À demain !", "questions": [{"type": "mcSentence", "question": "Um wie viel Uhr verlässt Paul morgen das Büro?", "answer": "um 11.45 Uhr", "distractors": ["um 12.15 Uhr", "um 12 Uhr", "um 12.45 Uhr"]}, {"type": "dictation", "fr": "Tu viens à quelle heure ?", "de": "Um wie viel Uhr kommst du?"}, {"type": "dictation", "fr": "Nous sortons à huit heures.", "de": "Wir gehen um acht Uhr aus."}]}
           ]
         },
         {
@@ -578,7 +578,7 @@
             {"type": "wordOrder", "fr": "D'habitude, je me couche à onze heures", "de": "Normalerweise gehe ich um elf Uhr ins Bett", "vocab": ["v_dhabitude"]},
             {"type": "translate", "de": "Ich stehe jeden Tag früh auf.", "fr": "Je me lève tôt tous les jours.", "altAnswers": ["Tous les jours, je me lève tôt."], "vocab": ["v_tous_les_jours"]},
             {"type": "reading", "context": "Léa beschreibt in ihrem Blog einen ganz normalen Tag.", "passageTitle": "Ma journée", "passage": "Je m'appelle Léa et je suis étudiante.\nD'habitude, je me lève à sept heures. D'abord, je prends le petit déjeuner : un café et un croissant. Ensuite, je me douche et je m'habille.\nÀ huit heures moins le quart, je pars à l'université. Le soir, je fais toujours mes devoirs.\nLe samedi, je sors souvent et je me couche tard !", "questions": [{"type": "mcSentence", "question": "Was macht Léa direkt nach dem Frühstück?", "answer": "Sie duscht und zieht sich an.", "distractors": ["Sie fährt zur Uni.", "Sie macht die Hausaufgaben."]}, {"type": "cloze", "text": "Léa part à l'université à huit heures moins le ___.", "answer": "quart", "translation": "Léa fährt um Viertel vor acht zur Uni."}, {"type": "translate", "de": "Samstags geht Léa spät ins Bett.", "fr": "Le samedi, Léa se couche tard.", "altAnswers": ["Léa se couche tard le samedi.", "Le samedi, elle se couche tard.", "Elle se couche tard le samedi."], "vocab": ["v_tard"]}]},
-            {"type": "listening", "context": "Du rufst im Museum an und hörst die Ansage.", "audioScript": "Bonjour, ici le musée du Chocolat ! Le musée est ouvert du mardi au dimanche, de dix heures à dix-huit heures trente. Le lundi, le musée est fermé. Merci, au revoir !", "questions": [{"type": "mcSentence", "question": "Bis wann hat das Museum geöffnet?", "answer": "bis 18.30 Uhr", "distractors": ["bis 18 Uhr", "bis 19.30 Uhr", "bis 17.30 Uhr"]}, {"type": "dictation", "fr": "Je fais les courses tous les jours.", "de": "Ich kaufe jeden Tag ein."}, {"type": "dictation", "fr": "Maintenant, le musée est fermé.", "de": "Jetzt ist das Museum geschlossen."}]}
+            {"type": "listening", "context": "Du rufst im Museum an und hörst die Ansage.", "audioScript": "Bonjour, ici le musée du Chocolat ! Le musée est ouvert du mardi au dimanche, de dix heures à dix-huit heures trente. Le lundi, le musée est fermé. Merci, au revoir !", "questions": [{"type": "mcSentence", "question": "Bis wann hat das Museum geöffnet?", "answer": "bis 18.30 Uhr", "distractors": ["bis 18 Uhr", "bis 19.30 Uhr", "bis 17.30 Uhr"]}, {"type": "dictation", "fr": "Je fais les courses tous les jours.", "de": "Ich kaufe jeden Tag ein."}, {"type": "dictation", "fr": "Le café est fermé le lundi.", "de": "Montags ist das Café geschlossen."}]}
           ]
         }
       ]
@@ -599,7 +599,7 @@
             {"type": "cloze", "text": "Je ne parle ___ anglais.", "answer": "pas", "choices": ["pas", "non", "jamais"], "translation": "Ich spreche kein Englisch.", "vocab": ["v_ne_pas"]},
             {"type": "cloze", "text": "Il ___ fume pas.", "answer": "ne", "choices": ["ne", "pas", "non"], "translation": "Er raucht nicht.", "vocab": ["v_fumer"]},
             {"type": "wordOrder", "fr": "Je ne danse pas", "de": "Ich tanze nicht", "vocab": ["v_danser"]},
-            {"type": "vocabIntro", "vocab": ["v_fumer", "v_danser", "v_chanter"]},
+            {"type": "vocabIntro", "vocab": ["v_fumer", "v_danser", "v_chanter", "v_jamais"]},
             {"type": "conjugation", "verb": "faire", "person": 2, "translation": "er/sie macht"},
             {"type": "cloze", "text": "Nous ne travaillons ___ le dimanche.", "answer": "pas", "hint": "Verneinung: ne … pas", "translation": "Sonntags arbeiten wir nicht.", "vocab": ["v_ne_pas"]},
             {"type": "wordOrder", "fr": "Il ne chante jamais", "de": "Er singt nie", "vocab": ["v_jamais"]},
@@ -624,7 +624,7 @@
             {"type": "mcSentence", "question": "„Was isst du?\" heißt …", "answer": "Qu'est-ce que tu manges ?", "distractors": ["Est-ce que tu manges ?", "Qui mange ?"], "vocab": ["v_quest_ce_que"]},
             {"type": "cloze", "text": "___ tu ne manges pas ? — Parce que je n'ai pas faim.", "answer": "Pourquoi", "choices": ["Pourquoi", "Où", "Quand"], "translation": "Warum isst du nicht? — Weil ich keinen Hunger habe.", "vocab": ["v_pourquoi"]},
             {"type": "wordOrder", "fr": "Où est mon café", "de": "Wo ist mein Kaffee", "vocab": ["v_ou_question"]},
-            {"type": "vocabProd", "vocab": ["v_quand", "v_pourquoi"]},
+            {"type": "vocabProd", "vocab": ["v_quand", "v_pourquoi", "v_la_question"]},
             {"type": "translate", "de": "Sprichst du Französisch?", "fr": "Est-ce que tu parles français ?", "altAnswers": ["Tu parles français ?", "Parles-tu français ?", "Est-ce que tu parles le français ?", "Tu parles le français ?", "Parles-tu le français ?"], "vocab": ["v_est_ce_que"]},
             {"type": "translate", "de": "Wo arbeitet ihr?", "fr": "Où est-ce que vous travaillez ?", "altAnswers": ["Vous travaillez où ?", "Où travaillez-vous ?", "Où vous travaillez ?"], "vocab": ["v_ou_question"]},
             {"type": "translate", "de": "Was macht ihr?", "fr": "Qu'est-ce que vous faites ?", "altAnswers": ["Vous faites quoi ?", "Que faites-vous ?"], "vocab": ["v_quest_ce_que"]},
@@ -648,7 +648,7 @@
             {"type": "cloze", "text": "Tu vas ___ école ?", "answer": "à l'", "choices": ["à l'", "à la", "au"], "translation": "Gehst du zur Schule?", "vocab": ["v_lecole"]},
             {"type": "conjugation", "verb": "aller", "person": 3, "translation": "wir gehen"},
             {"type": "wordOrder", "fr": "Nous allons au parc demain", "de": "Wir gehen morgen in den Park", "vocab": ["v_le_parc"]},
-            {"type": "matching", "vocab": ["v_la_maison", "v_lecole", "v_le_cinema", "v_le_parc", "v_le_supermarche"]},
+            {"type": "matching", "vocab": ["v_la_maison", "v_lecole", "v_le_cinema", "v_le_parc", "v_le_supermarche", "v_le_travail"]},
             {"type": "conjugation", "verb": "aller", "person": 5, "translation": "sie gehen"},
             {"type": "cloze", "text": "Le matin, mon père va ___ travail.", "answer": "au", "hint": "à + le = au", "translation": "Morgens geht mein Vater zur Arbeit.", "vocab": ["v_le_travail"]},
             {"type": "translate", "de": "Wir gehen in den Supermarkt.", "fr": "Nous allons au supermarché.", "altAnswers": ["On va au supermarché."], "vocab": ["v_le_supermarche"]},
@@ -1309,7 +1309,7 @@
             {"type": "vocabIntro", "vocab": ["v_le_film", "v_la_plage", "v_nager", "v_adorer"]},
             {"type": "conjugation", "verb": "écrire", "person": 2, "translation": "er/sie schreibt"},
             {"type": "cloze", "text": "J'___ ce film !", "answer": "adore", "choices": ["adore", "adores", "adorent"], "translation": "Ich liebe diesen Film!", "vocab": ["v_adorer"]},
-            {"type": "matching", "vocab": ["v_lire", "v_ecrire", "v_nager", "v_le_livre", "v_la_plage"]},
+            {"type": "matching", "vocab": ["v_lire", "v_ecrire", "v_nager", "v_le_livre", "v_la_plage", "v_le_jeu"]},
             {"type": "wordOrder", "fr": "J'adore lire à la plage", "de": "Ich liebe es, am Strand zu lesen", "vocab": ["v_la_plage"]},
             {"type": "conjugation", "verb": "nager", "person": 3, "translation": "wir schwimmen", "hint": "-ger: e nicht vergessen!"}
           ]
@@ -1502,7 +1502,7 @@
           "grammar": ["g_relative"],
           "newVocab": ["v_la_chose", "v_quelque_chose", "v_quelquun", "v_tout", "v_le_monde"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_quelque_chose", "v_quelquun", "v_tout"]},
+            {"type": "vocabIntro", "vocab": ["v_quelque_chose", "v_quelquun", "v_tout", "v_connaitre"]},
             {"type": "conjugation", "verb": "connaître", "person": 0, "translation": "ich kenne"},
             {"type": "cloze", "text": "C'est un ami ___ habite à Lyon.", "answer": "qui", "choices": ["qui", "que", "où"], "translation": "Das ist ein Freund, der in Lyon wohnt.", "vocab": ["v_un_ami"]},
             {"type": "cloze", "text": "C'est le film ___ je préfère.", "answer": "que", "choices": ["que", "qui", "où"], "translation": "Das ist der Film, den ich am liebsten mag.", "vocab": ["v_le_film"]},
@@ -1526,7 +1526,7 @@
           "title": "Meinung äußern",
           "newVocab": ["v_croire", "v_lavis", "v_a_mon_avis", "v_avoir_raison", "v_avoir_tort", "v_surement"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_croire", "v_dire", "v_lavis"]},
+            {"type": "vocabIntro", "vocab": ["v_croire", "v_dire", "v_lavis", "v_surement"]},
             {"type": "conjugation", "verb": "croire", "person": 0, "translation": "ich glaube"},
             {"type": "conjugation", "verb": "dire", "person": 4, "translation": "ihr sagt / Sie sagen", "hint": "Unregelmäßig: vous dites!"},
             {"type": "vocabIntro", "vocab": ["v_savoir", "v_a_mon_avis", "v_avoir_raison", "v_avoir_tort"]},
@@ -1689,7 +1689,7 @@
           "grammar": ["g_plus_que_parfait"],
           "newVocab": ["v_le_passe", "v_le_moment", "v_avant_de"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_le_passe", "v_le_moment", "v_avant_de"]},
+            {"type": "vocabIntro", "vocab": ["v_le_passe", "v_le_moment", "v_avant_de", "v_oublier"]},
             {"type": "conjugation", "verb": "manger", "person": 0, "tense": "plusQueParfait", "translation": "ich hatte gegessen"},
             {"type": "cloze", "text": "Quand je suis arrivé, le train était déjà ___ .", "answer": "parti", "choices": ["parti", "part", "partait"], "translation": "Als ich ankam, war der Zug schon abgefahren.", "vocab": ["v_partir"]},
             {"type": "conjugation", "verb": "oublier", "person": 2, "tense": "plusQueParfait", "translation": "er/sie hatte vergessen"},
@@ -1981,7 +1981,7 @@
             {"type": "conjugation", "verb": "être", "person": 2, "tense": "subjonctifPresent", "translation": "(dass) er/sie sei"},
             {"type": "errorCorrection", "text": "Je ne crois pas qu'il vient.", "answer": "Je ne crois pas qu'il vienne.", "distractors": ["Je ne crois pas qu'il viendra pas.", "Je ne crois pas qu'il venir."], "translation": "Ich glaube nicht, dass er kommt.", "hint": "verneintes croire → Subjonctif", "vocab": ["v_croire"]},
             {"type": "mcSentence", "question": "Nach welchem Ausdruck steht der Indicatif?", "answer": "il est certain que", "distractors": ["il est possible que", "je doute que", "il se peut que"], "translation": "Sicherheit → Indicatif", "vocab": ["v_certain"]},
-            {"type": "translate", "de": "Ich bezweifle, dass das wahr ist.", "fr": "Je doute que ce soit vrai.", "vocab": ["v_douter"]}
+            {"type": "translate", "de": "Ich bezweifle, dass das möglich ist.", "fr": "Je doute que ce soit possible.", "altAnswers": ["Je doute que cela soit possible.", "Je doute que ça soit possible."], "vocab": ["v_douter"]}
           ]
         },
         {
@@ -2077,11 +2077,11 @@
           "grammar": ["g_concordance"],
           "newVocab": ["v_lepoque", "v_autrefois", "v_desormais"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_lepoque", "v_autrefois", "v_desormais"]},
+            {"type": "vocabIntro", "vocab": ["v_lepoque", "v_autrefois", "v_desormais", "v_sentrainer"]},
             {"type": "cloze", "text": "___ , les gens voyageaient en train.", "answer": "Autrefois", "choices": ["Autrefois", "Désormais", "Demain"], "translation": "Früher reisten die Leute mit dem Zug.", "vocab": ["v_autrefois"]},
             {"type": "conjugation", "verb": "vivre", "person": 5, "tense": "imparfait", "translation": "sie lebten"},
             {"type": "cloze", "text": "Quand il est arrivé, nous ___ déjà commencé.", "answer": "avions", "choices": ["avions", "avons", "aurons"], "translation": "Als er ankam, hatten wir schon angefangen.", "hint": "Vor-Vergangenheit", "vocab": ["v_commencer_a"]},
-            {"type": "conjugation", "verb": "recevoir", "person": 0, "tense": "futurSimple", "translation": "ich werde bekommen"},
+            {"type": "conjugation", "verb": "devoir", "person": 0, "tense": "futurSimple", "translation": "ich werde müssen"},
             {"type": "errorCorrection", "text": "Hier, il faisait beau, donc nous allions à la plage.", "answer": "Hier, il faisait beau, donc nous sommes allés à la plage.", "distractors": ["Hier, il a fait beau, donc nous allions à la plage.", "Hier, il fera beau, donc nous sommes allés à la plage."], "translation": "Gestern war schönes Wetter, also sind wir an den Strand gegangen.", "hint": "Ereignis → Passé composé", "vocab": ["v_la_plage"]},
             {"type": "wordOrder", "fr": "À l'époque, la vie était plus calme", "de": "Damals war das Leben ruhiger", "vocab": ["v_lepoque"]},
             {"type": "translate", "de": "Von nun an werde ich jeden Tag üben.", "fr": "Désormais, je vais m'entraîner tous les jours.", "altAnswers": ["Désormais, je m'entraînerai tous les jours.", "Désormais je vais m'entraîner tous les jours."], "vocab": ["v_desormais"]}
@@ -2132,7 +2132,7 @@
           "title": "Kultur & Passiv vertieft",
           "newVocab": ["v_le_siecle", "v_la_tour"],
           "exercises": [
-            {"type": "vocabIntro", "vocab": ["v_le_siecle", "v_la_tour", "v_le_musee"]},
+            {"type": "vocabIntro", "vocab": ["v_le_siecle", "v_la_tour", "v_le_musee", "v_ouvrir"]},
             {"type": "cloze", "text": "La tour Eiffel a été ___ en 1889.", "answer": "construite", "choices": ["construite", "construit", "construis"], "translation": "Der Eiffelturm wurde 1889 gebaut.", "vocab": ["v_la_tour"]},
             {"type": "cloze", "text": "Ce tableau ___ été peint au 19e siècle.", "answer": "a", "choices": ["a", "est", "avait"], "translation": "Dieses Gemälde wurde im 19. Jahrhundert gemalt.", "vocab": ["v_le_siecle"]},
             {"type": "mcSentence", "question": "«la tour» oder «le tour»? — der Eiffelturm", "answer": "la tour Eiffel", "distractors": ["le tour Eiffel", "les tours Eiffel"], "translation": "la tour = Turm, le tour = Runde", "vocab": ["v_la_tour"]},
@@ -2211,7 +2211,7 @@
             {"type": "conjugation", "verb": "savoir", "person": 1, "tense": "subjonctifPresent", "translation": "(dass) du weißt", "hint": "sache-!"},
             {"type": "cloze", "text": "Il parle doucement pour ne ___ réveiller le bébé.", "answer": "pas", "choices": ["pas", "rien", "plus"], "translation": "Er spricht leise, um das Baby nicht zu wecken.", "hint": "pour ne pas + Inf.", "vocab": ["v_se_reveiller"]},
             {"type": "errorCorrection", "text": "Elle travaille beaucoup pour que réussir.", "answer": "Elle travaille beaucoup pour réussir.", "distractors": ["Elle travaille beaucoup pour qu'elle réussir.", "Elle travaille beaucoup afin que réussir."], "translation": "Sie arbeitet viel, um Erfolg zu haben.", "hint": "pour que nur mit neuem Subjekt", "vocab": ["v_reussir_a"]},
-            {"type": "translate", "de": "Wir haben unser Ziel erreicht.", "fr": "Nous avons atteint notre but.", "vocab": ["v_atteindre"]}
+            {"type": "translate", "de": "Ich habe mein Ziel erreicht.", "fr": "J'ai atteint mon but.", "vocab": ["v_atteindre"]}
           ]
         },
         {
