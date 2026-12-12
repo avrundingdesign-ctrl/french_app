@@ -67,6 +67,24 @@ GRAMMAR_MIN_EXAMPLES = 6
 # Freitext-Regel (tools/freetext_check.py, KONZEPT.md §2): In diesen Einheiten bzw.
 # Niveaus sind Verstöße Fehler, sonst eine Sammelwarnung. Wächst mit dem Umbau.
 FREETEXT_STRICT = {"": {"A1", "A2", "B1", "B2"}, "_de": set()}
+# Randbedingungen B4, E1, E2 (grammatik-ausbau/RANDBEDINGUNGEN.md): In diesen Lektionen
+# und den Stationen, deren erste verknüpfte Lektion hier liegt, sind Verstöße Fehler,
+# sonst eine Sammelwarnung je Kurs. Wächst mit dem Umbau, Lektion für Lektion.
+RULES_STRICT_LESSONS = {
+    "": {
+        "a1_u1_l1", "a1_u1_l2", "a1_u1_l3", "a1_u1_l4",
+        "a1_u2_l1", "a1_u2_l2", "a1_u2_l3", "a1_u2_l4",
+        "a1_u3_l1", "a1_u3_l2",
+    },
+    "_de": set(),
+}
+# B4: Ganze Sätze tippen (Übersetzen, Diktat — auch als Frage in Lese-/Hörtexten) nur im
+# Schlussteil der Lektion und höchstens 4-mal. Einzelne Wörter (Lücke, Konjugieren) überall.
+SENTENCE_TYPED_TYPES = {"translate", "dictation"}
+CLOSING_TYPES = {"translate", "dictation", "reading", "listening"}
+MAX_SENTENCE_TYPED = 4
+# E2: Eine Station hat insgesamt mindestens so viele Aufgaben (beim Öffnen: eine Runde).
+GRAMMAR_PRACTICE_TOTAL = 15
 
 
 def load(name):
@@ -133,6 +151,59 @@ def grammar_practice_counts(rules, course, bank, target_key):
     return counts
 
 
+def sentence_tasks(exercises):
+    """B4: Satz-Tippaufgaben einer Lektion als (Index, Unterindex oder None) und der
+    Beginn des Schlussteils — des zusammenhängenden Blocks am Lektionsende aus
+    translate-, dictation-, reading- und listening-Specs."""
+    tasks = []
+    for i, ex in enumerate(exercises):
+        if ex.get("type") in SENTENCE_TYPED_TYPES:
+            tasks.append((i, None))
+        elif ex.get("type") in ("reading", "listening"):
+            tasks += [(i, k) for k, q in enumerate(ex.get("questions") or [])
+                      if q.get("type") in SENTENCE_TYPED_TYPES]
+    closing = len(exercises)
+    while closing > 0 and exercises[closing - 1].get("type") in CLOSING_TYPES:
+        closing -= 1
+    return tasks, closing
+
+
+def task_ref(task):
+    index, sub = task
+    return f"#{index}" + (f".{sub}" if sub is not None else "")
+
+
+def sentence_findings(lesson):
+    """B4-Befunde einer Lektion als Texte (leer = eingehalten)."""
+    tasks, closing = sentence_tasks(lesson["exercises"])
+    out = []
+    if len(tasks) > MAX_SENTENCE_TYPED:
+        out.append(f"{len(tasks)} Satz-Tippaufgaben, höchstens {MAX_SENTENCE_TYPED}")
+    early = [t for t in tasks if t[0] < closing]
+    if early:
+        out.append(f"Satz-Tippaufgabe vor dem Schlussteil (ab #{closing}): {', '.join(map(task_ref, early))}")
+    return out
+
+
+def check_lesson_rules(suffix, label, course, errors, warnings):
+    """Randbedingung B4 je Lektion: Fehler in RULES_STRICT_LESSONS, sonst Sammelwarnung."""
+    strict = RULES_STRICT_LESSONS.get(suffix, set())
+    too_many = too_early = 0
+    for unit in course["units"]:
+        for lesson in unit["lessons"]:
+            found = sentence_findings(lesson)
+            if lesson["id"] in strict:
+                errors += [f"{lesson['id']}: {f} (B4)" for f in found]
+            else:
+                too_many += any(f.endswith(f"höchstens {MAX_SENTENCE_TYPED}") for f in found)
+                too_early += any(f.startswith("Satz-Tippaufgabe vor") for f in found)
+    if too_many or too_early:
+        warnings.append(
+            f"{label}: B4 — {too_many} Lektionen mit > {MAX_SENTENCE_TYPED} Satz-Tippaufgaben, "
+            f"{too_early} mit einer vor dem Schlussteil (tools/lesson_sheet.py)"
+        )
+
+
 def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings):
     """Gegliederte Erklärungen (sections), Öffnungspunkt (opensAfter) und — für
     überarbeitete Niveaus — Mindestanforderungen an Erklärung und Station."""
@@ -143,7 +214,8 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
         for rule_id in lesson.get("grammar") or []:
             linked.setdefault(rule_id, []).append(i)
     reworked = GRAMMAR_REWORKED_LEVELS.get(suffix, set())
-    missing_text, thin_opening, rows = [], [], []
+    strict_lessons = RULES_STRICT_LESSONS.get(suffix, set())
+    missing_text, thin_opening, rows, late = [], [], [], []
 
     for rule_id, rule in rules.items():
         where = f"Regel {rule_id}"
@@ -152,10 +224,21 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
             errors.append(f"{where}: opensAfter {opens} ist keine Lektion dieses Kurses")
             continue
         first = linked.get(rule_id, [None])[0]
+        # Stationen, deren erste Lektion schon nach den Randbedingungen umgebaut ist.
+        strict = first is not None and order[first] in strict_lessons
         # Eine Station darf zusammen mit ihrer Lektion öffnen (opensAfter = die Lektion
         # davor), damit man die Erklärung schon vor der Lektion lesen kann — nicht früher.
         if opens is not None and first is not None and order.index(opens) < first - 1:
             errors.append(f"{where}: opensAfter {opens} liegt mehr als eine Lektion vor der ersten verknüpften Lektion")
+        # E1: Sie öffnet aber auch nicht später.
+        if first is not None and first > 0:
+            opening_at = order.index(opens) if opens else first
+            if opening_at > first - 1:
+                if strict:
+                    errors.append(f"{where}: öffnet erst nach {order[opening_at]}, nicht mit ihrer Lektion "
+                                  f"{order[first]} — opensAfter {order[first - 1]} (E1)")
+                else:
+                    late.append(rule_id)
 
         sections = rule.get("sections")
         if sections is not None:
@@ -180,7 +263,7 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
                     if not ex.get("fr") or not ex.get("de"):
                         errors.append(f"{where} Abschnitt {k}: Beispiel ohne fr/de")
 
-        if rule["level"] not in reworked:
+        if rule["level"] not in reworked and not strict:
             continue
         opening = order.index(opens) if opens else first
         own = [ex for ex in bank.get(rule_id, []) if ex.get("type") in GRAMMAR_PRACTICE_TYPES]
@@ -188,12 +271,21 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
                       if ex.get("afterLesson") is None or (ex["afterLesson"] in order and order.index(ex["afterLesson"]) <= (opening or 0)))
         has_table = any(sec.get("table") for sec in (sections or []))
         full_text = bool(sections) and has_table and len(rule["examples"]) >= GRAMMAR_MIN_EXAMPLES
+        # E2 für umgebaute Stationen: eine volle Runde beim Öffnen, insgesamt genug.
+        if strict and at_open < GRAMMAR_PRACTICE_TARGET:
+            errors.append(f"{where}: nur {at_open} Aufgaben beim Öffnen, mindestens {GRAMMAR_PRACTICE_TARGET} (E2)")
+        if strict and len(own) < GRAMMAR_PRACTICE_TOTAL:
+            errors.append(f"{where}: nur {len(own)} Aufgaben in der Übungsbank, mindestens {GRAMMAR_PRACTICE_TOTAL} (E2)")
+        if rule["level"] not in reworked:
+            continue
         if not full_text:
             missing_text.append(rule_id)
         if at_open < GRAMMAR_PRACTICE_TARGET:
             thin_opening.append(rule_id)
         rows.append((rule, order[opening] if opening is not None else "–", at_open, len(own), full_text))
 
+    if late:
+        warnings.append(f"{title}: {len(late)} Stationen öffnen erst nach ihrer Lektion (E1; opensAfter = Lektion davor)")
     for level in sorted(reworked):
         if missing_text:
             warnings.append(
@@ -454,6 +546,7 @@ def validate_german_course(vocab, errors, warnings):
     if dupes:
         errors.append(f"DE-Kurs: Vokabeln mehrfach eingeführt: {sorted(dupes)}")
 
+    check_lesson_rules("_de", "DE-Kurs", course, errors, warnings)
     bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors, set(lesson_ids))
     check_grammar_structure("_de", "DE-Kurs", rules_de, course, bank_de, errors, warnings)
     report_grammar_practice(
@@ -606,6 +699,7 @@ def main() -> int:
                 except KeyError as missing:
                     errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
+    check_lesson_rules("", "FR-Kurs", course, errors, warnings)
     bank = check_grammar_practice("", rules, check_spec, verbs, errors, set(lesson_ids))
     check_grammar_structure("", "FR-Kurs", rules, course, bank, errors, warnings)
     report_grammar_practice(
