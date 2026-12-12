@@ -546,7 +546,7 @@
             {"type": "vocabIntro", "vocab": ["v_venir", "v_partir", "v_sortir", "v_dormir"]},
             {"type": "conjugation", "verb": "partir", "person": 0, "tense": "present", "translation": "ich gehe los / ich fahre ab"},
             {"type": "conjugation", "verb": "venir", "person": 1, "tense": "present", "translation": "du kommst"},
-            {"type": "cloze", "text": "Après le déjeuner, je ___ un peu.", "answer": "dors", "translation": "Nach dem Mittagessen schlafe ich ein bisschen.", "hint": "dormir", "vocab": ["v_dormir"]},
+            {"type": "conjugation", "verb": "dormir", "person": 0, "translation": "ich schlafe"},
             {"type": "vocabIntro", "vocab": ["v_les_devoirs", "v_apres", "v_avant"]},
             {"type": "matching", "vocab": ["v_faire_les_courses", "v_le_menage", "v_les_devoirs", "v_venir", "v_sortir", "v_dormir"]},
             {"type": "vocabProd", "vocab": ["v_dormir", "v_avant"]},
@@ -2211,7 +2211,7 @@
             {"type": "conjugation", "verb": "savoir", "person": 1, "tense": "subjonctifPresent", "translation": "(dass) du weißt", "hint": "sache-!"},
             {"type": "cloze", "text": "Il parle doucement pour ne ___ réveiller le bébé.", "answer": "pas", "choices": ["pas", "rien", "plus"], "translation": "Er spricht leise, um das Baby nicht zu wecken.", "hint": "pour ne pas + Inf.", "vocab": ["v_se_reveiller"]},
             {"type": "errorCorrection", "text": "Elle travaille beaucoup pour que réussir.", "answer": "Elle travaille beaucoup pour réussir.", "distractors": ["Elle travaille beaucoup pour qu'elle réussir.", "Elle travaille beaucoup afin que réussir."], "translation": "Sie arbeitet viel, um Erfolg zu haben.", "hint": "pour que nur mit neuem Subjekt", "vocab": ["v_reussir_a"]},
-            {"type": "translate", "de": "Ich habe mein Ziel erreicht.", "fr": "J'ai atteint mon but.", "vocab": ["v_atteindre"]}
+            {"type": "wordOrder", "fr": "J'ai atteint mon but", "de": "Ich habe mein Ziel erreicht", "vocab": ["v_atteindre"]}
           ]
         },
         {

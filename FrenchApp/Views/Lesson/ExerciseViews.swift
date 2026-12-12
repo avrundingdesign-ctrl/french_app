@@ -101,7 +101,10 @@ struct VocabCardView: View {
                     .font(.title2.weight(.black))
                     .fixedSize(horizontal: false, vertical: true)
 
-                if let example = card.example {
+                if !card.forms.isEmpty {
+                    Divider()
+                    formsTable
+                } else if let example = card.example {
                     Divider()
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(example)
@@ -144,6 +147,32 @@ struct VocabCardView: View {
             // Ein neues Wort hört man gleich einmal.
             if let audio = card.wordAudio {
                 SpeechService.shared.speak(audio, level: .a1)
+            }
+        }
+    }
+
+    /// Tabellenkarte: Pronomen rechtsbündig, Form fett, jede Zeile zum Anhören.
+    private var formsTable: some View {
+        VStack(spacing: 0) {
+            ForEach(card.forms.indices, id: \.self) { index in
+                let row = card.forms[index]
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text(row.pronoun)
+                        .font(.body)
+                        .foregroundStyle(.secondary)
+                        .frame(width: 84, alignment: .trailing)
+                    Text(row.form)
+                        .font(.body.weight(.bold))
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 0)
+                    if let audio = row.audio {
+                        SpeakerButton(speech: audio, level: .a1, font: .body)
+                    }
+                }
+                .padding(.vertical, 6)
+                if index < card.forms.count - 1 {
+                    Divider()
+                }
             }
         }
     }

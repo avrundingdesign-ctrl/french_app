@@ -67,6 +67,7 @@ class Checker:
         """Form → Infinitiv, aus den Tabellen unregelmäßiger Verben."""
         sfx = "" if self.target == "fr" else "_de"
         verbs = json.loads((CONTENT / f"verbs{sfx}.json").read_text())["verbs"]
+        self.verb_info = {v["infinitive"].lower(): v for v in verbs}
         out = defaultdict(set)
 
         def add(form, infinitive):
@@ -178,21 +179,49 @@ class Checker:
 
         carded_ids, carded, shown_local, findings = set(), set(), set(), []
         lid = lesson["id"]
+        # Verben der Lektion und Verben, deren Tabellenkarte schon kam (die App zeigt
+        # sie vor der ersten Konjugation eines Verbs in einer Zeit — früher im Kurs
+        # oder hier in der Lektion).
+        lesson_verbs = set()
+        for vocab_id in new_ids:
+            item = self.c.vocab.get(vocab_id) or {}
+            if item.get("pos") == "verb":
+                lesson_verbs.update(w for w in self.vocab_tokens(vocab_id)
+                                    if len(w) > 1 and w not in ("se", "sich"))
+        tabled = set(self.tabled_before(position))
 
         def is_lesson_word(word):
             return any(x in lesson_words for x in self.candidates(word))
+
+        def untabled_form(word):
+            """Gebeugte Form eines Lektionsverbs, das weder als Tabelle noch als
+            genau diese Form zu sehen war (je suis ← être vor der être-Tabelle).
+            Regelmäßige Formen gelten als ableitbar, sobald ein Verb derselben Klasse
+            als Tabelle kam (dansons wie parlons)."""
+            if word in carded or word in shown_local:
+                return False
+            verbs = {x for x in self.candidates(word) if x in lesson_verbs}
+            if not verbs or verbs & tabled:
+                return False
+            if word not in self.irregular:
+                classes = {self.regular_class(v) for v in verbs} - {None}
+                if classes & {self.regular_class(v) for v in tabled}:
+                    return False
+            return True
 
         def check(q, index, sub, container_type):
             req = self.required(q)
             if req is None:
                 return
-            bad_card, bad_never = [], []
+            bad_card, bad_never, bad_table = [], [], []
             for w in req:
                 if len(w) <= 1 or self.known_in(w, prior):
                     continue
                 if is_lesson_word(w):
                     if not self.known_in(w, carded):
                         bad_card.append(w)
+                    elif untabled_form(w):
+                        bad_table.append(w)
                 elif not self.known_in(w, shown_local):
                     bad_never.append(w)
             kind = q["type"] if container_type is None else f"{container_type}/{q['type']}"
@@ -201,8 +230,12 @@ class Checker:
                 findings.append(Finding(lid, index, sub, kind, sorted(set(bad_card)), "vor seiner Karte", text))
             if bad_never:
                 findings.append(Finding(lid, index, sub, kind, sorted(set(bad_never)), "vorher nicht gezeigt", text))
+            if bad_table:
+                findings.append(Finding(lid, index, sub, kind, sorted(set(bad_table)), "Form vor ihrer Tabelle", text))
 
         for index, spec in enumerate(lesson["exercises"]):
+            if spec["type"] == "conjugation":
+                tabled.update(self.conjugated_verbs(spec))
             if spec["type"] in CARD_TYPES:
                 ids = self.card_ids(spec, lesson)
                 carded_ids.update(ids)
@@ -226,6 +259,32 @@ class Checker:
         if missing:
             findings.append(Finding(lid, "-", None, "newVocab", missing, "ohne Kartengruppe", ""))
         return findings
+
+    def regular_class(self, infinitive):
+        """Klasse eines regelmäßigen Verbs, dessen Präsensformen man aus der Tabelle
+        eines anderen Verbs derselben Klasse ableiten kann (danser wie parler):
+        FR Gruppe 1/2 ohne eigene Formen, DE ohne eigene Präsensliste. None = eigene
+        Tabelle nötig (être, dormir, sein, möchten)."""
+        info = self.verb_info.get(infinitive)
+        if self.target == "fr":
+            if info is None:
+                return 1 if infinitive.endswith("er") and infinitive != "aller" else None
+            return info.get("group") if info.get("group") in (1, 2) and not info.get("present") else None
+        if info is None:
+            return "regular" if infinitive.endswith("n") else None
+        return None if info.get("present") else "regular"
+
+    def conjugated_verbs(self, spec):
+        return {w for w in self.c.tokens(spec.get("verb") or "") if len(w) > 1 and w not in ("se", "sich")}
+
+    def tabled_before(self, position):
+        """Verben, die in früheren Lektionen konjugiert wurden (ihre Tabelle kam dort)."""
+        out = set()
+        for lesson in self.c.lessons[:position]:
+            for spec in lesson["exercises"]:
+                if spec["type"] == "conjugation":
+                    out |= self.conjugated_verbs(spec)
+        return out
 
     def selected(self, units=None, levels=None):
         for position, lesson in enumerate(self.c.lessons):

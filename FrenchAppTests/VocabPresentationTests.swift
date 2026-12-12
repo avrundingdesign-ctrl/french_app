@@ -15,9 +15,15 @@ final class VocabPresentationTests: XCTestCase {
         german = try ContentStore(bundle: Bundle(for: ContentStore.self), direction: .german)
     }
 
+    /// Vokabel einer Wortkarte (nil für Tabellenkarten und bewertete Übungen).
     private func cardVocab(_ exercise: RuntimeExercise) -> String? {
-        guard case .vocabCard = exercise.kind else { return nil }
+        guard case .vocabCard(let card) = exercise.kind, card.forms.isEmpty else { return nil }
         return exercise.vocabID
+    }
+
+    private func tableCard(_ exercise: RuntimeExercise) -> VocabCard? {
+        guard case .vocabCard(let card) = exercise.kind, !card.forms.isEmpty else { return nil }
+        return card
     }
 
     /// Wörter, die eine Kartengruppe der Lektion abfragt (wie die Factory sie liest).
@@ -56,11 +62,70 @@ final class VocabPresentationTests: XCTestCase {
                         XCTAssertLessThan(cardPosition, firstQuery, "\(lesson.id) \(word): Karte nach der Abfrage")
                     }
                 }
-                for exercise in exercises where !exercise.kind.isScored {
+                for exercise in exercises where !exercise.kind.isScored && tableCard(exercise) == nil {
                     XCTAssertTrue(lesson.newVocab.contains(exercise.vocabID ?? ""), "\(exercise.id): kein Lektionswort")
                 }
             }
         }
+    }
+
+    /// Vor der ersten Konjugation eines Verbs in einer Zeit (im ganzen Kurs) steht
+    /// genau eine Tabellenkarte mit allen Formen — die gesuchte Form ist dabei.
+    func testEveryNewConjugationShowsItsTableFirst() {
+        for content in [french!, german!] {
+            let factory = ExerciseFactory(content: content)
+            var conjugated = Set<String>()
+            var tables = 0
+            for lesson in content.orderedLessons {
+                let exercises = factory.exercises(for: lesson)
+                var expected = Set<Int>()
+                for (index, spec) in lesson.exercises.enumerated() {
+                    guard let key = factory.conjugationKey(spec), !conjugated.contains(key) else { continue }
+                    conjugated.insert(key)
+                    if exercises.contains(where: { $0.kind.isScored && $0.ref.exerciseIndex == index }) {
+                        expected.insert(index)
+                    }
+                }
+                for (position, exercise) in exercises.enumerated() {
+                    guard let card = tableCard(exercise) else { continue }
+                    tables += 1
+                    let index = exercise.ref.exerciseIndex
+                    XCTAssertTrue(expected.remove(index) != nil, "\(lesson.id) #\(index): Tabelle ohne neue Konjugation")
+                    XCTAssertGreaterThanOrEqual(card.forms.count, 3, "\(lesson.id) #\(index)")
+                    // Direkt danach kommt die Konjugation, und ihre Lösung steht in der Tabelle.
+                    guard exercises.indices.contains(position + 1),
+                          case .textInput(let input) = exercises[position + 1].kind
+                    else { XCTFail("\(lesson.id) #\(index): nach der Tabelle keine Konjugation"); continue }
+                    // „sont venu(e)s“ in der Tabelle deckt die Lösung „sont venus“ ab.
+                    let shown = card.forms.map {
+                        $0.form.replacingOccurrences(of: "(e)", with: "").replacingOccurrences(of: "(s)", with: "")
+                    }
+                    XCTAssertTrue(
+                        shown.contains { input.answer.hasPrefix($0) || $0.hasPrefix(input.answer) },
+                        "\(lesson.id) #\(index): \(input.answer) fehlt in der Tabelle"
+                    )
+                }
+                XCTAssertTrue(expected.isEmpty, "\(lesson.id): ohne Tabelle konjugiert: \(expected.sorted())")
+            }
+            XCTAssertGreaterThan(tables, 50)
+        }
+    }
+
+    func testFrenchLessonThreeShowsEtreBeforeAskingForIt() throws {
+        let lesson = try XCTUnwrap(french.lessonByID["a1_u1_l3"])
+        let exercises = ExerciseFactory(content: french).exercises(for: lesson)
+        let tableIndex = try XCTUnwrap(exercises.firstIndex { tableCard($0) != nil })
+        let card = try XCTUnwrap(tableCard(exercises[tableIndex]))
+        XCTAssertEqual(card.word, "être")
+        XCTAssertEqual(card.forms.map(\.form), ["suis", "es", "est", "sommes", "êtes", "sont"])
+        XCTAssertEqual(card.forms.first?.audio?.text, "je suis")
+        XCTAssertEqual(card.forms[2].audio?.text, "il est")
+        // Vor der Tabelle wird keine Form von être getippt.
+        let firstTyped = try XCTUnwrap(exercises.firstIndex {
+            if case .textInput = $0.kind { return true }
+            return false
+        })
+        XCTAssertLessThan(tableIndex, firstTyped)
     }
 
     /// „Fehler üben“ speichert lessonID + exerciseIndex + subIndex. Die Karten dürfen

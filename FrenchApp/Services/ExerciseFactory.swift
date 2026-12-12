@@ -153,6 +153,8 @@ struct WordOrderExercise {
 
 /// Vorstellkarte für ein neues Lektionswort: zeigt Wort, Übersetzung und Beispiel,
 /// bevor es zum ersten Mal abgefragt wird. Keine Aufgabe, keine Bewertung.
+/// Als Tabellenkarte (`forms` nicht leer) zeigt sie die Formen eines Verbs in einer
+/// Zeit, bevor sie zum ersten Mal konjugiert werden.
 struct VocabCard {
     let instruction: String
     /// Das Wort in der Lernsprache (mit Artikel, wie in der Vokabelliste).
@@ -166,6 +168,15 @@ struct VocabCard {
     let note: String?
     var wordAudio: SpeechText?
     var exampleAudio: SpeechText?
+    /// Konjugationstabelle (Pronomen + Form), leer bei einer Wortkarte.
+    var forms: [ConjugationRow] = []
+}
+
+/// Eine Zeile der Tabellenkarte: „je“ + „suis“, vorlesbar als „je suis“.
+struct ConjugationRow {
+    let pronoun: String
+    let form: String
+    var audio: SpeechText?
 }
 
 enum ExerciseKind {
@@ -214,6 +225,7 @@ enum ExerciseKind {
         case .vocabCard(var card):
             card.wordAudio = nil
             card.exampleAudio = nil
+            for index in card.forms.indices { card.forms[index].audio = nil }
             return .vocabCard(card)
         }
     }
@@ -324,14 +336,23 @@ struct ExerciseFactory {
     /// Alle Übungen einer Lektion in Reihenfolge. Vor der ersten Kartengruppe
     /// (vocabIntro/vocabProd/matching), in der ein neues Lektionswort steht, kommt
     /// seine Vorstellkarte: erst zeigen, dann abfragen, dann frei verwenden.
-    /// `presentingVocab: false` lässt die Karten weg (Wiederholung einer geschafften
+    /// Vor der ersten Konjugation eines Verbs in einer Zeit, die im Kurs noch nicht
+    /// dran war, kommt seine Tabellenkarte (je suis, tu es, …).
+    /// `presentingVocab: false` lässt alle Karten weg (Wiederholung einer geschafften
     /// Lektion) — die bewerteten Übungen und ihre Refs bleiben dieselben.
     func exercises(for lesson: CourseLesson, presentingVocab: Bool = true) -> [RuntimeExercise] {
         let newWords = Set(lesson.newVocab)
         var presented = Set<String>()
+        var tabled = presentingVocab ? conjugatedBefore(lesson) : []
         return lesson.exercises.enumerated().flatMap { index, spec -> [RuntimeExercise] in
             let built = build(spec: spec, lesson: lesson, exerciseIndex: index)
-            guard presentingVocab, spec.type.introducesVocab, !built.isEmpty else { return built }
+            guard presentingVocab, !built.isEmpty else { return built }
+            if let key = conjugationKey(spec), !tabled.contains(key) {
+                tabled.insert(key)
+                let ref = ExerciseRef(lessonID: lesson.id, exerciseIndex: index, subIndex: ExerciseRef.vocabCardSubIndexBase)
+                return (conjugationCard(spec: spec, ref: ref).map { [$0] } ?? []) + built
+            }
+            guard spec.type.introducesVocab else { return built }
             let ids = (spec.vocab ?? Array(lesson.newVocab.prefix(6)))
                 .filter { newWords.contains($0) && !presented.contains($0) }
             presented.formUnion(ids)
@@ -353,6 +374,27 @@ struct ExerciseFactory {
     /// ob sie nochmal kommen sollen.
     func presentsVocab(_ lesson: CourseLesson) -> Bool {
         exercises(for: lesson).contains { !$0.kind.isScored }
+    }
+
+    /// Verb + Zeit einer Konjugationsübung („être|present“), nil bei anderen Übungen.
+    /// Die Zeit wird aufgelöst, damit „present“ und „praesens“ im DE-Kurs zusammenfallen.
+    func conjugationKey(_ spec: ExerciseSpec) -> String? {
+        guard spec.type == .conjugation, let verb = spec.verb else { return nil }
+        let tense = content.direction == .german
+            ? (GermanConjugator.Tense(rawValue: spec.tense ?? "praesens") ?? .praesens).rawValue
+            : (Conjugator.Tense(rawValue: spec.tense ?? "present") ?? .present).rawValue
+        return verb + "|" + tense
+    }
+
+    /// Verb + Zeit, die schon in einer früheren Lektion konjugiert wurden — deren
+    /// Tabelle kam dort.
+    private func conjugatedBefore(_ lesson: CourseLesson) -> Set<String> {
+        var keys = Set<String>()
+        for other in content.orderedLessons {
+            if other.id == lesson.id { break }
+            keys.formUnion(other.exercises.compactMap(conjugationKey))
+        }
+        return keys
     }
 
     /// Baut eine einzelne Übung anhand ihrer Referenz wieder auf (Fehler üben).
@@ -696,6 +738,59 @@ struct ExerciseFactory {
             promptSummary: card.word,
             answerSummary: card.translation
         )
+    }
+
+    /// Tabellenkarte: alle Formen eines Verbs in der Zeit der folgenden Konjugation.
+    private func conjugationCard(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        guard let infinitive = spec.verb else { return nil }
+        let translation: String
+        let tenseLabel: String
+        let rows: [(pronoun: String, form: String)]
+        if content.direction == .german {
+            guard let verb = content.germanConjugator.verb(infinitive) else { return nil }
+            let tense = GermanConjugator.Tense(rawValue: spec.tense ?? "praesens") ?? .praesens
+            translation = verb.fr
+            tenseLabel = tense.label
+            rows = content.germanConjugator.table(for: verb, tense: tense)
+        } else {
+            guard let verb = content.conjugator.verb(infinitive) else { return nil }
+            let tense = Conjugator.Tense(rawValue: spec.tense ?? "present") ?? .present
+            translation = verb.de
+            tenseLabel = tense.label
+            rows = content.conjugator.table(for: verb, tense: tense)
+        }
+        guard !rows.isEmpty else { return nil }
+        let forms = rows.map { row in
+            ConjugationRow(pronoun: row.pronoun, form: row.form, audio: speech(Self.spokenRow(row)))
+        }
+        let card = VocabCard(
+            instruction: String(localized: "Neue Formen"),
+            word: infinitive,
+            translation: translation,
+            detail: tenseLabel,
+            example: nil,
+            exampleTranslation: nil,
+            note: nil,
+            wordAudio: speech(infinitive),
+            exampleAudio: nil,
+            forms: forms
+        )
+        return RuntimeExercise(
+            ref: ref,
+            kind: .vocabCard(card),
+            vocabID: nil,
+            promptSummary: "\(infinitive) · \(tenseLabel)",
+            answerSummary: rows.map { "\($0.pronoun) \($0.form)" }.joined(separator: ", ")
+        )
+    }
+
+    /// Vorlesbare Zeile: „il/elle“ → „il“, „j'“ ohne Leerzeichen, „allé(e)“ → „allé“.
+    static func spokenRow(_ row: (pronoun: String, form: String)) -> String {
+        var pronoun = row.pronoun.components(separatedBy: "/").first ?? row.pronoun
+        if pronoun.hasPrefix("(") { pronoun = "" }  // Imperativ: „(du)“ wird nicht gesprochen
+        let form = row.form.replacingOccurrences(of: "\\([^)]*\\)", with: "", options: .regularExpression)
+        if pronoun.isEmpty { return form }
+        return pronoun.hasSuffix("'") ? pronoun + form : pronoun + " " + form
     }
 
     private func vocabMC(
