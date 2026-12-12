@@ -221,6 +221,11 @@ final class RoadMapTests: XCTestCase {
         XCTAssertEqual(stops.map { $0?.state }, [.completed, .completed, .completed], "Freischalten bleibt wie bisher")
         XCTAssertEqual(stops.map { $0?.perfect }, [true, false, false])
         XCTAssertFalse(try XCTUnwrap(map.stops.first { $0.state == .current }).perfect)
+        // Auf dem Button steht dann die beste Punktzahl — 100 nur bei fehlerfrei.
+        XCTAssertEqual(stops.map { $0?.points }, [100, 90, 99])
+        XCTAssertNil(try XCTUnwrap(map.stops.first { $0.state == .current }).points, "Noch nicht gespielt: keine Zahl")
+        XCTAssertEqual(RoadMap.points(for: 0), 0)
+        XCTAssertEqual(RoadMap.points(for: 0.666), 66)
     }
 
     func testSpreadKeepsGapAndLimit() {

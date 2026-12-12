@@ -38,6 +38,9 @@ struct RoadStop: Identifiable, Equatable {
     let unitStart: CourseUnit?
     /// Lektion mindestens einmal zu 100 % gelöst — erst dann gibt es den Haken.
     var perfect = false
+    /// Bestes Ergebnis einer gespielten Lektion als Punktzahl 0–100. Unter 100 steht
+    /// sie statt des Hakens auf dem Button.
+    var points: Int?
 
     var isLesson: Bool {
         if case .lesson = kind { return true }
@@ -52,7 +55,7 @@ struct RoadStop: Identifiable, Equatable {
     /// Bewusst ohne den Inhalt: Der hängt an der ID und ist teuer zu vergleichen.
     static func == (lhs: RoadStop, rhs: RoadStop) -> Bool {
         lhs.id == rhs.id && lhs.state == rhs.state && lhs.stars == rhs.stars && lhs.slot == rhs.slot
-            && lhs.perfect == rhs.perfect
+            && lhs.perfect == rhs.perfect && lhs.points == rhs.points
     }
 }
 
@@ -152,7 +155,8 @@ struct RoadMap: Equatable {
                         state: state,
                         stars: state == .completed ? Self.stars(for: lessonScores[lesson.id]) : 0,
                         unitStart: index == 0 ? unit : nil,
-                        perfect: state == .completed && Self.isPerfect(lessonScores[lesson.id])
+                        perfect: state == .completed && Self.isPerfect(lessonScores[lesson.id]),
+                        points: state == .completed ? Self.points(for: lessonScores[lesson.id]) : nil
                     ))
                     slot += 1
                 }
@@ -302,6 +306,14 @@ struct RoadMap: Equatable {
     static func isPerfect(_ score: Double?) -> Bool {
         guard let score else { return false }
         return score >= 1 - 1e-9
+    }
+
+    /// Punktzahl 0–100 aus dem besten Ergebnis. Abgerundet, damit nur ein fehlerfreier
+    /// Lauf 100 ergibt (99,6 % → 99).
+    static func points(for score: Double?) -> Int? {
+        guard let score else { return nil }
+        if isPerfect(score) { return 100 }
+        return min(99, max(0, Int((score * 100).rounded(.down))))
     }
 
     static func stars(for score: Double?) -> Int {

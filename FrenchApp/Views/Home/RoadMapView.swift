@@ -697,7 +697,10 @@ private struct StopView: View {
     }
 
     private var accessibilityState: String {
-        if needsPolish { return String(localized: "abgeschlossen, noch nicht fehlerfrei") }
+        if needsPolish {
+            if let points = stop.points { return String(localized: "abgeschlossen, \(points) von 100 Punkten") }
+            return String(localized: "abgeschlossen, noch nicht fehlerfrei")
+        }
         switch state {
         case .completed: return String(localized: "abgeschlossen")
         case .current: return String(localized: "als Nächstes")
@@ -716,10 +719,19 @@ private struct StopView: View {
             }
             onTap()
         } label: {
-            Image(systemName: icon)
-                .font(.system(size: size * 0.4, weight: .black))
-                .foregroundStyle(state == .locked ? Color.secondary : (needsPolish ? Theme.ink : .white))
-                .contentTransition(.symbolEffect(.replace))
+            if needsPolish, let points = stop.points {
+                // Schon gespielt, aber nicht fehlerfrei: die beste Punktzahl statt des Hakens.
+                Text(verbatim: "\(points)")
+                    .font(.system(size: size * 0.38, weight: .black, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(Theme.ink)
+                    .contentTransition(.numericText())
+            } else {
+                Image(systemName: icon)
+                    .font(.system(size: size * 0.4, weight: .black))
+                    .foregroundStyle(state == .locked ? Color.secondary : (needsPolish ? Theme.ink : .white))
+                    .contentTransition(.symbolEffect(.replace))
+            }
         }
         .buttonStyle(StopButtonStyle(
             face: face,
