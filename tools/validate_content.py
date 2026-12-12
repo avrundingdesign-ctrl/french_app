@@ -68,16 +68,9 @@ GRAMMAR_MIN_EXAMPLES = 6
 # Niveaus sind Verstöße Fehler, sonst eine Sammelwarnung. Wächst mit dem Umbau.
 FREETEXT_STRICT = {"": {"A1", "A2", "B1", "B2"}, "_de": set()}
 # Randbedingungen B4, E1, E2 (grammatik-ausbau/RANDBEDINGUNGEN.md): In diesen Lektionen
-# und den Stationen, deren erste verknüpfte Lektion hier liegt, sind Verstöße Fehler,
-# sonst eine Sammelwarnung je Kurs. Wächst mit dem Umbau, Lektion für Lektion.
-RULES_STRICT_LESSONS = {
-    "": {
-        "a1_u1_l1", "a1_u1_l2", "a1_u1_l3", "a1_u1_l4",
-        "a1_u2_l1", "a1_u2_l2", "a1_u2_l3", "a1_u2_l4",
-        "a1_u3_l1", "a1_u3_l2",
-    },
-    "_de": set(),
-}
+# (Lektions-IDs oder ganze Niveaus) und den Stationen, deren erste verknüpfte Lektion hier
+# liegt, sind Verstöße Fehler, sonst eine Sammelwarnung je Kurs. Wächst mit dem Umbau.
+RULES_STRICT_LESSONS = {"": {"A1"}, "_de": set()}
 # B4: Ganze Sätze tippen (Übersetzen, Diktat — auch als Frage in Lese-/Hörtexten) nur im
 # Schlussteil der Lektion und höchstens 4-mal. Einzelne Wörter (Lücke, Konjugieren) überall.
 SENTENCE_TYPED_TYPES = {"translate", "dictation"}
@@ -185,14 +178,18 @@ def sentence_findings(lesson):
     return out
 
 
+def is_strict_lesson(suffix, lesson_id, level):
+    strict = RULES_STRICT_LESSONS.get(suffix, set())
+    return lesson_id in strict or level in strict
+
+
 def check_lesson_rules(suffix, label, course, errors, warnings):
     """Randbedingung B4 je Lektion: Fehler in RULES_STRICT_LESSONS, sonst Sammelwarnung."""
-    strict = RULES_STRICT_LESSONS.get(suffix, set())
     too_many = too_early = 0
     for unit in course["units"]:
         for lesson in unit["lessons"]:
             found = sentence_findings(lesson)
-            if lesson["id"] in strict:
+            if is_strict_lesson(suffix, lesson["id"], unit["level"]):
                 errors += [f"{lesson['id']}: {f} (B4)" for f in found]
             else:
                 too_many += any(f.endswith(f"höchstens {MAX_SENTENCE_TYPED}") for f in found)
@@ -214,7 +211,7 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
         for rule_id in lesson.get("grammar") or []:
             linked.setdefault(rule_id, []).append(i)
     reworked = GRAMMAR_REWORKED_LEVELS.get(suffix, set())
-    strict_lessons = RULES_STRICT_LESSONS.get(suffix, set())
+    level_of = {l["id"]: u["level"] for u in course["units"] for l in u["lessons"]}
     missing_text, thin_opening, rows, late = [], [], [], []
 
     for rule_id, rule in rules.items():
@@ -225,7 +222,7 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
             continue
         first = linked.get(rule_id, [None])[0]
         # Stationen, deren erste Lektion schon nach den Randbedingungen umgebaut ist.
-        strict = first is not None and order[first] in strict_lessons
+        strict = first is not None and is_strict_lesson(suffix, order[first], level_of[order[first]])
         # Eine Station darf zusammen mit ihrer Lektion öffnen (opensAfter = die Lektion
         # davor), damit man die Erklärung schon vor der Lektion lesen kann — nicht früher.
         if opens is not None and first is not None and order.index(opens) < first - 1:
