@@ -80,50 +80,142 @@
       "id": "g_avoir",
       "title": "avoir — haben",
       "level": "A1",
-      "explanation": "**avoir** (haben) ist neben être das zweite Grundverb — ebenfalls unregelmäßig.\n\nAvoir steckt in vielen festen Wendungen, wo das Deutsche „sein\" benutzt:\n- **avoir faim** – Hunger haben\n- **avoir soif** – Durst haben\n- **avoir … ans** – … Jahre alt sein\n\nMerke: **j'ai** (nicht *je ai* — Elision vor Vokal).",
+      "explanation": "**avoir** heißt „haben“. Wie être ist es ein Grundverb und unregelmäßig – lern die sechs Formen am besten als Ganzes.\n\nMit avoir sagst du, was jemand **hat**, wie **alt** jemand ist und ob jemand **Hunger** oder **Durst** hat.",
       "examples": [
-        {"fr": "J'ai un chien.", "de": "Ich habe einen Hund."},
-        {"fr": "Tu as quel âge ?", "de": "Wie alt bist du?"},
-        {"fr": "Nous avons faim.", "de": "Wir haben Hunger."}
+        {"fr": "J'ai un chat.", "de": "Ich habe eine Katze."},
+        {"fr": "Tu as un chien ?", "de": "Hast du einen Hund?"},
+        {"fr": "Le chien a un an.", "de": "Der Hund ist ein Jahr alt."},
+        {"fr": "Nous avons faim.", "de": "Wir haben Hunger."},
+        {"fr": "Vous avez soif ?", "de": "Habt ihr Durst? / Haben Sie Durst?"},
+        {"fr": "Paul et Julie ont un chat.", "de": "Paul und Julie haben eine Katze."},
+        {"fr": "Quel âge as-tu ?", "de": "Wie alt bist du?"},
+        {"fr": "Je suis fatigué et j'ai faim.", "de": "Ich bin müde und habe Hunger."}
       ],
-      "typicalMistake": "*Je suis faim* statt **J'ai faim** — Hunger „hat\" man im Französischen.",
-      "verbTables": ["avoir"]
+      "typicalMistake": "*Je ai un chat.* — vor Vokal wird je zu j': **J'ai** un chat.\n*Je suis faim.* — Hunger hat man: **J'ai** faim.\n*Je suis 19 ans.* — Alter mit avoir und ans: **J'ai 19 ans.**",
+      "verbTables": ["avoir"],
+      "opensAfter": "a1_u1_l3",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Jede Person hat ihre eigene Form. Vor **ai** wird je zu **j'** – es heißt immer **j'ai**.",
+          "table": {
+            "headers": ["Französisch", "Deutsch"],
+            "rows": [
+              ["j'**ai**", "ich habe"],
+              ["tu **as**", "du hast"],
+              ["il / elle **a**", "er / sie hat"],
+              ["nous **avons**", "wir haben"],
+              ["vous **avez**", "ihr habt / Sie haben"],
+              ["ils / elles **ont**", "sie haben"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- **Besitz**: J'**ai** un chat. (Ich habe eine Katze.) – Tu **as** un chien ? (Hast du einen Hund?)\n- **Alter**: avoir + Zahl + **ans** (Jahre): J'**ai** 19 ans. (Ich bin 19 Jahre alt.) – Le chien **a** un an. (Der Hund ist ein Jahr alt.) Fragen: Quel âge **as**-tu ? (Wie alt bist du?)\n- **Hunger und Durst**: avoir **faim** (Hunger haben), avoir **soif** (Durst haben): Nous **avons** faim. – Vous **avez** soif ?\n- Mit einem Nomen statt Pronomen nimmst du die passende Form: Paul **a** un chien. – Paul et Julie **ont** un chat. – Les enfants **ont** soif. (Die Kinder haben Durst.)"},
+        {"title": "Besonderheiten", "text": "- **il a** schreibst du ohne Akzent. **à** mit Akzent ist ein anderes Wort (in, nach).\n- **ont** oder **sont**? ils **ont** = sie haben, ils **sont** = sie sind. Bei ils ont sprichst du das s weich wie in „Rose“, bei ils sont scharf.\n- **Fragen**: Tu as faim ? – oder mit dem Verb vorn und Bindestrich: **As-tu** faim ? – Quel âge **as-tu** ? (Mehr dazu im Thema „Fragen stellen“.)\n- **Verneinung**: Je **n'ai pas de** chien. (Ich habe keinen Hund.) Vor ai wird ne zu **n'**, und nach pas wird un/une zu **de**. (Mehr dazu im Thema „Verneinung“.)"},
+        {"title": "Anders als im Deutschen", "text": "- **Alter** sagst du mit **avoir**, nicht mit être: Ich bin 19. = J'**ai** 19 **ans**. Wörtlich: „Ich habe 19 Jahre.“ Das Wort **ans** fällt nie weg.\n- **Hunger** und **Durst** hast du wie im Deutschen. Nie *Je suis faim* (wie „ich bin hungrig“), sondern J'**ai** faim.\n- Wie es dir geht (müde, zufrieden), sagst du dagegen mit **être**: Je **suis** fatigué et j'**ai** faim. (Ich bin müde und habe Hunger.)\n- **ihr habt** und **Sie haben** (höflich) heißen beide **vous avez**. Nur sie haben (mehrere) heißt **ils / elles ont**."}
+      ]
     },
     {
       "id": "g_articles_def",
       "title": "Bestimmte Artikel: le, la, les",
       "level": "A1",
-      "explanation": "Der bestimmte Artikel („der/die/das\") richtet sich nach Genus und Zahl des Nomens:\n\n- **le** + maskulin: le père, le chat\n- **la** + feminin: la mère, la famille\n- **l'** vor Vokal oder stummem h (m und f): l'enfant, l'école, l'hôtel\n- **les** im Plural (m und f): les parents, les filles\n\n**Wichtig:** Das französische Genus stimmt oft nicht mit dem deutschen überein (la gare – **der** Bahnhof). Lerne jedes Nomen immer **mit** seinem Artikel!",
+      "explanation": "Der bestimmte Artikel ist das französische „der, die, das“. Er steht vor dem Nomen und zeigt, ob es **maskulin** oder **feminin** ist und ob es um **eins** oder um **mehrere** geht.\n\nDas Französische hat nur zwei Geschlechter, kein Neutrum. Lerne deshalb jedes Nomen gleich **mit** seinem Artikel: le chat, la famille.",
       "examples": [
-        {"fr": "La mère et le père sont ici.", "de": "Die Mutter und der Vater sind hier."},
+        {"fr": "Le chat a faim.", "de": "Die Katze hat Hunger."},
+        {"fr": "La mère est ici.", "de": "Die Mutter ist hier."},
+        {"fr": "Le frère est fatigué.", "de": "Der Bruder ist müde."},
         {"fr": "L'enfant a faim.", "de": "Das Kind hat Hunger."},
-        {"fr": "Les parents travaillent.", "de": "Die Eltern arbeiten."}
+        {"fr": "Les parents sont contents.", "de": "Die Eltern sind zufrieden."},
+        {"fr": "Les enfants ont faim.", "de": "Die Kinder haben Hunger."},
+        {"fr": "La fille est contente.", "de": "Die Tochter ist zufrieden."}
       ],
-      "typicalMistake": "Deutsches Genus übertragen: *le gare*, weil „der Bahnhof\" maskulin ist. Richtig: **la gare**."
+      "typicalMistake": "*la chat*, weil „die Katze“ — chat ist maskulin: **le chat**.\n*le enfant* — vor Vokal: **l'enfant**.\n*le famille* — famille ist feminin: **la famille**.",
+      "opensAfter": "a1_u1_l4",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Vor einem Vokal oder stummem h werden le und la zu **l'**. Im Plural gibt es nur **les**, für maskuline und feminine Nomen.",
+          "table": {
+            "headers": ["", "Singular", "Plural"],
+            "rows": [
+              ["maskulin", "**le** chat · **le** père", "**les** chats · **les** pères"],
+              ["feminin", "**la** mère · **la** famille", "**les** mères · **les** familles"],
+              ["vor Vokal / stummem h", "**l'**enfant · **l'**amie", "**les** enfants · **les** amies"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- Wie im Deutschen für etwas **Bestimmtes**, das man kennt: **Le** chien a faim. (Der Hund hat Hunger.)\n- Welcher Artikel, entscheidet das Nomen: maskulin → **le**, feminin → **la**: **le** père (der Vater), **la** mère (die Mutter).\n- Mehrere → **les**, das Nomen bekommt meist ein **-s**: **les** chats, **les** filles (die Töchter). Das -s hört man nicht – den Plural hörst du am Artikel: le chat – les chats.\n- Vor Vokal **l'**, ohne Leerzeichen: **l'**enfant (das Kind), **l'**âge (das Alter)."},
+        {"title": "Besonderheiten", "text": "- **l'** steht für le **und** la. Welches Geschlecht dahintersteckt, zeigt es nicht: l'enfant ist maskulin, l'amie (die Freundin) feminin.\n- Auch vor **stummem h**: **l'**hôtel (das Hotel).\n- Im Plural fällt nichts weg: **les** enfants. Das s von les wird dann mitgesprochen und klingt weich wie in „Rose“: les‿enfants."},
+        {"title": "Anders als im Deutschen", "text": "- Es gibt kein „das“. Jedes Nomen ist maskulin oder feminin: das Kind = **l'enfant** (maskulin), das Hotel = **l'hôtel** (maskulin).\n- Das Geschlecht stimmt oft **nicht** mit dem Deutschen überein: **le** chat – **die** Katze, **la** gare – **der** Bahnhof. Verlass dich nicht auf das deutsche Wort.\n- Der Artikel ändert sich nie mit dem Fall: „der Vater“, „den Vater“, „dem Vater“ heißen immer **le** père."}
+      ]
     },
     {
       "id": "g_articles_indef",
       "title": "Unbestimmte Artikel: un, une, des",
       "level": "A1",
-      "explanation": "Der unbestimmte Artikel („ein/eine\"):\n\n- **un** + maskulin: un homme, un café\n- **une** + feminin: une femme, une table\n- **des** im Plural: des amis („Freunde\") — im Deutschen steht hier **gar kein** Artikel!\n\nAn un/une erkennst du das Genus am zuverlässigsten, deshalb zeigen Wörterbücher Nomen oft so an.",
+      "explanation": "Der unbestimmte Artikel ist das französische „ein, eine“. Du nimmst ihn, wenn du etwas **zum ersten Mal** nennst oder wenn es egal ist, welches genau: **un** chat (eine Katze), **une** sœur (eine Schwester).\n\nAnders als im Deutschen hat er auch eine Form für den **Plural**: **des**.",
       "examples": [
+        {"fr": "J'ai une sœur.", "de": "Ich habe eine Schwester."},
+        {"fr": "Nous avons une fille et un fils.", "de": "Wir haben eine Tochter und einen Sohn."},
+        {"fr": "Julie a des chats et un chien.", "de": "Julie hat Katzen und einen Hund."},
+        {"fr": "Julie a des enfants ?", "de": "Hat Julie Kinder?"},
         {"fr": "C'est un ami.", "de": "Das ist ein Freund."},
-        {"fr": "Je voudrais une table.", "de": "Ich hätte gern einen Tisch."},
-        {"fr": "Il y a des enfants dans le parc.", "de": "Im Park sind Kinder."}
+        {"fr": "C'est une amie.", "de": "Das ist eine Freundin."},
+        {"fr": "Léa a des amis ici.", "de": "Léa hat hier Freunde."}
       ],
-      "typicalMistake": "**des** vergessen, weil das Deutsche keinen Plural-Artikel hat: *Il y a enfants…* — richtig: Il y a **des** enfants."
+      "typicalMistake": "*J'ai frères.* — im Plural steht des: J'ai **des** frères.\n*un amie* — amie ist feminin: **une amie**.\n*une chat*, weil „eine Katze“ — chat ist maskulin: **un chat**.",
+      "opensAfter": "a1_u2_l1",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "**un** steht vor maskulinen, **une** vor femininen Nomen. Im Plural gibt es nur **des**, für beide Geschlechter.",
+          "table": {
+            "headers": ["", "Singular", "Plural"],
+            "rows": [
+              ["maskulin", "**un** frère · **un** chat", "**des** frères · **des** chats"],
+              ["feminin", "**une** sœur · **une** fille", "**des** sœurs · **des** filles"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- Etwas Neues oder irgendeins: J'ai **un** chien. (Ich habe einen Hund.) – Julie a **une** sœur. (Julie hat eine Schwester.)\n- Mehrere: **des**: Léa a **des** frères. (Léa hat Brüder.)\n- Zum Vorstellen mit c'est (das ist): C'est **un** ami. (Das ist ein Freund.) – C'est **une** amie. (Das ist eine Freundin.)\n- Neu → un, une, des. Schon bekannt → le, la, les: J'ai **un** chat. **Le** chat s'appelle Minou."},
+        {"title": "Besonderheiten", "text": "- **des** darfst du nicht weglassen, auch wenn im Deutschen nichts steht: Julie a **des** enfants. (Julie hat Kinder.)\n- **un, une** verraten das Geschlecht, l' nicht: l'enfant → **un** enfant (maskulin), l'amie → **une** amie (feminin). Auch vor stummem h bleibt un: **un** hôtel (ein Hotel).\n- **une personne** (ein Mensch) ist immer feminin – auch wenn ein Mann gemeint ist.\n- Mit einer Zahl fällt der Artikel weg: **deux** sœurs (zwei Schwestern)."},
+        {"title": "Anders als im Deutschen", "text": "- „ein“ hat im Deutschen keinen Plural: ein Freund – Freunde. Im Französischen brauchst du **des**: un ami – **des** amis.\n- Das Geschlecht kommt vom französischen Nomen: **un** chat (eine Katze), **une** gare (ein Bahnhof).\n- un/une ändern sich nicht mit dem Fall: „einen Hund“, „einem Hund“ heißen immer **un** chien."}
+      ]
     },
     {
       "id": "g_possessive",
       "title": "Possessivbegleiter: mon, ton, son …",
       "level": "A1",
-      "explanation": "Possessivbegleiter („mein, dein, sein…\") richten sich nach dem **Nomen**, das folgt — nicht nach der besitzenden Person:\n\n- mein: **mon** père · **ma** mère · **mes** parents\n- dein: **ton** père · **ta** mère · **tes** parents\n- sein/ihr: **son** père · **sa** mère · **ses** parents\n\n**son père** kann also „sein Vater\" ODER „ihr Vater\" bedeuten — das Französische unterscheidet das nicht.\n\nVor Vokal steht auch bei femininen Nomen mon/ton/son: **mon amie** (meine Freundin).",
+      "explanation": "Mit **mon, ton, son** … sagst du, wem etwas gehört oder zu wem jemand gehört: mein Vater, deine Schwester, sein Hund.\n\nDiese Wörter stehen **statt des Artikels** vor dem Nomen: le père → **mon** père. Ihre Form richtet sich nach dem **Nomen**, nicht nach dem Besitzer.",
       "examples": [
-        {"fr": "Ma sœur est jeune.", "de": "Meine Schwester ist jung."},
-        {"fr": "Son frère habite à Paris.", "de": "Sein/Ihr Bruder wohnt in Paris."},
-        {"fr": "Mes parents sont gentils.", "de": "Meine Eltern sind nett."}
+        {"fr": "Mon père s'appelle Marc.", "de": "Mein Vater heißt Marc."},
+        {"fr": "C'est ma sœur, Marie.", "de": "Das ist meine Schwester Marie."},
+        {"fr": "Mes sœurs sont contentes.", "de": "Meine Schwestern sind zufrieden."},
+        {"fr": "C'est ton frère ?", "de": "Ist das dein Bruder?"},
+        {"fr": "C'est mon amie Léa.", "de": "Das ist meine Freundin Léa."},
+        {"fr": "Julie et ses parents sont ici.", "de": "Julie und ihre Eltern sind hier."},
+        {"fr": "Voilà mon frère et son chien.", "de": "Hier sind mein Bruder und sein Hund."},
+        {"fr": "C'est sa famille.", "de": "Das ist seine / ihre Familie."}
       ],
-      "typicalMistake": "son/sa nach dem Besitzer wählen (wie im Deutschen „sein/ihr\"): *sa père*, weil die Besitzerin weiblich ist. Richtig: **son père** — père ist maskulin."
+      "typicalMistake": "Nach dem Besitzer wählen: *Léa et sa père* — richtig: Léa et **son père** (père ist maskulin).\n*ma amie* — vor Vokal steht mon: **mon amie**.\nNach dem deutschen Geschlecht wählen: *ma chat* („die Katze“) — richtig: **mon chat** (le chat ist maskulin).",
+      "opensAfter": "a1_u2_l2",
+      "sections": [
+        {
+          "title": "Die Formen",
+          "text": "Zu jeder Person gibt es drei Formen: für ein maskulines Nomen, für ein feminines Nomen und für den Plural.",
+          "table": {
+            "headers": ["", "maskulin", "feminin", "Plural"],
+            "rows": [
+              ["mein(e)", "**mon** père", "**ma** mère", "**mes** parents"],
+              ["dein(e)", "**ton** frère", "**ta** sœur", "**tes** enfants"],
+              ["sein(e) / ihr(e)", "**son** chien", "**sa** famille", "**ses** amis"]
+            ]
+          }
+        },
+        {"title": "So benutzt du es", "text": "- Schau auf das Nomen: maskulin → **mon**, feminin → **ma**, Plural → **mes**: **mon** frère, **ma** sœur, **mes** frères.\n- Im Plural gibt es nur **eine** Form, für maskuline und feminine Nomen: **tes** frères, **tes** sœurs.\n- Der Begleiter ersetzt le, la, les – beides zusammen geht nicht: **la** mère → **ma** mère.\n- Oft mit **c'est**: C'est **ton** chien ? (Ist das dein Hund?) – C'est **ma** sœur. (Das ist meine Schwester.)"},
+        {"title": "Besonderheiten", "text": "- **Vor einem Vokal** nimmst du auch bei femininen Nomen **mon, ton, son** – das klingt flüssiger: **mon** amie (meine Freundin), **ton** amie, **son** amie.\n- **son, sa, ses** heißen „sein“ **und** „ihr“. Wem es gehört, zeigt der Zusammenhang: Léa et **son** frère (Léa und ihr Bruder) – Paul et **son** frère (Paul und sein Bruder).\n- Für „unser“, „euer/Ihr“ und „ihr“ (von mehreren) gibt es eigene Formen: notre (unser), votre (euer/Ihr), leur (ihr). Die lernst du später."},
+        {"title": "Anders als im Deutschen", "text": "- Im Deutschen wählst du „sein“ oder „ihr“ nach dem **Besitzer**. Im Französischen zählt nur das **Nomen**: Paul et **sa** mère (Paul und seine Mutter) – Léa et **son** père (Léa und ihr Vater).\n- Es zählt das Geschlecht des **französischen** Nomens: die Katze = **le** chat → **mon** chat (meine Katze)."}
+      ]
     },
     {
       "id": "g_adjectives",
@@ -174,7 +266,8 @@
           }
         },
         {"title": "Anders als im Deutschen", "text": "- Im Deutschen ändert sich das Adjektiv nur vor dem Nomen (ein klein**es** Kind), nach „sein“ nie (das Kind ist klein). Im Französischen passt es sich **immer** an – auch nach être: La fille est petit**e**.\n- Im Deutschen steht das Adjektiv vor dem Nomen, im Französischen meist **dahinter**: ein rotes Kleid = une robe **rouge**."}
-      ]
+      ],
+      "opensAfter": "a1_u2_l3"
     },
     {
       "id": "g_numbers70",

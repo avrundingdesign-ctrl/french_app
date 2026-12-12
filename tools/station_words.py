@@ -9,7 +9,10 @@ Eine Station darf nur abfragen, was (1) ihre Erklärung nennt und (2) an Wörter
 schon vorkam. „Vorgekommen“ heißt: in einer Lektion bis einschließlich der
 Riegel-Lektion (`afterLesson` der Aufgabe, sonst Öffnungs-Lektion der Station) —
 als neue Vokabel oder in irgendeinem Text der Lernsprache (Lückentext, Satz,
-Lese-/Hörtext, Antwortoptionen). Das ist eine Heuristik: Beugungsformen, die nie
+Lese-/Hörtext, Antwortoptionen; nicht altAnswers, die die App nie zeigt). Frei
+getippte Wörter (Lücke ohne Auswahl, translate) müssen zudem bis zum Riegel in einer
+Lektion vorgekommen sein — der Erklärtext zählt dafür nur mit seinen Tabellenformen
+(BAUPLAN d). Das ist eine Heuristik: Beugungsformen, die nie
 wörtlich vorkamen (contents, ils, ont), meldet sie ebenfalls — der Bericht ist zum
 Sichten da, kein harter Fehler.
 
@@ -42,6 +45,12 @@ NAMES = {
     "monet",
 }
 
+# Pronomen der Tabellenkarte (Conjugator/GermanConjugator.displayPronoun).
+TABLE_PRONOUNS = {
+    "fr": {"je", "j", "tu", "il", "elle", "nous", "vous", "ils", "elles"},
+    "de": {"ich", "du", "er", "sie", "es", "wir", "ihr"},
+}
+
 
 class Course:
     def __init__(self, target):
@@ -52,6 +61,7 @@ class Course:
         self.rules = {r["id"]: r for r in load(f"grammar{sfx}")["rules"]}
         self.bank = load(f"grammar_practice{sfx}")["exercises"]
         self.vocab = {v["id"]: v for v in load("vocabulary")["vocabulary"]}
+        self.verbs = {v["infinitive"]: v for v in load(f"verbs{sfx}")["verbs"]}
         self.lessons = [l for u in self.course["units"] for l in u["lessons"]]
         self.order = [l["id"] for l in self.lessons]
         self.pos = {lid: i for i, lid in enumerate(self.order)}
@@ -64,7 +74,8 @@ class Course:
         return [t.lower() for t in TOKEN[self.target].findall(text.replace("’", "'"))]
 
     def target_texts(self, spec):
-        """Alle Texte einer Übung in der Lernsprache (Lücke mit der Lösung gefüllt)."""
+        """Alle Texte einer Übung in der Lernsprache (Lücke mit der Lösung gefüllt).
+        Ohne altAnswers: Die App zeigt sie nie, und verlangt werden sie auch nicht."""
         out = []
         t = self.target
         if isinstance(spec.get("text"), str):
@@ -74,7 +85,7 @@ class Course:
                 out.append(spec[key])
         if spec.get("type") in ("cloze", "errorCorrection", "mcSentence") and spec.get("answer"):
             out.append(spec["answer"])
-        for key in ("choices", "distractors", "altAnswers"):
+        for key in ("choices", "distractors"):
             out += [x for x in spec.get(key) or [] if isinstance(x, str)]
         for question in spec.get("questions") or []:
             out += self.target_texts(question)
@@ -87,12 +98,32 @@ class Course:
         example = item.get("exampleFR" if self.target == "fr" else "exampleDE", "")
         return f"{item.get(self.target, '')} {example}"
 
+    def present_forms(self, infinitive):
+        """Präsensformen, die die Tabellenkarte vor der ersten Konjugation zeigt
+        (unregelmäßige aus verbs.json, regelmäßige FR-Verben gebildet)."""
+        verb = self.verbs.get(infinitive) or {}
+        if verb.get("present"):
+            return list(verb["present"])
+        if self.target == "fr" and verb.get("group") == 1:
+            return [infinitive[:-2] + e for e in ("e", "es", "e", "ons", "ez", "ent")]
+        if self.target == "fr" and verb.get("group") == 2:
+            return [infinitive[:-2] + e for e in ("is", "is", "it", "issons", "issez", "issent")]
+        return []
+
     def _build_seen(self):
         seen, result = set(NAMES), []
         for lesson in self.lessons:
             for vocab_id in lesson.get("newVocab", []):
                 seen.update(self.tokens(self.vocab_text(vocab_id)))
             for spec in lesson["exercises"]:
+                # Konjugation im Präsens: Davor zeigt die App die Tabelle mit allen Formen
+                # samt Pronomen.
+                if spec.get("type") == "conjugation" and spec.get("tense", "present") in ("present", "praesens"):
+                    forms = self.present_forms(spec.get("verb") or "")
+                    for form in forms:
+                        seen.update(self.tokens(form))
+                    if forms:
+                        seen.update(TABLE_PRONOUNS[self.target])
                 for text in self.target_texts(spec):
                     seen.update(self.tokens(text))
                 for vocab_id in spec.get("vocab") or []:
@@ -190,6 +221,33 @@ class Course:
             parts += [e["fr"] + " " + e["de"] for e in section.get("examples") or []]
         return normalize(" ".join(parts))
 
+    def table_words(self, rule):
+        """Fett gesetzte Formen aus den Tabellen der Erklärung (j'**ai**, **le** chat,
+        petit**es**) — die Grammatik, die die Station lehrt, nicht die Beispielwörter."""
+        out = set()
+        for section in rule.get("sections") or []:
+            for row in (section.get("table") or {}).get("rows") or []:
+                for word in " ".join(row).split():
+                    if "**" in word:
+                        out.update(self.tokens(word.replace("**", "")))
+        return out
+
+    def early_freetext(self, rule, spec):
+        """BAUPLAN d: Frei getippte Wörter (Lücke ohne Auswahl, translate) müssen bis
+        einschließlich Riegel-Lektion vorgekommen sein. Der Erklärtext zählt hier nicht,
+        nur die Formen aus seinen Tabellen (avez, ont …)."""
+        t = spec.get("type")
+        if t == "cloze" and not spec.get("choices"):
+            required = self.tokens(spec.get("answer") or "")
+        elif t == "translate":
+            required = self.tokens(spec.get(self.target) or "")
+        else:
+            return []
+        seen = self._seen[self.gate_position(rule, spec)]
+        table = self.table_words(rule)
+        return sorted({w for w in required if len(w) > 1 and w not in table
+                       and not any(c in seen for c in self.lemma_candidates(w))})
+
     def unexplained_answer(self, rule, spec):
         """Lückentext-/MC-Lösung, die in der Erklärung nirgends vorkommt."""
         if spec["type"] not in ("cloze",) or not spec.get("answer"):
@@ -240,11 +298,14 @@ def dump(course, rule_id):
     for i, spec in enumerate(course.bank.get(rule_id, [])):
         unknown = course.unknown_words(rule, spec)
         unexplained = course.unexplained_answer(rule, spec)
+        early = course.early_freetext(rule, spec)
         flags = []
         if unknown:
             flags.append("unbekannt: " + ", ".join(unknown))
         if unexplained:
             flags.append(f"nicht im Text: {unexplained}")
+        if early:
+            flags.append("frei getippt vor seiner Lektion: " + ", ".join(early))
         print(f"{i:2d} · {spec.get('afterLesson') or '—':<16} {summary(spec, course.target)}"
               + (f"   ⚠️ {'; '.join(flags)}" if flags else ""))
 
@@ -275,12 +336,15 @@ def report(course, include_all):
                 continue
             unknown = course.unknown_words(rule, spec)
             unexplained = course.unexplained_answer(rule, spec)
-            if unknown or unexplained:
+            early = course.early_freetext(rule, spec)
+            if unknown or unexplained or early:
                 detail = []
                 if unknown:
                     detail.append("unbekannt: " + ", ".join(unknown))
                 if unexplained:
                     detail.append(f"nicht im Text: {unexplained}")
+                if early:
+                    detail.append("frei getippt vor seiner Lektion: " + ", ".join(early))
                 lines.append(f"   {i:2d} · {summary(spec, course.target)[:70]}  ⚠️ {'; '.join(detail)}")
         if lines:
             findings += len(lines)

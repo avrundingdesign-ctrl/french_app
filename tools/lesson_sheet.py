@@ -321,6 +321,9 @@ class Sheet:
             unexplained = c.unexplained_answer(rule, spec)
             if unexplained:
                 notes.append(f"nicht im Text: {unexplained}")
+            early = c.early_freetext(rule, spec)
+            if early:
+                notes.append("frei getippt vor seiner Lektion: " + ", ".join(early))
             findings += bool(notes)
             gate = spec.get("afterLesson") or "–"
             mark = "✓" if spec in at_open else ""

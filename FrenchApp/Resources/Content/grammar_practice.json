@@ -1236,7 +1236,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "cloze",
@@ -1263,7 +1263,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "errorCorrection",
@@ -1278,7 +1278,7 @@
         "vocab": [
           "v_gentil"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "mcSentence",
@@ -1292,7 +1292,7 @@
         "vocab": [
           "v_beau"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "cloze",
@@ -1369,7 +1369,7 @@
         "vocab": [
           "v_grand"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "cloze",
@@ -1385,7 +1385,7 @@
         "vocab": [
           "v_petit"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "cloze",
@@ -1412,7 +1412,7 @@
         "vocab": [
           "v_vieux"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "mcSentence",
@@ -1426,7 +1426,7 @@
         "vocab": [
           "v_petit"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "errorCorrection",
@@ -1441,7 +1441,7 @@
         "vocab": [
           "v_grand"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
       },
       {
         "type": "translate",
@@ -1469,7 +1469,92 @@
         "vocab": [
           "v_beau"
         ],
-        "afterLesson": "a1_u2_l4"
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul et sa mère sont ___.",
+        "answer": "contents",
+        "choices": [
+          "contents",
+          "contentes",
+          "content"
+        ],
+        "translation": "Paul und seine Mutter sind zufrieden.",
+        "hint": "Gemischte Gruppe (Mann und Frau): maskulin Plural.",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Ma mère est ___.",
+        "answer": "fatiguée",
+        "translation": "Meine Mutter ist müde.",
+        "hint": "(fatigué)",
+        "vocab": [
+          "v_fatigue"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Julie est ___, et moi aussi.",
+        "answer": "contente",
+        "translation": "Julie ist zufrieden, und ich auch.",
+        "hint": "(content)",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«Paul und Léa sind Franzosen» heißt …",
+        "answer": "Paul et Léa sont français.",
+        "distractors": [
+          "Paul et Léa sont françaises.",
+          "Paul et Léa sont française."
+        ],
+        "translation": "Gemischte Gruppe → maskulin Plural. français endet schon auf -s und bleibt gleich.",
+        "vocab": [
+          "v_francais_adj"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Ma mère est allemand.",
+        "answer": "Ma mère est allemande.",
+        "distractors": [
+          "Ma mère est allemandes.",
+          "Ma mère est allemands."
+        ],
+        "translation": "Meine Mutter ist Deutsche.",
+        "hint": "la mère ist feminin: +e.",
+        "vocab": [
+          "v_allemand"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "translate",
+        "de": "Die Kinder sind zufrieden.",
+        "fr": "Les enfants sont contents.",
+        "vocab": [
+          "v_content"
+        ],
+        "afterLesson": "a1_u2_l3"
+      },
+      {
+        "type": "wordOrder",
+        "fr": "Léa et Julie sont françaises",
+        "de": "Léa und Julie sind Französinnen",
+        "vocab": [
+          "v_francais_adj"
+        ],
+        "afterLesson": "a1_u2_l3"
       }
     ],
     "g_pronoms_toniques": [
@@ -2659,7 +2744,7 @@
         "vocab": [
           "v_allemand"
         ],
-        "afterLesson": "a1_u1_l1"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "mcSentence",
@@ -2751,7 +2836,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l2"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "translate",
@@ -2942,6 +3027,28 @@
           "v_francais_adj",
           "v_aussi"
         ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "conjugation",
+        "verb": "être",
+        "person": 3,
+        "translation": "wir sind",
+        "afterLesson": "a1_u1_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Paul et Léa est ici.",
+        "answer": "Paul et Léa sont ici.",
+        "distractors": [
+          "Paul et Léa sommes ici.",
+          "Paul et Léa êtes ici."
+        ],
+        "translation": "Paul und Léa sind hier.",
+        "hint": "Paul et Léa = ils → sont",
+        "vocab": [
+          "v_etre"
+        ],
         "afterLesson": "a1_u1_l2"
       }
     ],
@@ -2952,7 +3059,7 @@
         "person": 1,
         "tense": "present",
         "translation": "du hast",
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "conjugation",
@@ -2960,7 +3067,7 @@
         "person": 3,
         "tense": "present",
         "translation": "wir haben",
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "cloze",
@@ -2971,7 +3078,7 @@
         "vocab": [
           "v_avoir_soif"
         ],
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "cloze",
@@ -2982,7 +3089,7 @@
         "vocab": [
           "v_avoir_faim"
         ],
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "cloze",
@@ -2993,7 +3100,7 @@
         "vocab": [
           "v_avoir"
         ],
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "errorCorrection",
@@ -3008,7 +3115,7 @@
         "vocab": [
           "v_avoir_soif"
         ],
-        "afterLesson": "a1_u1_l4"
+        "afterLesson": "a1_u1_l3"
       },
       {
         "type": "translate",
@@ -3108,6 +3215,158 @@
           "v_lappartement"
         ],
         "afterLesson": "a1_maison_l1"
+      },
+      {
+        "type": "conjugation",
+        "verb": "avoir",
+        "person": 5,
+        "tense": "present",
+        "translation": "sie haben",
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Ils ___ faim.",
+        "answer": "ont",
+        "choices": [
+          "ont",
+          "sont",
+          "a"
+        ],
+        "translation": "Sie haben Hunger.",
+        "hint": "ont = haben, sont = sind",
+        "vocab": [
+          "v_avoir_faim"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "J'___ un chien.",
+        "answer": "ai",
+        "translation": "Ich habe einen Hund.",
+        "hint": "(avoir)",
+        "vocab": [
+          "v_avoir"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "cloze",
+        "text": "Quel âge ___-tu ?",
+        "answer": "as",
+        "choices": [
+          "as",
+          "es",
+          "a"
+        ],
+        "translation": "Wie alt bist du?",
+        "hint": "Nach dem Alter fragst du mit avoir: tu as → as-tu.",
+        "vocab": [
+          "v_lage"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«Der Hund ist ein Jahr alt.» heißt …",
+        "answer": "Le chien a un an.",
+        "distractors": [
+          "Le chien est un an.",
+          "Le chien a un."
+        ],
+        "translation": "Alter: avoir + an/ans – nicht être, und an/ans fällt nie weg.",
+        "vocab": [
+          "v_un_an"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Wie sagst du «Ich bin müde und habe Hunger»?",
+        "answer": "Je suis fatigué et j'ai faim.",
+        "distractors": [
+          "J'ai fatigué et je suis faim.",
+          "Je suis fatigué et je suis faim."
+        ],
+        "translation": "Wie es dir geht: être. Hunger hat man: avoir.",
+        "vocab": [
+          "v_avoir_faim"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Je ai un chat.",
+        "answer": "J'ai un chat.",
+        "distractors": [
+          "Je a un chat.",
+          "J'as un chat."
+        ],
+        "translation": "Ich habe eine Katze.",
+        "hint": "Vor Vokal wird je zu j': j'ai.",
+        "vocab": [
+          "v_avoir"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Le chien à soif.",
+        "answer": "Le chien a soif.",
+        "distractors": [
+          "Le chien as soif.",
+          "Le chien est soif."
+        ],
+        "translation": "Der Hund hat Durst.",
+        "hint": "il a – ohne Akzent. à ist ein anderes Wort.",
+        "vocab": [
+          "v_avoir_soif"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Du fragst Frau Martin höflich: «Haben Sie eine Katze?»",
+        "answer": "Vous avez un chat ?",
+        "distractors": [
+          "Vous ont un chat ?",
+          "Elle a un chat ?"
+        ],
+        "translation": "Höflich sprichst du mit vous an – und zu vous gehört avez.",
+        "vocab": [
+          "v_avoir"
+        ],
+        "afterLesson": "a1_u1_l3"
+      },
+      {
+        "type": "translate",
+        "de": "Ich bin 19 Jahre alt.",
+        "fr": "J'ai 19 ans.",
+        "altAnswers": [
+          "Moi, j'ai 19 ans.",
+          "J'ai dix-neuf ans."
+        ],
+        "hint": "Alter: avoir + ans",
+        "vocab": [
+          "v_un_an"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "translate",
+        "de": "Ich habe auch Durst.",
+        "fr": "Moi aussi, j'ai soif.",
+        "altAnswers": [
+          "J'ai soif aussi.",
+          "J'ai aussi soif.",
+          "Moi aussi j'ai soif.",
+          "Moi, j'ai soif aussi."
+        ],
+        "vocab": [
+          "v_avoir_soif"
+        ],
+        "afterLesson": "a1_u1_l4"
       }
     ],
     "g_articles_def": [
@@ -3120,7 +3379,7 @@
         "vocab": [
           "v_le_chien"
         ],
-        "afterLesson": "a1_u2_l1"
+        "afterLesson": "a1_u1_l4"
       },
       {
         "type": "cloze",
@@ -3131,7 +3390,7 @@
         "vocab": [
           "v_la_fille"
         ],
-        "afterLesson": "a1_u2_l1"
+        "afterLesson": "a1_u1_l4"
       },
       {
         "type": "translate",
@@ -3152,18 +3411,18 @@
         "vocab": [
           "v_lenfant"
         ],
-        "afterLesson": "a1_u2_l1"
+        "afterLesson": "a1_u1_l4"
       },
       {
         "type": "cloze",
-        "text": "___ de Léa est française.",
+        "text": "___ est française.",
         "answer": "L'amie",
         "choices": [
           "L'amie",
           "La amie",
           "Le amie"
         ],
-        "translation": "Léas Freundin ist Französin.",
+        "translation": "Die Freundin ist Französin.",
         "hint": "Vor Vokal: l'",
         "vocab": [
           "v_une_amie"
@@ -3291,6 +3550,109 @@
           "v_la_voiture"
         ],
         "afterLesson": "a1_weekend_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "___ chat a faim.",
+        "answer": "Le",
+        "choices": [
+          "Le",
+          "La",
+          "Les"
+        ],
+        "translation": "Die Katze hat Hunger.",
+        "hint": "chat ist maskulin – anders als im Deutschen.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ chiens ont soif.",
+        "answer": "Les",
+        "translation": "Die Hunde haben Durst.",
+        "hint": "(bestimmter Artikel)",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«die Katze» heißt …",
+        "answer": "le chat",
+        "distractors": [
+          "la chat",
+          "les chat"
+        ],
+        "translation": "chat ist maskulin – das deutsche Geschlecht hilft hier nicht.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Le enfant a faim.",
+        "answer": "L'enfant a faim.",
+        "distractors": [
+          "La enfant a faim.",
+          "Les enfant a faim."
+        ],
+        "translation": "Das Kind hat Hunger.",
+        "hint": "Vor Vokal: l'",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ boulangère est contente.",
+        "answer": "La",
+        "choices": [
+          "La",
+          "Le",
+          "L'"
+        ],
+        "translation": "Die Bäckerin ist zufrieden.",
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "cloze",
+        "text": "___ mère est ici.",
+        "answer": "La",
+        "translation": "Die Mutter ist hier.",
+        "hint": "(bestimmter Artikel)",
+        "vocab": [
+          "v_la_mere"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "mcSentence",
+        "question": "Welcher Satz ist richtig?",
+        "answer": "Les enfants ont faim.",
+        "distractors": [
+          "L'enfants ont faim.",
+          "Le enfants ont faim."
+        ],
+        "translation": "Die Kinder haben Hunger. – Im Plural immer les.",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "a1_u1_l4"
+      },
+      {
+        "type": "wordOrder",
+        "fr": "Le père et la mère sont ici",
+        "de": "Der Vater und die Mutter sind hier",
+        "vocab": [
+          "v_le_pere",
+          "v_la_mere"
+        ],
+        "afterLesson": "a1_u1_l4"
       }
     ],
     "g_articles_indef": [
@@ -3303,7 +3665,7 @@
         "vocab": [
           "v_la_soeur"
         ],
-        "afterLesson": "a1_u2_l2"
+        "afterLesson": "a1_u2_l1"
       },
       {
         "type": "cloze",
@@ -3314,7 +3676,7 @@
         "vocab": [
           "v_lenfant"
         ],
-        "afterLesson": "a1_u2_l2"
+        "afterLesson": "a1_u2_l1"
       },
       {
         "type": "translate",
@@ -3326,7 +3688,7 @@
         "vocab": [
           "v_le_fils"
         ],
-        "afterLesson": "a1_u2_l2"
+        "afterLesson": "a1_u2_l1"
       },
       {
         "type": "errorCorrection",
@@ -3341,7 +3703,7 @@
         "vocab": [
           "v_une_amie"
         ],
-        "afterLesson": "a1_u2_l2"
+        "afterLesson": "a1_u2_l1"
       },
       {
         "type": "cloze",
@@ -3494,6 +3856,105 @@
           "v_lhotel"
         ],
         "afterLesson": "a1_u6_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul a ___ frère.",
+        "answer": "un",
+        "translation": "Paul hat einen Bruder.",
+        "hint": "(unbestimmter Artikel)",
+        "vocab": [
+          "v_le_frere"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Léa a ___ chiens.",
+        "answer": "des",
+        "choices": [
+          "des",
+          "un",
+          "une"
+        ],
+        "translation": "Léa hat Hunde.",
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«Ich habe Brüder.» heißt …",
+        "answer": "J'ai des frères.",
+        "distractors": [
+          "J'ai frères.",
+          "J'ai un frères."
+        ],
+        "translation": "Im Plural steht des – im Deutschen steht hier kein Artikel.",
+        "vocab": [
+          "v_le_frere"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Thomas a une chat.",
+        "answer": "Thomas a un chat.",
+        "distractors": [
+          "Thomas a des chat.",
+          "Thomas a une chats."
+        ],
+        "translation": "Thomas hat eine Katze.",
+        "hint": "chat ist maskulin – anders als im Deutschen.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul et Léa ont ___ enfant.",
+        "answer": "un",
+        "choices": [
+          "un",
+          "une",
+          "des"
+        ],
+        "translation": "Paul und Léa haben ein Kind.",
+        "hint": "l'enfant ist maskulin → un enfant",
+        "vocab": [
+          "v_lenfant"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "cloze",
+        "text": "J'ai un chat. ___ chat s'appelle Minou.",
+        "answer": "Le",
+        "choices": [
+          "Le",
+          "Un",
+          "Une"
+        ],
+        "translation": "Ich habe eine Katze. Die Katze heißt Minou.",
+        "hint": "Die Katze ist jetzt schon bekannt.",
+        "vocab": [
+          "v_le_chat"
+        ],
+        "afterLesson": "a1_u2_l1"
+      },
+      {
+        "type": "translate",
+        "de": "Wir haben einen Hund und Katzen.",
+        "fr": "Nous avons un chien et des chats.",
+        "altAnswers": [
+          "On a un chien et des chats."
+        ],
+        "vocab": [
+          "v_le_chien"
+        ],
+        "afterLesson": "a1_u2_l1"
       }
     ],
     "g_possessive": [
@@ -3506,7 +3967,7 @@
         "vocab": [
           "v_ton"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "cloze",
@@ -3517,7 +3978,7 @@
         "vocab": [
           "v_son"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "cloze",
@@ -3528,7 +3989,7 @@
         "vocab": [
           "v_sa"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "cloze",
@@ -3539,7 +4000,7 @@
         "vocab": [
           "v_mes"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "cloze",
@@ -3555,7 +4016,7 @@
         "vocab": [
           "v_ton"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "mcSentence",
@@ -3569,7 +4030,7 @@
         "vocab": [
           "v_son"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "errorCorrection",
@@ -3584,7 +4045,7 @@
         "vocab": [
           "v_mon"
         ],
-        "afterLesson": "a1_u2_l3"
+        "afterLesson": "a1_u2_l2"
       },
       {
         "type": "wordOrder",
@@ -3667,6 +4128,125 @@
           "v_la_robe"
         ],
         "afterLesson": "a1_courses_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Thomas et ___ fille sont ici.",
+        "answer": "sa",
+        "choices": [
+          "sa",
+          "son",
+          "ses"
+        ],
+        "translation": "Thomas und seine Tochter sind hier.",
+        "hint": "fille ist feminin → sa, auch wenn Thomas ein Mann ist.",
+        "vocab": [
+          "v_sa"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "mcSentence",
+        "question": "«meine Katze» heißt …",
+        "answer": "mon chat",
+        "distractors": [
+          "ma chat",
+          "mes chat"
+        ],
+        "translation": "le chat ist maskulin → mon – auch wenn es im Deutschen «die Katze» heißt.",
+        "vocab": [
+          "v_mon"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul et ___ sœurs sont ici.",
+        "answer": "ses",
+        "choices": [
+          "ses",
+          "sa",
+          "son"
+        ],
+        "translation": "Paul und seine Schwestern sind hier.",
+        "hint": "sœurs ist Plural → ses.",
+        "vocab": [
+          "v_la_soeur"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "errorCorrection",
+        "text": "Julie et sa père sont contents.",
+        "answer": "Julie et son père sont contents.",
+        "distractors": [
+          "Julie et ses père sont contents.",
+          "Julie et ma père sont contents."
+        ],
+        "translation": "Julie und ihr Vater sind zufrieden.",
+        "hint": "père ist maskulin → son, auch wenn Julie eine Frau ist.",
+        "vocab": [
+          "v_son"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "wordOrder",
+        "fr": "Ma sœur et son ami sont ici",
+        "de": "Meine Schwester und ihr Freund sind hier",
+        "vocab": [
+          "v_son"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "de": "Mein Vater ist zufrieden.",
+        "fr": "Mon père est content.",
+        "vocab": [
+          "v_mon"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "translate",
+        "de": "Ist das deine Schwester?",
+        "fr": "C'est ta sœur ?",
+        "vocab": [
+          "v_ta"
+        ],
+        "afterLesson": "a1_u2_l2",
+        "altAnswers": [
+          "Est-ce que c'est ta sœur ?",
+          "C'est ta sœur, ça ?"
+        ]
+      },
+      {
+        "type": "cloze",
+        "text": "Thomas, ___ parents sont ici ?",
+        "answer": "tes",
+        "choices": [
+          "tes",
+          "ton",
+          "ta"
+        ],
+        "translation": "Thomas, sind deine Eltern hier?",
+        "hint": "parents ist Plural → tes.",
+        "vocab": [
+          "v_tes"
+        ],
+        "afterLesson": "a1_u2_l2"
+      },
+      {
+        "type": "cloze",
+        "text": "Paul et ___ amie Julie sont ici.",
+        "answer": "son",
+        "translation": "Paul und seine Freundin Julie sind hier.",
+        "hint": "(Possessiv: sein)",
+        "vocab": [
+          "v_son"
+        ],
+        "afterLesson": "a1_u2_l2"
       }
     ],
     "g_numbers70": [
