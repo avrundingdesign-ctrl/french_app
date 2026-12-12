@@ -2309,7 +2309,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "cloze",
@@ -2320,7 +2320,7 @@
         "vocab": [
           "v_madame"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "cloze",
@@ -2331,7 +2331,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "cloze",
@@ -2347,7 +2347,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "mcSentence",
@@ -2361,7 +2361,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "translate",
@@ -2530,7 +2530,7 @@
         "vocab": [
           "v_madame"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "mcSentence",
@@ -2544,7 +2544,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "errorCorrection",
@@ -2559,7 +2559,7 @@
         "vocab": [
           "v_ici"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "cloze",
@@ -2634,7 +2634,7 @@
           "v_allemand",
           "v_toi"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "cloze",
@@ -2650,7 +2650,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "translate",
@@ -2659,7 +2659,7 @@
         "vocab": [
           "v_allemand"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "mcSentence",
@@ -2673,7 +2673,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       },
       {
         "type": "errorCorrection",
@@ -2688,7 +2688,7 @@
         "vocab": [
           "v_ici"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l1"
       }
     ],
     "g_etre": [
@@ -2698,7 +2698,7 @@
         "person": 4,
         "tense": "present",
         "translation": "ihr seid / Sie sind",
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "cloze",
@@ -2709,7 +2709,7 @@
         "vocab": [
           "v_etre"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "cloze",
@@ -2720,7 +2720,7 @@
         "vocab": [
           "v_etre"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "errorCorrection",
@@ -2735,7 +2735,7 @@
         "vocab": [
           "v_etre"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "translate",
@@ -2751,7 +2751,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "translate",
@@ -2876,7 +2876,7 @@
         "vocab": [
           "v_allemand"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "cloze",
@@ -2887,7 +2887,7 @@
         "vocab": [
           "v_content"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "cloze",
@@ -2898,7 +2898,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "mcSentence",
@@ -2912,7 +2912,7 @@
         "vocab": [
           "v_allemand"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "errorCorrection",
@@ -2927,7 +2927,7 @@
         "vocab": [
           "v_fatigue"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       },
       {
         "type": "translate",
@@ -2942,7 +2942,7 @@
           "v_francais_adj",
           "v_aussi"
         ],
-        "afterLesson": "a1_u1_l3"
+        "afterLesson": "a1_u1_l2"
       }
     ],
     "g_avoir": [

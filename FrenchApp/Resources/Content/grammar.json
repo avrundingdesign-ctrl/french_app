@@ -16,7 +16,7 @@
         {"fr": "Elles ont soif.", "de": "Sie haben Durst. (nur Frauen)"}
       ],
       "typicalMistake": "Das Pronomen weglassen: *Suis fatigué.* — richtig: **Je suis** fatigué.\n*Je ai faim.* — vor Vokal wird je zu j': **J'ai** faim.\nHöflich mit *elle* fragen: *Elle a faim, madame ?* — richtig: **Vous** avez faim, madame ?",
-      "opensAfter": "a1_u1_l3",
+      "opensAfter": "a1_u1_l1",
       "sections": [
         {
           "title": "Die Formen",
@@ -73,7 +73,8 @@
         {"title": "So benutzt du es", "text": "- **Nationalität**: Je **suis** allemand. – Elle **est** française.\n- **Wie jemand ist oder sich fühlt**: Tu **es** fatigué ? – Nous **sommes** contents.\n- **Wo jemand oder etwas ist**: Paul **est** ici.\n- Steht ein Nomen statt eines Pronomens, nimmst du die passende Form: Paul **est** ici. – Paul et Léa **sont** ici. – Les enfants **sont** contents. (Die Kinder sind zufrieden.)\n- Das Adjektiv nach être passt sich an: Léa est content**e**. – Ils sont fatigué**s**. (Mehr dazu im Thema „Adjektive angleichen“.)"},
         {"title": "Besonderheiten", "text": "- **tu es** schreibt sich ohne -t, **il est** mit -t.\n- **vous êtes** schreibt sich mit **ê**.\n- **Verneinung**: être steht zwischen **ne** und **pas**: Je **ne** suis **pas** fatigué. (Ich bin nicht müde.) Vor Vokal wird ne zu **n'**: Il **n'est pas** ici. (Er ist nicht hier.) (Mehr dazu im Thema „Verneinung“.)\n- **Alter** sagst du nicht mit être, sondern mit **avoir**: J'**ai** quarante ans. (Ich bin vierzig Jahre alt.)"},
         {"title": "Anders als im Deutschen", "text": "- Nationalitäten sind **Adjektive**: klein geschrieben und angeglichen: Je suis **allemand**. (Ich bin Deutscher.) – Elle est **allemande**. (Sie ist Deutsche.) Wie im Deutschen steht kein Artikel, auch nicht beim Beruf: Nous sommes étudiants. (Wir sind Studenten.)\n- **ihr seid** und **Sie sind** heißen beide **vous êtes**."}
-      ]
+      ],
+      "opensAfter": "a1_u1_l2"
     },
     {
       "id": "g_avoir",

@@ -101,21 +101,26 @@ final class GrammarProgressTests: XCTestCase {
         XCTAssertFalse(snapshot.isGrammarMastered(rule.id))
     }
 
-    func testStationWaitsForItsOpeningLesson() throws {
-        // opensAfter verschiebt die Station hinter eine spätere Lektion (mehr Stoff).
-        let rule = try XCTUnwrap(content.grammarRules.first { $0.opensAfter != nil })
+    func testEtreStationOpensTogetherWithItsLesson() throws {
+        // opensAfter = die Lektion davor: Die être-Station ist offen, sobald Lektion 3
+        // („être — sein“) freigeschaltet ist — man kann die Formen vorher lernen.
+        let rule = try XCTUnwrap(content.grammarByID["g_etre"])
         let first = try XCTUnwrap(content.lessons(covering: rule.id).first)
         let opening = try XCTUnwrap(content.openingLesson(for: rule))
-        XCTAssertNotEqual(first.id, opening.id)
+        XCTAssertEqual(content.lesson(after: opening)?.id, first.id)
 
         func done(through lesson: CourseLesson) -> [LessonProgress] {
             let index = content.orderedLessons.firstIndex { $0.id == lesson.id } ?? 0
             return content.orderedLessons.prefix(index + 1).map { LessonProgress(lessonID: $0.id, bestScore: 1.0) }
         }
-        let early = ProgressSnapshot(progress: done(through: first), content: content)
-        XCTAssertFalse(early.isGrammarCovered(rule.id), "\(rule.id): Station darf nach \(first.id) noch nicht offen sein")
-        let later = ProgressSnapshot(progress: done(through: opening), content: content)
-        XCTAssertTrue(later.isGrammarCovered(rule.id))
+        let before = try XCTUnwrap(content.lesson(before: opening))
+        XCTAssertFalse(ProgressSnapshot(progress: done(through: before), content: content).isGrammarCovered(rule.id))
+        let atLesson = ProgressSnapshot(progress: done(through: opening), content: content)
+        XCTAssertFalse(atLesson.isCompleted(first.id))
+        XCTAssertTrue(atLesson.isGrammarCovered(rule.id), "\(rule.id): Station offen, bevor \(first.id) gespielt ist")
+        // Beim Öffnen reicht die Übungsbank für eine volle Runde.
+        let known = GrammarPractice(content: content).allExercises(for: rule, completedLessons: atLesson.completedLessonIDs)
+        XCTAssertGreaterThanOrEqual(known.count, GrammarMastery.sessionSize)
     }
 
     // MARK: - Speichern

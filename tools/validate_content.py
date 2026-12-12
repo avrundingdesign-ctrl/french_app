@@ -152,8 +152,10 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
             errors.append(f"{where}: opensAfter {opens} ist keine Lektion dieses Kurses")
             continue
         first = linked.get(rule_id, [None])[0]
-        if opens is not None and first is not None and order.index(opens) < first:
-            errors.append(f"{where}: opensAfter {opens} liegt vor der ersten verknüpften Lektion")
+        # Eine Station darf zusammen mit ihrer Lektion öffnen (opensAfter = die Lektion
+        # davor), damit man die Erklärung schon vor der Lektion lesen kann — nicht früher.
+        if opens is not None and first is not None and order.index(opens) < first - 1:
+            errors.append(f"{where}: opensAfter {opens} liegt mehr als eine Lektion vor der ersten verknüpften Lektion")
 
         sections = rule.get("sections")
         if sections is not None:
