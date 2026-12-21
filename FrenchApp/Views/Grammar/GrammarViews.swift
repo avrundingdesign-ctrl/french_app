@@ -109,6 +109,8 @@ struct GrammarDetailView: View {
     @Query private var grammarProgress: [GrammarProgress]
     @Query private var settingsList: [UserSettings]
     @State private var showPractice = false
+    /// Die Station startet als kurze Auffrischrunde.
+    @State private var refreshing = false
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
 
@@ -139,7 +141,7 @@ struct GrammarDetailView: View {
         .navigationTitle(rule.title)
         .navigationBarTitleDisplayMode(.large)
         .fullScreenCover(isPresented: $showPractice) {
-            GrammarPracticeView(station: rule, content: content)
+            GrammarPracticeView(station: rule, content: content, refresh: refreshing)
         }
     }
 
@@ -148,10 +150,14 @@ struct GrammarDetailView: View {
     private var practiceButton: some View {
         if snapshot.isGrammarCovered(rule.id) {
             Button {
+                // Festhalten: Nach der Runde ist sie nicht mehr fällig, das Ergebnis steht aber noch da.
+                refreshing = snapshot.needsRefresh(rule.id)
                 showPractice = true
             } label: {
                 Label(
-                    snapshot.isGrammarMastered(rule.id) ? "Station wiederholen" : "Station üben",
+                    snapshot.needsRefresh(rule.id)
+                        ? "Station auffrischen"
+                        : snapshot.isGrammarMastered(rule.id) ? "Station wiederholen" : "Station üben",
                     systemImage: "pencil.and.list.clipboard"
                 )
                 .font(.headline)

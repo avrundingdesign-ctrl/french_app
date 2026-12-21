@@ -41,6 +41,8 @@ struct RoadStop: Identifiable, Equatable {
     /// Bestes Ergebnis einer gespielten Lektion als Punktzahl 0–100. Unter 100 steht
     /// sie statt des Hakens auf dem Button.
     var points: Int?
+    /// Geschaffte Grammatik-Station, die sich zum Auffrischen meldet.
+    var needsRefresh = false
 
     var isLesson: Bool {
         if case .lesson = kind { return true }
@@ -55,7 +57,7 @@ struct RoadStop: Identifiable, Equatable {
     /// Bewusst ohne den Inhalt: Der hängt an der ID und ist teuer zu vergleichen.
     static func == (lhs: RoadStop, rhs: RoadStop) -> Bool {
         lhs.id == rhs.id && lhs.state == rhs.state && lhs.stars == rhs.stars && lhs.slot == rhs.slot
-            && lhs.perfect == rhs.perfect && lhs.points == rhs.points
+            && lhs.perfect == rhs.perfect && lhs.points == rhs.points && lhs.needsRefresh == rhs.needsRefresh
     }
 }
 
@@ -243,7 +245,8 @@ struct RoadMap: Equatable {
                     slot: slot,
                     state: state,
                     stars: state == .completed ? Self.stars(for: snapshot.grammarScore(rule.id) ?? 1) : 0,
-                    unitStart: nil
+                    unitStart: nil,
+                    needsRefresh: state == .completed && snapshot.needsRefresh(rule.id)
                 ))
             }
         }

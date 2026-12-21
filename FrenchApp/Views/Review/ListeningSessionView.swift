@@ -7,6 +7,8 @@ struct ListeningSessionView: View {
     let mode: ListeningTrainer.Mode
     let level: CEFRLevel
     var content: ContentStore = .shared
+    /// Lernstand — ohne ihn wird aus dem ganzen Niveau geübt.
+    var snapshot: ProgressSnapshot?
 
     @Environment(\.dismiss) private var dismiss
     @State private var exercises: [ListeningTrainer.Exercise] = []
@@ -39,7 +41,7 @@ struct ListeningSessionView: View {
     private func build() {
         guard !built else { return }
         built = true
-        let trainer = ListeningTrainer(content: content)
+        let trainer = ListeningTrainer(content: content, snapshot: snapshot)
         exercises = trainer.exercises(mode: mode, upTo: level, count: Self.exerciseCount)
     }
 
@@ -180,7 +182,7 @@ struct ListeningSessionView: View {
             Text(exercises.isEmpty ? "Noch kein Material" : "Hörtraining beendet!")
                 .font(.title2.bold())
             Text(exercises.isEmpty
-                 ? "Für dieses Niveau gibt es noch keine Sätze."
+                 ? "Schließe zuerst eine Lektion ab, dann findest du hier passende Übungen."
                  : "\(correctCount) von \(exercises.count) richtig — dein Ohr wird immer schärfer.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)

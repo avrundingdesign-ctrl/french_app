@@ -114,4 +114,55 @@ final class ListeningTests: XCTestCase {
             )
         }
     }
+
+    // MARK: - Nur Gelerntes
+
+    private func makeSnapshot(completing lessons: [CourseLesson]) -> ProgressSnapshot {
+        ProgressSnapshot(
+            progress: lessons.map { LessonProgress(lessonID: $0.id, bestScore: 1.0) },
+            content: content
+        )
+    }
+
+    func testPoolOnlyUsesCompletedLessonsAndOpenStations() {
+        let lessons = Array(content.orderedLessons.prefix(2))
+        let snapshot = makeSnapshot(completing: lessons)
+
+        // Erlaubte Sätze unabhängig vom Trainer zusammentragen.
+        var allowed = Set<String>()
+        for id in lessons.flatMap(\.newVocab) {
+            if let item = content.vocab(id), let example = content.pair.targetExample(item) {
+                allowed.insert(example)
+            }
+        }
+        for rule in content.grammarRules where snapshot.isGrammarCovered(rule.id) {
+            for example in rule.examples {
+                if let text = content.pair.targetText(fr: example.fr, de: example.de) {
+                    allowed.insert(text)
+                }
+            }
+        }
+
+        let filtered = ListeningTrainer(content: content, snapshot: snapshot).sentences
+        XCTAssertFalse(filtered.isEmpty)
+        for sentence in filtered {
+            XCTAssertTrue(allowed.contains(sentence.target), "«\(sentence.target)» wurde noch nicht gelernt")
+        }
+        XCTAssertGreaterThan(trainer.sentences.count, filtered.count, "Ohne snapshot bleibt alles im Pool")
+    }
+
+    func testPoolWithoutCompletedLessonHasNoVocabSentences() {
+        let snapshot = makeSnapshot(completing: [])
+        var grammarSentences = Set<String>()
+        for rule in content.grammarRules where snapshot.isGrammarCovered(rule.id) {
+            for example in rule.examples {
+                if let text = content.pair.targetText(fr: example.fr, de: example.de) {
+                    grammarSentences.insert(text)
+                }
+            }
+        }
+        for sentence in ListeningTrainer(content: content, snapshot: snapshot).sentences {
+            XCTAssertTrue(grammarSentences.contains(sentence.target), "«\(sentence.target)» stammt aus einer Vokabel")
+        }
+    }
 }

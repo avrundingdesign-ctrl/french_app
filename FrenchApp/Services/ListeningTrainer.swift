@@ -2,7 +2,8 @@ import Foundation
 
 /// Baut Hörtraining-Übungen aus vorhandenem Content: Dictée und Hör-Lückentext
 /// aus den Beispielsätzen (Grammatik + Vokabeln, nach Niveau gefiltert),
-/// Hörunterscheidung aus den kuratierten Minimal-Paaren.
+/// Hörunterscheidung aus den kuratierten Minimal-Paaren. Mit `snapshot` kommt
+/// Satzmaterial nur aus geschafften Lektionen und offenen Grammatik-Stationen.
 struct ListeningTrainer {
     struct Sentence: Hashable {
         /// Satz in der Lernsprache (wird vorgelesen und getippt).
@@ -65,9 +66,18 @@ struct ListeningTrainer {
     let content: ContentStore
     let sentences: [Sentence]
 
-    init(content: ContentStore = .shared) {
+    /// Vokabel-IDs aus den geschafften Lektionen — nil ohne `snapshot`
+    /// (dann wird nicht gefiltert).
+    static func knownVocab(content: ContentStore, snapshot: ProgressSnapshot?) -> Set<String>? {
+        guard let snapshot else { return nil }
+        return Set(content.orderedLessons.filter { snapshot.isCompleted($0.id) }.flatMap(\.newVocab))
+    }
+
+    /// Ohne `snapshot` enthält der Pool alle Sätze des Kurses.
+    init(content: ContentStore = .shared, snapshot: ProgressSnapshot? = nil) {
         self.content = content
         let pair = content.pair
+        let known = Self.knownVocab(content: content, snapshot: snapshot)
 
         var seen = Set<String>()
         var pool: [Sentence] = []
@@ -82,7 +92,7 @@ struct ListeningTrainer {
             pool.append(Sentence(target: target, native: native, level: level))
         }
 
-        for rule in content.grammarRules {
+        for rule in content.grammarRules where snapshot?.isGrammarCovered(rule.id) ?? true {
             for example in rule.examples {
                 add(
                     pair.targetText(fr: example.fr, de: example.de),
@@ -91,7 +101,7 @@ struct ListeningTrainer {
                 )
             }
         }
-        for item in content.vocabulary {
+        for item in content.vocabulary where known?.contains(item.id) ?? true {
             add(pair.targetExample(item), pair.nativeExample(item), content.vocabLevelByID[item.id])
         }
         self.sentences = pool

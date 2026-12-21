@@ -447,12 +447,12 @@ struct ExerciseFactory {
         switch spec.type {
         case .vocabIntro:
             return (spec.vocab ?? []).enumerated().compactMap { sub, vocabID in
-                vocabMC(vocabID: vocabID, lesson: lesson, ref: ref(sub), production: false)
+                vocabMC(vocabID: vocabID, pool: lesson.newVocab, ref: ref(sub), production: false)
             }
 
         case .vocabProd:
             return (spec.vocab ?? []).enumerated().compactMap { sub, vocabID in
-                vocabMC(vocabID: vocabID, lesson: lesson, ref: ref(sub), production: true)
+                vocabMC(vocabID: vocabID, pool: lesson.newVocab, ref: ref(sub), production: true)
             }
 
         case .matching:
@@ -793,14 +793,54 @@ struct ExerciseFactory {
         return pronoun.hasSuffix("'") ? pronoun + form : pronoun + " " + form
     }
 
+    /// Wortabfrage zu einem schon eingeführten Wort (Aufwärmen, Blitzrunde): zum Tippen,
+    /// wenn `typed` und der Eintrag sich dafür eignet, sonst zum Auswählen.
+    /// `known`: Vokabeln, aus denen die falschen Antworten kommen dürfen.
+    func reviewExercise(vocabID: String, known: [String], typed: Bool, ref: ExerciseRef) -> RuntimeExercise? {
+        guard typed, let item = content.vocab(vocabID) else {
+            return vocabMC(vocabID: vocabID, pool: known, ref: ref, production: typed)
+        }
+        let target = pair.target(item)
+        let native = pair.native(item)
+        let forms = WarmUp.typedForms(of: target)
+        guard let answer = forms.first else {
+            return vocabMC(vocabID: vocabID, pool: known, ref: ref, production: true)
+        }
+        // „gut“ heißt bien und bon: Jede Vokabel mit derselben Übersetzung zählt.
+        let synonyms = content.vocabulary
+            .filter { $0.id != item.id && pair.native($0) == native }
+            .flatMap { WarmUp.typedForms(of: pair.target($0)) }
+        let input = TextInputExercise(
+            instruction: content.direction == .german
+                ? String(localized: "Wie heißt das auf Deutsch?")
+                : String(localized: "Wie heißt das auf Französisch?"),
+            prefix: "",
+            suffix: "",
+            answer: answer,
+            altAnswers: Array(forms.dropFirst()) + synonyms,
+            hint: nil,
+            translation: nil,
+            fullSolution: target,
+            solutionAudio: speech(target),
+            promptText: native
+        )
+        return RuntimeExercise(
+            ref: ref,
+            kind: .textInput(input),
+            vocabID: item.id,
+            promptSummary: native,
+            answerSummary: target
+        )
+    }
+
     private func vocabMC(
         vocabID: String,
-        lesson: CourseLesson,
+        pool: [String],
         ref: ExerciseRef,
         production: Bool
     ) -> RuntimeExercise? {
         guard let item = content.vocab(vocabID) else { return nil }
-        let distractors = content.distractors(for: item, count: 3, preferring: lesson.newVocab)
+        let distractors = content.distractors(for: item, count: 3, preferring: pool)
         guard distractors.count >= 2 else { return nil }
 
         let correct = production ? pair.target(item) : pair.native(item)

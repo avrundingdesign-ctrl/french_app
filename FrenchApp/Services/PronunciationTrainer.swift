@@ -130,7 +130,8 @@ enum PronunciationScorer {
 // MARK: - Übungspool
 
 /// Baut Sprechübungen aus vorhandenem Content: Vokabeln (inkl. Artikel)
-/// und die Beispielsätze des Hörtrainings, nach Niveau gefiltert.
+/// und die Beispielsätze des Hörtrainings, nach Niveau gefiltert. Mit `snapshot`
+/// nur Material aus geschafften Lektionen und offenen Grammatik-Stationen.
 struct PronunciationTrainer {
     struct Item: Identifiable, Hashable {
         /// Zieltext in der Lernsprache — wird vorgesprochen und nachgesprochen.
@@ -171,9 +172,11 @@ struct PronunciationTrainer {
     }
 
     let content: ContentStore
+    let snapshot: ProgressSnapshot?
 
-    init(content: ContentStore = .shared) {
+    init(content: ContentStore = .shared, snapshot: ProgressSnapshot? = nil) {
         self.content = content
+        self.snapshot = snapshot
     }
 
     func items(mode: Mode, upTo level: CEFRLevel, count: Int) -> [Item] {
@@ -185,8 +188,10 @@ struct PronunciationTrainer {
 
     func wordItems(upTo level: CEFRLevel) -> [Item] {
         let pair = content.pair
+        let known = ListeningTrainer.knownVocab(content: content, snapshot: snapshot)
         var seen = Set<String>()
         return content.vocabulary.compactMap { item in
+            guard known?.contains(item.id) ?? true else { return nil }
             guard let itemLevel = content.vocabLevelByID[item.id], itemLevel <= level else { return nil }
             let text = pair.target(item)
             // Nur echte Wörter/Wendungen, keine langen Einträge mit Zusätzen.
@@ -196,7 +201,7 @@ struct PronunciationTrainer {
     }
 
     func sentenceItems(upTo level: CEFRLevel) -> [Item] {
-        ListeningTrainer(content: content).sentences(upTo: level).map {
+        ListeningTrainer(content: content, snapshot: snapshot).sentences(upTo: level).map {
             Item(text: $0.target, translation: $0.native, level: $0.level)
         }
     }

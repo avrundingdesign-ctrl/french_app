@@ -132,6 +132,42 @@ final class PronunciationTests: XCTestCase {
         XCTAssertEqual(trainer.items(mode: .sentences, upTo: .a1, count: 8).count, 8)
     }
 
+    // MARK: - Nur Gelerntes
+
+    private func trainer(completing lessons: [CourseLesson]) -> PronunciationTrainer {
+        let progress = lessons.map { LessonProgress(lessonID: $0.id, bestScore: 1.0) }
+        return PronunciationTrainer(
+            content: content,
+            snapshot: ProgressSnapshot(progress: progress, content: content)
+        )
+    }
+
+    private func words(of lessons: [CourseLesson]) -> [String] {
+        lessons.flatMap(\.newVocab).compactMap { content.vocab($0) }.map { content.pair.target($0) }
+    }
+
+    func testWordPoolOnlyUsesWordsOfCompletedLessons() {
+        let lessons = Array(content.orderedLessons.prefix(2))
+        let items = trainer(completing: lessons).wordItems(upTo: .c1)
+        XCTAssertFalse(items.isEmpty)
+        let allowed = Set(words(of: lessons))
+        for item in items {
+            XCTAssertTrue(allowed.contains(item.text), "«\(item.text)» wurde noch nicht gelernt")
+        }
+    }
+
+    func testWordPoolIsEmptyWithoutCompletedLesson() {
+        XCTAssertTrue(trainer(completing: []).wordItems(upTo: .c1).isEmpty)
+    }
+
+    func testWordPoolContainsEveryShortWordAfterAllLessons() {
+        let lessons = content.orderedLessons
+        let pool = Set(trainer(completing: lessons).wordItems(upTo: .c1).map(\.text))
+        for word in words(of: lessons) where word.split(separator: " ").count <= 3 {
+            XCTAssertTrue(pool.contains(word), "«\(word)» fehlt im Wort-Pool")
+        }
+    }
+
     // MARK: - Übungs-Audio (Lautsprecher-Buttons)
 
     func testLessonExercisesCarrySpeechTexts() throws {

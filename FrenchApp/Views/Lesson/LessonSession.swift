@@ -20,10 +20,36 @@ struct AnswerOutcome {
     }
 }
 
+/// Ein Schritt der Sitzung: eine Übung und warum sie gerade dran ist.
+struct SessionStep: Identifiable {
+    enum Role: Equatable {
+        /// Altes Wort vor der Lektion, zählt nur im Vokabeltraining.
+        case warmUp
+        /// Übung der Lektion — ihr Ergebnis zählt.
+        case lesson
+        /// Eine falsch gelöste Übung kommt am Ende nochmal (1. oder 2. Wiederholung).
+        case retry(Int)
+    }
+
+    let exercise: RuntimeExercise
+    let role: Role
+
+    /// Eindeutig auch, wenn dieselbe Übung direkt nacheinander wiederkommt —
+    /// sonst behielte die Ansicht die alte Antwort.
+    var id: String {
+        if case .retry(let attempt) = role { return "\(exercise.id)#nochmal\(attempt)" }
+        return exercise.id
+    }
+}
+
 /// Ablaufsteuerung einer Lernsequenz (Spec Screen 3):
-/// Übungen nacheinander, sofortiges Feedback, am Ende Fortschritt + SRS-Einspeisung.
+/// Aufwärmen, Übungen nacheinander mit sofortigem Feedback, falsche Übungen am Ende
+/// nochmal, zum Schluss Fortschritt + SRS-Einspeisung.
 @Observable
 final class LessonSession {
+    /// So oft kommt eine falsch gelöste Übung höchstens wieder.
+    static let maxRetries = 2
+
     struct Feedback {
         let correct: Bool
         let accentHint: Bool
@@ -31,19 +57,23 @@ final class LessonSession {
         let explanation: String?
         /// Vorlesbare Lösung (Lernsprache) für den Lautsprecher im Banner.
         var audio: SpeechText?
+        /// Falsch gelöst — die Übung kommt am Ende der Lektion nochmal.
+        var comesBack = false
 
         init(
             correct: Bool,
             accentHint: Bool,
             correctAnswer: String,
             explanation: String?,
-            audio: SpeechText? = nil
+            audio: SpeechText? = nil,
+            comesBack: Bool = false
         ) {
             self.correct = correct
             self.accentHint = accentHint
             self.correctAnswer = correctAnswer
             self.explanation = explanation
             self.audio = audio
+            self.comesBack = comesBack
         }
     }
 
@@ -67,19 +97,32 @@ final class LessonSession {
     private let content: ContentStore
     private let factory: ExerciseFactory
 
+    /// Die Übungen der Lektion (bzw. die zu übenden Fehler) — ohne Aufwärmen und ohne
+    /// Wiederholungen. Sie bestimmen die Punktzahl.
     private(set) var exercises: [RuntimeExercise] = []
+    /// Alles, was gespielt wird, in Reihenfolge: Aufwärmen, Übungen, Wiederholungen.
+    private(set) var steps: [SessionStep] = []
     private(set) var index = 0
     private(set) var phase: Phase = .active
     private(set) var feedback: Feedback?
     private(set) var summary = Summary()
 
+    /// Erster Versuch je Übung — nur der zählt für Punktzahl und Fehlerprotokoll.
     private var outcomes: [String: AnswerOutcome] = [:]
+    /// Antwort auf den laufenden Schritt, bis `advance` sie verarbeitet.
+    private var pendingOutcome: AnswerOutcome?
     /// Für den Fehler-Übungsmodus: Referenz → zugehörige Protokolleinträge.
     private var recordsByRef: [ExerciseRef: [MistakeRecord]] = [:]
 
     /// `presentVocab: false` überspringt die Vorstellkarten (Wiederholung einer
-    /// geschafften Lektion, auf Wunsch).
-    init(mode: SessionMode, content: ContentStore = .shared, presentVocab: Bool = true) {
+    /// geschafften Lektion, auf Wunsch). `warmUp`: alte Wörter vor der Lektion,
+    /// siehe `WarmUp.exercises`.
+    init(
+        mode: SessionMode,
+        content: ContentStore = .shared,
+        presentVocab: Bool = true,
+        warmUp: [RuntimeExercise] = []
+    ) {
         self.mode = mode
         self.content = content
         self.factory = ExerciseFactory(content: content)
@@ -105,14 +148,28 @@ final class LessonSession {
             }
             self.exercises = built.shuffled()
         }
+        // Ohne Lektionsübungen auch kein Aufwärmen: Die Ansicht zeigt dann den Hinweis.
+        self.steps = (exercises.isEmpty ? [] : warmUp).map { SessionStep(exercise: $0, role: .warmUp) }
+            + exercises.map { SessionStep(exercise: $0, role: .lesson) }
     }
 
-    var current: RuntimeExercise? {
-        exercises.indices.contains(index) ? exercises[index] : nil
+    var currentStep: SessionStep? {
+        steps.indices.contains(index) ? steps[index] : nil
     }
+
+    var current: RuntimeExercise? { currentStep?.exercise }
 
     var progress: Double {
-        exercises.isEmpty ? 0 : Double(index) / Double(exercises.count)
+        if phase == .finished { return 1 }
+        return steps.isEmpty ? 0 : Double(index) / Double(steps.count)
+    }
+
+    /// „7/31“; in der Wiederholung am Ende „1/3“ nur über die Wiederholungen, damit
+    /// die Gesamtzahl nicht bei jedem Fehler wächst.
+    var counter: String {
+        let planned = steps.filter { if case .retry = $0.role { return false } else { return true } }.count
+        if index < planned { return "\(index + 1)/\(planned)" }
+        return "\(index - planned + 1)/\(steps.count - planned)"
     }
 
     var isLessonMode: Bool {
@@ -124,8 +181,10 @@ final class LessonSession {
 
     func record(_ outcome: AnswerOutcome) {
         // Vorstellkarten haben keine Antwort — „Weiter“ ruft direkt `advance`.
-        guard let exercise = current, feedback == nil, exercise.kind.isScored else { return }
-        outcomes[exercise.id] = outcome
+        guard let step = currentStep, feedback == nil, step.exercise.kind.isScored else { return }
+        let exercise = step.exercise
+        pendingOutcome = outcome
+        if step.role == .lesson { outcomes[exercise.id] = outcome }
 
         let explanation: String?
         switch exercise.kind {
@@ -140,18 +199,51 @@ final class LessonSession {
             accentHint: outcome.accentHint,
             correctAnswer: correctAnswerText(for: exercise),
             explanation: explanation,
-            audio: exercise.kind.feedbackAudio
+            audio: exercise.kind.feedbackAudio,
+            comesBack: !outcome.correct && nextRetry(after: step) != nil
         )
     }
 
-    func advance(context: ModelContext) {
+    func advance(context: ModelContext, now: Date = .now) {
+        if let step = currentStep, let outcome = pendingOutcome {
+            if step.role == .warmUp {
+                applyWarmUp(step.exercise, outcome: outcome, context: context, now: now)
+            } else if !outcome.correct, let retry = nextRetry(after: step) {
+                steps.append(retry)
+            }
+        }
+        pendingOutcome = nil
         feedback = nil
-        if index + 1 < exercises.count {
+        if index + 1 < steps.count {
             index += 1
         } else {
-            finalize(context: context)
+            finalize(context: context, now: now)
             phase = .finished
         }
+    }
+
+    /// Die Wiederholung einer falsch gelösten Lektionsübung, neu gemischt. `nil` beim
+    /// Aufwärmen (das Wort kommt übers Training wieder), in „Fehler üben“ (der Eintrag
+    /// bleibt einfach offen) und nach `maxRetries` Wiederholungen.
+    private func nextRetry(after step: SessionStep) -> SessionStep? {
+        guard isLessonMode else { return nil }
+        let attempt: Int
+        switch step.role {
+        case .warmUp: return nil
+        case .lesson: attempt = 1
+        case .retry(let previous): attempt = previous + 1
+        }
+        guard attempt <= Self.maxRetries else { return nil }
+        let exercise = factory.exercise(for: step.exercise.ref) ?? step.exercise
+        return SessionStep(exercise: exercise, role: .retry(attempt))
+    }
+
+    /// Ein aufgewärmtes Wort zählt wie eine Karte im Vokabeltraining.
+    private func applyWarmUp(_ exercise: RuntimeExercise, outcome: AnswerOutcome, context: ModelContext, now: Date) {
+        guard let vocabID = exercise.vocabID else { return }
+        let id = content.srsID(for: vocabID)
+        guard let state = SRSService.fetchStates(context: context).first(where: { $0.vocabID == id }) else { return }
+        SRSService.apply(grade: WarmUp.grade(for: outcome), to: state, context: context, now: now)
     }
 
     private func correctAnswerText(for exercise: RuntimeExercise) -> String {

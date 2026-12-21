@@ -11,6 +11,8 @@ struct ProgressSnapshot {
     let completedLessonIDs: Set<String>
     /// Bester Score pro Grammatik-Station (Regel-ID).
     let grammarScores: [String: Double]
+    /// Geschaffte Stationen, die sich gerade zum Auffrischen melden (Regel-IDs).
+    let refreshRules: Set<String>
     /// Niveaus mit erworbenem Zertifikat (nur die aktive Kursrichtung).
     let earnedLevels: Set<CEFRLevel>
     private let content: ContentStore
@@ -19,10 +21,12 @@ struct ProgressSnapshot {
         progress: [LessonProgress],
         grammar: [GrammarProgress] = [],
         earnedLevels: Set<CEFRLevel> = [],
-        content: ContentStore
+        content: ContentStore,
+        now: Date = .now
     ) {
         self.completedLessonIDs = Set(progress.map(\.lessonID))
         self.grammarScores = Dictionary(grammar.map { ($0.ruleID, $0.bestScore) }, uniquingKeysWith: max)
+        self.refreshRules = Set(grammar.filter { $0.needsRefresh(at: now) }.map(\.ruleID))
         self.earnedLevels = earnedLevels
         self.content = content
     }
@@ -108,6 +112,11 @@ struct ProgressSnapshot {
     func isGrammarMastered(_ ruleID: String) -> Bool {
         if Self.grammarMasteredOverride { return true }
         return GrammarMastery.isMastered(grammarScores[ruleID])
+    }
+
+    /// Geschafft, aber eine Weile her: Die Station bietet eine kurze Runde an.
+    func needsRefresh(_ ruleID: String) -> Bool {
+        refreshRules.contains(ruleID)
     }
 
     var masteredGrammarCount: Int {

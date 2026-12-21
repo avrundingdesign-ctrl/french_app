@@ -8,8 +8,15 @@ struct LessonSessionView: View {
     @State private var session: LessonSession
     @State private var showQuitConfirm = false
 
-    init(mode: SessionMode, content: ContentStore = .shared, presentVocab: Bool = true) {
-        _session = State(initialValue: LessonSession(mode: mode, content: content, presentVocab: presentVocab))
+    init(
+        mode: SessionMode,
+        content: ContentStore = .shared,
+        presentVocab: Bool = true,
+        warmUp: [RuntimeExercise] = []
+    ) {
+        _session = State(initialValue: LessonSession(
+            mode: mode, content: content, presentVocab: presentVocab, warmUp: warmUp
+        ))
     }
 
     var body: some View {
@@ -54,6 +61,10 @@ struct LessonSessionView: View {
                 session.record(AnswerOutcome(correct: true))
                 session.advance(context: context)
             }
+            if arguments.contains("--demo-answer") || arguments.contains("--demo-wrong") {
+                try? await Task.sleep(for: .seconds(0.8))
+                session.record(AnswerOutcome(correct: arguments.contains("--demo-answer")))
+            }
         } else if arguments.contains("--demo-answer") || arguments.contains("--demo-wrong") {
             try? await Task.sleep(for: .seconds(1.5))
             session.record(AnswerOutcome(correct: arguments.contains("--demo-answer")))
@@ -67,7 +78,7 @@ struct LessonSessionView: View {
         VStack(spacing: 0) {
             SessionHeader(
                 progress: session.progress,
-                counter: "\(session.index + 1)/\(session.exercises.count)"
+                counter: session.counter
             ) {
                 showQuitConfirm = true
             }
@@ -75,8 +86,10 @@ struct LessonSessionView: View {
             .padding(.top, 12)
 
             ScrollView {
-                if let exercise = session.current {
+                if let step = session.currentStep {
+                    let exercise = step.exercise
                     VStack(alignment: .leading, spacing: 16) {
+                        StepBadge(role: step.role)
                         // Lese-/Hörtext bleibt beim Wechsel zwischen seinen Fragen
                         // stehen; nur die Frage darunter gleitet weiter.
                         if let context = exercise.context {
@@ -85,7 +98,7 @@ struct LessonSessionView: View {
                                 .transition(.opacity)
                         }
                         exerciseView(exercise)
-                            .id(exercise.id)
+                            .id(step.id)
                             .transition(.exerciseSlide)
                     }
                     .padding()
@@ -174,6 +187,32 @@ struct LessonSessionView: View {
     }
 }
 
+/// Sagt, warum eine Übung gerade dran ist: Aufwärmen am Anfang, Nochmal am Ende.
+/// Normale Lektionsübungen brauchen kein Schild.
+private struct StepBadge: View {
+    let role: SessionStep.Role
+
+    var body: some View {
+        switch role {
+        case .warmUp:
+            badge("Aufwärmen: Weißt du das noch?", systemImage: "flame.fill", color: Theme.fox)
+        case .retry:
+            badge("Nochmal, jetzt klappt's", systemImage: "arrow.counterclockwise", color: Theme.warning)
+        case .lesson:
+            EmptyView()
+        }
+    }
+
+    private func badge(_ title: LocalizedStringKey, systemImage: String, color: Color) -> some View {
+        Label(title, systemImage: systemImage)
+            .font(.footnote.weight(.heavy))
+            .foregroundStyle(color.edge)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .background(color.opacity(0.18), in: Capsule())
+    }
+}
+
 extension AnyTransition {
     /// Übungswechsel: neue Aufgabe gleitet von rechts herein, alte nach links hinaus.
     static var exerciseSlide: AnyTransition {
@@ -241,6 +280,12 @@ struct FeedbackBanner: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
+            }
+
+            if feedback.comesBack {
+                Label("Kommt am Ende nochmal dran", systemImage: "arrow.counterclockwise")
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.secondary)
             }
 
             Button(action: onContinue) {

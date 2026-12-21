@@ -21,6 +21,24 @@ enum GrammarMastery {
     }
 }
 
+/// Auffrischen geschaffter Stationen: Nach 3, 10, 30 und 90 Tagen meldet sich eine
+/// Station mit einer kurzen Runde. Sie bleibt dabei immer geschafft und sperrt nichts.
+enum GrammarRefresh {
+    /// Tage bis zur nächsten Auffrischung, je Stufe. Danach sitzt das Thema.
+    static let intervals = [3, 10, 30, 90]
+    static let sessionSize = 5
+    /// Ab hier gilt die kurze Runde als gelungen (4 von 5) — 90 % hieße fehlerfrei.
+    static let threshold = 0.8
+
+    static func isPassed(_ score: Double) -> Bool { score + 1e-9 >= threshold }
+
+    static func date(stage: Int, from start: Date) -> Date? {
+        guard intervals.indices.contains(stage) else { return nil }
+        let day = Calendar.current.startOfDay(for: start)
+        return Calendar.current.date(byAdding: .day, value: intervals[stage], to: day)
+    }
+}
+
 /// Baut Übungssessions zu Grammatikthemen.
 ///
 /// **Überarbeitete Regeln** (mit gegliederter Erklärung `sections`) nehmen **nur** ihre
@@ -148,6 +166,30 @@ extension GrammarProgress {
         }
         let progress = GrammarProgress(ruleID: ruleID, completedAt: now, bestScore: score)
         context.insert(progress)
+        return progress
+    }
+
+    /// Wann sich die Station zum Auffrischen meldet; `nil`, solange sie nicht geschafft
+    /// ist und nach der letzten Stufe.
+    var refreshDate: Date? {
+        guard GrammarMastery.isMastered(bestScore),
+              GrammarRefresh.intervals.indices.contains(reviewStage)
+        else { return nil }
+        return nextReview ?? GrammarRefresh.date(stage: reviewStage, from: completedAt)
+    }
+
+    func needsRefresh(at date: Date) -> Bool {
+        refreshDate.map { $0 <= date } ?? false
+    }
+
+    /// Hält eine Auffrischrunde fest. Gelungen: nächste Stufe, sonst von vorn in drei
+    /// Tagen. Der beste Lauf der Station (Sterne, geschafft) bleibt unberührt.
+    @discardableResult
+    static func recordRefresh(ruleID: String, score: Double, in context: ModelContext, now: Date = .now) -> GrammarProgress? {
+        let descriptor = FetchDescriptor<GrammarProgress>(predicate: #Predicate { $0.ruleID == ruleID })
+        guard let progress = ((try? context.fetch(descriptor)) ?? []).first else { return nil }
+        progress.reviewStage = GrammarRefresh.isPassed(score) ? progress.reviewStage + 1 : 0
+        progress.nextReview = GrammarRefresh.date(stage: progress.reviewStage, from: now)
         return progress
     }
 }

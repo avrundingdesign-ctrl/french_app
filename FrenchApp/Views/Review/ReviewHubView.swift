@@ -6,6 +6,8 @@ struct ReviewHubView: View {
     @Query private var states: [ReviewState]
     @Query private var settingsList: [UserSettings]
     @Query private var mistakes: [MistakeRecord]
+    @Query private var progress: [LessonProgress]
+    @Query private var grammarProgress: [GrammarProgress]
 
     @State private var showSession = false
     @State private var showMistakePractice = false
@@ -15,6 +17,15 @@ struct ReviewHubView: View {
     @AppStorage("speakingLevel") private var speakingLevelRaw = CEFRLevel.a1.rawValue
 
     private var content: ContentStore { settingsList.first?.content ?? .shared }
+
+    private var snapshot: ProgressSnapshot {
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, content: content)
+    }
+
+    /// Lernstand für Hör- und Sprechtraining; mit `--unlock-all` ohne Einschränkung.
+    private var trainerSnapshot: ProgressSnapshot? {
+        ProgressSnapshot.unlockAllOverride ? nil : snapshot
+    }
 
     /// Nur Karten der aktiven Kursrichtung.
     private var myStates: [ReviewState] {
@@ -57,10 +68,10 @@ struct ReviewHubView: View {
                 LessonSessionView(mode: .mistakes(unresolvedMistakes), content: content)
             }
             .fullScreenCover(item: $listeningMode) { mode in
-                ListeningSessionView(mode: mode, level: listeningLevel, content: content)
+                ListeningSessionView(mode: mode, level: listeningLevel, content: content, snapshot: trainerSnapshot)
             }
             .fullScreenCover(item: $speakingMode) { mode in
-                PronunciationSessionView(mode: mode, level: speakingLevel, content: content)
+                PronunciationSessionView(mode: mode, level: speakingLevel, content: content, snapshot: trainerSnapshot)
             }
         }
     }
@@ -164,15 +175,51 @@ struct ReviewHubView: View {
         .card()
     }
 
+    // MARK: - Niveau-Auswahl
+
+    /// Niveaus mit mindestens einer geschafften Lektion.
+    private var practiceLevels: [CEFRLevel] {
+        if ProgressSnapshot.unlockAllOverride { return content.levels }
+        let current = snapshot
+        return content.levels.filter { current.levelProgress($0).done > 0 }
+    }
+
+    /// Das gespeicherte Niveau, falls wählbar — sonst das höchste wählbare
+    /// (ohne geschaffte Lektion A1).
+    private func practiceLevel(_ raw: String) -> CEFRLevel {
+        let levels = practiceLevels
+        if let level = CEFRLevel(rawValue: raw), levels.contains(level) { return level }
+        return levels.last ?? .a1
+    }
+
+    /// Wird nur ab zwei wählbaren Niveaus angezeigt.
+    @ViewBuilder
+    private func levelPicker(_ raw: Binding<String>) -> some View {
+        let levels = practiceLevels
+        if levels.count > 1 {
+            let selection = Binding(
+                get: { practiceLevel(raw.wrappedValue).rawValue },
+                set: { raw.wrappedValue = $0 }
+            )
+            Picker("Niveau", selection: selection) {
+                ForEach(levels) { level in
+                    Text(level.rawValue).tag(level.rawValue)
+                }
+            }
+            .pickerStyle(.segmented)
+        }
+    }
+
+    private var noLessonHint: some View {
+        Text("Schließe deine erste Lektion ab, dann kannst du hier mit Wörtern und Sätzen üben, die du schon kennst.")
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+    }
+
     // MARK: - Hörtraining
 
     private var listeningLevel: CEFRLevel {
-        CEFRLevel(rawValue: listeningLevelRaw) ?? .a1
-    }
-
-    /// Niveaus mit Lektionen — C1 hat keine Beispielsätze im Pool.
-    private var listeningLevels: [CEFRLevel] {
-        content.levels
+        practiceLevel(listeningLevelRaw)
     }
 
     private var listeningCard: some View {
@@ -184,14 +231,15 @@ struct ReviewHubView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            Picker("Niveau", selection: $listeningLevelRaw) {
-                ForEach(listeningLevels) { level in
-                    Text(level.rawValue).tag(level.rawValue)
-                }
-            }
-            .pickerStyle(.segmented)
+            levelPicker($listeningLevelRaw)
 
-            ForEach(ListeningTrainer.Mode.allCases) { mode in
+            let hasLessons = !practiceLevels.isEmpty
+            if !hasLessons {
+                noLessonHint
+            }
+
+            // Wortpaare üben nur Laute und gehen auch ohne Lektion.
+            ForEach(ListeningTrainer.Mode.allCases.filter { hasLessons || !$0.usesLevel }) { mode in
                 Button {
                     listeningMode = mode
                 } label: {
@@ -226,7 +274,7 @@ struct ReviewHubView: View {
     // MARK: - Sprechtraining
 
     private var speakingLevel: CEFRLevel {
-        CEFRLevel(rawValue: speakingLevelRaw) ?? .a1
+        practiceLevel(speakingLevelRaw)
     }
 
     private var speakingCard: some View {
@@ -238,14 +286,14 @@ struct ReviewHubView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            Picker("Niveau", selection: $speakingLevelRaw) {
-                ForEach(content.levels) { level in
-                    Text(level.rawValue).tag(level.rawValue)
-                }
-            }
-            .pickerStyle(.segmented)
+            levelPicker($speakingLevelRaw)
 
-            ForEach(PronunciationTrainer.Mode.allCases) { mode in
+            let modes = practiceLevels.isEmpty ? [] : PronunciationTrainer.Mode.allCases
+            if modes.isEmpty {
+                noLessonHint
+            }
+
+            ForEach(modes) { mode in
                 Button {
                     speakingMode = mode
                 } label: {

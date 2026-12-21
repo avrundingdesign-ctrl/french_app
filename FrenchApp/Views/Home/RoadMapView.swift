@@ -682,7 +682,7 @@ private struct StopView: View {
         case (.challenge, _): return "puzzlepiece.extension.fill"
         case (.exam, .completed): return "checkmark.seal.fill"
         case (.exam, _): return "seal.fill"
-        case (.grammar, .completed): return "checkmark"
+        case (.grammar, .completed): return stop.needsRefresh ? "arrow.triangle.2.circlepath" : "checkmark"
         case (.grammar, _): return "pencil"
         }
     }
@@ -701,6 +701,7 @@ private struct StopView: View {
             if let points = stop.points { return String(localized: "abgeschlossen, \(points) von 100 Punkten") }
             return String(localized: "abgeschlossen, noch nicht fehlerfrei")
         }
+        if stop.needsRefresh { return String(localized: "geschafft, Zeit zum Auffrischen") }
         switch state {
         case .completed: return String(localized: "abgeschlossen")
         case .current: return String(localized: "als Nächstes")
@@ -739,6 +740,20 @@ private struct StopView: View {
             size: size,
             ring: ringColor
         ))
+        .overlay(alignment: .topTrailing) {
+            if stop.needsRefresh, state == .completed {
+                // Meldet sich nach einer Weile wieder — geschafft bleibt sie trotzdem.
+                Image(systemName: "clock.fill")
+                    .font(.system(size: 11, weight: .black))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: 22, height: 22)
+                    .background(Theme.sun, in: Circle())
+                    .overlay { Circle().strokeBorder(Theme.ink, lineWidth: 2) }
+                    .offset(x: 7, y: -7)
+                    .bounceIn()
+                    .allowsHitTesting(false)
+            }
+        }
         .background {
             if state == .current {
                 Circle()

@@ -5,13 +5,15 @@ import SwiftData
 /// - **Training** (`rules:`): gemischt über Themen, ohne Auswirkung auf den Fortschritt.
 /// - **Station** (`station:`): eine Regel auf der Grammatik-Straße. Der beste Lauf wird
 ///   als `GrammarProgress` gespeichert; ab `GrammarMastery.threshold` ist die Station
-///   gemeistert und Praline fährt weiter.
+///   gemeistert und Praline fährt weiter. Mit `refresh` ist es die kurze Runde einer
+///   schon geschafften Station: Sie verschiebt nur den nächsten Auffrisch-Termin.
 struct GrammarPracticeView: View {
     let rules: [GrammarRule]
     var content: ContentStore = .shared
     var title = String(localized: "Grammatik-Training")
     /// Gesetzt im Stationsmodus: die Regel, deren Ergebnis gespeichert wird.
     var station: GrammarRule?
+    var isRefresh = false
 
     init(rules: [GrammarRule], content: ContentStore = .shared, title: String = String(localized: "Grammatik-Training")) {
         self.rules = rules
@@ -20,11 +22,12 @@ struct GrammarPracticeView: View {
         self.station = nil
     }
 
-    init(station rule: GrammarRule, content: ContentStore = .shared) {
+    init(station rule: GrammarRule, content: ContentStore = .shared, refresh: Bool = false) {
         self.rules = [rule]
         self.content = content
         self.title = rule.title
         self.station = rule
+        self.isRefresh = refresh
     }
 
     @Environment(\.dismiss) private var dismiss
@@ -41,6 +44,8 @@ struct GrammarPracticeView: View {
     @State private var showIntro = false
     /// Erklärung während der Runde (Knopf in der Kopfzeile).
     @State private var showRuleSheet = false
+    /// Stand nach der Auffrischrunde (nächster Termin fürs Ergebnis).
+    @State private var refreshed: GrammarProgress?
 
     private struct Mistake: Identifiable {
         let id: String
@@ -158,10 +163,11 @@ struct GrammarPracticeView: View {
 
     private func buildSession() {
         let practice = GrammarPractice(content: content)
-        exercises = practice.session(rules: rules, completedLessons: completedLessons())
+        let count = isRefresh ? GrammarRefresh.sessionSize : GrammarMastery.sessionSize
+        exercises = practice.session(rules: rules, count: count, completedLessons: completedLessons())
         if exercises.isEmpty {
             // Sicherheitsnetz (z. B. Dev-Flag --unlock-all ohne Fortschritt).
-            exercises = practice.session(rules: rules)
+            exercises = practice.session(rules: rules, count: count)
         }
         index = 0
         correctCount = 0
@@ -300,7 +306,11 @@ struct GrammarPracticeView: View {
     /// Runde beenden; im Stationsmodus den Lauf speichern (bester Score bleibt).
     private func finish(now: Date = .now) {
         if let station, !exercises.isEmpty {
-            GrammarProgress.record(ruleID: station.id, score: score, in: modelContext, now: now)
+            if isRefresh {
+                refreshed = GrammarProgress.recordRefresh(ruleID: station.id, score: score, in: modelContext, now: now)
+            } else {
+                GrammarProgress.record(ruleID: station.id, score: score, in: modelContext, now: now)
+            }
         }
         withAnimation { finished = true }
     }
@@ -312,7 +322,7 @@ struct GrammarPracticeView: View {
         if exercises.isEmpty {
             emptyView
         } else if let station {
-            stationResult(station)
+            if isRefresh { refreshResult(station) } else { stationResult(station) }
         } else {
             trainingResult
         }
@@ -346,6 +356,72 @@ struct GrammarPracticeView: View {
             doneButton(String(localized: "Fertig"))
             Spacer()
         }
+    }
+
+    private func refreshResult(_ rule: GrammarRule) -> some View {
+        let passed = GrammarRefresh.isPassed(score)
+        return ScrollView {
+            VStack(spacing: 18) {
+                PigHero(celebrate: passed)
+                    .padding(.top, 24)
+                Text(passed ? "Sitzt noch!" : "Gut, dass wir nachgeschaut haben")
+                    .font(.title.weight(.black))
+                    .multilineTextAlignment(.center)
+                    .bounceIn(delay: 0.1)
+                Text(rule.title)
+                    .font(.headline)
+                    .foregroundStyle(Theme.grammar)
+
+                VStack(alignment: .leading, spacing: 10) {
+                    row(
+                        icon: passed ? "checkmark.circle.fill" : "xmark.circle.fill",
+                        color: passed ? Theme.success : Theme.warning,
+                        text: String(localized: "\(correctCount) von \(exercises.count) richtig")
+                    )
+                    row(icon: "clock.fill", color: Theme.grammar, text: nextRefreshText)
+                }
+                .card()
+                .padding(.horizontal)
+
+                if !mistakes.isEmpty { mistakesCard }
+                if !passed { ruleRecap(rule).padding(.horizontal) }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, 12)
+        }
+        .safeAreaInset(edge: .bottom) {
+            doneButton(String(localized: "Weiterfahren"))
+                .padding(.bottom, 8)
+        }
+    }
+
+    private var nextRefreshText: String {
+        guard let date = refreshed?.refreshDate else {
+            return String(localized: "Das Thema sitzt. Die Station meldet sich nicht mehr.")
+        }
+        let today = Calendar.current.startOfDay(for: .now)
+        let days = Calendar.current.dateComponents([.day], from: today, to: date).day ?? 0
+        return String(localized: "Die Station bleibt geschafft und meldet sich in \(days) Tagen wieder.")
+    }
+
+    private var mistakesCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Deine Fehler")
+                .font(.headline)
+            ForEach(mistakes) { mistake in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(mistake.prompt)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                    Text(mistake.answer)
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Theme.success)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+        }
+        .card()
+        .padding(.horizontal)
     }
 
     private func stationResult(_ rule: GrammarRule) -> some View {
@@ -401,25 +477,7 @@ struct GrammarPracticeView: View {
                 .card()
                 .padding(.horizontal)
 
-                if !mistakes.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Deine Fehler")
-                            .font(.headline)
-                        ForEach(mistakes) { mistake in
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(mistake.prompt)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                Text(mistake.answer)
-                                    .font(.subheadline.weight(.bold))
-                                    .foregroundStyle(Theme.success)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                    }
-                    .card()
-                    .padding(.horizontal)
-                }
+                if !mistakes.isEmpty { mistakesCard }
 
                 if !passed {
                     ruleRecap(rule)

@@ -214,6 +214,12 @@ final class GrammarProgress {
     /// Bester erreichter Anteil richtiger Antworten (0…1).
     var bestScore: Double
     var timesCompleted: Int
+    /// Wie oft die gemeisterte Station schon erfolgreich aufgefrischt wurde
+    /// (Index in `GrammarRefresh.intervals`). Standardwerte halten die Migration leicht.
+    var reviewStage: Int = 0
+    /// Wann sie sich das nächste Mal meldet. `nil` vor der ersten Auffrischung — dann
+    /// zählt der Tag, an dem sie geschafft wurde (gilt auch für den Bestand).
+    var nextReview: Date? = nil
 
     init(ruleID: String, completedAt: Date = .now, bestScore: Double) {
         self.ruleID = ruleID

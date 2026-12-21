@@ -19,10 +19,14 @@ struct HomePathView: View {
     /// Vorstellkarten in der nächsten Lektion zeigen? Beim Wiederholen einer
     /// geschafften Lektion fragt `lessonToRepeat` vorher nach.
     @State private var presentVocab = true
+    /// Alte Wörter vor der nächsten Lektion.
+    @State private var warmUp: [RuntimeExercise] = []
     @State private var lessonToRepeat: CourseLesson?
     @State private var activeExam: ExamDefinition?
     @State private var activeChallenge: ChallengeChapter?
     @State private var activeStation: GrammarRule?
+    /// Die nächste Station startet als kurze Auffrischrunde.
+    @State private var refreshStation = false
     @State private var showReview = false
     @State private var selectedStopID: String?
     @State private var jumpToCar = 0
@@ -97,7 +101,7 @@ struct HomePathView: View {
         .background(Theme.background)
         .task { await runDemoFlags(map) }
         .fullScreenCover(item: $activeLesson) { lesson in
-            LessonSessionView(mode: .lesson(lesson), content: content, presentVocab: presentVocab)
+            LessonSessionView(mode: .lesson(lesson), content: content, presentVocab: presentVocab, warmUp: warmUp)
         }
         .confirmationDialog(
             "Neue Wörter nochmal vorstellen?",
@@ -124,7 +128,7 @@ struct HomePathView: View {
             ReviewSessionView()
         }
         .fullScreenCover(item: $activeStation) { rule in
-            GrammarPracticeView(station: rule, content: content)
+            GrammarPracticeView(station: rule, content: content, refresh: refreshStation)
         }
     }
 
@@ -143,6 +147,7 @@ struct HomePathView: View {
             // Gemischt: jede dritte Lektion nur 80 % (gelb), der Rest fehlerfrei (abgehakt).
             for (index, lesson) in content.orderedLessons.prefix(count).enumerated() where !done.contains(lesson.id) {
                 modelContext.insert(LessonProgress(lessonID: lesson.id, bestScore: index % 3 == 1 ? 0.8 : 1.0))
+                SRSService.enroll(vocabIDs: lesson.newVocab.map { content.srsID(for: $0) }, context: modelContext)
             }
             try? modelContext.save()
         }
@@ -152,7 +157,9 @@ struct HomePathView: View {
             let stations = makeMap(current).grammarStops.filter { $0.state != .locked }
             for stop in stations.prefix(count) {
                 if case .grammar(let rule) = stop.kind {
-                    GrammarProgress.record(ruleID: rule.id, score: 0.95, in: modelContext)
+                    // `--demo-refresh`: vor vier Tagen geschafft, also Zeit zum Auffrischen.
+                    let date = arguments.contains("--demo-refresh") ? Date.now.addingTimeInterval(-4 * 86_400) : .now
+                    GrammarProgress.record(ruleID: rule.id, score: 0.95, in: modelContext, now: date)
                 }
             }
             try? modelContext.save()
@@ -161,6 +168,7 @@ struct HomePathView: View {
             try? await Task.sleep(for: .seconds(1))
             let stations = makeMap(snapshot).grammarStops
             if stations.indices.contains(index), case .grammar(let rule) = stations[index].kind {
+                refreshStation = stations[index].needsRefresh
                 activeStation = rule
             }
         }
@@ -191,7 +199,9 @@ struct HomePathView: View {
             try? await Task.sleep(for: .seconds(1))
             let index = arguments.firstIndex(of: "--demo-lesson").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil } ?? 0
             let lessons = content.orderedLessons
-            activeLesson = lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson
+            if let lesson = lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson {
+                startLesson(lesson, presentVocab: true)
+            }
         }
         if let index = number(after: "--demo-repeat") {
             // Fragt wie „Wiederholen“ nach, ob die Vorstellkarten nochmal kommen.
@@ -420,6 +430,8 @@ struct HomePathView: View {
             if stop.state == .locked {
                 let lesson = content.openingLesson(for: rule)?.title ?? ""
                 subtitle = String(localized: "Öffnet sich nach der Lektion „\(lesson)“")
+            } else if stop.needsRefresh {
+                subtitle = String(localized: "Geschafft, aber eine Weile her: \(GrammarRefresh.sessionSize) kurze Aufgaben zum Auffrischen")
             } else if let best = snapshot.grammarScore(rule.id) {
                 let percent = Int((best * 100).rounded())
                 subtitle = done
@@ -438,7 +450,9 @@ struct HomePathView: View {
                 overline: String(localized: "Grammatik-Station · \(rule.level.rawValue)"),
                 title: rule.title,
                 subtitle: subtitle,
-                action: done ? String(localized: "Wiederholen") : String(localized: "Station starten")
+                action: stop.needsRefresh
+                    ? String(localized: "Auffrischen")
+                    : done ? String(localized: "Wiederholen") : String(localized: "Station starten")
             )
 
         case .exam(let exam):
@@ -465,12 +479,17 @@ struct HomePathView: View {
             }
         case .challenge(let chapter): activeChallenge = chapter
         case .exam(let exam): activeExam = exam
-        case .grammar(let rule): activeStation = rule
+        case .grammar(let rule):
+            refreshStation = stop.needsRefresh
+            activeStation = rule
         }
     }
 
     private func startLesson(_ lesson: CourseLesson, presentVocab: Bool) {
         self.presentVocab = presentVocab
+        warmUp = settingsList.first.map {
+            WarmUp.exercises(for: lesson, states: reviewStates, settings: $0, content: content)
+        } ?? []
         activeLesson = lesson
     }
 

@@ -6,6 +6,8 @@ struct PronunciationSessionView: View {
     let mode: PronunciationTrainer.Mode
     let level: CEFRLevel
     var content: ContentStore = .shared
+    /// Lernstand — ohne ihn wird aus dem ganzen Niveau geübt.
+    var snapshot: ProgressSnapshot?
 
     @Environment(\.dismiss) private var dismiss
     @State private var service = PronunciationService()
@@ -42,7 +44,7 @@ struct PronunciationSessionView: View {
         .task {
             guard !built else { return }
             built = true
-            items = PronunciationTrainer(content: content)
+            items = PronunciationTrainer(content: content, snapshot: snapshot)
                 .items(mode: mode, upTo: level, count: Self.itemCount)
             accessGranted = await service.requestAccess()
         }
@@ -333,7 +335,7 @@ struct PronunciationSessionView: View {
             Text(items.isEmpty ? "Noch kein Material" : "Sprechtraining beendet!")
                 .font(.title2.bold())
             Text(items.isEmpty
-                 ? "Für dieses Niveau gibt es noch keine Inhalte."
+                 ? "Schließe zuerst eine Lektion ab, dann findest du hier passende Übungen."
                  : "\(passed) von \(items.count) gut verständlich ausgesprochen — dranbleiben, dein Akzent wird immer besser.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
