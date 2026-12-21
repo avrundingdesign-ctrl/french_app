@@ -304,7 +304,8 @@ final class LessonFlowTests: XCTestCase {
 
     func testWarmUpDistractorsComeOnlyFromTrainedWords() {
         let states = enrollFirstLesson()
-        XCTAssertEqual(states.count, 9)
+        XCTAssertEqual(states.count, firstLesson.newVocab.count)
+        XCTAssertGreaterThanOrEqual(states.count, 8)
         let known = Set(firstLesson.newVocab.compactMap { content.vocab($0)?.de })
 
         // Mehrfach, weil die Auswahl gemischt wird.

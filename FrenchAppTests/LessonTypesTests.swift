@@ -208,4 +208,18 @@ final class LessonTypesTests: XCTestCase {
         XCTAssertNil(typed.spoken(for: wrong))
         XCTAssertEqual(typed.reaction(to: wrong)?.text, "Pardon ?")
     }
+
+    // MARK: - Satz legen
+
+    func testWordOrderAcceptsEveryCorrectOrder() throws {
+        let lesson = UnitFixtures.lesson("t_l1", exercises: [
+            ExerciseSpec(type: .wordOrder, fr: "Comment tu t'appelles", de: "Wie heißt du", altAnswers: ["Tu t'appelles comment"]),
+        ])
+        let exercise = try XCTUnwrap(ExerciseFactory(content: try UnitFixtures.store([lesson])).exercises(for: lesson).first)
+        guard case .wordOrder(let order) = exercise.kind else { return XCTFail("kein Satzbau") }
+
+        XCTAssertEqual(order.check("Comment tu t'appelles"), .correct)
+        XCTAssertEqual(order.check("tu t'appelles Comment"), .correct)
+        XCTAssertEqual(order.check("tu Comment t'appelles"), .wrong)
+    }
 }

@@ -522,8 +522,7 @@ struct WordOrderExerciseView: View {
         guard !answered else { return }
         answered = true
         let built = chosen.map(\.text).joined(separator: " ")
-        let target = exercise.tokens.joined(separator: " ")
-        let result = AnswerChecker.check(input: built, answer: target)
+        let result = exercise.check(built)
         wasCorrect = result != .wrong
         onAnswered(AnswerOutcome(
             correct: result != .wrong,

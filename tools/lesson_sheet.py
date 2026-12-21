@@ -399,7 +399,8 @@ class Sheet:
         if t == "dictation":
             return Step(ref, KINDS[t], f"(hören) {spec.get(nt) or ''}", spec.get(tg), typed=2)
         if t == "wordOrder":
-            return Step(ref, KINDS[t], spec.get(nt), spec.get(tg))
+            also = "".join(f" / {a}" for a in spec.get("altAnswers") or [])
+            return Step(ref, KINDS[t], spec.get(nt), (spec.get(tg) or "") + also)
         if t == "mcSentence":
             others = " / ".join(spec.get("distractors") or [])
             return Step(ref, KINDS[t], f"{spec.get('question') or spec.get('text') or spec.get(nt) or ''} [{others}]",

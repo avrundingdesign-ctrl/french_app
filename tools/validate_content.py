@@ -361,6 +361,14 @@ def check_dictation(ex, where, target_key, errors):
         errors.append(f"{where}: Diktat enthält nicht tippbare Zeichen {odd}")
 
 
+def check_word_orders(ex, where, target_key, errors):
+    """G8: Andere Reihenfolgen bestehen aus genau den Wörtern, die man legen kann."""
+    words = sorted(ex[target_key].lower().split())
+    for alternative in ex.get("altAnswers") or []:
+        if sorted(alternative.lower().split()) != words:
+            errors.append(f"{where}: altAnswer {alternative!r} hat andere Wörter als {ex[target_key]!r}")
+
+
 def filled(value):
     return isinstance(value, str) and bool(value.strip())
 
@@ -591,6 +599,7 @@ def check_spec(ex, where, verbs, errors):
     elif t == "wordOrder":
         if len(ex["fr"].split(" ")) < 3:
             errors.append(f"{where}: wordOrder unter 3 Wörtern")
+        check_word_orders(ex, where, "fr", errors)
     elif t in ("vocabIntro", "vocabProd"):
         if not ex.get("vocab"):
             errors.append(f"{where}: {t} ohne vocab-Liste")
@@ -646,6 +655,7 @@ def check_spec_de(ex, where, verbs_de, errors):
         # Zielsatz ist hier das de-Feld.
         if len(ex["de"].split(" ")) < 3:
             errors.append(f"{where}: wordOrder unter 3 Wörtern")
+        check_word_orders(ex, where, "de", errors)
     elif t in ("vocabIntro", "vocabProd"):
         if not ex.get("vocab"):
             errors.append(f"{where}: {t} ohne vocab-Liste")

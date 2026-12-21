@@ -130,7 +130,7 @@
         {"fr": "La fille est contente.", "de": "Die Tochter ist zufrieden."}
       ],
       "typicalMistake": "*la chat*, weil „die Katze“ — chat ist maskulin: **le chat**.\n*le enfant* — vor Vokal: **l'enfant**.\n*le famille* — famille ist feminin: **la famille**.",
-      "opensAfter": "a1_u1_l4",
+      "opensAfter": "a1_u1_treff",
       "sections": [
         {
           "title": "Die Formen",

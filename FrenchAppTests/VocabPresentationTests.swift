@@ -21,6 +21,21 @@ final class VocabPresentationTests: XCTestCase {
         return exercise.vocabID
     }
 
+    private func isVocabCard(_ exercise: RuntimeExercise) -> Bool {
+        if case .vocabCard = exercise.kind { return true }
+        return false
+    }
+
+    private func isScene(_ exercise: RuntimeExercise) -> Bool {
+        if case .scene = exercise.kind { return true }
+        return false
+    }
+
+    private func isTip(_ exercise: RuntimeExercise) -> Bool {
+        if case .tip = exercise.kind { return true }
+        return false
+    }
+
     private func tableCard(_ exercise: RuntimeExercise) -> VocabCard? {
         guard case .vocabCard(let card) = exercise.kind, !card.forms.isEmpty else { return nil }
         return card
@@ -62,7 +77,7 @@ final class VocabPresentationTests: XCTestCase {
                         XCTAssertLessThan(cardPosition, firstQuery, "\(lesson.id) \(word): Karte nach der Abfrage")
                     }
                 }
-                for exercise in exercises where !exercise.kind.isScored && tableCard(exercise) == nil {
+                for exercise in exercises where isVocabCard(exercise) && tableCard(exercise) == nil {
                     XCTAssertTrue(lesson.newVocab.contains(exercise.vocabID ?? ""), "\(exercise.id): kein Lektionswort")
                 }
             }
@@ -111,21 +126,28 @@ final class VocabPresentationTests: XCTestCase {
         }
     }
 
-    func testFrenchLessonThreeShowsEtreBeforeAskingForIt() throws {
-        let lesson = try XCTUnwrap(french.lessonByID["a1_u1_l3"])
-        let exercises = ExerciseFactory(content: french).exercises(for: lesson)
-        let tableIndex = try XCTUnwrap(exercises.firstIndex { tableCard($0) != nil })
-        let card = try XCTUnwrap(tableCard(exercises[tableIndex]))
+    /// Umgebaute Einheiten konjugieren nicht: Die Tabellen gehören in die Station.
+    func testRebuiltUnitsLeaveConjugationToTheStations() throws {
+        let lessons = french.orderedLessons.filter { $0.kind != nil }
+        XCTAssertEqual(lessons.prefix(5).map(\.id), ["a1_u1_l1", "a1_u1_l2", "a1_u1_l3", "a1_u1_l4", "a1_u1_treff"])
+        let factory = ExerciseFactory(content: french)
+        for lesson in lessons {
+            XCTAssertFalse(lesson.exercises.contains { $0.type == .conjugation }, lesson.id)
+            XCTAssertFalse(factory.exercises(for: lesson).contains { tableCard($0) != nil }, lesson.id)
+        }
+    }
+
+    func testEtreTableShowsAllForms() throws {
+        let lesson = UnitFixtures.lesson("t_l1", exercises: [
+            ExerciseSpec(type: .conjugation, verb: "être", person: 0, tense: "present"),
+        ])
+        let exercises = ExerciseFactory(content: try UnitFixtures.store([lesson])).exercises(for: lesson)
+        XCTAssertEqual(exercises.count, 2, "erst die Tabelle, dann die Aufgabe")
+        let card = try XCTUnwrap(exercises.first.flatMap(tableCard))
         XCTAssertEqual(card.word, "être")
         XCTAssertEqual(card.forms.map(\.form), ["suis", "es", "est", "sommes", "êtes", "sont"])
         XCTAssertEqual(card.forms.first?.audio?.text, "je suis")
         XCTAssertEqual(card.forms[2].audio?.text, "il est")
-        // Vor der Tabelle wird keine Form von être getippt.
-        let firstTyped = try XCTUnwrap(exercises.firstIndex {
-            if case .textInput = $0.kind { return true }
-            return false
-        })
-        XCTAssertLessThan(tableIndex, firstTyped)
     }
 
     /// „Fehler üben“ speichert lessonID + exerciseIndex + subIndex. Die Karten dürfen
@@ -161,17 +183,17 @@ final class VocabPresentationTests: XCTestCase {
 
         let lesson = french.orderedLessons[0]
         let session = LessonSession(mode: .lesson(lesson), content: french)
-        let first = try XCTUnwrap(session.current)
-        guard case .vocabCard = first.kind else {
-            return XCTFail("Lektion 1 beginnt mit einer Vorstellkarte")
-        }
-        // Eine Karte nimmt keine Antwort an.
-        session.record(AnswerOutcome(correct: false))
-        XCTAssertNil(session.feedback)
+        XCTAssertTrue(isScene(try XCTUnwrap(session.current)), "Lektion 1 beginnt mit der Szene")
+        XCTAssertTrue(session.exercises.contains(where: isVocabCard))
+        XCTAssertTrue(session.exercises.contains(where: isTip))
 
         while session.phase == .active, let exercise = session.current {
             if exercise.kind.isScored {
                 session.record(AnswerOutcome(correct: true))
+            } else {
+                // Karte, Szene und Hinweis nehmen keine Antwort an.
+                session.record(AnswerOutcome(correct: false))
+                XCTAssertNil(session.feedback, exercise.id)
             }
             session.advance(context: context)
         }
@@ -181,23 +203,27 @@ final class VocabPresentationTests: XCTestCase {
         XCTAssertTrue(try context.fetch(FetchDescriptor<MistakeRecord>()).isEmpty)
     }
 
-    /// Beim Wiederholen lassen sich die Karten überspringen: Es bleiben genau die
-    /// bewerteten Übungen, in derselben Reihenfolge und mit denselben Refs.
+    /// Beim Wiederholen lassen sich Karten und Hinweise überspringen: Es bleiben genau
+    /// die bewerteten Übungen, in derselben Reihenfolge und mit denselben Refs, dazu
+    /// die Szenen, weil sich Fragen auf sie beziehen.
     func testSkippingCardsKeepsExactlyTheScoredExercises() {
         for content in [french!, german!] {
             let factory = ExerciseFactory(content: content)
             for lesson in content.orderedLessons {
                 let withCards = factory.exercises(for: lesson)
                 let withoutCards = factory.exercises(for: lesson, presentingVocab: false)
-                XCTAssertTrue(withoutCards.allSatisfy(\.kind.isScored), "\(lesson.id): Karte trotz Überspringen")
+                XCTAssertTrue(
+                    withoutCards.allSatisfy { $0.kind.isScored || isScene($0) },
+                    "\(lesson.id): Karte trotz Überspringen"
+                )
                 XCTAssertEqual(
                     withoutCards.map(\.ref),
-                    withCards.filter(\.kind.isScored).map(\.ref),
-                    "\(lesson.id): bewertete Übungen weichen ab"
+                    withCards.filter { $0.kind.isScored || isScene($0) }.map(\.ref),
+                    "\(lesson.id): bewertete Übungen oder Szenen weichen ab"
                 )
                 XCTAssertEqual(
                     factory.presentsVocab(lesson),
-                    withCards.contains { !$0.kind.isScored },
+                    withCards.contains { isVocabCard($0) || isTip($0) },
                     "\(lesson.id): presentsVocab passt nicht zu den Karten"
                 )
             }
@@ -219,12 +245,11 @@ final class VocabPresentationTests: XCTestCase {
             .exercises.filter(\.kind.isScored).count
 
         let session = LessonSession(mode: .lesson(lesson), content: french, presentVocab: false)
-        XCTAssertEqual(session.exercises.count, scored)
-        let first = try XCTUnwrap(session.current)
-        XCTAssertTrue(first.kind.isScored, "Ohne Karten beginnt Lektion 1 direkt mit einer Abfrage")
+        XCTAssertEqual(session.exercises.filter(\.kind.isScored).count, scored)
+        XCTAssertFalse(session.exercises.contains { isVocabCard($0) || isTip($0) })
 
-        while session.phase == .active, session.current != nil {
-            session.record(AnswerOutcome(correct: true))
+        while session.phase == .active, let exercise = session.current {
+            if exercise.kind.isScored { session.record(AnswerOutcome(correct: true)) }
             session.advance(context: context)
         }
         XCTAssertEqual(session.summary.total, scored)

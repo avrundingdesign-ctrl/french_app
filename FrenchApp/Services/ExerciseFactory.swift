@@ -142,12 +142,27 @@ struct WordOrderExercise {
     let de: String
     /// Vorlesbarer Zielsatz fürs Feedback nach der Antwort.
     var solutionAudio: SpeechText?
+    /// Andere richtige Reihenfolgen derselben Wörter („Tu t'appelles comment“).
+    let altAnswers: [String]
 
-    init(instruction: String, tokens: [String], de: String, solutionAudio: SpeechText? = nil) {
+    init(
+        instruction: String,
+        tokens: [String],
+        de: String,
+        solutionAudio: SpeechText? = nil,
+        altAnswers: [String] = []
+    ) {
         self.instruction = instruction
         self.tokens = tokens
         self.de = de
         self.solutionAudio = solutionAudio
+        self.altAnswers = altAnswers
+    }
+
+    func check(_ built: String) -> AnswerChecker.Result {
+        let results = ([tokens.joined(separator: " ")] + altAnswers)
+            .map { AnswerChecker.check(input: built, answer: $0) }
+        return results.first { $0 == .correct } ?? results.first { $0 != .wrong } ?? .wrong
     }
 }
 
@@ -830,7 +845,8 @@ struct ExerciseFactory {
                 : String(localized: "Bilde den französischen Satz"),
             tokens: tokens,
             de: native,
-            solutionAudio: speech(target)
+            solutionAudio: speech(target),
+            altAnswers: spec.altAnswers ?? []
         )
         return RuntimeExercise(
             ref: ref,
