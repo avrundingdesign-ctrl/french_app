@@ -11,15 +11,26 @@ struct AIChatView: View {
     let isDemo: Bool
     /// Nur für Tests und Previews — überspringt die Dienstauswahl.
     let serviceOverride: AIPartnerService?
+    /// Thema einer Einheit; dann mit festem Niveau und eigenem Verlauf.
+    let topic: AITopic?
+    let topicLevel: CEFRLevel?
 
     init(
         profile: CommunityProfile,
         isDemo: Bool = false,
-        serviceOverride: AIPartnerService? = nil
+        serviceOverride: AIPartnerService? = nil,
+        topic: AITopic? = nil,
+        topicLevel: CEFRLevel? = nil
     ) {
         self.profile = profile
         self.isDemo = isDemo
         self.serviceOverride = serviceOverride
+        self.topic = topic
+        self.topicLevel = topicLevel
+        // Beide Kurse können dieselbe Einheiten-ID haben — Sprache mit in den Namen.
+        self.store = AIChatStore(
+            suffix: topic.map { "\(profile.learningLanguage.rawValue)-\($0.id)" }
+        )
     }
 
     @AppStorage("ai.level") private var levelRaw = CEFRLevel.a1.rawValue
@@ -38,14 +49,17 @@ struct AIChatView: View {
     @State private var translating: Set<String> = []
     @State private var unavailable: Set<String> = []
 
-    private let store = AIChatStore()
+    private let store: AIChatStore
     private static let levels: [CEFRLevel] = [.a1, .a2, .b1, .b2]
     private static let typingAnchor = "typing"
 
-    private var level: CEFRLevel { CEFRLevel(rawValue: levelRaw) ?? .a1 }
+    /// Niveau der Einheit, wenn es ein Thema gibt — sonst die eigene Wahl.
+    private var fixedLevel: CEFRLevel? { topic == nil ? nil : topicLevel }
+
+    private var level: CEFRLevel { fixedLevel ?? CEFRLevel(rawValue: levelRaw) ?? .a1 }
 
     private var persona: AIPersona {
-        AIPersona(language: profile.learningLanguage, level: level)
+        AIPersona(language: profile.learningLanguage, level: level, topic: topic)
     }
 
     var body: some View {
@@ -409,12 +423,14 @@ struct AIChatView: View {
     private var chatMenu: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
             Menu {
-                Picker("Niveau", selection: $levelRaw) {
-                    ForEach(Self.levels) { level in
-                        Text(level.rawValue).tag(level.rawValue)
+                if fixedLevel == nil {
+                    Picker("Niveau", selection: $levelRaw) {
+                        ForEach(Self.levels) { level in
+                            Text(level.rawValue).tag(level.rawValue)
+                        }
                     }
+                    Divider()
                 }
-                Divider()
                 Button {
                     confirmReset = true
                 } label: {

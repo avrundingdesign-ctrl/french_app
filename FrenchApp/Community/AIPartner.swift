@@ -10,6 +10,18 @@ enum AIPartnerIdentity {
     static let matchID = "ai_local"
 }
 
+// MARK: - Thema
+
+/// Worüber nach einem Treffpunkt weitergeredet wird: die Einheit und die Wörter daraus.
+struct AITopic: Equatable {
+    let id: String
+    let title: String
+    /// Was man nach der Einheit kann, in der Muttersprache.
+    let goal: String
+    /// Bekannte Wörter in der Lernsprache.
+    let words: [String]
+}
+
 // MARK: - Persona
 
 /// Der KI-Gesprächspartner: Muttersprachler der Lernsprache, der sich im
@@ -24,10 +36,13 @@ struct AIPersona: Equatable {
     var language: TandemLanguage
     var level: CEFRLevel
     var name: String
+    /// Thema einer Einheit — ohne Thema ein freies Gespräch.
+    var topic: AITopic?
 
-    init(language: TandemLanguage, level: CEFRLevel) {
+    init(language: TandemLanguage, level: CEFRLevel, topic: AITopic? = nil) {
         self.language = language
         self.level = level
+        self.topic = topic
         // Bewusst andere Namen als die Demo-Tandempartner in
         // `MockCommunityService`, damit KI und Mensch nicht verwechselbar sind.
         self.name = language == .french ? "Manon" : "Jonas"
@@ -42,6 +57,11 @@ struct AIPersona: Equatable {
     /// Gesprächseinstiege für den leeren Chat — für A1 ist das leere
     /// Eingabefeld sonst die größte Hürde.
     var starters: [String] {
+        if topic != nil, level <= .a2 {
+            return language == .french
+                ? ["Bonjour ! Je m'appelle…", "Salut ! Ça va ?", "On parle un peu ?"]
+                : ["Hallo! Ich heiße…", "Hi! Wie geht's?", "Reden wir ein bisschen?"]
+        }
         switch (language, level) {
         case (.french, .a1), (.french, .a2):
             return ["Bonjour ! Je m'appelle…", "Comment ça va ?", "Tu habites où ?"]
@@ -84,7 +104,7 @@ struct AIPersona: Equatable {
     var systemPrompt: String {
         let target = language.label
         let native = viewerNativeLanguage.label
-        return """
+        let base = """
         Du bist \(name) und chattest mit einer Person, die \(target) auf Niveau \
         \(level.rawValue) lernt. \(target) ist deine Muttersprache.
 
@@ -99,6 +119,21 @@ struct AIPersona: Equatable {
         - Bleib in der Rolle. Keine Meta-Kommentare, kein Markdown, keine \
         Erklärung deiner Überlegungen. Gib nur die Chat-Antwort aus.
         """
+        guard let topic else { return base }
+        return base + "\n\n" + topicHint(topic)
+    }
+
+    private func topicHint(_ topic: AITopic) -> String {
+        var hint = """
+        Thema dieses Gesprächs ist die Lektionseinheit „\(topic.title)“. Ziel der \
+        Person: „\(topic.goal)“. Bleib bei diesem Thema, schreib sehr kurze Sätze \
+        und stell ihr Fragen, mit denen sie genau dieses Ziel üben kann.
+        """
+        if !topic.words.isEmpty {
+            hint += " Diese Wörter kennt die Person, benutze bevorzugt sie: "
+                + topic.words.joined(separator: ", ") + "."
+        }
+        return hint
     }
 }
 

@@ -49,6 +49,12 @@ struct RoadStop: Identifiable, Equatable {
         return false
     }
 
+    /// Treffpunkt am Ende einer Einheit: Hier kommen beide Straßen zusammen.
+    var isCheckpoint: Bool {
+        if case .lesson(let lesson) = kind { return lesson.isCheckpoint }
+        return false
+    }
+
     var lane: RoadLane {
         if case .grammar = kind { return .grammar }
         return .lessons
@@ -94,7 +100,7 @@ struct RoadMap: Equatable {
     /// Index der nächsten offenen Lektion; `nil`, wenn alles erledigt ist oder
     /// Filou am Ziel eines Niveaus auf die Grammatik wartet.
     let currentStopIndex: Int?
-    /// Wartet Filou auf Praline: der Halt am Niveau-Ziel, vor dem er parkt.
+    /// Wartet Filou auf Praline: der Halt am Niveau-Ziel oder der Treffpunkt, vor dem er parkt.
     let waitingStopIndex: Int?
     /// Index der Station, vor der Praline parkt; `nil`, wenn sie an einem Ziel
     /// wartet oder alles geschafft ist.
@@ -142,7 +148,10 @@ struct RoadMap: Equatable {
             for unit in content.units where unit.level == level {
                 for (index, lesson) in unit.lessons.enumerated() {
                     let state: RoadStop.State
-                    if snapshot.isCompleted(lesson.id) {
+                    if snapshot.skippedCheckpointIDs.contains(lesson.id) {
+                        // Längst vorbei, aber für die Postkarte noch spielbar.
+                        state = .open
+                    } else if snapshot.isCompleted(lesson.id) {
                         state = .completed
                     } else if lesson.id == nextLessonID, snapshot.isUnlocked(lesson) {
                         state = .current
@@ -280,6 +289,8 @@ struct RoadMap: Equatable {
             // sonst direkt vor der gesperrten nächsten Lektion.
             self.waitingStopIndex = stops.firstIndex { $0.level == level && !$0.isLesson }
                 ?? stops.firstIndex { $0.id == "lesson:\(nextLessonID ?? "")" }
+        } else if current == nil, let checkpoint = snapshot.waitingAtCheckpoint {
+            self.waitingStopIndex = stops.firstIndex { $0.id == "lesson:\(checkpoint.id)" }
         } else {
             self.waitingStopIndex = nil
         }

@@ -24,11 +24,20 @@ Schlüssel enthalten (alle optional):
     "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
     "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren (auch sections, opensAfter)
     "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
+    "unitUpdates":     {Einheits-ID: {Feld: neuer Wert}}  Einheit ändern (goal, postcard …; null löscht;
+                                                          nicht `id` und `lessons`)
+    "lessonReplace":   {Lektions-ID: {title, kind, newVocab, exercises, grammar?}}  Lektion ganz ersetzen
+    "addLessons":      {Einheits-ID: [Lektion, …]}        Lektionen hinten an eine Einheit
+
+lessonReplace: `id` bleibt. Fehlt `grammar`, behält die Lektion ihre Regeln; `"grammar": null`
+entfernt sie. Es läuft vor appendExercises, exerciseUpdates, lessonVocab und lessonGrammar und ist
+die ausdrückliche Ausnahme von der Regel unten (Format: grammatik-ausbau/FORMAT-EINHEITEN.md).
 
 exerciseUpdates: „Fehler üben“ merkt sich Übungen als Lektion + Index + Unterindex.
 Darum nie löschen oder umsortieren — nur ersetzen, und zwar mit gleich vielen
-Teilaufgaben: reading/listening behalten ihre Fragenzahl, Kartengruppen
-(vocabIntro/vocabProd) dürfen nur hinten wachsen, alles andere bleibt eine Aufgabe.
+Teilaufgaben: reading/listening behalten ihre Fragenzahl, roleplay seine Schritte,
+Kartengruppen (vocabIntro/vocabProd) dürfen nur hinten wachsen, scene/tip bleiben ohne
+Bewertung, alles andere bleibt eine Aufgabe.
 
 Danach gilt pro Kurs: Jede Vokabel wird nur einmal eingeführt — Niveau für Niveau,
 erst Lektionen, dann Pakete. Spätere Lektionen und Pakete verlieren sie aus `newVocab` bzw. `vocab`
@@ -63,6 +72,75 @@ def norm(text):
             break
     t = unicodedata.normalize("NFD", t)
     return "".join(c for c in t if unicodedata.category(c) != "Mn").strip()
+
+
+UNIT_KEYS = ("id", "title", "level", "icon", "goal", "postcard")
+LESSON_KEYS = ("id", "title", "kind", "grammar", "newVocab")
+
+
+def reorder(target, keys, last):
+    """Schlüssel an Ort und Stelle in Hausreihenfolge bringen, `last` ans Ende."""
+    ordered = {k: target[k] for k in keys if k in target}
+    ordered.update({k: v for k, v in target.items() if k not in ordered and k != last})
+    if last in target:
+        ordered[last] = target[last]
+    target.clear()
+    target.update(ordered)
+
+
+def new_lesson(data, where):
+    """Vollständige Lektion aus einem Fragment (Kopie, ohne leere `grammar`)."""
+    missing = [k for k in ("id", "title", "newVocab", "exercises") if k not in data]
+    if missing:
+        raise SystemExit(f"{where}: Feld {', '.join(missing)} fehlt")
+    lesson = {k: v for k, v in data.items() if not (k in ("grammar", "kind") and v is None)}
+    reorder(lesson, LESSON_KEYS, "exercises")
+    return lesson
+
+
+def restructure_units(fragment, course, log):
+    """unitUpdates, lessonReplace und addLessons."""
+    units = {u["id"]: u for u in course["units"]}
+    for unit_id, fields in fragment.get("unitUpdates", {}).items():
+        if unit_id not in units:
+            raise SystemExit(f"unitUpdates: Einheit {unit_id} fehlt")
+        forbidden = sorted({"id", "lessons"} & set(fields))
+        if forbidden:
+            raise SystemExit(f"unitUpdates {unit_id}: {', '.join(forbidden)} darf man so nicht ändern")
+        unit = units[unit_id]
+        for key, value in fields.items():
+            if value is None:
+                unit.pop(key, None)
+            else:
+                unit[key] = value
+        reorder(unit, UNIT_KEYS, "lessons")
+        log.append(f"~ Einheit {unit_id}: {', '.join(fields)}")
+
+    lessons = {l["id"]: l for u in course["units"] for l in u["lessons"]}
+    for lesson_id, data in fragment.get("lessonReplace", {}).items():
+        if lesson_id not in lessons:
+            raise SystemExit(f"lessonReplace: Lektion {lesson_id} fehlt")
+        if data.get("id", lesson_id) != lesson_id:
+            raise SystemExit(f"lessonReplace {lesson_id}: die id bleibt (nicht {data['id']})")
+        old = lessons[lesson_id]
+        data = dict(data, id=lesson_id)
+        if "grammar" not in data and "grammar" in old:
+            data["grammar"] = old["grammar"]
+        replacement = new_lesson(data, f"lessonReplace {lesson_id}")
+        log.append(f"~ Lektion {lesson_id} ersetzt: {len(old['exercises'])} → {len(replacement['exercises'])} Übungs-Specs")
+        old.clear()
+        old.update(replacement)
+
+    for unit_id, added in fragment.get("addLessons", {}).items():
+        if unit_id not in units:
+            raise SystemExit(f"addLessons: Einheit {unit_id} fehlt")
+        for data in added:
+            lesson = new_lesson(data, f"addLessons {unit_id}")
+            if lesson["id"] in lessons:
+                raise SystemExit(f"addLessons: Lektion {lesson['id']} existiert schon")
+            units[unit_id]["lessons"].append(lesson)
+            lessons[lesson["id"]] = lesson
+            log.append(f"+ Lektion {lesson['id']} in {unit_id}")
 
 
 def insert_after(items, item, after_id, what):
@@ -148,6 +226,8 @@ def merge(fragment, files, log):
         insert_after(course["units"], unit, after, f"Einheit {unit['id']}")
         log.append(f"+ Einheit {unit['id']} mit {len(unit['lessons'])} Lektionen")
 
+    restructure_units(fragment, course, log)
+
     lessons = {l["id"]: l for u in course["units"] for l in u["lessons"]}
     for lesson_id, specs in fragment.get("appendExercises", {}).items():
         if lesson_id not in lessons:
@@ -182,16 +262,8 @@ def merge(fragment, files, log):
         for rule_id in rule_ids:
             if rule_id not in linked:
                 linked.append(rule_id)
-        # Schlüsselreihenfolge wie im Bestand: grammar vor newVocab.
-        rebuilt = {}
-        for key in ("id", "title"):
-            rebuilt[key] = lesson[key]
-        rebuilt["grammar"] = linked
-        for key, value in lesson.items():
-            if key not in rebuilt:
-                rebuilt[key] = value
-        lesson.clear()
-        lesson.update(rebuilt)
+        lesson["grammar"] = linked
+        reorder(lesson, LESSON_KEYS, "exercises")
         log.append(f"~ {lesson_id} behandelt jetzt {linked}")
 
     for rule_id, specs in fragment.get("practiceReplace", {}).items():
@@ -236,6 +308,10 @@ def slots(spec):
         return len(spec.get("vocab") or [])
     if t in ("reading", "listening"):
         return len(spec.get("questions") or [])
+    if t == "roleplay":
+        return len(spec.get("turns") or [])
+    if t in ("scene", "tip"):
+        return 0
     return 1
 
 
@@ -302,6 +378,11 @@ def runtime_items(spec):
         return total, typed
     if t == "cloze":
         return 1, 0 if spec.get("choices") else 1
+    if t == "roleplay":
+        turns = spec.get("turns") or []
+        return len(turns), sum(1 for turn in turns if turn.get("typed"))
+    if t in ("scene", "tip"):
+        return 0, 0
     return 1, 1 if t in TYPED else 0
 
 
@@ -315,6 +396,13 @@ def lesson_stats(lesson):
     return total, typed, "reading" in kinds, "listening" in kinds
 
 
+def unit_stats(unit):
+    """D1 über die ganze Einheit: (Übungen, davon getippt, reading, listening)."""
+    stats = [lesson_stats(l) for l in unit["lessons"]]
+    return (sum(s[0] for s in stats), sum(s[1] for s in stats),
+            any(s[2] for s in stats), any(s[3] for s in stats))
+
+
 def print_stats(files, touched):
     for sfx in ("", "_de"):
         for unit in files[f"course{sfx}"]["units"]:
@@ -324,6 +412,9 @@ def print_stats(files, touched):
                 total, typed, reading, listening = lesson_stats(lesson)
                 share = typed / total if total else 0
                 flags = []
+                if lesson.get("kind"):  # D1 gilt hier je Einheit (unten)
+                    print(f"  {lesson['id']:18} {total:3} Übungen, {typed:2} getippt ({share:4.0%}) {lesson['kind']}")
+                    continue
                 if total > 28:
                     flags.append("⚠️ > 28 Übungen")
                 if share < 0.30:
@@ -335,6 +426,18 @@ def print_stats(files, touched):
                 if not listening:
                     flags.append("⚠️ kein listening")
                 print(f"  {lesson['id']:18} {total:3} Übungen, {typed:2} getippt ({share:4.0%}) {' '.join(flags)}")
+            if any(l["id"] in touched and l.get("kind") for l in unit["lessons"]):
+                total, typed, reading, listening = unit_stats(unit)
+                share = typed / total if total else 0
+                flags = []
+                if share < 0.30:
+                    flags.append("⚠️ getippt < 30 %")
+                if not reading:
+                    flags.append("⚠️ kein reading")
+                if not listening:
+                    flags.append("⚠️ kein listening")
+                print(f"  Einheit {unit['id']}: {total} Übungen, {typed} getippt ({share:.0%}), "
+                      f"reading {'ja' if reading else 'nein'}, listening {'ja' if listening else 'nein'} {' '.join(flags)}")
 
 
 FILES = [
@@ -357,6 +460,8 @@ def main():
         with open(path, encoding="utf-8") as f:
             fragment = json.load(f)
         touched |= {l["id"] for u in fragment.get("units", []) for l in u["lessons"]}
+        touched |= set(fragment.get("lessonReplace", {}))
+        touched |= {l.get("id") for added in fragment.get("addLessons", {}).values() for l in added}
         touched |= set(fragment.get("appendExercises", {}))
         touched |= set(fragment.get("exerciseUpdates", {})) | set(fragment.get("lessonVocab", {}))
         merge(fragment, files, log)

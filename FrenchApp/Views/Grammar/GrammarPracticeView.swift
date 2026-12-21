@@ -265,7 +265,7 @@ struct GrammarPracticeView: View {
             WordOrderExerciseView(exercise: order) { record($0, for: exercise) }
         case .matching(let matching):
             MatchingExerciseView(exercise: matching) { record($0, for: exercise) }
-        case .vocabCard:
+        case .vocabCard, .scene, .tip, .speak, .roleplay:
             EmptyView()  // nur in Lektionen
         }
     }
@@ -285,7 +285,7 @@ struct GrammarPracticeView: View {
         case .wordOrder(let order):
             correctAnswer = order.tokens.joined(separator: " ")
             explanation = order.de
-        case .matching, .vocabCard:
+        case .matching, .vocabCard, .scene, .tip, .speak, .roleplay:
             correctAnswer = exercise.answerSummary
             explanation = nil
         }

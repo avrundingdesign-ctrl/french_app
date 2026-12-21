@@ -41,7 +41,7 @@ final class LessonFlowTests: XCTestCase {
             return AnswerOutcome(correct: true, userAnswer: mc.correctAnswer)
         case .textInput(let input):
             return AnswerOutcome(correct: true, userAnswer: input.answer)
-        case .matching, .wordOrder, .vocabCard:
+        case .matching, .wordOrder, .vocabCard, .scene, .tip, .speak, .roleplay:
             return AnswerOutcome(correct: true)
         }
     }

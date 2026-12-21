@@ -33,6 +33,7 @@ struct ProfileView: View {
                 VStack(spacing: 16) {
                     levelRings
                     certificateSection
+                    postcardSection
                     statGrid
                     forecastSection
                     activitySection
@@ -212,6 +213,40 @@ struct ProfileView: View {
             }
         }
         .card()
+    }
+
+    // MARK: - Postkarten
+
+    @ViewBuilder
+    private var postcardSection: some View {
+        let total = content.units.filter { $0.postcard != nil }.count
+        if total > 0 {
+            let earned = snapshot.earnedPostcards.count
+
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text("Postkarten")
+                        .font(.headline)
+                    Spacer()
+                    NavigationLink("Galerie") {
+                        PostcardGalleryView()
+                    }
+                    .font(.subheadline)
+                }
+                HStack(spacing: 12) {
+                    Image(systemName: earned > 0 ? "envelope.fill" : "envelope")
+                        .font(.system(size: 34))
+                        .foregroundStyle(earned > 0 ? AnyShapeStyle(Theme.accent.gradient) : AnyShapeStyle(Theme.locked))
+                    Text("\(earned)/\(total)")
+                        .font(.title3.bold().monospacedDigit())
+                    Text("gesammelt")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                }
+            }
+            .card()
+        }
     }
 
     // MARK: - Statistik

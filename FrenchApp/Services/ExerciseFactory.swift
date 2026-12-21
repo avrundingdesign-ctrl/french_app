@@ -185,12 +185,26 @@ enum ExerciseKind {
     case textInput(TextInputExercise)
     case wordOrder(WordOrderExercise)
     case vocabCard(VocabCard)
+    case scene(SceneExercise)
+    case tip(TipCard)
+    case speak(SpeakExercise)
+    case roleplay(RoleplayExercise)
 
-    /// Vorstellkarten werden nur gezeigt, nicht beantwortet: Sie zählen nicht im
-    /// Ergebnis und landen nie in „Fehler üben“.
+    /// Vorstellkarten, Szenen und Hinweise werden nur gezeigt, nicht beantwortet: Sie
+    /// zählen nicht im Ergebnis und landen nie in „Fehler üben“.
     var isScored: Bool {
-        if case .vocabCard = self { return false }
-        return true
+        switch self {
+        case .vocabCard, .scene, .tip: return false
+        case .multipleChoice, .matching, .textInput, .wordOrder, .speak, .roleplay: return true
+        }
+    }
+
+    /// Karten, die beim Wiederholen einer Lektion auf Wunsch entfallen (Szenen bleiben).
+    var isIntroduction: Bool {
+        switch self {
+        case .vocabCard, .tip: return true
+        default: return false
+        }
     }
 
     /// Was der Lautsprecher-Button im Feedback-Banner vorliest: die Lösung
@@ -203,6 +217,9 @@ enum ExerciseKind {
         case .wordOrder(let order): return order.solutionAudio
         case .matching: return nil
         case .vocabCard(let card): return card.wordAudio
+        case .roleplay(let turn): return turn.correctLine.audio
+        case .speak(let speak): return speak.isRole ? nil : speak.lines.first?.audio
+        case .scene, .tip: return nil
         }
     }
 
@@ -227,6 +244,8 @@ enum ExerciseKind {
             card.exampleAudio = nil
             for index in card.forms.indices { card.forms[index].audio = nil }
             return .vocabCard(card)
+        case .scene, .tip, .speak, .roleplay:
+            return self  // nur in Lektionen
         }
     }
 }
@@ -261,6 +280,8 @@ struct ExerciseContext: Hashable {
     let listen: SpeechText?
     /// Bestimmt das Sprechtempo.
     let level: CEFRLevel
+    /// „Du bist Paul“: das Gespräch bis zur laufenden Antwort.
+    var conversation: [DialogueLine] = []
 }
 
 struct RuntimeExercise: Identifiable {
@@ -346,6 +367,7 @@ struct ExerciseFactory {
         var tabled = presentingVocab ? conjugatedBefore(lesson) : []
         return lesson.exercises.enumerated().flatMap { index, spec -> [RuntimeExercise] in
             let built = build(spec: spec, lesson: lesson, exerciseIndex: index)
+            if spec.type == .tip, !presentingVocab { return [] }
             guard presentingVocab, !built.isEmpty else { return built }
             if let key = conjugationKey(spec), !tabled.contains(key) {
                 tabled.insert(key)
@@ -370,10 +392,10 @@ struct ExerciseFactory {
         }
     }
 
-    /// Hat die Lektion Vorstellkarten? Nur dann lohnt beim Wiederholen die Frage,
-    /// ob sie nochmal kommen sollen.
+    /// Hat die Lektion Vorstell- oder Hinweiskarten? Nur dann lohnt beim Wiederholen
+    /// die Frage, ob sie nochmal kommen sollen.
     func presentsVocab(_ lesson: CourseLesson) -> Bool {
-        exercises(for: lesson).contains { !$0.kind.isScored }
+        exercises(for: lesson).contains(where: \.kind.isIntroduction)
     }
 
     /// Verb + Zeit einer Konjugationsübung („être|present“), nil bei anderen Übungen.
@@ -429,8 +451,8 @@ struct ExerciseFactory {
             built = errorCorrectionExercise(spec: spec, ref: ref)
         case .vocabIntro, .vocabProd, .matching:
             return nil
-        case .reading, .listening, .dictation:
-            // Lese-/Höraufgaben brauchen ihren Text bzw. ihr Audio — nur in Lektionen.
+        case .reading, .listening, .dictation, .scene, .tip, .speak, .roleplay:
+            // Brauchen ihren Text, ihr Audio oder das Gespräch — nur in Lektionen.
             return nil
         }
         guard let built else { return nil }
@@ -504,7 +526,193 @@ struct ExerciseFactory {
 
         case .dictation:
             return contextExercises(spec: spec, questions: [spec], lesson: lesson, exerciseIndex: exerciseIndex)
+
+        // Ohne Bewertung, also im Nummernbereich der Vorstellkarten.
+        case .scene:
+            return sceneExercise(spec: spec, ref: ref(ExerciseRef.vocabCardSubIndexBase)).map { [$0] } ?? []
+
+        case .tip:
+            return tipExercise(spec: spec, ref: ref(ExerciseRef.vocabCardSubIndexBase)).map { [$0] } ?? []
+
+        case .speak:
+            return speakExercise(spec: spec, ref: ref(0)).map { [$0] } ?? []
+
+        case .roleplay:
+            return roleplayExercises(spec: spec, lesson: lesson, exerciseIndex: exerciseIndex)
         }
+    }
+
+    // MARK: Szene, Hinweis, Sprechen, Du bist Paul
+
+    private func sceneExercise(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        let lines = DialogueLine.parse(
+            passage: spec.passage ?? "", translation: spec.translation, role: nil,
+            language: content.direction.targetLocaleID
+        )
+        guard !lines.isEmpty else { return nil }
+        let words = (spec.vocab ?? []).compactMap { content.vocab($0) }
+            .flatMap { SceneExercise.needles(for: pair.target($0)) }
+        let scene = SceneExercise(
+            instruction: String(localized: "Hör zu und lies mit"),
+            title: spec.passageTitle,
+            intro: spec.context,
+            lines: lines,
+            marks: words + (spec.marks ?? [])
+        )
+        return RuntimeExercise(
+            ref: ref, kind: .scene(scene), vocabID: nil,
+            promptSummary: spec.passageTitle ?? lines[0].text,
+            answerSummary: ""
+        )
+    }
+
+    private func tipExercise(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        guard let text = spec.text else { return nil }
+        let targets = (pair.targetText(fr: spec.fr, de: spec.de) ?? "").components(separatedBy: "\n")
+        let natives = (pair.nativeText(fr: spec.fr, de: spec.de) ?? "").components(separatedBy: "\n")
+        let examples = zip(targets, natives).filter { !$0.0.isEmpty }.map {
+            TipCard.Example(text: $0.0, translation: $0.1, audio: speech($0.0))
+        }
+        let card = TipCard(
+            title: spec.passageTitle ?? String(localized: "Gut zu wissen"),
+            text: text,
+            examples: examples,
+            stationTitle: spec.rule.flatMap { content.grammarByID[$0]?.title }
+        )
+        return RuntimeExercise(
+            ref: ref, kind: .tip(card), vocabID: nil,
+            promptSummary: card.title, answerSummary: text
+        )
+    }
+
+    private func speakExercise(spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+        let language = content.direction.targetLocaleID
+        let speak: SpeakExercise
+        if let passage = spec.passage, let role = spec.role {
+            speak = SpeakExercise(
+                instruction: String(localized: "Du sprichst \(role)"),
+                title: spec.passageTitle,
+                intro: spec.context,
+                lines: DialogueLine.parse(
+                    passage: passage, translation: spec.translation, role: role, language: language
+                )
+            )
+        } else if let target = pair.targetText(fr: spec.fr, de: spec.de) {
+            speak = SpeakExercise(
+                instruction: String(localized: "Sprich nach"),
+                title: spec.passageTitle,
+                intro: spec.context,
+                lines: [DialogueLine(
+                    speaker: "", text: target, translation: pair.nativeText(fr: spec.fr, de: spec.de),
+                    audio: speech(target), isLearner: true
+                )]
+            )
+        } else {
+            return nil
+        }
+        let own = speak.lines.filter(\.isLearner)
+        guard !own.isEmpty else { return nil }
+        return RuntimeExercise(
+            ref: ref, kind: .speak(speak), vocabID: nil,
+            promptSummary: speak.title ?? speak.instruction,
+            answerSummary: own.map(\.text).joined(separator: " ")
+        )
+    }
+
+    /// Jede Antwort wird eine eigene Übung (`subIndex` = Schritt im Gespräch), die den
+    /// Verlauf davor mitführt. So funktionieren Punktzahl, „Nochmal“ und „Fehler üben“
+    /// wie bei Lesetexten. Im Verlauf steht immer die richtige Antwort.
+    private func roleplayExercises(spec: ExerciseSpec, lesson: CourseLesson, exerciseIndex: Int) -> [RuntimeExercise] {
+        let role = spec.role ?? "Paul"
+        let title = spec.passageTitle ?? String(localized: "Du bist \(role)")
+        let level = content.unitByLessonID[lesson.id]?.level ?? .a1
+        var history: [DialogueLine] = []
+        var result: [RuntimeExercise] = []
+
+        func line(_ spec: DialogueLineSpec, speaker: String) -> DialogueLine? {
+            guard let text = pair.targetText(fr: spec.fr, de: spec.de) else { return nil }
+            return DialogueLine(
+                speaker: speaker, text: text, translation: pair.nativeText(fr: spec.fr, de: spec.de),
+                audio: speech(text), isLearner: speaker == role, mood: DialogueLine.mood(spec.mood)
+            )
+        }
+
+        for (index, turn) in (spec.turns ?? []).enumerated() {
+            if let said = turn.line.flatMap({ line($0, speaker: turn.speaker) }) { history.append(said) }
+            guard let exercise = roleplayTurn(turn, role: role, line: line) else { continue }
+            let ref = ExerciseRef(lessonID: lesson.id, exerciseIndex: exerciseIndex, subIndex: index)
+            result.append(RuntimeExercise(
+                ref: ref,
+                kind: .roleplay(exercise),
+                vocabID: nil,
+                promptSummary: "\(title): \(turn.task)",
+                answerSummary: exercise.correctLine.text,
+                context: ExerciseContext(
+                    // Gleich für das ganze Gespräch: Beim Weitergehen wächst der Verlauf.
+                    key: "\(lesson.id)#\(exerciseIndex)#roleplay",
+                    intro: spec.context,
+                    passageTitle: title,
+                    passage: nil,
+                    listen: nil,
+                    level: level,
+                    conversation: history
+                )
+            ))
+            history.append(exercise.correctLine)
+            let answer = AnswerOutcome(correct: true, userAnswer: exercise.correctLine.text)
+            if let reaction = exercise.reaction(to: answer) { history.append(reaction) }
+        }
+        return result
+    }
+
+    private func roleplayTurn(
+        _ turn: RoleplayTurnSpec,
+        role: String,
+        line: (DialogueLineSpec, String) -> DialogueLine?
+    ) -> RoleplayExercise? {
+        if let typed = turn.typed {
+            guard let own = line(DialogueLineSpec(fr: typed.fr, de: typed.de), role) else { return nil }
+            let input = TextInputExercise(
+                instruction: turn.task,
+                prefix: "",
+                suffix: "",
+                answer: own.text,
+                altAnswers: typed.altAnswers ?? [],
+                hint: typed.hint,
+                translation: nil,
+                fullSolution: own.text,
+                solutionAudio: own.audio,
+                promptText: own.translation.map { "„\($0)“" },
+                feedbackNote: own.translation
+            )
+            return RoleplayExercise(
+                question: .typed(input), correctLine: own, spokenLines: [:], reactions: [:],
+                correctReaction: typed.reaction.flatMap { line($0, turn.speaker) },
+                wrongReaction: typed.wrongReaction.flatMap { line($0, turn.speaker) }
+            )
+        }
+
+        var spoken: [String: DialogueLine] = [:]
+        var reactions: [String: DialogueLine] = [:]
+        var correct: DialogueLine?
+        for option in turn.options ?? [] {
+            guard let own = line(DialogueLineSpec(fr: option.fr, de: option.de), role) else { continue }
+            spoken[own.text] = own
+            reactions[own.text] = option.reaction.flatMap { line($0, turn.speaker) }
+            if option.correct == true, correct == nil { correct = own }
+        }
+        guard let correct, spoken.count >= 2 else { return nil }
+        let options = spoken.keys.shuffled()
+        guard let correctIndex = options.firstIndex(of: correct.text) else { return nil }
+        let choice = MCExercise(
+            instruction: turn.task, prompt: "", promptDetail: nil,
+            options: options, correctIndex: correctIndex,
+            explanation: correct.translation, solutionAudio: correct.audio
+        )
+        return RoleplayExercise(
+            question: .choice(choice), correctLine: correct, spokenLines: spoken, reactions: reactions,
+            correctReaction: nil, wrongReaction: nil
+        )
     }
 
     // MARK: Lese- und Höraufgaben

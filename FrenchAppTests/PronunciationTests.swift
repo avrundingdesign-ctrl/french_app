@@ -206,6 +206,14 @@ final class PronunciationTests: XCTestCase {
                 let audio = try XCTUnwrap(card.wordAudio, "\(exercise.id): neues Wort muss hörbar sein")
                 XCTAssertEqual(audio.text, card.word)
                 XCTAssertEqual(audio.language, "fr-FR")
+            case .scene(let scene):
+                XCTAssertTrue(scene.lines.allSatisfy { $0.audio?.language == "fr-FR" }, exercise.id)
+            case .speak(let speak):
+                XCTAssertTrue(speak.lines.allSatisfy { $0.audio?.language == "fr-FR" }, exercise.id)
+            case .roleplay(let turn):
+                XCTAssertEqual(turn.correctLine.audio?.text, turn.correctLine.text, exercise.id)
+            case .tip:
+                continue
             }
         }
     }

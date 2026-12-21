@@ -73,6 +73,11 @@ enum SpeechCatalog {
             }
         }
 
+        // Postkarten der Treffpunkte.
+        for unit in content.units {
+            collector.add(pair.targetText(fr: unit.postcard?.fr, de: unit.postcard?.de), source: "Postkarte \(unit.id)")
+        }
+
         // Stimm-Vorschau in den Einstellungen.
         collector.add(SpeechService.previewText(for: content.direction), source: "Einstellungen")
 

@@ -20,6 +20,11 @@ listening) darf ein Wort nur verlangen, wenn
 Ein Hinweis mit Grundform macht ein Wort nicht zulässig. Hörtexte (audioScript)
 zählen nicht als gezeigt. Außerdem: Jedes neue Lektionswort braucht eine Kartengruppe.
 
+Einheiten-Aufbau: scene, tip und speak zeigen Text (eine Szene ist aber keine Karte).
+In roleplay sind `line` und alle `options` vor der Antwort zu sehen, die Reaktionen
+danach; `typed` ist eine Freitext-Aufgabe. Verbtabellen einer Station (`verbTables`)
+gelten ab der Einheit nach ihrer ersten verknüpften Lektion als gezeigt.
+
 Heuristik wie in station_words.py (Endungen) plus Formtabellen aus verbs(_de).json für
 unregelmäßige Verben. Fehlalarme werden hier zentral behandelt (NAMES, Ziffern,
 Elision über die Tokenisierung), nicht pro Aufgabe.
@@ -137,7 +142,7 @@ class Checker:
         t = spec["type"]
         if t == "cloze" and not spec.get("choices"):
             return self.c.tokens(spec.get("answer") or "")
-        if t in ("translate", "dictation"):
+        if t in ("translate", "dictation", "typed"):  # typed: Schritt in roleplay
             return self.c.tokens(spec.get(self.target) or "")
         if t == "conjugation":
             return [w for w in self.c.tokens(spec.get("verb") or "") if w not in ("se", "s", "sich")]
@@ -166,6 +171,32 @@ class Checker:
             out += self.c.tokens(text)
         return out
 
+    def line_tokens(self, line):
+        """Tokens einer Gesprächszeile ({fr, de}) in der Lernsprache."""
+        return self.c.tokens((line or {}).get(self.target) or "")
+
+    def shown_in_lesson(self, lesson):
+        """Alles, was eine Lektion schriftlich zeigt."""
+        out = set()
+        for spec in lesson["exercises"]:
+            out.update(self.shown(spec, lesson))
+            for question in spec.get("questions") or []:
+                out.update(self.shown(question, lesson))
+        return out
+
+    def station_tabled(self, position):
+        """Verben, deren Tabelle in der Station einer früheren Einheit steht: Regeln mit
+        `verbTables`, deren erste verknüpfte Lektion vor der aktuellen Einheit liegt."""
+        unit = self.unit_of[self.c.order[position]]
+        start = self.c.pos[unit["lessons"][0]["id"]]
+        out = set()
+        for rule_id, rule in self.c.rules.items():
+            covering = self.c.covering(rule_id)
+            if covering and self.c.pos[covering[0]] < start:
+                for infinitive in rule.get("verbTables") or []:
+                    out |= self.conjugated_verbs({"verb": infinitive})
+        return out
+
     # -- Prüfung ---------------------------------------------------------------
 
     def lesson_findings(self, position, info=False):
@@ -188,7 +219,13 @@ class Checker:
             if item.get("pos") == "verb":
                 lesson_verbs.update(w for w in self.vocab_tokens(vocab_id)
                                     if len(w) > 1 and w not in ("se", "sich"))
-        tabled = set(self.tabled_before(position))
+        tabled = self.tabled_before(position) | self.station_tabled(position)
+        # Im neuen Aufbau gilt auch, was früher in derselben Einheit zu sehen war.
+        if lesson.get("kind"):
+            unit = self.unit_of[lid]
+            for earlier in self.c.lessons[:position]:
+                if self.unit_of[earlier["id"]] is unit:
+                    shown_local.update(self.shown_in_lesson(earlier))
 
         def is_lesson_word(word):
             return any(x in lesson_words for x in self.candidates(word))
@@ -246,7 +283,19 @@ class Checker:
                          if len(w) > 1 and is_lesson_word(w) and not self.known_in(w, carded)]
                 if early:
                     findings.append(Finding(lid, index, None, spec["type"], sorted(set(early)), "info: vor seiner Karte gezeigt", ""))
-            if spec["type"] in CONTEXT_TYPES:
+            if spec["type"] == "roleplay":
+                for sub, turn in enumerate(spec.get("turns") or []):
+                    typed = turn.get("typed")
+                    options = turn.get("options") or []
+                    for line in [turn.get("line"), *options]:
+                        shown_local.update(self.line_tokens(line))
+                    if typed:
+                        check({**typed, "type": "typed"}, index, sub, "roleplay")
+                    reactions = [o.get("reaction") for o in options]
+                    reactions += [(typed or {}).get("reaction"), (typed or {}).get("wrongReaction")]
+                    for line in reactions:
+                        shown_local.update(self.line_tokens(line))
+            elif spec["type"] in CONTEXT_TYPES:
                 shown_local.update(self.shown(spec, lesson))
                 for sub, q in enumerate(spec.get("questions") or []):
                     check(q, index, sub, spec["type"])

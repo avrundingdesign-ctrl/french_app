@@ -11,6 +11,7 @@ struct ReviewHubView: View {
 
     @State private var showSession = false
     @State private var showMistakePractice = false
+    @State private var showSpeedRound = false
     @State private var listeningMode: ListeningTrainer.Mode?
     @State private var speakingMode: PronunciationTrainer.Mode?
     @AppStorage("listeningLevel") private var listeningLevelRaw = CEFRLevel.a1.rawValue
@@ -50,6 +51,7 @@ struct ReviewHubView: View {
                 VStack(spacing: 16) {
                     reviewCard
                     mistakeCard
+                    speedRoundCard
                     if !content.packs.isEmpty {
                         packsCard
                     }
@@ -67,12 +69,19 @@ struct ReviewHubView: View {
             .fullScreenCover(isPresented: $showMistakePractice) {
                 LessonSessionView(mode: .mistakes(unresolvedMistakes), content: content)
             }
+            .fullScreenCover(isPresented: $showSpeedRound) {
+                SpeedRoundView(content: content, snapshot: snapshot)
+            }
             .fullScreenCover(item: $listeningMode) { mode in
                 ListeningSessionView(mode: mode, level: listeningLevel, content: content, snapshot: trainerSnapshot)
             }
             .fullScreenCover(item: $speakingMode) { mode in
                 PronunciationSessionView(mode: mode, level: speakingLevel, content: content, snapshot: trainerSnapshot)
             }
+            #if DEBUG
+            // `--tab 1 --demo-speed` öffnet die Blitzrunde (Screenshots).
+            .task { if DevFlags.has("--demo-speed") { showSpeedRound = true } }
+            #endif
         }
     }
 
@@ -138,6 +147,41 @@ struct ReviewHubView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .card()
+    }
+
+    // MARK: - Blitzrunde
+
+    /// Erst zu sehen, wenn genug Wörter aus Lektionen bekannt sind.
+    @ViewBuilder
+    private var speedRoundCard: some View {
+        if SpeedRound.isAvailable(content: content, snapshot: snapshot) {
+            let best = SpeedRound.best(content.direction)
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Label("Blitzrunde", systemImage: "bolt.fill")
+                        .font(.headline)
+                    Spacer()
+                    if best > 0 {
+                        Label("\(best)", systemImage: "trophy.fill")
+                            .font(.subheadline.weight(.bold).monospacedDigit())
+                            .foregroundStyle(Theme.sun.edge)
+                            .accessibilityLabel(Text("Rekord \(best)"))
+                    }
+                }
+                Text("\(SpeedRound.duration) Sekunden, nur Wörter, die du schon kennst. Wie viele schaffst du?")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                Button { showSpeedRound = true } label: {
+                    Text("Los geht's")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 6)
+                }
+                .buttonStyle(.chunkyOutlined())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .card()
+        }
     }
 
     // MARK: - Wortschatz-Pakete

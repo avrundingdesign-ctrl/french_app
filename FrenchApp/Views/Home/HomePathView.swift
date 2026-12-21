@@ -99,6 +99,7 @@ struct HomePathView: View {
             }
         }
         .background(Theme.background)
+        .task(id: content.direction) { MistakeCleanup.run(context: modelContext, content: content) }
         .task { await runDemoFlags(map) }
         .fullScreenCover(item: $activeLesson) { lesson in
             LessonSessionView(mode: .lesson(lesson), content: content, presentVocab: presentVocab, warmUp: warmUp)
@@ -189,7 +190,7 @@ struct HomePathView: View {
             }
         }
         #endif
-        if arguments.contains("--demo-card"), let index = map.currentStopIndex {
+        if arguments.contains("--demo-card"), let index = map.currentStopIndex ?? map.waitingStopIndex {
             try? await Task.sleep(for: .seconds(1))
             withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
                 selectedStopID = map.stops[index].id
@@ -199,7 +200,10 @@ struct HomePathView: View {
             try? await Task.sleep(for: .seconds(1))
             let index = arguments.firstIndex(of: "--demo-lesson").flatMap { arguments.indices.contains($0 + 1) ? Int(arguments[$0 + 1]) : nil } ?? 0
             let lessons = content.orderedLessons
-            if let lesson = lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson {
+            // Umbau der Lektionen: `--demo-lesson-id a1_u1_treff` statt der Nummer.
+            let named = arguments.firstIndex(of: "--demo-lesson-id")
+                .flatMap { arguments.indices.contains($0 + 1) ? content.lessonByID[arguments[$0 + 1]] : nil }
+            if let lesson = named ?? (lessons.indices.contains(index) ? lessons[index] : snapshot.nextLesson) {
                 startLesson(lesson, presentVocab: true)
             }
         }
@@ -361,6 +365,18 @@ struct HomePathView: View {
                         .padding(.vertical, 5)
                 }
                 .buttonStyle(.chunky(info.color))
+            } else if let station = missingStation(for: stop, snapshot: snapshot) {
+                Button {
+                    selectedStopID = nil
+                    refreshStation = false
+                    activeStation = station
+                } label: {
+                    Text("Zur Station „\(station.title)“")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 5)
+                }
+                .buttonStyle(.chunky(Theme.grammar))
             }
         }
         .card()
@@ -384,6 +400,9 @@ struct HomePathView: View {
         let color = Theme.levelColor(stop.level)
         let done = stop.state == .completed
         switch stop.kind {
+        case .lesson(let lesson) where lesson.isCheckpoint:
+            return checkpointInfo(stop, lesson: lesson, color: color, snapshot: snapshot)
+
         case .lesson(let lesson):
             let unit = content.unitByLessonID[lesson.id]
             let best = progress.filter { $0.lessonID == lesson.id }.map(\.bestScore).max()
@@ -467,6 +486,47 @@ struct HomePathView: View {
         }
     }
 
+    private func checkpointInfo(
+        _ stop: RoadStop, lesson: CourseLesson, color: Color, snapshot: ProgressSnapshot
+    ) -> StopInfo {
+        let unit = content.unitByLessonID[lesson.id]
+        let percent = Int((Checkpoint.threshold * 100).rounded())
+        let best = progress.filter { $0.lessonID == lesson.id }.map(\.bestScore).max()
+            .map { Int(($0 * 100).rounded(.down)) }
+        let subtitle: String
+        switch stop.state {
+        case .locked where snapshot.waitingAtCheckpoint?.id == lesson.id:
+            let titles = snapshot.missingStations(for: lesson).map(\.title).joined(separator: ", ")
+            subtitle = String(localized: "Filou ist da! Praline fehlt noch: \(titles)")
+        case .locked:
+            subtitle = String(localized: "Hier treffen sich beide: erst die Lektionen und Stationen dieser Einheit")
+        case .completed:
+            subtitle = String(localized: "Geschafft · bester Lauf \(best ?? percent) %")
+        case .open where snapshot.skippedCheckpointIDs.contains(lesson.id):
+            subtitle = String(localized: "Du bist schon weiter. Hol dir hier noch die Postkarte dieser Einheit.")
+        case .current, .open:
+            if let best {
+                subtitle = String(localized: "Bester Lauf \(best) % · ab \(percent) % geschafft")
+            } else {
+                subtitle = String(localized: "Wörter und Grammatik der Einheit zusammen · ab \(percent) % geschafft")
+            }
+        }
+        return StopInfo(
+            icon: "person.2.fill",
+            color: color,
+            overline: unit?.title ?? stop.level.rawValue,
+            title: unit?.goal ?? lesson.title,
+            subtitle: subtitle,
+            action: stop.state == .completed ? String(localized: "Wiederholen") : String(localized: "Starten")
+        )
+    }
+
+    /// Wartet der Treffpunkt auf Praline: ihre nächste offene Station dieser Einheit.
+    private func missingStation(for stop: RoadStop, snapshot: ProgressSnapshot) -> GrammarRule? {
+        guard case .lesson(let lesson) = stop.kind, snapshot.waitingAtCheckpoint?.id == lesson.id else { return nil }
+        return snapshot.missingStations(for: lesson).first { snapshot.isGrammarCovered($0.id) }
+    }
+
     private func start(_ stop: RoadStop) {
         switch stop.kind {
         case .lesson(let lesson):
@@ -487,7 +547,8 @@ struct HomePathView: View {
 
     private func startLesson(_ lesson: CourseLesson, presentVocab: Bool) {
         self.presentVocab = presentVocab
-        warmUp = settingsList.first.map {
+        // Am Treffpunkt kommt nichts dazwischen: Er prüft genau diese Einheit.
+        warmUp = lesson.isCheckpoint ? [] : settingsList.first.map {
             WarmUp.exercises(for: lesson, states: reviewStates, settings: $0, content: content)
         } ?? []
         activeLesson = lesson

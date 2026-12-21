@@ -3,6 +3,7 @@
 
     python3 tools/lesson_sheet.py --course fr --lesson 3          # Nr. im Kurs (ab 1) oder ID
     python3 tools/lesson_sheet.py --lesson 1-10                   # mehrere Lektionen
+    python3 tools/lesson_sheet.py --unit a1_u1                    # ganze Einheit mit Summen
     python3 tools/lesson_sheet.py --station g_avoir               # Station: Öffnung, Bank, Erklärung
 
 Je Schritt eine Zeile (Markdown-Tabelle): Nummer, Ref (Spec-Index.Frage), Art, Inhalt,
@@ -16,7 +17,9 @@ ExerciseFactory.exercises(for:):
 
 ✎ = ein Wort tippen (Lücke ohne Auswahl, Konjugieren), ✎✎ = einen Satz tippen
 (Übersetzen, Diktat). Befunde: Freitext-Regel (tools/freetext_check.py) und
-Randbedingung B4 (Satz-Tippaufgaben nur im Schlussteil, höchstens 4).
+Randbedingung B4 (Satz-Tippaufgaben nur im Schlussteil, höchstens 4; in „apply“ und
+Treffpunkt höchstens 8, überall). Szene, Hinweis, Karte und Tabelle sind unbewertet.
+Französische Verbformen wie in der App (FrenchApp/Services/Conjugator.swift).
 Regeln: grammatik-ausbau/RANDBEDINGUNGEN.md.
 """
 
@@ -28,7 +31,8 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from freetext_check import CARD_TYPES, Checker  # noqa: E402
-from station_words import CONTENT, GRAMMAR_TYPES, normalize  # noqa: E402
+from station_words import CONTENT, GRAMMAR_TYPES, dialogue_lines, normalize  # noqa: E402
+from merge_content import slots  # noqa: E402
 import validate_content as vc  # noqa: E402
 
 PRONOUNS = {
@@ -48,6 +52,191 @@ KINDS = {
 }
 
 
+UNSCORED = {"Karte", "Tabelle", "Szene", "Hinweis"}
+
+
+class FrenchForms:
+    """Nachbau von Conjugator.swift — bei Änderungen dort hier nachziehen."""
+
+    E_GRAVE = {"acheter", "lever", "promener", "emmener", "amener", "peser"}
+    ACCENT_GRAVE = {"préférer", "espérer", "répéter", "compléter", "posséder", "protéger"}
+    DOUBLING = {"appeler", "jeter", "rappeler", "rejeter"}
+    Y_TO_I = {"payer", "essayer", "employer", "envoyer", "nettoyer"}
+    ER_LIKE_IR = {"offrir", "ouvrir", "découvrir", "souffrir"}
+    COMPOUND = {"passeCompose": "present", "plusQueParfait": "imparfait",
+                "futurAnterieur": "futurSimple", "conditionnelPasse": "conditionnel"}
+    IMPARFAIT_ENDINGS = ["ais", "ais", "ait", "ions", "iez", "aient"]
+
+    def __init__(self, verbs):
+        self.verbs = verbs  # Infinitiv → Eintrag aus verbs.json
+
+    @staticmethod
+    def is_reflexive(infinitive):
+        return infinitive.startswith(("se ", "s'"))
+
+    @staticmethod
+    def base(infinitive):
+        if infinitive.startswith("se "):
+            return infinitive[3:]
+        return infinitive[2:] if infinitive.startswith("s'") else infinitive
+
+    @staticmethod
+    def vowel_sound(form):
+        return bool(form) and form[0].lower() in "aeiouâàéèêëîïôöûüh"
+
+    def reflexive_pronoun(self, person, before):
+        pronoun = ["me", "te", "se", "nous", "vous", "se"][person]
+        if pronoun in ("me", "te", "se") and self.vowel_sound(before):
+            return pronoun[0] + "'"
+        return pronoun + " "
+
+    @staticmethod
+    def grave_stem(stem):
+        for i in range(len(stem) - 1, -1, -1):
+            if stem[i] in "eé":
+                return stem[:i] + "è" + stem[i + 1:]
+        return stem
+
+    def base_present(self, verb):
+        if verb.get("present"):
+            return verb["present"]
+        base = self.base(verb["infinitive"])
+        stem = base[:-2]
+        endings = ["e", "es", "e", "ons", "ez", "ent"]
+        if base in self.ER_LIKE_IR:
+            return [stem + e for e in endings]
+        if verb.get("group") == 2:
+            return [stem + e for e in ("is", "is", "it", "issons", "issez", "issent")]
+        if verb.get("group") != 1:
+            return []
+        stems = [stem] * 6
+        changed = None
+        if base in self.E_GRAVE | self.ACCENT_GRAVE:
+            changed = self.grave_stem(stem)
+        elif base in self.DOUBLING:
+            changed = stem + stem[-1]
+        elif base in self.Y_TO_I:
+            changed = stem[:-1] + "i"
+        if changed:
+            for i in (0, 1, 2, 5):
+                stems[i] = changed
+        if base.endswith("ger"):
+            stems[3] = stem + "e"
+        elif base.endswith("cer"):
+            stems[3] = stem[:-1] + "ç"
+        return [s + e for s, e in zip(stems, endings)]
+
+    def imparfait(self, verb):
+        if self.base(verb["infinitive"]) == "être":
+            stem = "ét"
+        else:
+            present = self.base_present(verb)
+            if len(present) != 6 or not present[3].endswith("ons"):
+                return None
+            stem = present[3][:-3]
+        out = []
+        for ending in self.IMPARFAIT_ENDINGS:
+            s = stem
+            if ending.startswith("i"):
+                if s.endswith("ge"):
+                    s = s[:-1]
+                if s.endswith("ç"):
+                    s = s[:-1] + "c"
+            out.append(s + ending)
+        return out
+
+    def subjonctif(self, verb):
+        if verb.get("subjonctif"):
+            return verb["subjonctif"]
+        present, imparfait = self.base_present(verb), self.imparfait(verb)
+        if len(present) != 6 or not present[5].endswith("ent") or not imparfait:
+            return None
+        stem = present[5][:-3]
+        return [stem + "e", stem + "es", stem + "e", imparfait[3], imparfait[4], stem + "ent"]
+
+    def futur_stem(self, verb):
+        if verb.get("futurStem"):
+            return verb["futurStem"]
+        base = self.base(verb["infinitive"])
+        if base in self.E_GRAVE:
+            return self.grave_stem(base[:-2]) + "er"
+        if base in self.DOUBLING:
+            return base[:-2] + base[:-2][-1] + "er"
+        if base in self.Y_TO_I:
+            return base[:-3] + "ier"
+        return base[:-1] if base.endswith("re") else base
+
+    def participle(self, verb):
+        if verb.get("participle"):
+            return verb["participle"]
+        stem = self.base(verb["infinitive"])[:-2]
+        return stem + {1: "é", 2: "i"}.get(verb.get("group"), "")
+
+    def uses_etre(self, verb):
+        return verb.get("auxiliary") == "être" or self.is_reflexive(verb["infinitive"])
+
+    def form(self, infinitive, tense, person):
+        """Form ohne Subjektpronomen, mit Reflexivpronomen („me lève“); None = unbekannt."""
+        verb = self.verbs.get(infinitive)
+        if not verb or person not in range(6):
+            return None
+        reflexive = self.is_reflexive(infinitive)
+
+        def with_reflexive(form):
+            return self.reflexive_pronoun(person, form) + form if reflexive else form
+
+        if tense in self.COMPOUND:
+            aux_verb = "être" if self.uses_etre(verb) else "avoir"
+            aux = self.form(aux_verb, self.COMPOUND[tense], person)
+            if aux is None:
+                return None
+            agreed = self.participle(verb) + ("s" if self.uses_etre(verb) and person in (3, 5) else "")
+            return with_reflexive(aux) + " " + agreed
+        if tense == "futurProche":
+            aller = (self.verbs.get("aller") or {}).get("present")
+            if not aller:
+                return None
+            return aller[person] + " " + with_reflexive(self.base(infinitive))
+        if tense == "present":
+            forms = self.base_present(verb)
+        elif tense == "imparfait":
+            forms = self.imparfait(verb)
+        elif tense == "subjonctifPresent":
+            forms = self.subjonctif(verb)
+        elif tense == "futurSimple":
+            forms = [self.futur_stem(verb) + e for e in ("ai", "as", "a", "ons", "ez", "ont")]
+        elif tense == "conditionnel":
+            forms = [self.futur_stem(verb) + e for e in self.IMPARFAIT_ENDINGS]
+        else:
+            return None
+        return with_reflexive(forms[person]) if forms and len(forms) == 6 else None
+
+    def pronoun(self, person, form, tense, table=False):
+        """Subjektpronomen wie in der Tabellenkarte bzw. der Aufgabe (dort il statt il/elle)."""
+        base = ["je", "tu", "il/elle" if table else "il", "nous", "vous", "ils/elles" if table else "ils"][person]
+        if person == 0 and self.vowel_sound(form):
+            base = "j'"
+        if tense != "subjonctifPresent":
+            return base
+        return ("qu'" if base.startswith("il") else "que ") + base
+
+    def table(self, infinitive, tense):
+        """„je me lève, tu te lèves, …“ wie Conjugator.table, None = unbekannt."""
+        verb, out = self.verbs.get(infinitive), []
+        for person in range(6):
+            form = self.form(infinitive, tense, person)
+            if form is None:
+                return None
+            if tense in self.COMPOUND and self.uses_etre(verb):
+                if person in (3, 5):
+                    form = form[:-1] + "(e)s"
+                else:
+                    form += "(e)(s)" if person == 4 else "(e)"
+            pronoun = self.pronoun(person, form, tense, table=True)
+            out.append(pronoun + ("" if pronoun.endswith("'") else " ") + form)
+        return ", ".join(out)
+
+
 class Step:
     def __init__(self, ref, kind, content, solution, typed=0):
         self.ref, self.kind, self.content, self.solution, self.typed = ref, kind, content, solution, typed
@@ -55,7 +244,7 @@ class Step:
 
     @property
     def scored(self):
-        return self.kind not in ("Karte", "Tabelle")
+        return self.kind not in UNSCORED
 
 
 def cell(text):
@@ -76,6 +265,7 @@ class Sheet:
         sfx = "" if target == "fr" else "_de"
         verbs = json.loads((CONTENT / f"verbs{sfx}.json").read_text())["verbs"]
         self.verbs = {v["infinitive"]: v for v in verbs}
+        self.french = FrenchForms(self.verbs) if target == "fr" else None
 
     # -- Lektion -----------------------------------------------------------------
 
@@ -102,19 +292,12 @@ class Sheet:
         return f"{spec['verb']}|{self.tense(spec)}"
 
     def form(self, infinitive, tense, person):
-        """Form aus verbs(_de).json; regelmäßige FR-Präsensformen werden gebildet."""
+        """FR wie die App konjugiert; DE nur die Präsensliste aus verbs_de.json."""
+        if self.french:
+            return self.french.form(infinitive, tense, person)
         verb = self.verbs.get(infinitive) or {}
-        if tense in ("present", "praesens") and verb.get("present"):
+        if tense == "praesens" and verb.get("present"):
             return verb["present"][person]
-        if self.target == "fr" and tense == "present" and verb.get("group") in (1, 2) and not verb.get("present"):
-            stem = infinitive[:-2]
-            if verb["group"] == 2:
-                return stem + ["is", "is", "it", "issons", "issez", "issent"][person]
-            if person == 3 and stem.endswith("g"):
-                stem += "e"
-            if person == 3 and stem.endswith("c"):
-                stem = stem[:-1] + "ç"
-            return stem + ["e", "es", "e", "ons", "ez", "ent"][person]
         return None
 
     def build(self, spec, lesson, index):
@@ -137,6 +320,23 @@ class Sheet:
             if len(items) >= 3:
                 steps.append(Step((index, None), KINDS[t], ", ".join(i[tg] for i in items),
                                   ", ".join(f"{i[tg]} – {i[nt]}" for i in items)))
+        elif t == "scene":
+            steps.append(Step((index, None), "Szene", "\n".join(dialogue_lines(spec.get("passage"))),
+                              "\n".join(dialogue_lines(spec.get("translation")))))
+        elif t == "tip":
+            title = f"{spec['passageTitle']}: " if spec.get("passageTitle") else ""
+            rule = f" → {spec['rule']}" if spec.get("rule") else ""
+            steps.append(Step((index, None), "Hinweis", f"{title}{spec.get('text')} · {cell(spec.get(tg))}{rule}",
+                              spec.get(nt)))
+        elif t == "speak":
+            if spec.get("passage"):
+                steps.append(Step((index, None), "Sprechen", f"Rolle {spec.get('role')}:\n" +
+                                  "\n".join(dialogue_lines(spec["passage"])),
+                                  "\n".join(dialogue_lines(spec.get("translation")))))
+            else:
+                steps.append(Step((index, None), "Sprechen", spec.get(tg), spec.get(nt)))
+        elif t == "roleplay":
+            steps += [self.turn(spec, turn, (index, sub)) for sub, turn in enumerate(spec.get("turns") or [])]
         elif t in ("reading", "listening", "dictation"):
             label = "Lesetext" if t == "reading" else "Hörtext"
             questions = [spec] if t == "dictation" else spec.get("questions") or []
@@ -152,6 +352,29 @@ class Sheet:
                 steps.append(step)
         return steps
 
+    def turn(self, spec, turn, ref):
+        """Ein Schritt in „Du bist Paul“: Partnerzeile, Auftrag, Optionen bzw. Reaktion."""
+        tg = self.target
+        parts = []
+        if turn.get("line"):
+            parts.append(f"{turn.get('speaker')}: {turn['line'].get(tg)}")
+        parts.append(f"Auftrag: {turn.get('task')}")
+        typed = turn.get("typed")
+        kind = f"Du bist {spec.get('role')}"
+        if typed:
+            wrong = (typed.get("wrongReaction") or {}).get(tg)
+            parts.append(f"tippen (falsch → {wrong})")
+            return Step(ref, kind + " ✎✎", " · ".join(parts), typed.get(tg), typed=2)
+        options, solution = [], ""
+        for option in turn.get("options") or []:
+            if option.get("correct") is True:
+                solution = option.get(tg)
+                options.append(option.get(tg))
+            else:
+                options.append(f"{option.get(tg)} (→ {(option.get('reaction') or {}).get(tg)})")
+        parts.append(f"[{' / '.join(options)}]")
+        return Step(ref, kind, " · ".join(parts), solution)
+
     def single(self, spec, ref):
         t = spec["type"]
         tg, nt = self.target, self.native
@@ -166,8 +389,10 @@ class Sheet:
         if t == "conjugation":
             person = spec.get("person", 0)
             tense = self.tense(spec)
-            pronoun = PRONOUNS[tg][person] if person in range(6) else "?"
             form = self.form(spec.get("verb"), tense, person) if person in range(6) else None
+            pronoun = PRONOUNS[tg][person] if person in range(6) else "?"
+            if self.french and form:
+                pronoun = self.french.pronoun(person, form, tense)
             return Step(ref, KINDS[t], f"{pronoun} … ({spec.get('verb')}, {tense})", form or "(Konjugator)", typed=1)
         if t == "translate":
             return Step(ref, KINDS[t], spec.get(nt), spec.get(tg), typed=2)
@@ -185,9 +410,12 @@ class Sheet:
 
     def table_step(self, spec, index):
         verb, tense = spec["verb"], self.tense(spec)
-        forms = [self.form(verb, tense, p) for p in range(6)]
-        shown = ", ".join(f"{PRONOUNS[self.target][p]} {f}" for p, f in enumerate(forms)) if all(forms) else "(Konjugator)"
-        return Step((index, None), "Tabelle", f"{verb} · {tense}", shown)
+        if self.french:
+            shown = self.french.table(verb, tense)
+        else:
+            forms = [self.form(verb, tense, p) for p in range(6)]
+            shown = ", ".join(f"{PRONOUNS[self.target][p]} {f}" for p, f in enumerate(forms)) if all(forms) else None
+        return Step((index, None), "Tabelle", f"{verb} · {tense}", shown or "(Konjugator)")
 
     def conjugated_before(self, position):
         keys = set()
@@ -234,32 +462,44 @@ class Sheet:
             (step.notes if step else lesson_notes).append(text)
 
         tasks, closing = vc.sentence_tasks(lesson["exercises"])
+        limit = vc.sentence_limit(lesson)
+        kind = lesson.get("kind")
+        anywhere = kind in vc.FREE_SENTENCE_KINDS
         for task in tasks:
             step = by_ref.get(task)
-            if step and task[0] < closing:
+            if step and task[0] < closing and not anywhere:
                 step.notes.append("B4: Satz vor dem Schlussteil")
-        if len(tasks) > vc.MAX_SENTENCE_TYPED:
-            lesson_notes.append(f"B4: {len(tasks)} Satz-Tippaufgaben, höchstens {vc.MAX_SENTENCE_TYPED}")
+        if len(tasks) > limit:
+            lesson_notes.append(f"B4: {len(tasks)} Satz-Tippaufgaben, höchstens {limit}")
 
         scored = [s for s in steps if s.scored]
         typed = sum(1 for s in scored if s.typed)
         kinds = {spec["type"] for spec in lesson["exercises"]}
+        cards = sum(1 for s in steps if s.kind in ("Karte", "Tabelle"))
+        others = len(steps) - len(scored) - cards
         d1 = []
-        if len(scored) > 28:
+        if kind:  # D1 gilt im neuen Aufbau je Einheit
+            pass
+        elif len(scored) > 28:
             d1.append("> 28 Übungen")
-        if typed < 7 or typed < 0.3 * len(scored):
-            d1.append("zu wenig getippt (≥ 7 und ≥ 30 %)")
-        d1 += [f"kein {k}" for k in ("reading", "listening") if k not in kinds]
+        if not kind:
+            if typed < 7 or typed < 0.3 * len(scored):
+                d1.append("zu wenig getippt (≥ 7 und ≥ 30 %)")
+            d1 += [f"kein {k}" for k in ("reading", "listening") if k not in kinds]
 
         words = [self.c.vocab[v][self.target] for v in lesson["newVocab"] if v in self.c.vocab]
         out = [
             f"## L{position + 1} · {lesson['id']} · {lesson['title']}",
             "",
-            f"- **Einheit:** {unit['level']} {unit['id']} · **Grammatik:** {', '.join(lesson.get('grammar') or []) or '–'}",
+            f"- **Einheit:** {unit['level']} {unit['id']} · **Grammatik:** {', '.join(lesson.get('grammar') or []) or '–'}"
+            + (f" · **Art:** {kind}" if kind else "")
+            + (" · bestanden ab 70 %" if kind == "checkpoint" else ""),
             f"- **Neue Wörter ({len(words)}):** {', '.join(words)}",
-            f"- **Schritte:** {len(steps)}, davon {len(steps) - len(scored)} Karten · "
+            f"- **Schritte:** {len(steps)}, davon {cards} Karten · "
+            + (f"{others} Szenen/Hinweise · " if others else "") +
             f"**Übungen:** {len(scored)}, getippt {typed} ({typed / max(len(scored), 1):.0%}) · "
-            f"**Satz-Tippaufgaben:** {len(tasks)} (höchstens {vc.MAX_SENTENCE_TYPED}), Schlussteil ab #{closing}"
+            f"**Satz-Tippaufgaben:** {len(tasks)} (höchstens {limit})"
+            + ("" if anywhere else f", Schlussteil ab #{closing}")
             + (f" · ⚠️ D1: {', '.join(d1)}" if d1 else ""),
         ]
         out += [f"- ⚠️ {n}" for n in lesson_notes]
@@ -269,6 +509,27 @@ class Sheet:
             out.append(f"| {n} | {ref_text(step.ref)} | {step.kind} | {cell(step.content)} | "
                        f"{cell(step.solution)} | {cell(notes)} |")
         return "\n".join(out), sum(len(s.notes) for s in steps) + len(lesson_notes)
+
+    # -- Einheit -----------------------------------------------------------------
+
+    def unit_sheet(self, unit_id):
+        unit = next((u for u in self.c.course["units"] if u["id"] == unit_id), None)
+        if not unit:
+            raise SystemExit(f"Einheit {unit_id} gibt es nicht")
+        blocks, findings, rows = [], 0, []
+        for lesson in unit["lessons"]:
+            position = self.c.pos[lesson["id"]]
+            text, n = self.lesson_sheet(position)
+            blocks.append(text)
+            findings += n
+            scored = [s for s in self.lesson_steps(position) if s.scored]
+            written = sum(slots(spec) for spec in lesson["exercises"] if spec["type"] not in CARD_TYPES)
+            rows.append((lesson["id"], len(scored), written, sum(1 for s in scored if s.typed)))
+        sums = ["Summe", *(sum(r[i] for r in rows) for i in (1, 2, 3))]
+        table = [f"## Einheit {unit_id} · {unit['title']}: Summen", "",
+                 "| Lektion | Übungen | geschrieben | getippt |", "|---|---|---|---|"]
+        table += ["| " + " | ".join(map(str, row)) + " |" for row in [*rows, sums]]
+        return "\n\n".join([*blocks, "\n".join(table)]), findings
 
     # -- Station -----------------------------------------------------------------
 
@@ -356,16 +617,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--course", choices=["fr", "de"], default="fr", help="Lernsprache des Kurses")
     parser.add_argument("--lesson", action="append", default=[], help="Nr. (ab 1), Bereich 1-10 oder ID")
+    parser.add_argument("--unit", action="append", default=[], help="Einheit, z. B. a1_u1: alle Lektionen und Summen")
     parser.add_argument("--station", action="append", default=[], help="Regel-ID, z. B. g_avoir")
     parser.add_argument("--no-text", action="store_true", help="Station ohne Erklärtext")
     args = parser.parse_args()
-    if not args.lesson and not args.station:
+    if not (args.lesson or args.unit or args.station):
         parser.print_help()
         return 2
     sheet = Sheet(args.course)
     blocks, findings = [], 0
     for key in expand(args.lesson):
         text, n = sheet.lesson_sheet(sheet.lesson_position(key))
+        blocks.append(text)
+        findings += n
+    for unit_id in args.unit:
+        text, n = sheet.unit_sheet(unit_id)
         blocks.append(text)
         findings += n
     for rule_id in args.station:

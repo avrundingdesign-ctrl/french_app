@@ -367,17 +367,58 @@ struct CourseUnit: Codable, Identifiable, Hashable {
     let level: CEFRLevel
     /// SF-Symbol für die Einheit.
     let icon: String?
+    /// Was man danach kann, in der Muttersprache („Ich kann mich vorstellen“).
+    var goal: String? = nil
+    /// Belohnung für den bestandenen Treffpunkt.
+    var postcard: PostcardSpec? = nil
     let lessons: [CourseLesson]
+}
+
+/// Postkarte einer Einheit: Bild aus den Kulissen der Straße und ein Satz.
+struct PostcardSpec: Codable, Hashable {
+    /// Name einer Kulisse (`SceneryProp`), z. B. „sacreCoeur“.
+    let motif: String
+    /// Wer schreibt („Léa“).
+    let from: String
+    let fr: String
+    let de: String
+}
+
+/// Schwerpunkt einer Lektion im neuen Aufbau (KONZEPT: vier Lektionen + Treffpunkt je
+/// Einheit). Fehlt er, ist es eine Lektion im alten Aufbau.
+enum LessonKind: String, Codable {
+    /// Neue Wörter.
+    case words
+    /// Neue Sätze.
+    case sentences
+    /// Hören & Lesen.
+    case story
+    /// Anwenden.
+    case apply
+    /// Treffpunkt am Ende der Einheit: öffnet erst mit den Stationen der Einheit und
+    /// gilt ab `Checkpoint.threshold` als geschafft.
+    case checkpoint
+}
+
+/// Stellschrauben des Treffpunkts.
+enum Checkpoint {
+    /// Anteil richtiger Antworten, ab dem der Treffpunkt geschafft ist.
+    static let threshold = 0.7
+
+    static func isPassed(_ score: Double) -> Bool { score + 1e-9 >= threshold }
 }
 
 struct CourseLesson: Codable, Identifiable, Hashable {
     let id: String
     let title: String
+    var kind: LessonKind? = nil
     /// IDs der verknüpften Grammatikregeln.
     let grammar: [String]?
     /// IDs der in dieser Lektion neu eingeführten Vokabeln (wandern in den SRS-Pool).
     let newVocab: [String]
     let exercises: [ExerciseSpec]
+
+    var isCheckpoint: Bool { kind == .checkpoint }
 }
 
 // MARK: - Übungs-Specs (deklarativ im JSON)
@@ -411,6 +452,20 @@ enum ExerciseSpecType: String, Codable {
     /// Diktat: der Satz (`fr`/`de`, Zielsprache je Kurs) wird vorgelesen und getippt;
     /// die Übersetzung erscheint erst im Feedback. Meist als Frage in `listening`.
     case dictation
+    /// Szene der Geschichte, ohne Bewertung. `passage` = Dialog („Paul : Bonjour !“, eine
+    /// Zeile je Satz), `translation` = dieselben Zeilen übersetzt, ohne Namen. Optional
+    /// `passageTitle`, `context`, `vocab` (neue Wörter, werden markiert), `marks`. Nur in Lektionen.
+    case scene
+    /// Hinweiskarte, ohne Bewertung. `text` = ein Satz in der Muttersprache, `fr`/`de` =
+    /// Beispiel (mehrere: eine Zeile je Beispiel), optional `passageTitle` als Überschrift
+    /// und `rule` = Regel-ID der Station, die mehr dazu erklärt. Nur in Lektionen.
+    case tip
+    /// Laut sprechen. Ein Satz: `fr`/`de`. Eine Rolle: `passage` + `translation` wie bei
+    /// `scene`, dazu `role` = wessen Zeilen man spricht. Überspringbar. Nur in Lektionen.
+    case speak
+    /// „Du bist Paul“: `role` + `turns`; jede Antwort ist eine eigene Frage mit Reaktion.
+    /// Optional `passageTitle`, `context`. Nur in Lektionen.
+    case roleplay
 
     /// Kartengruppen, die Lektionswörter abfragen. Vor der ersten Gruppe eines
     /// neuen Worts zeigt die Lektion seine Vorstellkarte.
@@ -448,6 +503,14 @@ struct ExerciseSpec: Codable, Hashable {
     /// Nur Übungsbank: erscheint in der Station erst, wenn diese Lektion
     /// abgeschlossen ist (die Übung braucht deren Wortschatz).
     let afterLesson: String?
+    /// Szene: weitere Textstellen zum Markieren (gebeugte Formen wie „suis“).
+    let marks: [String]?
+    /// Hinweiskarte: Regel-ID der Station, auf die sie verweist.
+    let rule: String?
+    /// Rolle sprechen / Du bist Paul: Name der Figur, die man selbst spielt.
+    let role: String?
+    /// Du bist Paul: die Stationen des Gesprächs.
+    let turns: [RoleplayTurnSpec]?
 
     init(
         type: ExerciseSpecType,
@@ -470,7 +533,11 @@ struct ExerciseSpec: Codable, Hashable {
         passageTitle: String? = nil,
         audioScript: String? = nil,
         questions: [ExerciseSpec]? = nil,
-        afterLesson: String? = nil
+        afterLesson: String? = nil,
+        marks: [String]? = nil,
+        rule: String? = nil,
+        role: String? = nil,
+        turns: [RoleplayTurnSpec]? = nil
     ) {
         self.type = type
         self.vocab = vocab
@@ -493,5 +560,49 @@ struct ExerciseSpec: Codable, Hashable {
         self.audioScript = audioScript
         self.questions = questions
         self.afterLesson = afterLesson
+        self.marks = marks
+        self.rule = rule
+        self.role = role
+        self.turns = turns
+    }
+}
+
+/// Eine gesprochene Zeile in beiden Sprachen.
+struct DialogueLineSpec: Codable, Hashable {
+    let fr: String
+    let de: String
+    /// Miene der Figur: „happy“, „oops“, „thinking“, „wave“, „cheer“ (Standard: neutral).
+    var mood: String? = nil
+}
+
+/// Ein Schritt in „Du bist Paul“: Jemand sagt etwas, man antwortet, jemand reagiert.
+/// Genau eins von `options` (auswählen) und `typed` (tippen) ist gesetzt.
+struct RoleplayTurnSpec: Codable, Hashable {
+    /// Gesprächspartner („Madame Martin“) — sagt `line` und die Reaktionen.
+    let speaker: String
+    /// Was der Partner sagt; fehlt, wenn man selbst anfängt.
+    var line: DialogueLineSpec? = nil
+    /// Auftrag in der Muttersprache („Es ist acht Uhr morgens. Grüße zurück.“).
+    let task: String
+    /// Antworten zur Auswahl, genau eine mit `correct: true`.
+    var options: [Option]? = nil
+    var typed: Typed? = nil
+
+    struct Option: Codable, Hashable {
+        let fr: String
+        let de: String
+        var correct: Bool? = nil
+        /// Antwort des Partners auf genau diese Wahl.
+        var reaction: DialogueLineSpec? = nil
+    }
+
+    struct Typed: Codable, Hashable {
+        let fr: String
+        let de: String
+        var altAnswers: [String]? = nil
+        var hint: String? = nil
+        var reaction: DialogueLineSpec? = nil
+        /// Reaktion, wenn die Antwort nicht stimmt („Pardon ?“).
+        var wrongReaction: DialogueLineSpec? = nil
     }
 }

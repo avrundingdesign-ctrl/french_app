@@ -7,6 +7,7 @@ struct LessonSessionView: View {
     @Environment(\.modelContext) private var context
     @State private var session: LessonSession
     @State private var showQuitConfirm = false
+    private let content: ContentStore
 
     init(
         mode: SessionMode,
@@ -14,6 +15,7 @@ struct LessonSessionView: View {
         presentVocab: Bool = true,
         warmUp: [RuntimeExercise] = []
     ) {
+        self.content = content
         _session = State(initialValue: LessonSession(
             mode: mode, content: content, presentVocab: presentVocab, warmUp: warmUp
         ))
@@ -29,7 +31,7 @@ struct LessonSessionView: View {
                     activeView
                         .transition(.opacity)
                 case .finished:
-                    LessonResultView(session: session) { dismiss() }
+                    LessonResultView(session: session, content: content) { dismiss() }
                         .transition(.opacity.combined(with: .scale(scale: 0.96)))
                 }
             }
@@ -51,7 +53,9 @@ struct LessonSessionView: View {
             try? await Task.sleep(for: .seconds(1))
             while session.phase == .active {
                 session.record(AnswerOutcome(correct: session.index % 5 != 3))
-                withAnimation { session.advance(context: context) }
+                session.advance(context: context)
+                // Jeder Schritt ein Bild: Sonst stapeln sich die Übergänge, und die Ansicht hängt.
+                try? await Task.sleep(for: .milliseconds(20))
             }
         } else if let index = arguments.firstIndex(of: "--demo-skip"), arguments.indices.contains(index + 1),
                   let count = Int(arguments[index + 1]) {
@@ -85,26 +89,12 @@ struct LessonSessionView: View {
             .padding(.horizontal)
             .padding(.top, 12)
 
-            ScrollView {
-                if let step = session.currentStep {
-                    let exercise = step.exercise
-                    VStack(alignment: .leading, spacing: 16) {
-                        StepBadge(role: step.role)
-                        // Lese-/Hörtext bleibt beim Wechsel zwischen seinen Fragen
-                        // stehen; nur die Frage darunter gleitet weiter.
-                        if let context = exercise.context {
-                            contextView(context)
-                                .id(context.key)
-                                .transition(.opacity)
-                        }
-                        exerciseView(exercise)
-                            .id(step.id)
-                            .transition(.exerciseSlide)
-                    }
-                    .padding()
-                }
+            ScrollViewReader { proxy in
+                sessionScroll
+                    .environment(\.scrollToEnd) { scrollToEnd(proxy) }
+                    .onChange(of: session.currentStep?.id) { followConversation(proxy) }
+                    .onChange(of: session.feedback != nil) { followConversation(proxy) }
             }
-            .scrollDismissesKeyboard(.interactively)
         }
         .safeAreaInset(edge: .bottom) {
             if let feedback = session.feedback {
@@ -129,6 +119,47 @@ struct LessonSessionView: View {
         }
     }
 
+    private static let endAnchor = "ende"
+
+    /// Im Gespräch wächst der Verlauf nach unten: Die neue Zeile bzw. die Reaktion
+    /// soll zu sehen sein. Sonst beginnt jeder Schritt oben.
+    private func followConversation(_ proxy: ScrollViewProxy) {
+        guard session.currentStep?.exercise.context?.conversation.isEmpty == false else { return }
+        scrollToEnd(proxy)
+    }
+
+    private func scrollToEnd(_ proxy: ScrollViewProxy) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            withAnimation(.easeOut(duration: 0.35)) { proxy.scrollTo(Self.endAnchor, anchor: .bottom) }
+        }
+    }
+
+    private var sessionScroll: some View {
+            ScrollView {
+                if let step = session.currentStep {
+                    let exercise = step.exercise
+                    VStack(alignment: .leading, spacing: 16) {
+                        StepBadge(role: step.role)
+                        // Lese-/Hörtext bleibt beim Wechsel zwischen seinen Fragen
+                        // stehen; nur die Frage darunter gleitet weiter.
+                        if let context = exercise.context {
+                            contextView(context)
+                                .id(context.key)
+                                .transition(.opacity)
+                        }
+                        exerciseView(exercise)
+                            .id(step.id)
+                            .transition(.exerciseSlide)
+                        Color.clear
+                            .frame(height: 1)
+                            .id(Self.endAnchor)
+                    }
+                    .padding()
+                }
+            }
+            .scrollDismissesKeyboard(.interactively)
+    }
+
     @ViewBuilder
     private func exerciseView(_ exercise: RuntimeExercise) -> some View {
         switch exercise.kind {
@@ -141,12 +172,37 @@ struct LessonSessionView: View {
         case .wordOrder(let order):
             WordOrderExerciseView(exercise: order) { session.record($0) }
         case .vocabCard(let card):
-            VocabCardView(card: card) {
-                withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
-                    session.advance(context: context)
+            VocabCardView(card: card, onContinue: advance)
+        case .scene(let scene):
+            SceneView(scene: scene, level: level, onContinue: advance)
+        case .tip(let card):
+            TipCardView(card: card, onContinue: advance)
+        case .speak(let speak):
+            SpeakExerciseView(exercise: speak, level: level, language: content.direction.targetLocaleID) { passed in
+                if passed {
+                    session.record(AnswerOutcome(correct: true))
+                } else {
+                    withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) { session.skip(context: context) }
                 }
             }
+        case .roleplay(let turn):
+            let said = exercise.context?.conversation.last
+            RoleplayTurnView(exercise: turn, prompt: said?.isLearner == false ? said : nil, level: level) {
+                session.record($0)
+            }
         }
+    }
+
+    private func advance() {
+        withAnimation(.spring(response: 0.42, dampingFraction: 0.82)) {
+            session.advance(context: context)
+        }
+    }
+
+    /// Niveau der Lektion (Sprechtempo).
+    private var level: CEFRLevel {
+        guard case .lesson(let lesson) = session.mode else { return .a1 }
+        return content.unitByLessonID[lesson.id]?.level ?? .a1
     }
 
     @ViewBuilder
@@ -160,6 +216,9 @@ struct LessonSessionView: View {
             }
             if let listen = context.listen {
                 ListenCard(speech: listen, level: context.level)
+            }
+            if !context.conversation.isEmpty {
+                ConversationView(title: context.passageTitle, lines: context.conversation, level: context.level)
             }
             if let passage = context.passage {
                 PassageCard(
@@ -337,10 +396,16 @@ struct FeedbackBanner: View {
 
 struct LessonResultView: View {
     let session: LessonSession
+    var content: ContentStore = .shared
     let onDone: () -> Void
 
+    @Query private var progress: [LessonProgress]
+    @Query private var grammarProgress: [GrammarProgress]
     @State private var shownScore = 0.0
     @State private var confetti = 0
+    @State private var showSpeedRound = false
+    /// Einmal nach der ersten Lektion; gemerkt, damit die Bestätigung stehen bleibt.
+    @State private var offersReminder = false
 
     private var summary: LessonSession.Summary { session.summary }
 
@@ -348,14 +413,32 @@ struct LessonResultView: View {
         summary.score >= 0.8 ? Theme.success : Theme.warning
     }
 
+    private var snapshot: ProgressSnapshot {
+        ProgressSnapshot(progress: progress, grammar: grammarProgress, content: content)
+    }
+
+    /// Hören & Lesen endet mit der Blitzrunde.
+    private var offersSpeedRound: Bool {
+        guard case .lesson(let lesson) = session.mode, lesson.kind == .story else { return false }
+        return SpeedRound.isAvailable(content: content, snapshot: snapshot)
+    }
+
+    private var title: LocalizedStringKey {
+        switch summary.checkpointPassed {
+        case true?: return "Treffpunkt geschafft!"
+        case false?: return "Fast! Noch ein Anlauf"
+        case nil: return session.isLessonMode ? "Lektion abgeschlossen!" : "Fehler geübt!"
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                FoxCarView(mood: .cheer, isDriving: true, size: 190)
+                FoxCarView(mood: summary.checkpointPassed == false ? .thinking : .cheer, isDriving: true, size: 190)
                     .padding(.top, 28)
                     .bounceIn()
 
-                Text(session.isLessonMode ? "Lektion abgeschlossen!" : "Fehler geübt!")
+                Text(title)
                     .font(.title.weight(.black))
                     .multilineTextAlignment(.center)
                     .bounceIn(delay: 0.1)
@@ -403,6 +486,20 @@ struct LessonResultView: View {
                             }
                         }
                     }
+                    if summary.checkpointPassed == false {
+                        resultRow(
+                            icon: "flag.fill",
+                            color: Theme.warning,
+                            text: "Ab \(Int((Checkpoint.threshold * 100).rounded())) % ist der Treffpunkt geschafft. Dann geht's in die nächste Einheit."
+                        )
+                    }
+                    if !summary.missingStations.isEmpty {
+                        resultRow(
+                            icon: "person.2.fill",
+                            color: Theme.grammar,
+                            text: "Als Nächstes kommt der Treffpunkt. Praline fehlt dafür noch: \(summary.missingStations.map(\.title).joined(separator: ", "))"
+                        )
+                    }
                     if let next = summary.nextLessonTitle {
                         resultRow(
                             icon: "lock.open.fill",
@@ -421,6 +518,17 @@ struct LessonResultView: View {
                 .card()
                 .padding(.horizontal)
                 .bounceIn(delay: 0.3)
+
+                if let unit = summary.finishedUnit {
+                    finishedUnitSection(unit)
+                }
+                if offersSpeedRound {
+                    speedRoundCard
+                }
+                if offersReminder {
+                    ReminderOffer(direction: content.direction)
+                        .padding(.horizontal)
+                }
             }
             .frame(maxWidth: .infinity)
             .padding(.bottom, 12)
@@ -441,6 +549,7 @@ struct LessonResultView: View {
         }
         .overlay { ConfettiView(trigger: confetti) }
         .onAppear {
+            offersReminder = session.isLessonMode && ReminderOffer.shouldShow
             withAnimation(.easeOut(duration: 1.1).delay(0.35)) {
                 shownScore = summary.score
             }
@@ -449,6 +558,49 @@ struct LessonResultView: View {
             }
             SoundFX.play(.complete)
             Haptics.celebrate()
+        }
+    }
+
+    /// Belohnung am Treffpunkt: Postkarte und, wo möglich, das KI-Gespräch zum Thema.
+    @ViewBuilder
+    private func finishedUnitSection(_ unit: CourseUnit) -> some View {
+        VStack(spacing: 14) {
+            if let postcard = unit.postcard {
+                Text("Post für dich!")
+                    .font(.title3.weight(.black))
+                PostcardView(postcard: postcard, level: unit.level, direction: content.direction)
+                    .rotationEffect(.degrees(-1.5))
+                    .bounceIn(delay: 0.6)
+                Text("Deine Postkarten findest du im Profil.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            AIInviteButton(unit: unit, content: content)
+        }
+        .padding(.horizontal)
+    }
+
+    private var speedRoundCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label("Blitzrunde", systemImage: "bolt.fill")
+                .font(.headline)
+            Text("\(SpeedRound.duration) Sekunden, nur Wörter, die du schon kennst. Zählt nicht zur Punktzahl.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+            Button { showSpeedRound = true } label: {
+                Text("Blitzrunde spielen")
+                    .font(.headline)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 5)
+            }
+            .buttonStyle(.chunky(Theme.sun))
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .card()
+        .padding(.horizontal)
+        .bounceIn(delay: 0.45)
+        .fullScreenCover(isPresented: $showSpeedRound) {
+            SpeedRoundView(content: content, snapshot: snapshot)
         }
     }
 

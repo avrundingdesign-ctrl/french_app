@@ -651,7 +651,7 @@ private struct StopView: View {
 
     private var size: CGFloat {
         switch stop.kind {
-        case .lesson: return 64
+        case .lesson: return stop.isCheckpoint ? 76 : 64
         case .challenge: return 56
         case .exam: return 72
         case .grammar: return 48
@@ -676,6 +676,8 @@ private struct StopView: View {
     private var icon: String {
         switch (stop.kind, state) {
         case (_, .locked): return "lock.fill"
+        case (.lesson, .completed) where stop.isCheckpoint && stop.perfect: return "envelope.fill"
+        case (.lesson, _) where stop.isCheckpoint && state != .completed: return "person.2.fill"
         case (.lesson, .completed): return stop.perfect ? "checkmark" : "arrow.counterclockwise"
         case (.lesson, _): return "play.fill"
         case (.challenge, .completed): return "star.fill"
@@ -689,7 +691,7 @@ private struct StopView: View {
 
     private var title: String {
         switch stop.kind {
-        case .lesson(let lesson): return lesson.title
+        case .lesson(let lesson): return lesson.isCheckpoint ? String(localized: "Treffpunkt") : lesson.title
         case .challenge(let chapter): return chapter.title
         case .exam(let exam): return String(localized: "Prüfung \(exam.level.rawValue)")
         case .grammar(let rule): return rule.title
@@ -772,7 +774,7 @@ private struct StopView: View {
             label
                 .fixedSize()
                 .alignmentGuide(.bottom) { $0[.top] - 8 }
-                .opacity(stop.isLesson ? 0 : 1)
+                .opacity(stop.isLesson && !stop.isCheckpoint ? 0 : 1)
                 .allowsHitTesting(false)
         }
         .overlay(alignment: .top) {
@@ -825,6 +827,14 @@ private struct StopView: View {
         VStack(spacing: 6) {
             if let unit = stop.unitStart {
                 UnitSign(unit: unit)
+            }
+            if stop.isCheckpoint {
+                // Beide Straßen kommen hier zusammen.
+                HStack(spacing: -4) {
+                    CastHead(member: .filou, mood: state == .locked ? .idle : .happy, size: 34)
+                    CastHead(member: .praline, mood: state == .locked ? .idle : .happy, size: 34)
+                }
+                .opacity(state == .locked ? 0.65 : 1)
             }
             if state == .current, stop.lane == .lessons {
                 SpeechBubble(text: direction == .german ? "Los geht's!" : "C'est parti !")

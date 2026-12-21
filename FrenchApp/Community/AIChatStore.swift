@@ -16,7 +16,9 @@ actor AIChatStore {
     private let url: URL
     private var cached: [ChatMessage]?
 
-    init(filename: String = "ai-chat.json") {
+    /// `suffix` trennt Verläufe mit eigenem Thema vom freien Gespräch
+    /// („ai-chat-<suffix>.json“).
+    init(filename: String = "ai-chat.json", suffix: String? = nil) {
         let manager = FileManager.default
         let directory = (try? manager.url(
             for: .applicationSupportDirectory,
@@ -24,7 +26,14 @@ actor AIChatStore {
             appropriateFor: nil,
             create: true
         )) ?? manager.temporaryDirectory
-        self.url = directory.appendingPathComponent(filename)
+        self.url = directory.appendingPathComponent(Self.filename(filename, suffix: suffix))
+    }
+
+    static func filename(_ filename: String, suffix: String?) -> String {
+        guard let suffix else { return filename }
+        let safe = suffix.replacingOccurrences(of: "[^A-Za-z0-9_-]", with: "_", options: .regularExpression)
+        let name = filename as NSString
+        return "\(name.deletingPathExtension)-\(safe).\(name.pathExtension)"
     }
 
     func load() -> [ChatMessage] {

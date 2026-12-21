@@ -8,7 +8,12 @@ import Foundation
 /// am Ende jedes Niveaus gemeinsam im Ziel sein. Erst dann öffnen sich die
 /// Niveau-Prüfung und die erste Lektion des nächsten Niveaus.
 struct ProgressSnapshot {
+    /// Geschaffte Lektionen. Ein Treffpunkt zählt erst ab `Checkpoint.threshold` — oder
+    /// wenn eine spätere Lektion schon geschafft ist (`skippedCheckpointIDs`).
     let completedLessonIDs: Set<String>
+    /// Treffpunkte, an denen der Lernende vor ihrer Einführung schon vorbei war
+    /// (Bestandsschutz): Sie halten nichts auf, sind aber weiter spielbar.
+    let skippedCheckpointIDs: Set<String>
     /// Bester Score pro Grammatik-Station (Regel-ID).
     let grammarScores: [String: Double]
     /// Geschaffte Stationen, die sich gerade zum Auffrischen melden (Regel-IDs).
@@ -24,7 +29,16 @@ struct ProgressSnapshot {
         content: ContentStore,
         now: Date = .now
     ) {
-        self.completedLessonIDs = Set(progress.map(\.lessonID))
+        let passed = Set(progress.filter { entry in
+            guard content.lessonByID[entry.lessonID]?.isCheckpoint == true else { return true }
+            return Checkpoint.isPassed(entry.bestScore)
+        }.map(\.lessonID))
+        var skipped = Set<String>()
+        if let last = content.orderedLessons.lastIndex(where: { passed.contains($0.id) }) {
+            skipped = Set(content.orderedLessons[..<last].filter(\.isCheckpoint).map(\.id)).subtracting(passed)
+        }
+        self.completedLessonIDs = passed.union(skipped)
+        self.skippedCheckpointIDs = skipped
         self.grammarScores = Dictionary(grammar.map { ($0.ruleID, $0.bestScore) }, uniquingKeysWith: max)
         self.refreshRules = Set(grammar.filter { $0.needsRefresh(at: now) }.map(\.ruleID))
         self.earnedLevels = earnedLevels
@@ -52,6 +66,7 @@ struct ProgressSnapshot {
         if isCompleted(lesson.id) { return true }
         guard let previous = content.lesson(before: lesson) else { return true }
         guard isCompleted(previous.id) else { return false }
+        if !missingStations(for: lesson).isEmpty { return false }
         if let gate = levelGate(before: lesson) {
             return isLevelFinished(gate)
         }
@@ -80,6 +95,36 @@ struct ProgressSnapshot {
         guard let next = nextLesson, !isUnlocked(next) else { return nil }
         return levelGate(before: next)
     }
+
+    // MARK: - Treffpunkt
+
+    /// Stationen der Einheit, die für ihren Treffpunkt noch fehlen; leer bei allen
+    /// anderen Lektionen.
+    func missingStations(for lesson: CourseLesson) -> [GrammarRule] {
+        guard lesson.isCheckpoint, let unit = content.unitByLessonID[lesson.id] else { return [] }
+        return content.grammarRules(in: unit).filter { !isGrammarMastered($0.id) }
+    }
+
+    /// Filou steht vor diesem Treffpunkt und wartet auf Pralines Stationen.
+    var waitingAtCheckpoint: CourseLesson? {
+        guard let next = nextLesson, next.isCheckpoint, !isUnlocked(next) else { return nil }
+        if let previous = content.lesson(before: next), !isCompleted(previous.id) { return nil }
+        return next
+    }
+
+    /// Treffpunkt wirklich gespielt und geschafft (nicht nur übersprungen).
+    func isCheckpointPassed(_ lesson: CourseLesson) -> Bool {
+        lesson.isCheckpoint && isCompleted(lesson.id) && !skippedCheckpointIDs.contains(lesson.id)
+    }
+
+    /// Einheiten, deren Postkarte verdient ist.
+    var earnedPostcards: [CourseUnit] {
+        content.units.filter { unit in
+            unit.postcard != nil && unit.lessons.contains(where: isCheckpointPassed)
+        }
+    }
+
+    // MARK: - Niveau
 
     func levelProgress(_ level: CEFRLevel) -> (done: Int, total: Int) {
         let lessons = content.lessons(for: level)

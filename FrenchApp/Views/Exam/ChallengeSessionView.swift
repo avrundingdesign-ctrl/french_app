@@ -174,7 +174,7 @@ struct ChallengeSessionView: View {
             WordOrderExerciseView(exercise: order) { record($0, for: question) }
         case .matching(let matching):
             MatchingExerciseView(exercise: matching) { record($0, for: question) }
-        case .vocabCard:
+        case .vocabCard, .scene, .tip, .speak, .roleplay:
             EmptyView()  // nur in Lektionen
         }
     }
@@ -195,7 +195,7 @@ struct ChallengeSessionView: View {
         case .wordOrder(let order):
             correctAnswer = order.tokens.joined(separator: " ")
             explanation = order.de
-        case .matching, .vocabCard:
+        case .matching, .vocabCard, .scene, .tip, .speak, .roleplay:
             correctAnswer = question.exercise.answerSummary
             explanation = nil
         }

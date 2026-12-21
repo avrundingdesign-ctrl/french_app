@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// Kulissen-Objekte am Straßenrand — einfache Vektorformen mit Comic-Kontur.
-enum SceneryProp: CaseIterable {
+enum SceneryProp: String, CaseIterable {
     case roundTree, pine, cypress, palm, bush, flowers, lavender, sunflower, lamp, vines
     case townhouse, cafe, stoneHouse, chalet, timberHouse, sailboat, parasol, mountain, church
     // Läden — selten statt eines Hauses, mit Schild in der Lernsprache.

@@ -32,6 +32,11 @@ CONTENT = Path(
     os.environ.get("FRENCHAPP_CONTENT_DIR")
     or Path(__file__).resolve().parent.parent / "FrenchApp" / "Resources" / "Content"
 )
+# Bausteine des Einheiten-Aufbaus: Hier sind `text`, `passageTitle` und `context` in der
+# Muttersprache, `passage` beginnt je Zeile mit dem Sprechernamen.
+UNIT_TYPES = {"scene", "tip", "speak", "roleplay"}
+# „Paul : Bonjour !“ → Name und Text, wie DialogueLine.split in der App.
+SPEAKER_LINE = re.compile(r"^\s*([^:\n]{1,40}?)\s*:\s+(\S.*)$")
 GRAMMAR_TYPES = {"cloze", "conjugation", "mcSentence", "errorCorrection", "wordOrder", "translate"}
 TOKEN = {
     "fr": re.compile(r"[a-zàâäçéèêëîïôöûùüÿœæ]+", re.I),
@@ -73,9 +78,33 @@ class Course:
     def tokens(self, text):
         return [t.lower() for t in TOKEN[self.target].findall(text.replace("’", "'"))]
 
+    def unit_texts(self, spec):
+        """Texte der Lernsprache in scene, tip, speak und roleplay (ohne Sprechernamen
+        und ohne altAnswers)."""
+        t = self.target
+        kind = spec["type"]
+        out = []
+        if kind in ("scene", "speak") and spec.get("passage"):
+            out += [split_line(line)[1] for line in dialogue_lines(spec["passage"])]
+        if kind == "scene":
+            out += spec.get("marks") or []
+        elif kind in ("tip", "speak"):
+            out.append(spec.get(t) or "")
+        elif kind == "roleplay":
+            for turn in spec.get("turns") or []:
+                typed = turn.get("typed") or {}
+                options = turn.get("options") or []
+                lines = [turn.get("line"), *options, typed]
+                lines += [o.get("reaction") for o in options]
+                lines += [typed.get("reaction"), typed.get("wrongReaction")]
+                out += [line[t] for line in lines if line and line.get(t)]
+        return out
+
     def target_texts(self, spec):
         """Alle Texte einer Übung in der Lernsprache (Lücke mit der Lösung gefüllt).
         Ohne altAnswers: Die App zeigt sie nie, und verlangt werden sie auch nicht."""
+        if spec.get("type") in UNIT_TYPES:
+            return self.unit_texts(spec)
         out = []
         t = self.target
         if isinstance(spec.get("text"), str):
@@ -110,9 +139,32 @@ class Course:
             return [infinitive[:-2] + e for e in ("is", "is", "it", "issons", "issez", "issent")]
         return []
 
+    def station_table_words(self, first_lesson):
+        """Wörter aus den Verbtabellen der Stationen früherer Einheiten (`verbTables` der
+        Regeln, deren erste verknüpfte Lektion vor der Einheit liegt, die bei `first_lesson`
+        beginnt). Nur für umgebaute Lektionen (mit `kind`): Dort steht die Tabelle in der Station
+        statt in einer Konjugationsübung."""
+        out = set()
+        for rule_id, rule in self.rules.items():
+            covering = self.covering(rule_id)
+            if not covering or not self.lessons[self.pos[covering[0]]].get("kind"):
+                continue
+            if self.pos[covering[0]] < self.pos[first_lesson]:
+                for infinitive in rule.get("verbTables") or []:
+                    forms = self.present_forms(infinitive)
+                    for form in forms:
+                        out.update(self.tokens(form))
+                    if forms:
+                        out.update(TABLE_PRONOUNS[self.target])
+        return out
+
     def _build_seen(self):
         seen, result = set(NAMES), []
+        unit = None
         for lesson in self.lessons:
+            if self.unit_of[lesson["id"]] is not unit:
+                unit = self.unit_of[lesson["id"]]
+                seen.update(self.station_table_words(lesson["id"]))
             for vocab_id in lesson.get("newVocab", []):
                 seen.update(self.tokens(self.vocab_text(vocab_id)))
             for spec in lesson["exercises"]:
@@ -126,6 +178,9 @@ class Course:
                         seen.update(TABLE_PRONOUNS[self.target])
                 for text in self.target_texts(spec):
                     seen.update(self.tokens(text))
+                # Eine Szene markiert ihre Wörter nur, deren Beispielsätze zeigt sie nicht.
+                if spec.get("type") == "scene":
+                    continue
                 for vocab_id in spec.get("vocab") or []:
                     seen.update(self.tokens(self.vocab_text(vocab_id)))
             result.append(set(seen))
@@ -264,6 +319,17 @@ class Course:
                 if item:
                     out.append((lesson["id"], item))
         return out
+
+
+def split_line(line):
+    """(Sprecher, Text) einer Dialogzeile; ohne Namen ist der Sprecher leer."""
+    match = SPEAKER_LINE.match(line)
+    return (match.group(1), match.group(2).strip()) if match else ("", line.strip())
+
+
+def dialogue_lines(text):
+    """Nicht-leere Zeilen, wie die App sie zählt."""
+    return [line for line in (text or "").split("\n") if line.strip()]
 
 
 def normalize(text):

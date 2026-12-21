@@ -12,12 +12,20 @@ struct AnswerOutcome {
     /// Richtig bis auf Akzente — zählt als richtig, Feedback weist darauf hin.
     let accentHint: Bool
     let userAnswer: String?
+    /// Übersprungen (Sprechaufgabe): zählt weder als richtig noch als falsch.
+    var skipped = false
 
     init(correct: Bool, accentHint: Bool = false, userAnswer: String? = nil) {
         self.correct = correct
         self.accentHint = accentHint
         self.userAnswer = userAnswer
     }
+
+    static let skipped: AnswerOutcome = {
+        var outcome = AnswerOutcome(correct: false)
+        outcome.skipped = true
+        return outcome
+    }()
 }
 
 /// Ein Schritt der Sitzung: eine Übung und warum sie gerade dran ist.
@@ -87,6 +95,12 @@ final class LessonSession {
         /// das nächste Niveau wartet auf das Schweinchen.
         var waitingLevel: CEFRLevel?
         var missingGrammar = 0
+        /// Als Nächstes käme der Treffpunkt, aber diese Stationen fehlen noch.
+        var missingStations: [GrammarRule] = []
+        /// Treffpunkt gespielt: geschafft oder nicht (nil bei anderen Lektionen).
+        var checkpointPassed: Bool?
+        /// Einheit des gerade geschafften Treffpunkts (Postkarte, KI-Gespräch).
+        var finishedUnit: CourseUnit?
 
         var score: Double { total > 0 ? Double(correctCount) / Double(total) : 0 }
     }
@@ -191,7 +205,9 @@ final class LessonSession {
         case .multipleChoice(let mc): explanation = mc.explanation
         case .textInput(let input): explanation = input.feedbackNote ?? input.translation ?? input.hint
         case .wordOrder(let order): explanation = order.de
-        case .matching, .vocabCard: explanation = nil
+        case .roleplay(let turn): explanation = turn.correctLine.translation
+        case .speak(let speak): explanation = speak.isRole ? nil : speak.lines.first?.translation
+        case .matching, .vocabCard, .scene, .tip: explanation = nil
         }
 
         feedback = Feedback(
@@ -202,6 +218,13 @@ final class LessonSession {
             audio: exercise.kind.feedbackAudio,
             comesBack: !outcome.correct && nextRetry(after: step) != nil
         )
+    }
+
+    /// Überspringt die laufende Aufgabe ohne Wertung (Sprechen ohne Mikrofon).
+    func skip(context: ModelContext, now: Date = .now) {
+        guard let step = currentStep, feedback == nil else { return }
+        if step.role == .lesson { outcomes[step.exercise.id] = .skipped }
+        advance(context: context, now: now)
     }
 
     func advance(context: ModelContext, now: Date = .now) {
@@ -251,15 +274,16 @@ final class LessonSession {
         case .multipleChoice(let mc): return mc.correctAnswer
         case .textInput(let input): return input.fullSolution
         case .wordOrder(let order): return order.tokens.joined(separator: " ")
-        case .matching, .vocabCard: return exercise.answerSummary
+        case .roleplay(let turn): return turn.correctLine.text
+        case .matching, .vocabCard, .scene, .tip, .speak: return exercise.answerSummary
         }
     }
 
     // MARK: - Abschluss
 
     private func finalize(context: ModelContext, now: Date = .now) {
-        // Vorstellkarten zählen weder als richtig noch als Fehler.
-        let scored = exercises.filter(\.kind.isScored)
+        // Karten und Übersprungenes zählen weder als richtig noch als Fehler.
+        let scored = exercises.filter { $0.kind.isScored && outcomes[$0.id]?.skipped != true }
         summary.total = scored.count
         summary.correctCount = scored.filter { outcomes[$0.id]?.correct == true }.count
         let wrong = scored.filter { outcomes[$0.id]?.correct != true }
@@ -311,6 +335,13 @@ final class LessonSession {
             }
         }
 
+        if lesson.isCheckpoint {
+            // Zählt auch, wenn ein früherer Lauf schon gut genug war.
+            let best = max(existing?.bestScore ?? 0, summary.score)
+            summary.checkpointPassed = Checkpoint.isPassed(best)
+            if Checkpoint.isPassed(best) { summary.finishedUnit = content.unitByLessonID[lesson.id] }
+        }
+
         if let next = content.lesson(after: lesson) {
             // Die gerade gespeicherte Lektion zählt mit, auch wenn der Fetch sie noch
             // nicht sieht (ungespeichertes Insert) — daher als lose Kopie dazunehmen.
@@ -324,9 +355,13 @@ final class LessonSession {
                 earnedLevels: Set(certificates.filter { $0.direction == content.direction }.compactMap(\.level)),
                 content: content
             )
-            if let level = snapshot.levelGate(before: next), !snapshot.isLevelFinished(level) {
+            if summary.checkpointPassed == false {
+                // Noch nicht geschafft: Es geht erst danach weiter.
+            } else if let level = snapshot.levelGate(before: next), !snapshot.isLevelFinished(level) {
                 summary.waitingLevel = level
                 summary.missingGrammar = snapshot.missingGrammar(level).count
+            } else if !snapshot.isCompleted(next.id), !snapshot.missingStations(for: next).isEmpty {
+                summary.missingStations = snapshot.missingStations(for: next)
             } else {
                 summary.nextLessonTitle = next.title
             }

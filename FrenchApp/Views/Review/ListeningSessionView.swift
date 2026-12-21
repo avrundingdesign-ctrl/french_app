@@ -135,7 +135,7 @@ struct ListeningSessionView: View {
             MCExerciseView(exercise: mc) { record($0, for: exercise) }
         case .textInput(let input):
             TextInputExerciseView(exercise: input) { record($0, for: exercise) }
-        case .matching, .wordOrder, .vocabCard:
+        case .matching, .wordOrder, .vocabCard, .scene, .tip, .speak, .roleplay:
             EmptyView()
         }
     }
@@ -153,7 +153,7 @@ struct ListeningSessionView: View {
         case .textInput(let input):
             correctAnswer = input.fullSolution
             explanation = exercise.translation
-        case .matching, .wordOrder, .vocabCard:
+        case .matching, .wordOrder, .vocabCard, .scene, .tip, .speak, .roleplay:
             correctAnswer = ""
             explanation = nil
         }

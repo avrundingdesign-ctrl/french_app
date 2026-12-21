@@ -55,7 +55,8 @@ final class ContentStore {
     /// Niveau, auf dem eine Vokabel eingeführt wird (erste Lektion zählt).
     let vocabLevelByID: [String: CEFRLevel]
 
-    init(bundle: Bundle, direction: CourseDirection = .french) throws {
+    /// `units` ersetzt den gebündelten Kursplan (nur Tests: eigene kleine Einheiten).
+    init(bundle: Bundle, direction: CourseDirection = .french, units: [CourseUnit]? = nil) throws {
         self.direction = direction
         let decoder = JSONDecoder()
         let suffix = direction.contentSuffix
@@ -88,7 +89,7 @@ final class ContentStore {
         } else {
             self.grammarPractice = [:]
         }
-        self.units = try load("course" + suffix, as: CourseFile.self).units
+        self.units = try units ?? load("course" + suffix, as: CourseFile.self).units
         self.exams = try load("exams" + suffix, as: ExamFile.self).exams
         self.examByLevel = Dictionary(uniqueKeysWithValues: exams.map { ($0.level, $0) })
         self.minimalPairs = try load("listening" + suffix, as: ListeningFile.self).minimalPairs
@@ -106,7 +107,7 @@ final class ContentStore {
         var unitLookup: [String: CourseUnit] = [:]
         var vocabLevels: [String: CEFRLevel] = [:]
         // Stabil nach Niveau sortieren (JSON-Reihenfolge innerhalb eines Niveaus bleibt).
-        let sortedUnits = units.enumerated()
+        let sortedUnits = self.units.enumerated()
             .sorted { ($0.element.level.sortIndex, $0.offset) < ($1.element.level.sortIndex, $1.offset) }
             .map(\.element)
         for unit in sortedUnits {
@@ -187,6 +188,14 @@ final class ContentStore {
     /// Grammatikregeln eines Niveaus in Kursreihenfolge.
     func grammarRules(for level: CEFRLevel) -> [GrammarRule] {
         grammarRules.filter { $0.level == level }
+    }
+
+    /// Die Stationen einer Einheit: Regeln, die zuerst in einer ihrer Lektionen vorkommen.
+    /// Auf sie wartet der Treffpunkt.
+    func grammarRules(in unit: CourseUnit) -> [GrammarRule] {
+        grammarRules.filter { rule in
+            lessons(covering: rule.id).first.flatMap { unitByLessonID[$0.id]?.id } == unit.id
+        }
     }
 
     /// Zusatzübungen einer Grammatik-Station aus der Übungsbank.

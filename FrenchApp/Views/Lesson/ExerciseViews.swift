@@ -6,19 +6,27 @@ struct MCExerciseView: View {
     let exercise: MCExercise
     /// Im Prüfungsmodus false: die Auswahl wird markiert, aber nicht aufgelöst.
     var revealsSolution = true
+    /// Ohne Figur und Sprechblase, nur der Auftrag — im Gespräch steht die Frage darüber.
+    var showsHeader = true
     let onAnswered: (AnswerOutcome) -> Void
 
     @State private var selectedIndex: Int?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            ExerciseHeader(
-                instruction: exercise.instruction,
-                prompt: exercise.prompt,
-                detail: exercise.promptDetail,
-                audio: exercise.promptAudio,
-                mood: reactionMood
-            )
+        VStack(alignment: .leading, spacing: showsHeader ? 20 : 12) {
+            if showsHeader {
+                ExerciseHeader(
+                    instruction: exercise.instruction,
+                    prompt: exercise.prompt,
+                    detail: exercise.promptDetail,
+                    audio: exercise.promptAudio,
+                    mood: reactionMood
+                )
+            } else {
+                Text(exercise.instruction)
+                    .font(.headline.weight(.heavy))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
 
             VStack(spacing: 12) {
                 ForEach(exercise.options.indices, id: \.self) { index in
@@ -54,6 +62,15 @@ struct MCExerciseView: View {
                 }
             }
         }
+        #if DEBUG
+        .task {
+            // Für Screenshots: tippt wie ein Mensch eine falsche Antwort an.
+            guard ProcessInfo.processInfo.arguments.contains("--demo-tap-wrong") else { return }
+            try? await Task.sleep(for: .seconds(2))
+            guard !Task.isCancelled else { return }
+            select((exercise.correctIndex + 1) % exercise.options.count)
+        }
+        #endif
     }
 
     private func select(_ index: Int) {
@@ -310,6 +327,8 @@ struct TextInputExerciseView: View {
     let exercise: TextInputExercise
     /// Bei Lesetexten aus: die Tastatur würde sonst sofort den Text verdecken.
     var autoFocus = true
+    /// Ohne Figur und Sprechblase — im Gespräch steht die Frage darüber.
+    var showsHeader = true
     let onAnswered: (AnswerOutcome) -> Void
 
     @State private var text = ""
@@ -319,13 +338,26 @@ struct TextInputExerciseView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            ExerciseHeader(
-                instruction: exercise.instruction,
-                prompt: promptLine,
-                detail: exercise.translation,
-                mood: wasCorrect.map { $0 ? .happy : .oops } ?? (focused ? .thinking : .idle),
-                character: .plume
-            )
+            if showsHeader {
+                ExerciseHeader(
+                    instruction: exercise.instruction,
+                    prompt: promptLine,
+                    detail: exercise.translation,
+                    mood: wasCorrect.map { $0 ? .happy : .oops } ?? (focused ? .thinking : .idle),
+                    character: .plume
+                )
+            } else {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(exercise.instruction)
+                        .font(.headline.weight(.heavy))
+                    if let prompt = exercise.promptText {
+                        Text(prompt)
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
 
             if let hint = exercise.hint {
                 Label(hint, systemImage: "lightbulb.fill")

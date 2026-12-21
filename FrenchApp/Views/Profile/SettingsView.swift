@@ -32,6 +32,7 @@ struct SettingsView: View {
                 courseSection(settings)
                 trainingSection(settings)
                 voiceSection(settings)
+                ReminderSection(direction: settings.courseDirection)
                 certificateSection(settings)
             }
 
@@ -151,7 +152,11 @@ struct SettingsView: View {
         Section {
             Picker("Kurs", selection: Binding(
                 get: { settings.courseDirection },
-                set: { settings.courseDirection = $0 }
+                set: { direction in
+                    settings.courseDirection = direction
+                    // Der Text der Erinnerung nennt die Lernsprache.
+                    Task { await Reminder.reschedule(direction: direction) }
+                }
             )) {
                 ForEach(CourseDirection.allCases) { direction in
                     Text("\(direction.flag) \(direction.targetLanguageName) lernen").tag(direction)
@@ -276,6 +281,9 @@ struct SettingsView: View {
         for item in progress { context.delete(item) }
         for mistake in mistakes { context.delete(mistake) }
         for station in grammarProgress { context.delete(station) }
+        for direction in CourseDirection.allCases {
+            UserDefaults.standard.removeObject(forKey: SpeedRound.recordKey(direction))
+        }
     }
 
     private var appVersion: String {

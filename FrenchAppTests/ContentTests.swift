@@ -72,6 +72,15 @@ final class ContentTests: XCTestCase {
                 case .vocabCard(let card):
                     XCTAssertFalse(card.word.isEmpty, exercise.id)
                     XCTAssertFalse(card.translation.isEmpty, exercise.id)
+                case .scene(let scene):
+                    XCTAssertTrue(scene.lines.allSatisfy { $0.translation != nil }, "\(exercise.id): Zeile ohne Übersetzung")
+                case .tip(let tip):
+                    XCTAssertFalse(tip.text.isEmpty, exercise.id)
+                    XCTAssertFalse(tip.examples.isEmpty, exercise.id)
+                case .speak(let speak):
+                    XCTAssertTrue(speak.lines.contains(where: \.isLearner), exercise.id)
+                case .roleplay(let turn):
+                    XCTAssertFalse(turn.correctLine.text.isEmpty, exercise.id)
                 }
             }
         }

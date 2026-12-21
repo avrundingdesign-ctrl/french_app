@@ -14,8 +14,14 @@ schnelle Weg ohne Xcode und der Haken für CI/pre-commit.
 
 import json
 import os
+import re
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from merge_content import unit_stats  # noqa: E402
+from station_words import UNIT_TYPES, dialogue_lines, split_line  # noqa: E402
 
 # FRENCHAPP_CONTENT_DIR: eine Kopie prüfen (merge_content.py --check).
 CONTENT_DIR = Path(
@@ -46,7 +52,11 @@ GRAMMAR_PRACTICE_TYPES = {"cloze", "conjugation", "mcSentence", "errorCorrection
 LESSON_TYPES = {
     "vocabIntro", "vocabProd", "matching", "cloze", "conjugation", "wordOrder",
     "mcSentence", "translate", "errorCorrection", "reading", "listening", "dictation",
-}
+} | UNIT_TYPES  # scene, tip, speak, roleplay: nur in Lektionen
+# Einheiten-Aufbau (grammatik-ausbau/FORMAT-EINHEITEN.md).
+LESSON_KINDS = {"words", "sentences", "story", "apply", "checkpoint"}
+MOODS = {"happy", "oops", "thinking", "wave", "cheer"}
+SCENERY_SWIFT = Path(__file__).resolve().parent.parent / "FrenchApp" / "Views" / "Home" / "RoadScenery.swift"
 # Fragen zu Lese-/Hörtexten (siehe ExerciseFactory.contextQuestion).
 READING_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "errorCorrection"}
 LISTENING_QUESTION_TYPES = {"mcSentence", "cloze", "translate", "dictation"}
@@ -76,6 +86,9 @@ RULES_STRICT_LESSONS = {"": {"A1"}, "_de": set()}
 SENTENCE_TYPED_TYPES = {"translate", "dictation"}
 CLOSING_TYPES = {"translate", "dictation", "reading", "listening"}
 MAX_SENTENCE_TYPED = 4
+# „Anwenden“ und Treffpunkt: bis zu 8 und ohne Schlussteil-Pflicht (kaum Neues).
+FREE_SENTENCE_KINDS = {"apply", "checkpoint"}
+MAX_SENTENCE_TYPED_FREE = 8
 # E2: Eine Station hat insgesamt mindestens so viele Aufgaben (beim Öffnen: eine Runde).
 GRAMMAR_PRACTICE_TOTAL = 15
 
@@ -155,6 +168,8 @@ def sentence_tasks(exercises):
         elif ex.get("type") in ("reading", "listening"):
             tasks += [(i, k) for k, q in enumerate(ex.get("questions") or [])
                       if q.get("type") in SENTENCE_TYPED_TYPES]
+        elif ex.get("type") == "roleplay":
+            tasks += [(i, k) for k, turn in enumerate(ex.get("turns") or []) if turn.get("typed")]
     closing = len(exercises)
     while closing > 0 and exercises[closing - 1].get("type") in CLOSING_TYPES:
         closing -= 1
@@ -166,13 +181,18 @@ def task_ref(task):
     return f"#{index}" + (f".{sub}" if sub is not None else "")
 
 
+def sentence_limit(lesson):
+    return MAX_SENTENCE_TYPED_FREE if lesson.get("kind") in FREE_SENTENCE_KINDS else MAX_SENTENCE_TYPED
+
+
 def sentence_findings(lesson):
     """B4-Befunde einer Lektion als Texte (leer = eingehalten)."""
     tasks, closing = sentence_tasks(lesson["exercises"])
     out = []
-    if len(tasks) > MAX_SENTENCE_TYPED:
-        out.append(f"{len(tasks)} Satz-Tippaufgaben, höchstens {MAX_SENTENCE_TYPED}")
-    early = [t for t in tasks if t[0] < closing]
+    limit = sentence_limit(lesson)
+    if len(tasks) > limit:
+        out.append(f"{len(tasks)} Satz-Tippaufgaben, höchstens {limit}")
+    early = [] if lesson.get("kind") in FREE_SENTENCE_KINDS else [t for t in tasks if t[0] < closing]
     if early:
         out.append(f"Satz-Tippaufgabe vor dem Schlussteil (ab #{closing}): {', '.join(map(task_ref, early))}")
     return out
@@ -192,7 +212,7 @@ def check_lesson_rules(suffix, label, course, errors, warnings):
             if is_strict_lesson(suffix, lesson["id"], unit["level"]):
                 errors += [f"{lesson['id']}: {f} (B4)" for f in found]
             else:
-                too_many += any(f.endswith(f"höchstens {MAX_SENTENCE_TYPED}") for f in found)
+                too_many += any("höchstens" in f for f in found)
                 too_early += any(f.startswith("Satz-Tippaufgabe vor") for f in found)
     if too_many or too_early:
         warnings.append(
@@ -225,6 +245,7 @@ def check_grammar_structure(suffix, title, rules, course, bank, errors, warnings
         strict = first is not None and is_strict_lesson(suffix, order[first], level_of[order[first]])
         # Eine Station darf zusammen mit ihrer Lektion öffnen (opensAfter = die Lektion
         # davor), damit man die Erklärung schon vor der Lektion lesen kann — nicht früher.
+        # Die Lektion davor darf auch der Treffpunkt der vorigen Einheit sein.
         if opens is not None and first is not None and order.index(opens) < first - 1:
             errors.append(f"{where}: opensAfter {opens} liegt mehr als eine Lektion vor der ersten verknüpften Lektion")
         # E1: Sie öffnet aber auch nicht später.
@@ -340,11 +361,168 @@ def check_dictation(ex, where, target_key, errors):
         errors.append(f"{where}: Diktat enthält nicht tippbare Zeichen {odd}")
 
 
-def check_lesson_spec(ex, where, check, verbs, target_key, errors):
+def filled(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def check_line(line, where, errors):
+    """Gesprächszeile {fr, de, mood?} — fehlt eine Sprache, lädt die App den Kurs nicht."""
+    if not isinstance(line, dict) or not filled(line.get("fr")) or not filled(line.get("de")):
+        errors.append(f"{where}: braucht fr und de")
+        return
+    if line.get("mood") is not None and line["mood"] not in MOODS:
+        errors.append(f"{where}: unbekannter mood {line['mood']!r} ({sorted(MOODS)})")
+
+
+def check_same_lines(first, second, where, names, errors):
+    a, b = len(dialogue_lines(first)), len(dialogue_lines(second))
+    if a != b:
+        errors.append(f"{where}: {names[0]} hat {a} Zeilen, {names[1]} {b}")
+
+
+def check_turn(turn, where, target_key, errors):
+    for key in ("speaker", "task"):
+        if not filled(turn.get(key)):
+            errors.append(f"{where}: {key} fehlt")
+    if turn.get("line") is not None:
+        check_line(turn["line"], f"{where} line", errors)
+    options, typed = turn.get("options"), turn.get("typed")
+    if (options is None) == (typed is None):
+        errors.append(f"{where}: genau eins von options und typed")
+        return
+    if typed is not None:
+        check_line(typed, f"{where} typed", errors)
+        for key in ("reaction", "wrongReaction"):
+            if typed.get(key) is None:
+                errors.append(f"{where}: typed ohne {key}")
+            else:
+                check_line(typed[key], f"{where} {key}", errors)
+        return
+    if not 2 <= len(options) <= 4:
+        errors.append(f"{where}: 2–4 options, hat {len(options)}")
+    correct = sum(1 for o in options if o.get("correct") is True)
+    if correct != 1:
+        errors.append(f"{where}: genau eine Option braucht correct: true, hat {correct}")
+    texts = [o.get(target_key) for o in options]
+    if len(set(texts)) != len(texts):
+        errors.append(f"{where}: doppelte Optionstexte")
+    for k, option in enumerate(options):
+        check_line(option, f"{where} option {k}", errors)
+        if option.get("reaction") is None:
+            errors.append(f"{where} option {k}: reaction fehlt")
+        else:
+            check_line(option["reaction"], f"{where} option {k} reaction", errors)
+
+
+def check_unit_spec(ex, where, target_key, rules, errors, warnings):
+    """scene, tip, speak, roleplay. Vokabel-IDs prüft die Lektionsschleife."""
+    t = ex["type"]
+    passage, translation = ex.get("passage"), ex.get("translation")
+    if t == "scene":
+        if not filled(passage) or not filled(translation):
+            errors.append(f"{where}: scene braucht passage und translation")
+            return
+        check_same_lines(passage, translation, where, ("passage", "translation"), errors)
+        for line in dialogue_lines(passage):
+            if not split_line(line)[0]:
+                warnings.append(f"{where}: Zeile ohne „Name : Text“: {line.strip()!r}")
+    elif t == "tip":
+        if not filled(ex.get("text")):
+            errors.append(f"{where}: tip ohne text")
+        if not filled(ex.get("fr")) or not filled(ex.get("de")):
+            errors.append(f"{where}: tip ohne Beispiel (fr und de)")
+        else:
+            check_same_lines(ex["fr"], ex["de"], where, ("fr", "de"), errors)
+        if ex.get("rule") is not None and ex["rule"] not in rules:
+            errors.append(f"{where}: unbekannte Regel {ex['rule']}")
+    elif t == "speak":
+        if passage is None and ex.get("role") is None:
+            if not filled(ex.get("fr")) or not filled(ex.get("de")):
+                errors.append(f"{where}: speak braucht fr und de")
+            return
+        role = ex.get("role")
+        if not filled(passage) or not filled(role):
+            errors.append(f"{where}: speak als Rolle braucht passage und role")
+            return
+        if not any(split_line(line)[0] == role for line in dialogue_lines(passage)):
+            errors.append(f"{where}: keine Zeile der role {role}")
+        check_same_lines(passage, translation, where, ("passage", "translation"), errors)
+    else:
+        if not filled(ex.get("role")):
+            errors.append(f"{where}: roleplay ohne role")
+        if not ex.get("turns"):
+            errors.append(f"{where}: roleplay ohne turns")
+        for k, turn in enumerate(ex.get("turns") or []):
+            check_turn(turn, f"{where} turn {k}", target_key, errors)
+
+
+def scenery_names():
+    """Kulissennamen aus den case-Zeilen von `enum SceneryProp` (Postkartenmotive)."""
+    names, inside = set(), False
+    for line in SCENERY_SWIFT.read_text(encoding="utf-8").splitlines() if SCENERY_SWIFT.exists() else []:
+        if line.startswith("enum SceneryProp"):
+            inside = True
+        elif inside:
+            if re.match(r"\s*(var|func) |}", line):
+                break
+            match = re.match(r"\s*case ([\w, ]+)$", line)
+            if match:
+                names.update(name.strip() for name in match.group(1).split(",") if name.strip())
+    return names
+
+
+def check_units(label, course, errors, warnings):
+    """Einheiten-Aufbau: kind, Treffpunkt, Postkarte und D1 je Einheit."""
+    motifs = scenery_names()
+    for unit in course["units"]:
+        where = f"Einheit {unit['id']}"
+        lessons = unit["lessons"]
+        postcard = unit.get("postcard")
+        if postcard is not None:
+            missing = [k for k in ("motif", "from", "fr", "de") if not filled(postcard.get(k))]
+            if missing:
+                errors.append(f"{where}: postcard ohne {', '.join(missing)}")
+            if filled(postcard.get("motif")) and postcard["motif"] not in motifs:
+                errors.append(f"{where}: postcard.motif {postcard['motif']!r} ist keine Kulisse (SceneryProp)")
+        for i, lesson in enumerate(lessons):
+            kind = lesson.get("kind")
+            if kind is None:
+                continue
+            if kind not in LESSON_KINDS:
+                errors.append(f"{lesson['id']}: unbekanntes kind {kind!r}")
+            if any(ex.get("type") == "conjugation" or
+                   any(q.get("type") == "conjugation" for q in ex.get("questions") or [])
+                   for ex in lesson["exercises"]):
+                warnings.append(f"{label}: {lesson['id']} hat Konjugationsübungen (im neuen Aufbau steht die Tabelle in der Station)")
+            if kind != "checkpoint":
+                continue
+            if i != len(lessons) - 1:
+                errors.append(f"{lesson['id']}: checkpoint muss die letzte Lektion der Einheit sein")
+            if lesson.get("newVocab"):
+                errors.append(f"{lesson['id']}: checkpoint führt keine Wörter ein (newVocab leer)")
+            if lesson.get("grammar"):
+                errors.append(f"{lesson['id']}: checkpoint verknüpft keine Regeln (grammar fehlt)")
+            for key in ("goal", "postcard"):
+                if not unit.get(key):
+                    errors.append(f"{where}: hat einen Treffpunkt, aber kein {key}")
+        if lessons and all(l.get("kind") for l in lessons):
+            total, typed, reading, listening = unit_stats(unit)
+            found = []
+            if total and typed < 0.3 * total:
+                found.append(f"getippt {typed / total:.0%} (≥ 30 %)")
+            found += [f"kein {name}" for name, there in (("reading", reading), ("listening", listening)) if not there]
+            if found:
+                warnings.append(f"{label}: {where}: D1 — {', '.join(found)}")
+
+
+def check_lesson_spec(ex, where, check, verbs, target_key, errors, rules=(), warnings=None):
     """Lektions-Spec: Typ bekannt, Lese-/Hör-/Diktataufgaben samt ihrer Fragen."""
     t = ex.get("type")
     if t not in LESSON_TYPES:
         errors.append(f"{where}: unbekannter Typ {t!r} (die App würde beim Laden abstürzen)")
+        return
+    if t in UNIT_TYPES:
+        check_unit_spec(ex, where, target_key, rules, errors, warnings if warnings is not None else [])
         return
     if t == "dictation":
         check_dictation(ex, where, target_key, errors)
@@ -531,7 +709,7 @@ def validate_german_course(vocab, errors, warnings):
                     if vocab_id not in vocab:
                         errors.append(f"{where}: Vokabel {vocab_id} fehlt")
                 try:
-                    check_lesson_spec(ex, where, check_spec_de, verbs_de, "de", errors)
+                    check_lesson_spec(ex, where, check_spec_de, verbs_de, "de", errors, rules_de, warnings)
                 except KeyError as missing:
                     errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
@@ -543,6 +721,7 @@ def validate_german_course(vocab, errors, warnings):
     if dupes:
         errors.append(f"DE-Kurs: Vokabeln mehrfach eingeführt: {sorted(dupes)}")
 
+    check_units("DE-Kurs", course, errors, warnings)
     check_lesson_rules("_de", "DE-Kurs", course, errors, warnings)
     bank_de = check_grammar_practice("_de", rules_de, check_spec_de, verbs_de, errors, set(lesson_ids))
     check_grammar_structure("_de", "DE-Kurs", rules_de, course, bank_de, errors, warnings)
@@ -692,10 +871,11 @@ def main() -> int:
                     if vocab_id not in vocab:
                         errors.append(f"{where}: Vokabel {vocab_id} fehlt")
                 try:
-                    check_lesson_spec(ex, where, check_spec, verbs, "fr", errors)
+                    check_lesson_spec(ex, where, check_spec, verbs, "fr", errors, rules, warnings)
                 except KeyError as missing:
                     errors.append(f"{where}: Pflichtfeld {missing} fehlt")
 
+    check_units("FR-Kurs", course, errors, warnings)
     check_lesson_rules("", "FR-Kurs", course, errors, warnings)
     bank = check_grammar_practice("", rules, check_spec, verbs, errors, set(lesson_ids))
     check_grammar_structure("", "FR-Kurs", rules, course, bank, errors, warnings)
