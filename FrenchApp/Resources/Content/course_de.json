@@ -13244,13 +13244,18 @@
       "title": "Wetter & Freizeit — Météo et loisirs",
       "level": "A1",
       "icon": "sun.max",
+      "goal": "Je sais parler du temps et de mes loisirs, et inviter quelqu'un.",
+      "postcard": {
+        "motif": "pine",
+        "from": "Herr Meier",
+        "fr": "Salut, Marie ! La pièce sans fenêtre est maintenant ouverte. Tous les jours, à partir de trois heures. Karl",
+        "de": "Hallo, Marie! Der Raum ohne Fenster ist jetzt geöffnet. Jeden Tag, ab drei Uhr. Karl"
+      },
       "lessons": [
         {
           "id": "de_a1_freizeit_l1",
           "title": "Wie ist das Wetter? — Quel temps fait-il ?",
-          "grammar": [
-            "de_g_temporal"
-          ],
+          "kind": "words",
           "newVocab": [
             "v_le_temps",
             "v_il_fait_beau",
@@ -13268,37 +13273,27 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Il neige !",
+              "context": "Dimanche matin. Hugo repart aujourd'hui. Depuis hier, Marie ne veut pas le croire.",
+              "passage": "Hugo: Marie, es schneit!\nMarie: Ja, es ist sehr kalt. Und in Lyon?\nHugo: In Lyon regnet es. Marie! Das war Herr Meier!\nMarie: Herr Meier? Nein! Er mag keine Leute!\nHugo: Und wer ist immer hier? Und wer hat Kaiser?\nMarie: Hugo … Kaiser wohnt in vier Wohnungen!",
+              "translation": "Marie, il neige !\nOui, il fait très froid. Et à Lyon ?\nÀ Lyon, il pleut. Marie ! C'était monsieur Meier !\nMonsieur Meier ? Non ! Il n'aime pas les gens !\nEt qui est toujours là ? Et qui a Kaiser ?\nHugo… Kaiser habite dans quatre appartements !",
+              "vocab": [
+                "v_il_neige",
+                "v_il_fait_froid",
+                "v_il_pleut"
+              ],
+              "marks": [
+                "Wohnungen"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_temps",
                 "v_il_fait_beau",
                 "v_il_fait_chaud",
                 "v_il_fait_froid"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Marie trägt einen Mantel. Es ist ___.",
-              "answer": "kalt",
-              "choices": [
-                "kalt",
-                "warm",
-                "heiß"
-              ],
-              "translation": "Marie porte un manteau. Il fait froid.",
-              "vocab": [
-                "v_il_fait_froid"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Wie ist das ___ heute? — Es ist schön.",
-              "answer": "Wetter",
-              "translation": "Quel temps fait-il aujourd'hui ? — Il fait beau.",
-              "hint": "(le temps)",
-              "vocab": [
-                "v_le_temps",
-                "v_il_fait_beau"
               ]
             },
             {
@@ -13311,34 +13306,65 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Heute ___ es. Ich bleibe zu Hause.",
-              "answer": "regnet",
-              "translation": "Aujourd'hui, il pleut. Je reste à la maison.",
-              "hint": "(regnen)",
-              "vocab": [
-                "v_il_pleut"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Aujourd'hui, il neige.",
-              "de": "Heute schneit es.",
-              "altAnswers": [
-                "Es schneit heute."
+              "type": "mcSentence",
+              "question": "D'après Hugo, qui écrit les petits mots ?",
+              "answer": "Herr Meier",
+              "distractors": [
+                "Frau Yilmaz",
+                "Tom"
               ],
               "vocab": [
                 "v_il_neige"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Es regnet. Ich mag den ___ nicht.",
-              "answer": "Regen",
-              "translation": "Il pleut. Je n'aime pas la pluie.",
-              "hint": "(la pluie)",
+              "type": "tip",
+              "passageTitle": "es regnet, es ist kalt",
+              "text": "Pour parler du temps, prends es, comme « il » dans « il pleut ». « Il fait froid » se dit avec sein : es ist kalt.",
+              "fr": "Aujourd'hui, il pleut.\nIl fait chaud.",
+              "de": "Heute regnet es.\nEs ist warm.",
               "vocab": [
-                "v_la_pluie"
+                "v_il_pleut",
+                "v_il_fait_froid"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ regnet heute.",
+              "answer": "Es",
+              "translation": "Il pleut aujourd'hui.",
+              "choices": [
+                "Es",
+                "Er",
+                "Ich"
+              ],
+              "vocab": [
+                "v_il_pleut"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Heute ist es sehr ___.",
+              "answer": "kalt",
+              "translation": "Il fait très froid aujourd'hui.",
+              "vocab": [
+                "v_il_fait_froid"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Une petite phrase de trop",
+              "context": "Lundi. Herr Meier balaie la neige devant l'immeuble. Marie veut en savoir plus.",
+              "passage": "Marie: Guten Morgen, Herr Meier! Schönes Wetter!\nHerr Meier: Schön? Es ist kalt, und es schneit jeden Tag.\nMarie: Mögen Sie den Winter nicht?\nHerr Meier: Nein. Aber der Frühling in Lyon ist schön!\nMarie: In Lyon? Waren Sie schon in Lyon?\nHerr Meier: Ich … Oh, die Sonne! Auf Wiedersehen!",
+              "translation": "Bonjour, monsieur Meier ! Beau temps !\nBeau ? Il fait froid et il neige tous les jours.\nVous n'aimez pas l'hiver ?\nNon. Mais le printemps à Lyon est beau !\nÀ Lyon ? Vous êtes déjà allé à Lyon ?\nJe… Oh, le soleil ! Au revoir !",
+              "vocab": [
+                "v_le_temps",
+                "v_il_fait_beau",
+                "v_il_fait_froid",
+                "v_il_neige",
+                "v_lhiver",
+                "v_le_printemps",
+                "v_le_soleil"
               ]
             },
             {
@@ -13352,39 +13378,73 @@
               ]
             },
             {
-              "type": "matching",
+              "type": "mcSentence",
+              "question": "Qu'est-ce que Herr Meier ne voulait pas dire ?",
+              "answer": "Qu'il connaît Lyon",
+              "distractors": [
+                "Qu'il a perdu Kaiser",
+                "Qu'il a froid"
+              ],
               "vocab": [
-                "v_il_pleut",
-                "v_il_neige",
-                "v_le_soleil",
-                "v_la_pluie",
-                "v_lete",
+                "v_le_printemps"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "im Winter",
+              "text": "Avec une saison, dis toujours im : im Frühling, im Sommer, im Herbst, im Winter.",
+              "fr": "En hiver, il fait froid.\nAu printemps, il pleut souvent.",
+              "de": "Im Winter ist es kalt.\nIm Frühling regnet es oft.",
+              "rule": "de_g_temporal",
+              "vocab": [
+                "v_lhiver",
+                "v_le_printemps"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ Winter trinke ich viel Tee.",
+              "answer": "Im",
+              "translation": "En hiver, je bois beaucoup de thé.",
+              "vocab": [
                 "v_lhiver"
               ]
             },
             {
-              "type": "errorCorrection",
-              "text": "Im Winter es schneit oft.",
-              "answer": "Im Winter schneit es oft.",
-              "distractors": [
-                "Im Winter schneit oft es.",
-                "Am Winter schneit es oft."
-              ],
-              "translation": "En hiver, il neige souvent.",
-              "hint": "Le verbe conjugué en 2e position !",
+              "type": "matching",
               "vocab": [
-                "v_lhiver",
-                "v_il_neige"
+                "v_le_soleil",
+                "v_la_pluie",
+                "v_la_saison",
+                "v_le_printemps",
+                "v_lautomne"
               ]
             },
             {
-              "type": "translate",
-              "fr": "En été, il fait chaud.",
-              "de": "Im Sommer ist es warm.",
-              "altAnswers": [
-                "Im Sommer ist es heiß.",
-                "Es ist im Sommer warm.",
-                "Es ist im Sommer heiß."
+              "type": "tip",
+              "passageTitle": "s au début",
+              "text": "Au début d'un mot, s devant une voyelle se prononce comme « z ».",
+              "fr": "le soleil\nl'été",
+              "de": "die Sonne\nder Sommer",
+              "vocab": [
+                "v_le_soleil",
+                "v_lete"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Im Sommer ist es warm.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Im ___ ist es warm.",
+                  "answer": "Sommer",
+                  "translation": "En été, il fait chaud.",
+                  "vocab": [
+                    "v_lete"
+                  ]
+                }
               ],
               "vocab": [
                 "v_lete",
@@ -13392,78 +13452,50 @@
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Im Herbst regnet es oft.",
-              "fr": "En automne, il pleut souvent.",
+              "type": "speak",
+              "fr": "Le soleil est très beau.",
+              "de": "Die Sonne ist sehr schön.",
               "vocab": [
-                "v_lautomne",
-                "v_il_pleut"
+                "v_le_soleil"
               ]
             },
             {
-              "type": "reading",
-              "context": "Marie écrit un message à sa mère, à Lyon.",
-              "passageTitle": "Hallo Mama!",
-              "passage": "Hallo Mama,\nwie ist das Wetter in Lyon?\nIn Berlin ist es jetzt sehr kalt. Heute regnet es, und am Abend schneit es.\nIm Winter ist Berlin nicht schön.\nAber im Frühling und im Sommer ist es hier sehr schön, und es ist warm.\nIch mag den Sommer am liebsten!\nTschüs,\nMarie",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quel temps fait-il à Berlin aujourd'hui ?",
-                  "answer": "Il fait froid et il pleut.",
-                  "distractors": [
-                    "Il fait chaud et il y a du soleil.",
-                    "Il fait beau, mais il fait froid."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Am Abend ___ es in Berlin.",
-                  "answer": "schneit",
-                  "translation": "Le soir, il neige à Berlin.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_il_neige"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Im ___ und im Sommer ist es in Berlin sehr schön.",
-                  "answer": "Frühling",
-                  "translation": "Au printemps et en été, il fait très beau à Berlin.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_le_printemps"
-                  ]
-                }
+              "type": "wordOrder",
+              "fr": "Au printemps, il fait beau",
+              "de": "Im Frühling ist das Wetter schön",
+              "altAnswers": [
+                "Das Wetter ist im Frühling schön",
+                "Schön ist das Wetter im Frühling",
+                "Das Wetter ist schön im Frühling"
+              ],
+              "vocab": [
+                "v_le_printemps",
+                "v_le_temps"
               ]
             },
             {
-              "type": "listening",
-              "context": "Lena demande à Marie quelle saison elle aime.",
-              "audioScript": "Marie, welche Jahreszeit magst du? — Ich mag den Sommer. Und du? — Ich mag den Winter. Es schneit, und es ist kalt. Das finde ich schön! — Nein, danke! Ich mag die Sonne.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quelle saison Lena aime-t-elle ?",
-                  "answer": "L'hiver",
-                  "distractors": [
-                    "L'été",
-                    "Le printemps"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Welche Jahreszeit magst du?",
-                  "fr": "Quelle saison est-ce que tu aimes ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Es schneit, und es ist kalt.",
-                  "fr": "Il neige et il fait froid.",
-                  "altAnswers": [
-                    "Es schneit und es ist kalt."
-                  ]
-                }
+              "type": "translate",
+              "fr": "Il fait froid et il neige.",
+              "de": "Es ist kalt und es schneit.",
+              "altAnswers": [
+                "Es schneit und es ist kalt.",
+                "Es ist kalt und schneit.",
+                "Es schneit und ist kalt."
+              ],
+              "vocab": [
+                "v_il_fait_froid",
+                "v_il_neige"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Quel temps fait-il à Lyon ?",
+              "de": "Wie ist das Wetter in Lyon?",
+              "altAnswers": [
+                "Wie ist in Lyon das Wetter?"
+              ],
+              "vocab": [
+                "v_le_temps"
               ]
             }
           ]
@@ -13471,6 +13503,7 @@
         {
           "id": "de_a1_freizeit_l2",
           "title": "Die Monate — Les mois de l'année",
+          "kind": "sentences",
           "grammar": [
             "de_g_temporal"
           ],
@@ -13491,6 +13524,24 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Le calendrier de Herr Meier",
+              "context": "Dans l'entrée, il y a un nouveau calendrier, avec une règle pour chaque mois.",
+              "passage": "Lena: Schau, ein Kalender! „Januar: Fenster geschlossen!“\nMarie: „Februar und März: Fenster geschlossen!“\nLena: Und im Juli?\nMarie: „Fenster geöffnet. Aber keine Musik!“\nLena: Und im Dezember?\nMarie: Oh! Hier ist mein Name!\nLena: Marie! Du hast im Dezember Geburtstag!",
+              "translation": "Regarde, un calendrier ! « Janvier : fenêtres fermées ! »\n« Février et mars : fenêtres fermées ! »\nEt en juillet ?\n« Fenêtres ouvertes. Mais pas de musique ! »\nEt en décembre ?\nOh ! Il y a mon nom !\nMarie ! Ton anniversaire est en décembre !",
+              "vocab": [
+                "v_janvier",
+                "v_fevrier",
+                "v_mars",
+                "v_juillet",
+                "v_decembre"
+              ],
+              "marks": [
+                "Kalender",
+                "Geburtstag"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_mois",
@@ -13500,55 +13551,95 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Ein Jahr hat zwölf ___.",
-              "answer": "Monate",
-              "translation": "Une année a douze mois.",
-              "hint": "(le mois, au pluriel)",
-              "vocab": [
-                "v_le_mois"
-              ]
-            },
-            {
               "type": "vocabIntro",
               "vocab": [
                 "v_avril",
                 "v_mai",
-                "v_juin",
-                "v_juillet"
+                "v_juin"
               ]
             },
             {
-              "type": "cloze",
-              "text": "___ Juli ist es oft heiß.",
-              "answer": "Im",
-              "choices": [
-                "Im",
-                "Am",
-                "Um"
-              ],
-              "translation": "En juillet, il fait souvent chaud.",
+              "type": "tip",
+              "passageTitle": "im Januar",
+              "text": "Avec un mois aussi, dis im. Les mois sont des noms : ils prennent une majuscule.",
+              "fr": "En janvier, il fait froid.\nL'anniversaire de Lena est en mai.",
+              "de": "Im Januar ist es kalt.\nLena hat im Mai Geburtstag.",
+              "rule": "de_g_temporal",
               "vocab": [
-                "v_juillet"
+                "v_janvier",
+                "v_mai"
               ]
             },
             {
               "type": "cloze",
-              "text": "Januar, Februar, März, ___ …",
-              "answer": "April",
-              "translation": "janvier, février, mars, avril…",
+              "text": "Tom ist ___ April nach Berlin gekommen.",
+              "answer": "im",
+              "translation": "Tom est arrivé à Berlin en avril.",
               "vocab": [
                 "v_avril"
               ]
             },
             {
+              "type": "cloze",
+              "text": "Im ___ kommt der Frühling.",
+              "answer": "März",
+              "translation": "Le printemps arrive en mars.",
+              "vocab": [
+                "v_mars"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
+                "v_juillet",
                 "v_aout",
-                "v_septembre",
+                "v_septembre"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu veux dire : « L'anniversaire de Tom est en août. »",
+              "answer": "Tom hat im August Geburtstag.",
+              "distractors": [
+                "Tom ist im August Geburtstag.",
+                "Tom hat am August Geburtstag."
+              ],
+              "vocab": [
+                "v_aout"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
                 "v_octobre",
                 "v_novembre",
                 "v_decembre"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "um, am, im",
+              "text": "um pour l'heure, am pour le jour, im pour le mois et la saison.",
+              "fr": "Le cours est mardi à six heures et demie.\nEn août, il n'y a pas cours.",
+              "de": "Der Kurs ist am Dienstag um halb sieben.\nIm August ist kein Kurs.",
+              "rule": "de_g_temporal",
+              "vocab": [
+                "v_aout"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Der Kurs ist ___ Donnerstag.",
+              "answer": "am",
+              "translation": "Le cours est jeudi."
+            },
+            {
+              "type": "cloze",
+              "text": "Oktober, ___, Dezember",
+              "answer": "November",
+              "translation": "octobre, novembre, décembre",
+              "vocab": [
+                "v_novembre"
               ]
             },
             {
@@ -13558,126 +13649,64 @@
                 "v_mai",
                 "v_juin",
                 "v_juillet",
-                "v_aout",
+                "v_aout"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "En septembre, Marie est arrivée à Berlin",
+              "de": "Im September ist Marie nach Berlin gekommen",
+              "altAnswers": [
+                "Marie ist im September nach Berlin gekommen",
+                "Nach Berlin ist Marie im September gekommen"
+              ],
+              "vocab": [
+                "v_septembre"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Le calendrier de Herr Meier",
+              "context": "Dans l'entrée, il y a un nouveau calendrier, avec une règle pour chaque mois.",
+              "passage": "Lena: Schau, ein Kalender! „Januar: Fenster geschlossen!“\nMarie: „Februar und März: Fenster geschlossen!“\nLena: Und im Juli?\nMarie: „Fenster geöffnet. Aber keine Musik!“\nLena: Und im Dezember?\nMarie: Oh! Hier ist mein Name!\nLena: Marie! Du hast im Dezember Geburtstag!",
+              "translation": "Regarde, un calendrier ! « Janvier : fenêtres fermées ! »\n« Février et mars : fenêtres fermées ! »\nEt en juillet ?\n« Fenêtres ouvertes. Mais pas de musique ! »\nEt en décembre ?\nOh ! Il y a mon nom !\nMarie ! Ton anniversaire est en décembre !",
+              "vocab": [
+                "v_janvier",
+                "v_fevrier",
+                "v_mars",
+                "v_juillet",
                 "v_decembre"
               ]
             },
             {
               "type": "translate",
-              "fr": "En décembre, il fait froid.",
-              "de": "Im Dezember ist es kalt.",
+              "fr": "En juillet, il fait chaud.",
+              "de": "Im Juli ist es warm.",
               "altAnswers": [
-                "Es ist im Dezember kalt."
+                "Es ist im Juli warm.",
+                "Es ist warm im Juli.",
+                "Im Juli ist es heiß.",
+                "Es ist im Juli heiß.",
+                "Es ist heiß im Juli."
               ],
               "vocab": [
-                "v_decembre",
-                "v_il_fait_froid"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Lena fährt ___ August nach Spanien.",
-              "answer": "im",
-              "translation": "Lena part en Espagne en août.",
-              "hint": "am, um ou im ?",
-              "vocab": [
-                "v_aout"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Im Oktober Marie fährt nach Lyon.",
-              "answer": "Im Oktober fährt Marie nach Lyon.",
-              "distractors": [
-                "Am Oktober fährt Marie nach Lyon.",
-                "Im Oktober Marie nach Lyon fährt."
-              ],
-              "translation": "En octobre, Marie va à Lyon.",
-              "hint": "Le verbe conjugué en 2e position !",
-              "vocab": [
-                "v_octobre"
+                "v_juillet",
+                "v_il_fait_chaud"
               ]
             },
             {
               "type": "translate",
-              "fr": "Il neige en novembre ?",
-              "de": "Schneit es im November?",
+              "fr": "En janvier, il neige souvent.",
+              "de": "Im Januar schneit es oft.",
+              "altAnswers": [
+                "Es schneit im Januar oft.",
+                "Es schneit oft im Januar.",
+                "Oft schneit es im Januar."
+              ],
               "vocab": [
-                "v_novembre",
+                "v_janvier",
                 "v_il_neige"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Im Mai ist das Wetter oft schön.",
-              "fr": "En mai, il fait souvent beau.",
-              "vocab": [
-                "v_mai",
-                "v_il_fait_beau"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Lena raconte son année à Marie.",
-              "passageTitle": "Mein Jahr",
-              "passage": "Im Januar und im Februar ist es in Berlin kalt. Dann bleibe ich oft zu Hause.\nIm April fahre ich nach Italien.\nIm Juli und im August arbeite ich nicht. Dann bin ich mit Paul in Spanien.\nIm Oktober regnet es oft. Den Herbst mag ich nicht.\nIm Dezember kommen meine Eltern nach Berlin.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quand Lena est-elle en Espagne ?",
-                  "answer": "En juillet et en août",
-                  "distractors": [
-                    "En avril",
-                    "En juin et en juillet"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Im ___ fährt Lena nach Italien.",
-                  "answer": "April",
-                  "translation": "En avril, Lena va en Italie.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_avril"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Lena n'aime pas l'automne.",
-                  "de": "Lena mag den Herbst nicht.",
-                  "altAnswers": [
-                    "Den Herbst mag Lena nicht."
-                  ],
-                  "vocab": [
-                    "v_lautomne"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Tom demande à Marie quand elle part à Lyon.",
-              "audioScript": "Marie, wann fährst du nach Lyon? — Im Juli. Und du? — Ich fahre im August nach Hamburg. Im Juli arbeite ich.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quand Tom va-t-il à Hambourg ?",
-                  "answer": "En août",
-                  "distractors": [
-                    "En juillet",
-                    "En juin"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Wann fährst du nach Lyon?",
-                  "fr": "Quand est-ce que tu pars à Lyon ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Im Juli arbeite ich.",
-                  "fr": "En juillet, je travaille."
-                }
               ]
             }
           ]
@@ -13685,9 +13714,7 @@
         {
           "id": "de_a1_freizeit_l3",
           "title": "Geburtstag und Hobbys — Anniversaire et loisirs",
-          "grammar": [
-            "de_g_gern"
-          ],
+          "kind": "story",
           "newVocab": [
             "v_lanniversaire",
             "v_inviter",
@@ -13701,251 +13728,221 @@
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "On invite qui ?",
+              "context": "Lena, Tom et Marie préparent la fête d'anniversaire.",
+              "passage": "Lena: Marie hat am Samstag Geburtstag!\nTom: Super! Wir spielen Fußball!\nMarie: Tom, es schneit!\nLena: Wir laden Carlos und Jenny ein.\nMarie: Und ich lade Herrn Meier ein.\nTom: Herrn Meier?! Er hasst Partys!",
+              "translation": "Samedi, c'est l'anniversaire de Marie !\nSuper ! On joue au football !\nTom, il neige !\nOn invite Carlos et Jenny.\nEt moi, j'invite monsieur Meier.\nMonsieur Meier ?! Il déteste les fêtes !",
               "vocab": [
                 "v_lanniversaire",
-                "v_inviter",
-                "v_le_passe_temps"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Wann hast du ___? — Im März.",
-              "answer": "Geburtstag",
-              "translation": "C'est quand, ton anniversaire ? — En mars.",
-              "hint": "(l'anniversaire)",
-              "vocab": [
-                "v_lanniversaire"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "einladen",
-              "person": 2,
-              "tense": "praesens",
-              "translation": "il/elle invite",
-              "hint": "a → ä avec du et er ; ein va à la fin",
-              "vocab": [
-                "v_inviter"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Was ist dein ___? — Tanzen und Musik.",
-              "answer": "Hobby",
-              "choices": [
-                "Hobby",
-                "Geburtstag",
-                "Monat"
-              ],
-              "translation": "Quel est ton passe-temps ? — La danse et la musique.",
-              "vocab": [
-                "v_le_passe_temps"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
                 "v_jouer",
                 "v_le_football",
-                "v_nager"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Am Samstag spielt Paul ___.",
-              "answer": "Fußball",
-              "translation": "Le samedi, Paul joue au foot.",
-              "hint": "(le football)",
-              "vocab": [
-                "v_jouer",
-                "v_le_football"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Tom schwimmt gern, aber er spielt ___ Fußball.",
-              "answer": "lieber",
-              "choices": [
-                "lieber",
-                "mehr gern",
-                "gerner"
+                "v_inviter",
+                "v_detester"
               ],
-              "translation": "Tom aime nager, mais il préfère jouer au foot.",
-              "hint": "gern → lieber → am liebsten",
-              "vocab": [
-                "v_nager",
-                "v_le_football"
+              "marks": [
+                "laden",
+                "lade",
+                "ein",
+                "Herrn",
+                "hasst",
+                "Partys"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_lire",
-                "v_adorer",
-                "v_detester"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "lesen",
-              "person": 1,
-              "tense": "praesens",
-              "translation": "tu lis",
-              "hint": "e → ie avec du et er",
-              "vocab": [
-                "v_lire"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
                 "v_lanniversaire",
                 "v_inviter",
-                "v_jouer",
+                "v_le_passe_temps",
+                "v_jouer"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qu'est-ce qui surprend Tom ?",
+              "answer": "Marie invite Herr Meier.",
+              "distractors": [
+                "Marie déteste les fêtes.",
+                "Carlos ne vient pas."
+              ],
+              "vocab": [
+                "v_inviter"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich lade dich ein",
+              "text": "einladen se coupe en deux : ein va à la fin. La personne invitée se met à l'accusatif : Herr devient alors Herrn.",
+              "fr": "Je t'invite.\nJ'invite monsieur Meier.",
+              "de": "Ich lade dich ein.\nIch lade Herrn Meier ein.",
+              "rule": "de_g_trennbar",
+              "vocab": [
+                "v_inviter"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wir laden Carlos ___.",
+              "answer": "ein",
+              "translation": "Nous invitons Carlos.",
+              "choices": [
+                "ein",
+                "an",
+                "auf"
+              ],
+              "vocab": [
+                "v_inviter"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_football",
                 "v_nager",
                 "v_lire",
+                "v_adorer",
                 "v_detester"
               ]
             },
             {
-              "type": "vocabProd",
+              "type": "tip",
+              "passageTitle": "Marie liest gern",
+              "text": "Avec du et er/sie, le e de lesen devient ie : du liest, er liest.",
+              "fr": "J'aime lire.\nMarie lit beaucoup.",
+              "de": "Ich lese gern.\nMarie liest viel.",
+              "rule": "de_g_praesens_stark",
               "vocab": [
-                "v_adorer",
-                "v_le_passe_temps"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Marie adore lire.",
-              "de": "Marie liest sehr gern.",
-              "altAnswers": [
-                "Marie liest sehr gerne.",
-                "Marie liebt Lesen.",
-                "Marie liebt das Lesen.",
-                "Marie liebt es zu lesen."
-              ],
-              "hint": "« adorer » : plus fort que « gern » !",
-              "vocab": [
-                "v_adorer",
                 "v_lire"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Je déteste le football.",
-              "de": "Ich hasse Fußball.",
-              "altAnswers": [
-                "Fußball hasse ich.",
-                "Ich mag Fußball gar nicht.",
-                "Fußball mag ich gar nicht."
-              ],
-              "vocab": [
-                "v_detester",
-                "v_le_football"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Paul gern spielt Fußball.",
-              "answer": "Paul spielt gern Fußball.",
-              "distractors": [
-                "Gern Paul spielt Fußball.",
-                "Paul gern Fußball spielt."
-              ],
-              "translation": "Paul aime jouer au foot.",
-              "hint": "gern se place après le verbe conjugué.",
+              "type": "cloze",
+              "text": "Tom ___ gern Fußball.",
+              "answer": "spielt",
+              "translation": "Tom aime jouer au football.",
+              "hint": "spielen",
               "vocab": [
                 "v_jouer",
                 "v_le_football"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Lena lädt ihre Freunde ein.",
-              "fr": "Lena invite ses amis.",
+              "type": "cloze",
+              "text": "Marie ___ gern.",
+              "answer": "liest",
+              "translation": "Marie aime lire.",
+              "choices": [
+                "liest",
+                "lest",
+                "lese"
+              ],
               "vocab": [
-                "v_inviter"
+                "v_lire"
               ]
             },
             {
               "type": "reading",
-              "context": "Lena invite Marie à son anniversaire. Elle lui envoie un message.",
-              "passageTitle": "Einladung",
-              "passage": "Hallo Marie,\nam Samstag habe ich Geburtstag!\nIch mache eine Party und lade meine Freunde ein.\nDie Party ist um acht Uhr. Meine Adresse: Gartenstraße 12.\nWir essen Pizza, hören Musik und tanzen.\nKommst du? Paul kommt auch!\nLena",
+              "context": "Cette fois, c'est Marie qui accroche un petit mot, à une porte du rez-de-chaussée. (ab zehn Uhr : à partir de dix heures)",
+              "passageTitle": "Le petit mot de Marie",
+              "passage": "Guten Tag, Herr Meier!\nIch habe am Samstag Geburtstag, und ich lade Sie ein.\nDie Party ist um sechs Uhr, im dritten Stock.\nEs gibt Suppe und Tee. Kaiser kommt auch!\nUnd ab zehn Uhr ist es ruhig.\nMarie Laurent",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Que fait Lena samedi ?",
-                  "answer": "Elle fête son anniversaire avec ses amis.",
+                  "question": "Que promet Marie à Herr Meier ?",
+                  "answer": "Le calme à partir de 22 heures",
                   "distractors": [
-                    "Elle va au restaurant avec Paul.",
-                    "Elle invite Marie au cinéma."
+                    "De la musique à partir de 18 heures",
+                    "Une fête sans Kaiser"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "La fête commence quand ?",
+                  "answer": "Samedi à 18 heures",
+                  "distractors": [
+                    "Samedi à 22 heures",
+                    "Dimanche à 18 heures"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Die Party ist um ___ Uhr.",
-                  "answer": "acht",
-                  "altAnswers": [
-                    "8"
-                  ],
-                  "translation": "La fête est à huit heures.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Samedi, c'est l'anniversaire de Lena.",
-                  "de": "Am Samstag hat Lena Geburtstag.",
-                  "altAnswers": [
-                    "Lena hat am Samstag Geburtstag.",
-                    "Am Samstag ist Lenas Geburtstag.",
-                    "Lenas Geburtstag ist am Samstag."
-                  ],
+                  "text": "Marie hat am Samstag ___.",
+                  "answer": "Geburtstag",
+                  "translation": "Samedi, c'est l'anniversaire de Marie.",
                   "vocab": [
                     "v_lanniversaire"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_lanniversaire",
+                "v_inviter"
               ]
             },
             {
               "type": "listening",
-              "context": "Paul et Marie parlent de leurs loisirs.",
-              "audioScript": "Paul, was machst du gern? — Ich spiele gern Fußball. Und du, Marie? — Ich lese gern. Fußball? Nein, ich schwimme lieber!",
+              "context": "Dans l'entrée, Herr Meier lit le mot de Marie. Frau Yilmaz arrive.",
+              "passageTitle": "Frau Yilmaz insiste",
+              "audioScript": "Frau Yilmaz: Und? Gehen Sie zur Party?\nHerr Meier: Nein. Ich hasse Partys.\nFrau Yilmaz: Aber Frau Laurent ist sehr nett!\nHerr Meier: Ja. Aber ich bin alt und müde.\nFrau Yilmaz: Herr Meier! Jeanne hat Partys geliebt!\nHerr Meier: Hm … Um sechs Uhr, ja?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quel est le passe-temps de Paul ?",
-                  "answer": "Le football",
+                  "question": "Pourquoi Herr Meier change-t-il d'avis ?",
+                  "answer": "Frau Yilmaz lui parle de Jeanne.",
                   "distractors": [
-                    "La natation",
-                    "La lecture"
+                    "Frau Yilmaz lui offre du thé.",
+                    "Frau Yilmaz lui promet le calme."
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Ich ___ Partys.",
+                  "answer": "hasse",
+                  "translation": "Je déteste les fêtes.",
+                  "vocab": [
+                    "v_detester"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Was machst du gern?",
-                  "fr": "Qu'est-ce que tu aimes faire ?",
-                  "altAnswers": [
-                    "Was machst du gerne?"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Nein, ich schwimme lieber.",
-                  "fr": "Non, je préfère nager."
+                  "fr": "Je suis vieux et fatigué.",
+                  "de": "Ich bin alt und müde."
                 }
+              ],
+              "vocab": [
+                "v_detester",
+                "v_adorer"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "En été, j'aime nager.",
+              "de": "Im Sommer schwimme ich gern.",
+              "vocab": [
+                "v_nager",
+                "v_lete"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'invite Tom et Lena.",
+              "de": "Ich lade Tom und Lena ein.",
+              "altAnswers": [
+                "Tom und Lena lade ich ein.",
+                "Ich lade Lena und Tom ein.",
+                "Lena und Tom lade ich ein."
+              ],
+              "vocab": [
+                "v_inviter"
               ]
             }
           ]
         },
         {
           "id": "de_a1_freizeit_l4",
-          "title": "Letztes Wochenende — Le week-end dernier",
-          "grammar": [
-            "de_g_perfekt_haben",
-            "de_g_perfekt_sein"
-          ],
+          "title": "Letztes Jahr — L'année dernière",
+          "kind": "apply",
           "newVocab": [
             "v_dernier",
             "v_lannee",
@@ -13958,6 +13955,24 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Les premiers invités",
+              "context": "Samedi, six heures moins dix. Carlos et Jenny sont déjà là.",
+              "passage": "Carlos: Alles Gute, Marie! Wie alt bist du jetzt?\nMarie: Sechsundzwanzig!\nCarlos: Letztes Jahr war ich im Dezember am Strand!\nJenny: Und du, Marie? Bist du letztes Jahr ausgegangen?\nMarie: Ja, ich bin ins Museum gegangen.\nMarie: Aber es war geschlossen.",
+              "translation": "Bon anniversaire, Marie ! Tu as quel âge, maintenant ?\nVingt-six ans !\nL'année dernière, en décembre, j'étais à la plage !\nEt toi, Marie ? Tu es sortie, l'année dernière ?\nOui, je suis allée au musée.\nMais il était fermé.",
+              "vocab": [
+                "v_dernier",
+                "v_lannee",
+                "v_sortir",
+                "v_la_plage",
+                "v_le_musee"
+              ],
+              "marks": [
+                "Alles Gute",
+                "ausgegangen"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_dernier",
@@ -13967,59 +13982,6 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Letztes ___ war ich in Italien.",
-              "answer": "Jahr",
-              "translation": "L'année dernière, j'étais en Italie.",
-              "hint": "(l'année)",
-              "vocab": [
-                "v_dernier",
-                "v_lannee"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "L'année dernière, Marie habitait à Lyon.",
-              "de": "Letztes Jahr hat Marie in Lyon gewohnt.",
-              "altAnswers": [
-                "Marie hat letztes Jahr in Lyon gewohnt.",
-                "Letztes Jahr wohnte Marie in Lyon.",
-                "Marie wohnte letztes Jahr in Lyon.",
-                "Im letzten Jahr hat Marie in Lyon gewohnt.",
-                "Marie hat im letzten Jahr in Lyon gewohnt."
-              ],
-              "vocab": [
-                "v_dernier",
-                "v_lannee"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Hier soir, je suis sortie avec Lena.",
-              "de": "Gestern Abend bin ich mit Lena ausgegangen.",
-              "altAnswers": [
-                "Ich bin gestern Abend mit Lena ausgegangen."
-              ],
-              "hint": "(ausgehen)",
-              "vocab": [
-                "v_sortir"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Wir haben gemacht einen Spaziergang.",
-              "answer": "Wir haben einen Spaziergang gemacht.",
-              "distractors": [
-                "Wir sind einen Spaziergang gemacht.",
-                "Wir haben einen Spaziergang machen."
-              ],
-              "translation": "Nous avons fait une promenade.",
-              "hint": "Le participe va à la fin.",
-              "vocab": [
-                "v_la_promenade"
-              ]
-            },
-            {
               "type": "vocabIntro",
               "vocab": [
                 "v_la_plage",
@@ -14029,177 +13991,566 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Am Sonntag ___ Marie in die Berge gefahren.",
-              "answer": "ist",
-              "choices": [
-                "ist",
-                "hat",
-                "sind"
+              "type": "mcSentence",
+              "question": "Pourquoi Marie n'a-t-elle rien vu au musée ?",
+              "answer": "Il était fermé.",
+              "distractors": [
+                "Il était trop cher.",
+                "Elle est allée à la plage."
               ],
-              "translation": "Dimanche, Marie est allée à la montagne.",
-              "hint": "fahren : haben ou sein ?",
-              "vocab": [
-                "v_la_montagne"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Wir haben am Strand Fisch ___.",
-              "answer": "gegessen",
-              "translation": "Nous avons mangé du poisson sur la plage.",
-              "hint": "(essen)",
-              "vocab": [
-                "v_la_plage"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "schwimmen",
-              "person": 0,
-              "tense": "perfekt",
-              "translation": "j'ai nagé",
-              "hint": "Attention : avec sein !",
-              "vocab": [
-                "v_nager"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "La mer était froide.",
-              "de": "Das Meer war kalt.",
-              "vocab": [
-                "v_la_mer"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_la_plage",
-                "v_la_mer",
-                "v_la_montagne",
-                "v_le_musee",
-                "v_la_promenade",
-                "v_sortir"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich habe das Museum ___.",
-              "answer": "besichtigt",
-              "choices": [
-                "besichtigt",
-                "gebesichtigt",
-                "besichtigen"
-              ],
-              "translation": "J'ai visité le musée.",
-              "hint": "be- : pas de ge-",
               "vocab": [
                 "v_le_musee"
               ]
             },
             {
-              "type": "vocabProd",
+              "type": "tip",
+              "passageTitle": "letztes Jahr",
+              "text": "Avec « dernier », pas de im ni de am. La fin suit l'article : der Monat → letzten Monat, die Woche → letzte Woche, das Jahr → letztes Jahr.",
+              "fr": "L'année dernière, j'étais à Lyon.\nLe mois dernier, Marie était malade.",
+              "de": "Letztes Jahr war ich in Lyon.\nLetzten Monat war Marie krank.",
               "vocab": [
-                "v_la_plage",
-                "v_la_montagne"
+                "v_dernier",
+                "v_lannee"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Le week-end dernier, nous sommes allés au musée.",
-              "de": "Letztes Wochenende sind wir ins Museum gegangen.",
-              "altAnswers": [
-                "Wir sind letztes Wochenende ins Museum gegangen.",
-                "Letztes Wochenende waren wir im Museum.",
-                "Wir waren letztes Wochenende im Museum.",
-                "Am letzten Wochenende sind wir ins Museum gegangen.",
-                "Wir sind am letzten Wochenende ins Museum gegangen."
+              "type": "cloze",
+              "text": "___ Wochenende war ich im Museum.",
+              "answer": "Letztes",
+              "translation": "Le week-end dernier, j'étais au musée.",
+              "choices": [
+                "Letztes",
+                "Letzte",
+                "Letzten"
               ],
-              "hint": "(ins Museum gehen)",
               "vocab": [
-                "v_le_musee",
-                "v_dernier"
+                "v_dernier",
+                "v_le_musee"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wir machen einen ___ im Park.",
+              "answer": "Spaziergang",
+              "translation": "Nous faisons une promenade au parc.",
+              "vocab": [
+                "v_la_promenade"
               ]
             },
             {
               "type": "wordOrder",
-              "de": "Hast du das Meer gesehen?",
-              "fr": "Tu as vu la mer ?",
+              "fr": "L'année dernière, nous sommes allés à la mer",
+              "de": "Letztes Jahr sind wir ans Meer gefahren",
+              "altAnswers": [
+                "Wir sind letztes Jahr ans Meer gefahren",
+                "Ans Meer sind wir letztes Jahr gefahren"
+              ],
               "vocab": [
-                "v_la_mer"
+                "v_la_mer",
+                "v_dernier"
               ]
             },
             {
               "type": "reading",
-              "context": "Lundi, au cours d'allemand, Marie écrit un petit texte sur son week-end.",
-              "passageTitle": "Mein Wochenende",
-              "passage": "Letztes Wochenende bin ich mit Lena und Paul nach Rostock gefahren. Rostock ist am Meer.\nAm Samstag war das Wetter schön, und es war warm.\nWir sind geschwommen und haben am Strand Fußball gespielt.\nAm Abend sind wir ausgegangen.\nAm Sonntag hat es geregnet. Dann haben wir ein Museum besichtigt.\nDas Wochenende war sehr schön!",
+              "context": "Six heures moins cinq. Hugo, rentré à Lyon, t'écrit. Frau Yilmaz vient de te dire que Herr Meier arrive. Réponds-lui.",
+              "passageTitle": "Hugo pense à toi",
+              "passage": "Alles Gute zum Geburtstag, Marie!\nWie ist das Wetter in Berlin?\nWas hast du heute gemacht?\nUnd kommt Herr Meier?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qu'ont-ils fait dimanche ?",
-                  "answer": "Ils ont visité un musée.",
-                  "distractors": [
-                    "Ils ont nagé dans la mer.",
-                    "Ils ont joué au football sur la plage."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Am Sonntag hat es ___.",
-                  "answer": "geregnet",
-                  "translation": "Dimanche, il a plu.",
-                  "hint": "Regarde dans le texte.",
+                  "type": "translate",
+                  "fr": "Il fait froid, mais il fait beau.",
+                  "de": "Es ist kalt, aber es ist schönes Wetter.",
+                  "altAnswers": [
+                    "Es ist kalt, aber das Wetter ist schön.",
+                    "Es ist kalt, aber schön.",
+                    "Es ist kalt, aber die Sonne scheint.",
+                    "Es ist kalt, aber es ist schön.",
+                    "Es ist kalt, aber wir haben schönes Wetter.",
+                    "Das Wetter ist kalt, aber schön."
+                  ],
                   "vocab": [
-                    "v_il_pleut"
+                    "v_il_fait_froid",
+                    "v_il_fait_beau"
                   ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Samedi, il faisait beau.",
-                  "de": "Am Samstag war das Wetter schön.",
+                  "fr": "Aujourd'hui, j'ai fait une promenade.",
+                  "de": "Heute habe ich einen Spaziergang gemacht.",
                   "altAnswers": [
-                    "Das Wetter war am Samstag schön.",
-                    "Am Samstag war es schön.",
-                    "Es war am Samstag schön.",
-                    "Am Samstag war schönes Wetter.",
-                    "Am Samstag war das Wetter gut.",
-                    "Das Wetter war am Samstag gut."
+                    "Ich habe heute einen Spaziergang gemacht.",
+                    "Heute bin ich spazieren gegangen.",
+                    "Ich bin heute spazieren gegangen.",
+                    "Heute war ich spazieren.",
+                    "Ich war heute spazieren."
                   ],
                   "vocab": [
-                    "v_il_fait_beau"
+                    "v_la_promenade"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Oui, il vient à six heures !",
+                  "de": "Ja, er kommt um sechs Uhr!",
+                  "altAnswers": [
+                    "Er kommt um sechs Uhr!",
+                    "Ja, er kommt um sechs!",
+                    "Er kommt um sechs!",
+                    "Ja, um sechs Uhr kommt er!",
+                    "Ja, um sechs kommt er!",
+                    "Um sechs Uhr kommt er!",
+                    "Ja, Herr Meier kommt um sechs Uhr!",
+                    "Herr Meier kommt um sechs Uhr!",
+                    "Ja, er kommt um 6 Uhr!",
+                    "Er kommt um 6 Uhr!",
+                    "Um 6 Uhr kommt er!"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_il_fait_beau",
+                "v_la_promenade"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Six heures pile",
+              "context": "On sonne. Herr Meier est à la porte, en costume, un livre à la main. (das Buch : le livre)",
+              "turns": [
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Bonsoir, madame Laurent. Il est six heures.",
+                    "de": "Guten Abend, Frau Laurent. Es ist sechs Uhr."
+                  },
+                  "task": "Dis bonsoir et invite-le poliment à entrer.",
+                  "options": [
+                    {
+                      "fr": "Bonsoir ! Entrez, je vous en prie !",
+                      "de": "Guten Abend! Kommen Sie, bitte!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Merci. C'est très gentil.",
+                        "de": "Danke. Sehr nett.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Bonsoir ! Entre, je t'en prie !",
+                      "de": "Guten Abend! Komm, bitte!",
+                      "reaction": {
+                        "fr": "« Komm » ? Hum… Dites « Kommen Sie », s'il vous plaît !",
+                        "de": "„Komm“? Hm … „Kommen Sie“, bitte!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Bonsoir ! Partez, je vous prie !",
+                      "de": "Guten Abend! Gehen Sie, bitte!",
+                      "reaction": {
+                        "fr": "Partir ? Mais il est six heures !",
+                        "de": "Gehen? Aber es ist sechs Uhr!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Où est Kaiser ?",
+                    "de": "Wo ist Kaiser?"
+                  },
+                  "task": "Il dort dans l'armoire.",
+                  "typed": {
+                    "fr": "Il dort dans l'armoire.",
+                    "de": "Er schläft im Schrank.",
+                    "altAnswers": [
+                      "Kaiser schläft im Schrank.",
+                      "Im Schrank.",
+                      "Er ist im Schrank.",
+                      "Er schläft in meinem Schrank.",
+                      "Kaiser ist im Schrank.",
+                      "Er schläft im Kleiderschrank.",
+                      "In meinem Schrank.",
+                      "Er ist in meinem Schrank."
+                    ],
+                    "reaction": {
+                      "fr": "Toujours dans l'armoire !",
+                      "de": "Immer im Schrank!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Où est-il ?",
+                      "de": "Entschuldigung? Wo ist er?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "C'est pour vous : un livre.",
+                    "de": "Das ist für Sie: ein Buch."
+                  },
+                  "task": "Remercie et dis que tu aimes lire.",
+                  "options": [
+                    {
+                      "fr": "Merci beaucoup ! J'aime lire.",
+                      "de": "Vielen Dank! Ich lese gern.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui. Ma femme aussi aimait lire.",
+                        "de": "Ja. Meine Frau hat auch gern gelesen.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Merci beaucoup ! J'aime « lit ».",
+                      "de": "Vielen Dank! Ich liest gern.",
+                      "reaction": {
+                        "fr": "On dit : ich LESE gern !",
+                        "de": "Ich LESE gern!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Merci beaucoup ! J'aime manger.",
+                      "de": "Vielen Dank! Ich esse gern.",
+                      "reaction": {
+                        "fr": "C'est un livre, pas un croissant !",
+                        "de": "Das ist ein Buch und kein Croissant!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et à partir de quand c'est calme, ici ?",
+                    "de": "Und wann ist es hier ruhig?"
+                  },
+                  "task": "Tu connais ses règles ! Dis : à dix heures.",
+                  "typed": {
+                    "fr": "À dix heures !",
+                    "de": "Um zehn Uhr!",
+                    "altAnswers": [
+                      "Ab zehn Uhr!",
+                      "Um zehn!",
+                      "Ab zehn!",
+                      "Um zehn Uhr ist es ruhig.",
+                      "Ab zehn Uhr ist es ruhig.",
+                      "Es ist um zehn Uhr ruhig.",
+                      "Es ist ab zehn Uhr ruhig.",
+                      "Um 10 Uhr!",
+                      "Ab 10 Uhr!",
+                      "Um 22 Uhr!",
+                      "Ab 22 Uhr!",
+                      "Um zweiundzwanzig Uhr!",
+                      "Ab zweiundzwanzig Uhr!",
+                      "Ab zehn Uhr ist es hier ruhig.",
+                      "Um zehn Uhr ist es hier ruhig."
+                    ],
+                    "reaction": {
+                      "fr": "Très bien ! Il faut de l'ordre.",
+                      "de": "Sehr gut! Ordnung muss sein.",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? À quelle heure ?",
+                      "de": "Entschuldigung? Um wie viel Uhr?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_freizeit_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Ce n'était pas moi",
+              "context": "Herr Meier regarde la chambre de Marie. Il voit la vieille lampe.",
+              "passage": "Marie: Das ist meine Lampe. Und das ist meine Tasse.\nHerr Meier: Schön. Sehr schön.\nMarie: Vielen Dank, Herr Meier.\nHerr Meier: Danke? Ich war das nicht!\nMarie: Und die Haare von Kaiser?\nHerr Meier: Hm … Kaiser! Das ist keine Ordnung!\nHerr Meier: Ja. Ich war das.\nHerr Meier: Die Lampe und die Tasse waren im Raum ohne Fenster.",
+              "translation": "Voici ma lampe. Et voici ma tasse.\nC'est beau. Très beau.\nMerci beaucoup, monsieur Meier.\nMerci ? Ce n'était pas moi !\nEt les poils de Kaiser ?\nHum… Kaiser ! Quel désordre !\nOui. C'était moi.\nLa lampe et la tasse étaient dans la pièce sans fenêtre.",
+              "marks": [
+                "Haare"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qui a trahi Herr Meier ?",
+              "answer": "Kaiser",
+              "distractors": [
+                "Lena",
+                "Frau Yilmaz"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ Winter ist es kalt.",
+              "answer": "Im",
+              "translation": "En hiver, il fait froid.",
+              "vocab": [
+                "v_lhiver"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie hat ___ Samstag Geburtstag.",
+              "answer": "am",
+              "translation": "L'anniversaire de Marie est samedi.",
+              "vocab": [
+                "v_lanniversaire"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Heute ___ es viel.",
+              "answer": "schneit",
+              "translation": "Il neige beaucoup aujourd'hui.",
+              "vocab": [
+                "v_il_neige"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Am Mai fahre ich nach Lyon.",
+              "answer": "Im Mai fahre ich nach Lyon.",
+              "distractors": [
+                "Um Mai fahre ich nach Lyon.",
+                "Im Mai ich fahre nach Lyon."
+              ],
+              "translation": "En mai, je vais à Lyon.",
+              "vocab": [
+                "v_mai"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "En été, nous aimons sortir",
+              "de": "Im Sommer gehen wir gern aus",
+              "altAnswers": [
+                "Wir gehen im Sommer gern aus",
+                "Wir gehen gern im Sommer aus",
+                "Gern gehen wir im Sommer aus"
+              ],
+              "vocab": [
+                "v_sortir",
+                "v_lete"
               ]
             },
             {
               "type": "listening",
-              "context": "Lundi matin, Tom demande à Marie ce qu'elle a fait le week-end.",
-              "audioScript": "Hallo Marie! Was hast du am Wochenende gemacht? — Ich war am Meer, in Rostock. Und du? — Ich bin zu Hause geblieben und habe gelesen.",
+              "context": "Herr Meier sort une photo de sa poche, celle de la gare. C'est sa femme, morte il y a cinq ans.",
+              "passageTitle": "Jeanne",
+              "audioScript": "Herr Meier: Das ist Jeanne. Sie war meine Frau.\nMarie: Sie war sehr schön!\nHerr Meier: Ja. Sie ist im September aus Lyon gekommen.\nMarie: Im September? Ich auch!\nHerr Meier: Sie hat viel Tee getrunken und gern getanzt.\nHerr Meier: Dann war es hier sehr ruhig.\nHerr Meier: Aber jetzt höre ich hier Französisch!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'a fait Tom pendant le week-end ?",
-                  "answer": "Il est resté à la maison et il a lu.",
+                  "question": "Qu'est-ce que Jeanne et Marie ont en commun ?",
+                  "answer": "Elles sont venues de Lyon en septembre.",
                   "distractors": [
-                    "Il est allé à la mer avec Marie.",
-                    "Il a joué au football."
+                    "Leur anniversaire est en décembre.",
+                    "Elles ont travaillé à l'hôpital."
                   ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Was hast du am Wochenende gemacht?",
-                  "fr": "Qu'est-ce que tu as fait ce week-end ?"
+                  "type": "cloze",
+                  "text": "Jeanne hat gern ___.",
+                  "answer": "getanzt",
+                  "translation": "Jeanne aimait danser."
                 },
                 {
                   "type": "dictation",
-                  "de": "Ich bin zu Hause geblieben.",
-                  "fr": "Je suis resté à la maison.",
-                  "altAnswers": [
-                    "Ich bin zuhause geblieben."
-                  ]
+                  "fr": "Après, c'était très calme ici.",
+                  "de": "Dann war es hier sehr ruhig."
                 }
+              ],
+              "vocab": [
+                "v_septembre"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "C'est quand, ton anniversaire ?",
+              "de": "Wann hast du Geburtstag?",
+              "altAnswers": [
+                "Wann ist dein Geburtstag?"
+              ],
+              "vocab": [
+                "v_lanniversaire"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Karl",
+              "context": "Tout le monde danse. Herr Meier t'apporte une tasse de thé.",
+              "turns": [
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Plus de « Sie », s'il te plaît ! Je m'appelle Karl. Et toi, tu es Marie, c'est ça ?",
+                    "de": "Bitte kein „Sie“! Ich heiße Karl. Und du bist Marie, ja?"
+                  },
+                  "task": "Il te propose le « du » : en Allemagne, c'est au plus âgé de le faire. Dis que oui, tu es Marie.",
+                  "typed": {
+                    "fr": "Oui, je suis Marie.",
+                    "de": "Ja, ich bin Marie.",
+                    "altAnswers": [
+                      "Ja, ich heiße Marie.",
+                      "Ich bin Marie.",
+                      "Ich heiße Marie.",
+                      "Hallo, Karl! Ich bin Marie.",
+                      "Ja! Hallo, Karl!",
+                      "Hallo, Karl!",
+                      "Hallo, Karl! Ich heiße Marie.",
+                      "Hallo, Karl! Ja, ich bin Marie.",
+                      "Ja, Karl, ich bin Marie.",
+                      "Ja, das bin ich.",
+                      "Das bin ich."
+                    ],
+                    "reaction": {
+                      "fr": "Bonsoir, Marie !",
+                      "de": "Guten Abend, Marie!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Tu t'appelles bien Marie ?",
+                      "de": "Entschuldigung? Du heißt Marie, ja?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Voilà ton thé.",
+                    "de": "Hier ist dein Tee."
+                  },
+                  "task": "Remercie-le et demande-lui s'il en boit aussi. Tu peux le tutoyer !",
+                  "options": [
+                    {
+                      "fr": "Merci ! Tu bois du thé, toi aussi ?",
+                      "de": "Danke! Trinkst du auch Tee?",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui ! Une tasse tous les jours !",
+                        "de": "Ja! Jeden Tag eine Tasse!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Merci ! Vous buvez du thé, vous aussi ?",
+                      "de": "Danke! Trinken Sie auch Tee?",
+                      "reaction": {
+                        "fr": "« Sie » ? Je m'appelle Karl !",
+                        "de": "„Sie“? Ich heiße Karl!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Merci ! Kaiser boit du thé, lui aussi ?",
+                      "de": "Danke! Trinkt Kaiser auch Tee?",
+                      "reaction": {
+                        "fr": "Kaiser ?! Non, il ne boit que du lait !",
+                        "de": "Kaiser?! Nein, er trinkt nur Milch!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Comment est l'hiver à Lyon ?",
+                    "de": "Wie ist der Winter in Lyon?"
+                  },
+                  "task": "Il pleut souvent et il fait froid.",
+                  "options": [
+                    {
+                      "fr": "Il pleut souvent et il fait froid.",
+                      "de": "Es regnet oft und es ist kalt.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah, ici aussi, l'hiver est froid !",
+                        "de": "Ah, der Winter hier ist auch kalt!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "« Er » pleut souvent et « er » est froid.",
+                      "de": "Er regnet oft und er ist kalt.",
+                      "reaction": {
+                        "fr": "On dit : ES regnet, Marie !",
+                        "de": "ES regnet, Marie!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Il neige souvent et il fait chaud.",
+                      "de": "Es schneit oft und es ist warm.",
+                      "reaction": {
+                        "fr": "Il neige et il fait CHAUD ?!",
+                        "de": "Es schneit und es ist WARM?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et qu'est-ce que tu fais au printemps ?",
+                    "de": "Und was machst du im Frühling?"
+                  },
+                  "task": "Dis que tu travailles, et demande pourquoi.",
+                  "typed": {
+                    "fr": "Je travaille. Pourquoi ?",
+                    "de": "Ich arbeite. Warum?",
+                    "altAnswers": [
+                      "Ich arbeite. Und warum?",
+                      "Im Frühling arbeite ich. Warum?",
+                      "Ich arbeite im Frühling. Warum?",
+                      "Ich arbeite hier. Warum?",
+                      "Ich arbeite im Krankenhaus. Warum?",
+                      "Ich arbeite. Wieso?",
+                      "Im Frühling arbeite ich. Und warum?"
+                    ],
+                    "reaction": {
+                      "fr": "Hum… J'ai une idée.",
+                      "de": "Hm … Ich habe eine Idee.",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Qu'est-ce que tu fais ?",
+                      "de": "Entschuldigung? Was machst du?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Deux billets",
+              "context": "Dix heures. Tout le monde part. Herr Meier reste à la porte et parle soudain français.",
+              "passage": "Herr Meier: Joyeux anniversaire, Marie!\nMarie: Karl! Du sprichst doch Französisch!\nHerr Meier: Ja, ein bisschen. Und das ist für dich.\nMarie: Zwei Fahrkarten? Nach Lyon?!\nHerr Meier: Zuerst hatte ich eine. Jetzt habe ich zwei.\nHerr Meier: Kommst du im Frühling mit?",
+              "translation": "Joyeux anniversaire, Marie !\nKarl ! Mais tu parles français !\nOui, un peu. Et ça, c'est pour toi.\nDeux billets ? Pour Lyon ?!\nD'abord, j'en avais un. Maintenant, j'en ai deux.\nTu viens avec moi au printemps ?",
+              "marks": [
+                "doch",
+                "für dich",
+                "Fahrkarten",
+                "mit"
               ]
             }
           ]

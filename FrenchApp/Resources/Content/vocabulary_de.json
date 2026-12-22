@@ -1588,6 +1588,222 @@
       "de": "gut",
       "exampleDE": "Du sprichst gut Deutsch.",
       "exampleFR": "Tu parles bien allemand."
+    },
+    "v_le_temps": {
+      "de": "das Wetter",
+      "fr": "le temps (la météo)",
+      "exampleFR": "Quel temps fait-il ?",
+      "exampleDE": "Wie ist das Wetter?"
+    },
+    "v_il_fait_beau": {
+      "de": "es ist schönes Wetter",
+      "exampleFR": "Aujourd'hui, il fait beau.",
+      "exampleDE": "Heute ist schönes Wetter."
+    },
+    "v_il_fait_chaud": {
+      "de": "es ist warm",
+      "exampleFR": "En été, il fait chaud.",
+      "exampleDE": "Im Sommer ist es warm."
+    },
+    "v_il_fait_froid": {
+      "de": "es ist kalt",
+      "exampleFR": "Il fait très froid.",
+      "exampleDE": "Es ist sehr kalt."
+    },
+    "v_il_pleut": {
+      "de": "es regnet",
+      "exampleFR": "À Lyon, il pleut.",
+      "exampleDE": "In Lyon regnet es."
+    },
+    "v_il_neige": {
+      "de": "es schneit",
+      "exampleFR": "Marie, il neige !",
+      "exampleDE": "Marie, es schneit!"
+    },
+    "v_le_soleil": {
+      "de": "die Sonne",
+      "exampleFR": "Le soleil est très beau.",
+      "exampleDE": "Die Sonne ist sehr schön."
+    },
+    "v_la_pluie": {
+      "de": "der Regen",
+      "exampleFR": "La pluie est froide.",
+      "exampleDE": "Der Regen ist kalt."
+    },
+    "v_la_saison": {
+      "de": "die Jahreszeit",
+      "exampleFR": "L'hiver est une saison.",
+      "exampleDE": "Der Winter ist eine Jahreszeit."
+    },
+    "v_le_printemps": {
+      "de": "der Frühling",
+      "exampleFR": "Le printemps à Lyon est beau !",
+      "exampleDE": "Der Frühling in Lyon ist schön!"
+    },
+    "v_lete": {
+      "de": "der Sommer",
+      "exampleFR": "L'été est chaud.",
+      "exampleDE": "Der Sommer ist warm."
+    },
+    "v_lautomne": {
+      "de": "der Herbst",
+      "exampleFR": "En automne, il pleut souvent.",
+      "exampleDE": "Im Herbst regnet es oft."
+    },
+    "v_lhiver": {
+      "de": "der Winter",
+      "exampleFR": "En hiver, il fait froid.",
+      "exampleDE": "Im Winter ist es kalt."
+    },
+    "v_le_mois": {
+      "de": "der Monat",
+      "exampleFR": "Décembre, c'est mon mois.",
+      "exampleDE": "Dezember ist mein Monat."
+    },
+    "v_janvier": {
+      "de": "Januar",
+      "exampleFR": "En janvier, il fait froid.",
+      "exampleDE": "Im Januar ist es kalt."
+    },
+    "v_fevrier": {
+      "de": "Februar",
+      "exampleFR": "En février, il neige.",
+      "exampleDE": "Im Februar schneit es."
+    },
+    "v_mars": {
+      "de": "März",
+      "exampleFR": "Le printemps arrive en mars.",
+      "exampleDE": "Im März kommt der Frühling."
+    },
+    "v_avril": {
+      "de": "April",
+      "exampleFR": "En avril, Tom est arrivé.",
+      "exampleDE": "Im April ist Tom gekommen."
+    },
+    "v_mai": {
+      "de": "Mai",
+      "exampleFR": "L'anniversaire de Lena est en mai.",
+      "exampleDE": "Lena hat im Mai Geburtstag."
+    },
+    "v_juin": {
+      "de": "Juni",
+      "exampleFR": "En juin, il fait chaud.",
+      "exampleDE": "Im Juni ist es warm."
+    },
+    "v_juillet": {
+      "de": "Juli",
+      "exampleFR": "En juillet, il pleut souvent.",
+      "exampleDE": "Im Juli regnet es oft."
+    },
+    "v_aout": {
+      "de": "August",
+      "exampleFR": "L'anniversaire de Tom est en août.",
+      "exampleDE": "Tom hat im August Geburtstag."
+    },
+    "v_septembre": {
+      "de": "September",
+      "exampleFR": "En septembre, Marie est arrivée.",
+      "exampleDE": "Im September ist Marie gekommen."
+    },
+    "v_octobre": {
+      "de": "Oktober",
+      "exampleFR": "En octobre, il pleut beaucoup.",
+      "exampleDE": "Im Oktober regnet es viel."
+    },
+    "v_novembre": {
+      "de": "November",
+      "exampleFR": "En novembre, je travaille beaucoup.",
+      "exampleDE": "Im November arbeite ich viel."
+    },
+    "v_decembre": {
+      "de": "Dezember",
+      "exampleFR": "En décembre, il neige souvent.",
+      "exampleDE": "Im Dezember schneit es oft."
+    },
+    "v_lanniversaire": {
+      "de": "der Geburtstag",
+      "exampleFR": "L'anniversaire de Marie est en décembre.",
+      "exampleDE": "Marie hat im Dezember Geburtstag."
+    },
+    "v_inviter": {
+      "de": "einladen",
+      "exampleFR": "Je t'invite.",
+      "exampleDE": "Ich lade dich ein."
+    },
+    "v_le_passe_temps": {
+      "de": "das Hobby",
+      "exampleFR": "Mon passe-temps, c'est la musique.",
+      "exampleDE": "Mein Hobby ist Musik."
+    },
+    "v_jouer": {
+      "de": "spielen",
+      "exampleFR": "On joue au football !",
+      "exampleDE": "Wir spielen Fußball!"
+    },
+    "v_le_football": {
+      "de": "der Fußball",
+      "exampleFR": "Tom aime jouer au football.",
+      "exampleDE": "Tom spielt gern Fußball."
+    },
+    "v_nager": {
+      "de": "schwimmen",
+      "exampleFR": "J'aime nager.",
+      "exampleDE": "Ich schwimme gern."
+    },
+    "v_lire": {
+      "de": "lesen",
+      "exampleFR": "J'aime lire.",
+      "exampleDE": "Ich lese gern."
+    },
+    "v_adorer": {
+      "de": "lieben",
+      "exampleFR": "Lena adore la musique.",
+      "exampleDE": "Lena liebt Musik."
+    },
+    "v_detester": {
+      "de": "hassen",
+      "exampleFR": "Herr Meier déteste les fêtes.",
+      "exampleDE": "Herr Meier hasst Partys."
+    },
+    "v_dernier": {
+      "de": "letzter / letzte / letztes",
+      "exampleFR": "L'année dernière, j'étais à Lyon.",
+      "exampleDE": "Letztes Jahr war ich in Lyon."
+    },
+    "v_lannee": {
+      "de": "das Jahr",
+      "exampleFR": "L'année dernière, j'étais ici.",
+      "exampleDE": "Letztes Jahr war ich hier."
+    },
+    "v_sortir": {
+      "de": "ausgehen",
+      "exampleFR": "Aujourd'hui, nous sortons.",
+      "exampleDE": "Heute gehen wir aus."
+    },
+    "v_la_promenade": {
+      "de": "der Spaziergang",
+      "exampleFR": "Nous faisons une promenade.",
+      "exampleDE": "Wir machen einen Spaziergang."
+    },
+    "v_la_plage": {
+      "de": "der Strand",
+      "exampleFR": "J'étais à la plage.",
+      "exampleDE": "Ich war am Strand."
+    },
+    "v_la_mer": {
+      "de": "das Meer",
+      "exampleFR": "Nous allons à la mer.",
+      "exampleDE": "Wir fahren ans Meer."
+    },
+    "v_la_montagne": {
+      "de": "der Berg",
+      "exampleFR": "La montagne est très grande.",
+      "exampleDE": "Der Berg ist sehr groß."
+    },
+    "v_le_musee": {
+      "de": "das Museum",
+      "exampleFR": "Le musée est fermé.",
+      "exampleDE": "Das Museum ist geschlossen."
     }
   }
 }

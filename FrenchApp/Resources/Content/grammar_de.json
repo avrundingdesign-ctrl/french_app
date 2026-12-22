@@ -548,7 +548,8 @@
           "fr": "En mai, Marie est à Lyon."
         }
       ],
-      "typicalMistake": "« le lundi » = **am** Montag, « à 8 heures » = **um** 8 Uhr, « en mai » = **im** Mai — l'allemand met une préposition là où le français n'en a parfois aucune. Et après une indication de temps en tête, le verbe vient tout de suite : « Am Montag ich gehe … » est faux → « Am Montag **gehe ich** … »."
+      "typicalMistake": "« le lundi » = **am** Montag, « à 8 heures » = **um** 8 Uhr, « en mai » = **im** Mai — l'allemand met une préposition là où le français n'en a parfois aucune. Et après une indication de temps en tête, le verbe vient tout de suite : « Am Montag ich gehe … » est faux → « Am Montag **gehe ich** … ».",
+      "opensAfter": "de_a1_freizeit_l1"
     },
     {
       "id": "de_g_dativ_wendungen",
