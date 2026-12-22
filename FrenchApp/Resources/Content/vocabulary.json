@@ -2140,7 +2140,9 @@
       "id": "v_dernier",
       "fr": "dernier / dernière",
       "de": "letzte(r)",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "C'est la dernière question.",
+      "exampleDE": "Das ist die letzte Frage."
     },
     {
       "id": "v_le_kilo",
@@ -2200,7 +2202,9 @@
       "fr": "le mois",
       "de": "der Monat",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est un beau mois.",
+      "exampleDE": "Das ist ein schöner Monat."
     },
     {
       "id": "v_lannee",
@@ -2208,7 +2212,9 @@
       "de": "das Jahr",
       "pos": "noun",
       "gender": "f",
-      "note": "an = Zeitpunkt/Zählung, année = Dauer/Verlauf."
+      "note": "an = Zeitpunkt/Zählung, année = Dauer/Verlauf.",
+      "exampleFR": "L'année a douze mois.",
+      "exampleDE": "Das Jahr hat zwölf Monate."
     },
     {
       "id": "v_apres",
@@ -2450,7 +2456,9 @@
       "id": "v_lire",
       "fr": "lire",
       "de": "lesen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "J'aime lire le soir.",
+      "exampleDE": "Abends lese ich gern."
     },
     {
       "id": "v_ecrire",
@@ -2477,21 +2485,25 @@
       "fr": "la plage",
       "de": "der Strand",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "On va à la plage ?",
+      "exampleDE": "Gehen wir an den Strand?"
     },
     {
       "id": "v_nager",
       "fr": "nager",
       "de": "schwimmen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "J'aime nager.",
+      "exampleDE": "Ich schwimme gern."
     },
     {
       "id": "v_adorer",
       "fr": "adorer",
       "de": "sehr mögen, lieben",
       "pos": "verb",
-      "exampleFR": "J'adore ce film !",
-      "exampleDE": "Ich liebe diesen Film!"
+      "exampleFR": "J'adore le fromage.",
+      "exampleDE": "Ich liebe Käse."
     },
     {
       "id": "v_le_jeu",
@@ -2506,7 +2518,9 @@
       "de": "der Fußball",
       "pos": "noun",
       "gender": "m",
-      "note": "Kurz: le foot."
+      "note": "Kurz: le foot.",
+      "exampleFR": "Thomas regarde le football.",
+      "exampleDE": "Thomas schaut Fußball."
     },
     {
       "id": "v_le_tennis",
@@ -2521,7 +2535,9 @@
       "de": "das Fahrrad",
       "pos": "noun",
       "gender": "m",
-      "note": "faire du vélo — Rad fahren"
+      "note": "faire du vélo — Rad fahren",
+      "exampleFR": "J'ai un nouveau vélo.",
+      "exampleDE": "Ich habe ein neues Fahrrad."
     },
     {
       "id": "v_la_natation",
@@ -2631,7 +2647,9 @@
       "fr": "l'avion",
       "de": "das Flugzeug",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'avion part à midi.",
+      "exampleDE": "Das Flugzeug fliegt um zwölf ab."
     },
     {
       "id": "v_laeroport",
@@ -2694,31 +2712,41 @@
       "id": "v_a_gauche",
       "fr": "à gauche",
       "de": "links",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Le café est à gauche.",
+      "exampleDE": "Das Café ist links."
     },
     {
       "id": "v_a_droite",
       "fr": "à droite",
       "de": "rechts",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "La gare est à droite.",
+      "exampleDE": "Der Bahnhof ist rechts."
     },
     {
       "id": "v_tout_droit",
       "fr": "tout droit",
       "de": "geradeaus",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "On va tout droit.",
+      "exampleDE": "Wir gehen geradeaus."
     },
     {
       "id": "v_tourner",
       "fr": "tourner",
       "de": "abbiegen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Vous tournez à droite.",
+      "exampleDE": "Sie biegen rechts ab."
     },
     {
       "id": "v_traverser",
       "fr": "traverser",
       "de": "überqueren",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "On traverse la rue.",
+      "exampleDE": "Wir gehen über die Straße."
     },
     {
       "id": "v_la_place",
@@ -4034,7 +4062,9 @@
       "de": "das Museum",
       "pos": "noun",
       "gender": "m",
-      "note": "Maskulin — trotz -ée!"
+      "note": "Maskulin — trotz -ée!",
+      "exampleFR": "Le musée est fermé le lundi.",
+      "exampleDE": "Das Museum ist montags geschlossen."
     },
     {
       "id": "v_faire_reparer",
@@ -4786,7 +4816,9 @@
       "fr": "l'arrêt de bus",
       "de": "die Bushaltestelle",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'arrêt de bus est devant la gare.",
+      "exampleDE": "Die Bushaltestelle ist vor dem Bahnhof."
     },
     {
       "id": "v_la_sortie",
@@ -12573,8 +12605,8 @@
       "de": "der Bus",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Je prends le bus pour aller au travail.",
-      "exampleDE": "Ich nehme den Bus zur Arbeit.",
+      "exampleFR": "Je prends le bus.",
+      "exampleDE": "Ich nehme den Bus.",
       "note": "en bus — mit dem Bus"
     },
     {
@@ -12644,8 +12676,8 @@
       "fr": "il pleut",
       "de": "es regnet",
       "pos": "phrase",
-      "exampleFR": "Il pleut, je prends le bus.",
-      "exampleDE": "Es regnet, ich nehme den Bus."
+      "exampleFR": "Il pleut toujours le lundi !",
+      "exampleDE": "Montags regnet es immer!"
     },
     {
       "id": "v_il_neige",
@@ -12738,7 +12770,9 @@
       "fr": "février",
       "de": "Februar",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "En février, il neige parfois.",
+      "exampleDE": "Im Februar schneit es manchmal."
     },
     {
       "id": "v_mars",
@@ -12746,14 +12780,18 @@
       "de": "März",
       "pos": "noun",
       "gender": "m",
-      "note": "Das s wird gesprochen: „marss“."
+      "note": "Das s wird gesprochen: „marss“.",
+      "exampleFR": "On est en mars.",
+      "exampleDE": "Es ist März."
     },
     {
       "id": "v_avril",
       "fr": "avril",
       "de": "April",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "En avril, il pleut souvent.",
+      "exampleDE": "Im April regnet es oft."
     },
     {
       "id": "v_mai",
@@ -12761,15 +12799,17 @@
       "de": "Mai",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Le premier mai, on ne travaille pas.",
-      "exampleDE": "Am 1. Mai arbeitet man nicht."
+      "exampleFR": "Je suis né en mai.",
+      "exampleDE": "Ich bin im Mai geboren."
     },
     {
       "id": "v_juin",
       "fr": "juin",
       "de": "Juni",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "En juin, il fait beau.",
+      "exampleDE": "Im Juni ist es schön."
     },
     {
       "id": "v_juillet",
@@ -12777,8 +12817,8 @@
       "de": "Juli",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Le 14 juillet, c'est la fête nationale.",
-      "exampleDE": "Der 14. Juli ist der Nationalfeiertag."
+      "exampleFR": "En juillet, on va à Paris.",
+      "exampleDE": "Im Juli fahren wir nach Paris."
     },
     {
       "id": "v_aout",
@@ -12795,21 +12835,27 @@
       "fr": "septembre",
       "de": "September",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "En septembre, les enfants vont à l'école.",
+      "exampleDE": "Im September gehen die Kinder zur Schule."
     },
     {
       "id": "v_octobre",
       "fr": "octobre",
       "de": "Oktober",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Je travaille en octobre.",
+      "exampleDE": "Im Oktober arbeite ich."
     },
     {
       "id": "v_novembre",
       "fr": "novembre",
       "de": "November",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "En novembre, il fait froid.",
+      "exampleDE": "Im November ist es kalt."
     },
     {
       "id": "v_decembre",
@@ -12817,8 +12863,8 @@
       "de": "Dezember",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Noël, c'est le 25 décembre.",
-      "exampleDE": "Weihnachten ist am 25. Dezember."
+      "exampleFR": "La fête est en décembre.",
+      "exampleDE": "Das Fest ist im Dezember."
     },
     {
       "id": "v_lanniversaire",
@@ -12835,16 +12881,16 @@
       "fr": "détester",
       "de": "hassen, gar nicht mögen",
       "pos": "verb",
-      "exampleFR": "Je déteste la pluie.",
-      "exampleDE": "Ich hasse Regen."
+      "exampleFR": "Il déteste le ménage.",
+      "exampleDE": "Er hasst Putzen."
     },
     {
       "id": "v_preferer",
       "fr": "préférer",
       "de": "lieber mögen, vorziehen",
       "pos": "verb",
-      "exampleFR": "Nous préférons la montagne.",
-      "exampleDE": "Wir mögen die Berge lieber.",
+      "exampleFR": "Je préfère le train.",
+      "exampleDE": "Ich fahre lieber mit dem Zug.",
       "note": "je préfère, tu préfères, il préfère, ils préfèrent — aber: nous préférons, vous préférez."
     },
     {
@@ -12853,8 +12899,8 @@
       "de": "das Meer",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "J'adore nager dans la mer.",
-      "exampleDE": "Ich schwimme sehr gern im Meer.",
+      "exampleFR": "La mer est belle.",
+      "exampleDE": "Das Meer ist schön.",
       "note": "Klingt genau wie la mère (die Mutter)."
     },
     {
@@ -12863,8 +12909,8 @@
       "de": "der Berg; die Berge",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "En hiver, nous allons à la montagne.",
-      "exampleDE": "Im Winter fahren wir in die Berge.",
+      "exampleFR": "J'aime la montagne.",
+      "exampleDE": "Ich mag die Berge.",
       "note": "à la montagne — in den Bergen / in die Berge"
     },
     {

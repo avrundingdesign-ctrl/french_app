@@ -111,9 +111,17 @@ final class WorkflowTests: XCTestCase {
             if let gate = ProgressSnapshot(progress: completed, grammar: grammar, content: content)
                 .levelGate(before: lesson) {
                 let waiting = ProgressSnapshot(progress: completed, grammar: grammar, content: content)
-                XCTAssertFalse(waiting.isUnlocked(lesson), "\(lesson.id): Filou muss auf Praline warten")
-                XCTAssertEqual(waiting.waitingAtLevel, gate)
-                grammar += content.grammarRules(for: gate).map { GrammarProgress(ruleID: $0.id, bestScore: 0.9) }
+                let done = Set(grammar.map(\.ruleID))
+                let missing = content.grammarRules(for: gate).filter { !done.contains($0.id) }
+                // Niveaus mit Treffpunkten haben ihre Stationen schon alle hinter sich.
+                let hasCheckpoints = content.units.filter { $0.level == gate }
+                    .allSatisfy { $0.lessons.contains(where: \.isCheckpoint) }
+                XCTAssertEqual(missing.isEmpty, hasCheckpoints, "\(gate.rawValue): Stationen vor dem Niveauwechsel")
+                if !missing.isEmpty {
+                    XCTAssertFalse(waiting.isUnlocked(lesson), "\(lesson.id): Filou muss auf Praline warten")
+                    XCTAssertEqual(waiting.waitingAtLevel, gate)
+                }
+                grammar += missing.map { GrammarProgress(ruleID: $0.id, bestScore: 0.9) }
             }
             // Vor dem Treffpunkt fehlen noch die Stationen der Einheit.
             if lesson.isCheckpoint {

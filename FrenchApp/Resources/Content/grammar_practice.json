@@ -1491,13 +1491,15 @@
       },
       {
         "type": "translate",
-        "de": "Gibt es hier ein Restaurant?",
-        "fr": "Est-ce qu'il y a un restaurant ici ?",
+        "de": "Gibt es hier ein Café?",
+        "fr": "Est-ce qu'il y a un café ici ?",
         "altAnswers": [
-          "Il y a un restaurant ici ?",
-          "Ici, il y a un restaurant ?",
-          "Ici, est-ce qu'il y a un restaurant ?",
-          "Y a-t-il un restaurant ici ?"
+          "Il y a un café ici ?",
+          "Ici, il y a un café ?",
+          "Ici, est-ce qu'il y a un café ?",
+          "Y a-t-il un café ici ?",
+          "Il y a ici un café ?",
+          "Est-ce qu'il y a ici un café ?"
         ],
         "vocab": [
           "v_il_y_a"
@@ -3839,14 +3841,14 @@
       },
       {
         "type": "cloze",
-        "text": "Les enfants aiment ___ chocolat.",
+        "text": "Les enfants aiment ___ lait.",
         "answer": "le",
         "choices": [
           "le",
           "du",
           "de"
         ],
-        "translation": "Die Kinder mögen Schokolade.",
+        "translation": "Die Kinder mögen Milch.",
         "hint": "Nach aimer: bestimmter Artikel",
         "vocab": [
           "v_aimer"
@@ -3895,14 +3897,14 @@
       },
       {
         "type": "cloze",
-        "text": "Tu ___ le thé ou le café ?",
+        "text": "Tu ___ le thé ?",
         "answer": "préfères",
         "choices": [
           "préfères",
           "préférez",
           "préfère"
         ],
-        "translation": "Magst du lieber Tee oder Kaffee?",
+        "translation": "Magst du lieber Tee?",
         "hint": "préférer — tu-Form",
         "vocab": [
           "v_preferer"
@@ -3911,9 +3913,9 @@
       },
       {
         "type": "cloze",
-        "text": "Vous ___ le vin ou l'eau ?",
+        "text": "Vous ___ le vin ?",
         "answer": "préférez",
-        "translation": "Mögt ihr lieber Wein oder Wasser?",
+        "translation": "Mögt ihr lieber Wein?",
         "hint": "(préférer)",
         "vocab": [
           "v_preferer"
@@ -7154,10 +7156,10 @@
       },
       {
         "type": "translate",
-        "de": "Wir gehen ins Restaurant.",
-        "fr": "Nous allons au restaurant.",
+        "de": "Wir gehen ins Café.",
+        "fr": "Nous allons au café.",
         "altAnswers": [
-          "On va au restaurant."
+          "On va au café."
         ],
         "vocab": [
           "v_aller"
@@ -7384,25 +7386,27 @@
       },
       {
         "type": "translate",
-        "de": "Wir werden einen Film anschauen.",
-        "fr": "Nous allons regarder un film.",
+        "de": "Wir werden Musik hören.",
+        "fr": "Nous allons écouter de la musique.",
         "altAnswers": [
-          "On va regarder un film."
+          "On va écouter de la musique.",
+          "Nous allons écouter la musique.",
+          "On va écouter la musique."
         ],
         "vocab": [
-          "v_regarder"
+          "v_ecouter"
         ],
         "afterLesson": "a1_u5_l3"
       },
       {
         "type": "errorCorrection",
-        "text": "Nous allons mangeons au restaurant.",
-        "answer": "Nous allons manger au restaurant.",
+        "text": "Nous allons mangeons au café.",
+        "answer": "Nous allons manger au café.",
         "distractors": [
-          "Nous allez manger au restaurant.",
-          "Nous allons mangé au restaurant."
+          "Nous allez manger au café.",
+          "Nous allons mangé au café."
         ],
-        "translation": "Wir werden im Restaurant essen.",
+        "translation": "Wir werden im Café essen.",
         "hint": "aller + Infinitiv",
         "vocab": [
           "v_manger"
@@ -7670,8 +7674,8 @@
       },
       {
         "type": "wordOrder",
-        "fr": "Nous voulons manger au restaurant",
-        "de": "Wir wollen im Restaurant essen",
+        "fr": "Nous voulons manger au café",
+        "de": "Wir wollen im Café essen",
         "vocab": [
           "v_vouloir"
         ],
@@ -7842,9 +7846,9 @@
       },
       {
         "type": "cloze",
-        "text": "Vous ___ quel film ?",
+        "text": "Vous ___ quel dessert ?",
         "answer": "choisissez",
-        "translation": "Welchen Film wählt ihr?",
+        "translation": "Welchen Nachtisch wählt ihr?",
         "hint": "(choisir)",
         "vocab": [
           "v_choisir"
@@ -8131,14 +8135,14 @@
       },
       {
         "type": "cloze",
-        "text": "Paul a ___ un film.",
+        "text": "Paul a ___ la carte.",
         "answer": "regardé",
         "choices": [
           "regardé",
           "regarder",
           "regarde"
         ],
-        "translation": "Paul hat einen Film angeschaut.",
+        "translation": "Paul hat sich die Karte angeschaut.",
         "hint": "nach avoir: Partizip auf -é",
         "vocab": [
           "v_regarder"
