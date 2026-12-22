@@ -604,7 +604,8 @@
         "machen",
         "kaufen",
         "arbeiten"
-      ]
+      ],
+      "opensAfter": "de_a1_u6_l2"
     },
     {
       "id": "de_g_perfekt_sein",
@@ -631,7 +632,8 @@
         "kommen",
         "fahren",
         "bleiben"
-      ]
+      ],
+      "opensAfter": "de_a1_u6_l3"
     },
     {
       "id": "de_g_praeteritum_sein_haben",
@@ -656,7 +658,8 @@
       "verbTables": [
         "sein",
         "haben"
-      ]
+      ],
+      "opensAfter": "de_a1_u6_l2"
     },
     {
       "id": "de_g_es_gibt",
@@ -677,7 +680,8 @@
           "fr": "Il n'y a pas de train le dimanche."
         }
       ],
-      "typicalMistake": "Traduire mot à mot « il y a » : « es hat » n'existe pas — c'est toujours **es gibt**, avec l'objet à l'accusatif : « es gibt ein**en** Park »."
+      "typicalMistake": "Traduire mot à mot « il y a » : « es hat » n'existe pas — c'est toujours **es gibt**, avec l'objet à l'accusatif : « es gibt ein**en** Park ».",
+      "opensAfter": "de_a1_u6_l1"
     },
     {
       "id": "de_g_lokal",

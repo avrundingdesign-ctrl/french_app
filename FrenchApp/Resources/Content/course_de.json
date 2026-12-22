@@ -10585,10 +10585,18 @@
       "title": "In der Stadt — En ville et au passé",
       "level": "A1",
       "icon": "building.2",
+      "goal": "Je sais dire ce qu'il y a en ville et raconter ma journée d'hier.",
+      "postcard": {
+        "motif": "florist",
+        "from": "Mia",
+        "fr": "Salut, Marie ! Tu as réussi l'examen ! Tu as dansé ? Et Kaiser aussi ?",
+        "de": "Hallo, Marie! Du hast die Prüfung geschafft! Hast du getanzt? Und Kaiser auch?"
+      },
       "lessons": [
         {
           "id": "de_a1_u6_l1",
           "title": "Es gibt … — Il y a",
+          "kind": "words",
           "newVocab": [
             "v_il_y_a",
             "v_la_ville",
@@ -10600,6 +10608,27 @@
             "v_dans"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Une dame perdue",
+              "context": "Devant l'immeuble, une dame avec une valise arrête Marie. Herr Meier balaie l'entrée.",
+              "passage": "Eine Frau: Entschuldigung! Gibt es hier ein Hotel?\nMarie: In der Lindenstraße? Nein, hier gibt es kein Hotel.\nEine Frau: Und wo ist der Bahnhof?\nMarie: Hm … In der Stadt!\nHerr Meier: Nehmen Sie die U-Bahn. Der Zug kommt um zehn Uhr.\nMarie: Mögen Sie Züge, Herr Meier?\nHerr Meier: Ein Zug kommt nie zu spät!",
+              "translation": "Excusez-moi ! Il y a un hôtel, ici ?\nDans la Lindenstraße ? Non, il n'y a pas d'hôtel ici.\nEt où est la gare ?\nEuh… En ville !\nPrenez le métro. Le train arrive à dix heures.\nVous aimez les trains, monsieur Meier ?\nUn train n'est jamais en retard !",
+              "vocab": [
+                "v_il_y_a",
+                "v_la_ville",
+                "v_la_gare",
+                "v_le_train",
+                "v_le_metro",
+                "v_lhotel",
+                "v_dans"
+              ],
+              "marks": [
+                "Gibt",
+                "Lindenstraße",
+                "Züge"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
@@ -10619,56 +10648,38 @@
               ]
             },
             {
+              "type": "mcSentence",
+              "question": "Qui sait comment aller à la gare ?",
+              "answer": "Herr Meier",
+              "distractors": [
+                "Marie",
+                "La dame"
+              ],
+              "vocab": [
+                "v_la_gare"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "es gibt",
+              "text": "es gibt veut dire « il y a ». Le nom qui suit se met à l'accusatif : au masculin, ein devient einen.",
+              "fr": "Il y a un parc ici.\nIl n'y a pas d'hôtel ici.",
+              "de": "Es gibt hier einen Park.\nEs gibt hier kein Hotel.",
+              "rule": "de_g_es_gibt",
+              "vocab": [
+                "v_il_y_a"
+              ]
+            },
+            {
               "type": "cloze",
-              "text": "Es gibt ___ Park in der Stadt.",
+              "text": "Gibt es hier ___ Bahnhof?",
               "answer": "einen",
-              "translation": "Il y a un parc dans la ville. (accusatif !)",
+              "translation": "Il y a une gare, ici ?",
               "choices": [
                 "einen",
                 "ein",
                 "eine"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___ es hier ein Hotel?",
-              "answer": "Gibt",
-              "translation": "Y a-t-il un hôtel ici ?",
-              "choices": [
-                "Gibt",
-                "Gibst",
-                "Geben"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Es gibt keinen Zug am Sonntag.",
-              "fr": "Il n'y a pas de train le dimanche."
-            },
-            {
-              "type": "translate",
-              "fr": "Où est la gare ?",
-              "de": "Wo ist der Bahnhof?"
-            },
-            {
-              "type": "mcSentence",
-              "question": "« il y a » heißt auf Deutsch:",
-              "answer": "es gibt",
-              "distractors": [
-                "es hat",
-                "es ist"
               ],
-              "translation": "Comment dit-on « il y a » ?"
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "cloze",
-              "text": "Hier gibt es ___ Bahnhof.",
-              "answer": "keinen",
-              "translation": "Ici, il n'y a pas de gare.",
-              "hint": "der Bahnhof → accusatif",
               "vocab": [
                 "v_il_y_a",
                 "v_la_gare"
@@ -10676,20 +10687,118 @@
             },
             {
               "type": "cloze",
-              "text": "Es gibt hier ___ Café.",
-              "answer": "ein",
-              "translation": "Il y a un café ici.",
-              "hint": "das Café : le neutre ne change pas",
+              "text": "Hier ___ es kein Hotel.",
+              "answer": "gibt",
+              "translation": "Il n'y a pas d'hôtel ici.",
+              "vocab": [
+                "v_il_y_a",
+                "v_lhotel"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Le plan de Lena",
+              "context": "Lena dessine la ville pour Marie sur une serviette en papier.",
+              "passage": "Lena: Hier ist unsere Straße, und hier ist die U-Bahn.\nMarie: Und was gibt es in der Stadt?\nLena: Es gibt einen Park, ein Kino und viele Geschäfte!\nMarie: Und was ist das hier?\nLena: Das ist deine Schule, in der Bahnhofstraße!\nMarie: Lena, das ist eine Tomate.",
+              "translation": "Voici notre rue, et voici le métro.\nEt qu'est-ce qu'il y a en ville ?\nIl y a un parc, un cinéma et beaucoup de magasins !\nEt ça, qu'est-ce que c'est ?\nC'est ton école, dans la Bahnhofstraße !\nLena, ça, c'est une tomate.",
+              "vocab": [
+                "v_la_rue",
+                "v_le_metro",
+                "v_il_y_a",
+                "v_la_ville",
+                "v_dans"
+              ],
+              "marks": [
+                "Geschäfte",
+                "Bahnhofstraße"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "in der Stadt",
+              "text": "Pour dire où tu es, die devient der après in. Retiens ces blocs : in der Stadt, in der Straße.",
+              "fr": "Je suis en ville.\nLe cinéma est dans la Bahnhofstraße.",
+              "de": "Ich bin in der Stadt.\nDas Kino ist in der Bahnhofstraße.",
+              "rule": "de_g_es_gibt",
+              "vocab": [
+                "v_dans",
+                "v_la_ville"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Où est l'école de Marie ?",
+              "answer": "Dans la Bahnhofstraße",
+              "distractors": [
+                "Dans la Lindenstraße",
+                "Au parc"
+              ],
+              "vocab": [
+                "v_la_rue"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_la_ville",
+                "v_la_rue",
+                "v_la_gare",
+                "v_le_train",
+                "v_le_metro"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Der ___ kommt um zehn Uhr.",
+              "answer": "Zug",
+              "translation": "Le train arrive à dix heures.",
+              "vocab": [
+                "v_le_train"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "-er à la fin",
+              "text": "À la fin d'un mot, -er se prononce presque comme un petit « a ».",
+              "fr": "la chambre\nle serveur",
+              "de": "das Zimmer\nder Kellner"
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une question.",
+              "audioScript": "Gibt es hier ein Zimmer?",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Gibt es hier ein ___?",
+                  "answer": "Zimmer",
+                  "translation": "Il y a une chambre, ici ?",
+                  "vocab": [
+                    "v_il_y_a"
+                  ]
+                }
+              ],
               "vocab": [
                 "v_il_y_a"
               ]
             },
             {
-              "type": "cloze",
-              "text": "In der Stadt ___ es drei Kinos.",
-              "answer": "gibt",
-              "translation": "Dans la ville, il y a trois cinémas.",
-              "hint": "es gibt ne change pas, même au pluriel",
+              "type": "speak",
+              "fr": "Le serveur boit de l'eau.",
+              "de": "Der Kellner trinkt Wasser.",
+              "vocab": [
+                "v_le_serveur"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "En ville, il y a un cinéma",
+              "de": "In der Stadt gibt es ein Kino",
+              "altAnswers": [
+                "Es gibt in der Stadt ein Kino",
+                "Es gibt ein Kino in der Stadt",
+                "Ein Kino gibt es in der Stadt"
+              ],
               "vocab": [
                 "v_il_y_a",
                 "v_la_ville"
@@ -10697,321 +10806,246 @@
             },
             {
               "type": "translate",
-              "fr": "Il y a un supermarché ici ?",
-              "de": "Gibt es hier einen Supermarkt?",
-              "altAnswers": [
-                "Gibt es einen Supermarkt hier?"
-              ],
-              "hint": "der Supermarkt",
+              "fr": "Où est la gare ?",
+              "de": "Wo ist der Bahnhof?",
               "vocab": [
-                "v_il_y_a",
-                "v_le_supermarche"
+                "v_la_gare"
               ]
             },
             {
               "type": "translate",
-              "fr": "Il y a un train pour Hambourg ?",
-              "de": "Gibt es einen Zug nach Hamburg?",
-              "hint": "der Zug — pour + ville : nach",
-              "vocab": [
-                "v_il_y_a",
-                "v_le_train"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Dans la rue, il n'y a pas d'hôtel.",
-              "de": "In der Straße gibt es kein Hotel.",
+              "fr": "Il y a un métro, ici ?",
+              "de": "Gibt es hier eine U-Bahn?",
               "altAnswers": [
-                "Es gibt kein Hotel in der Straße."
+                "Gibt es eine U-Bahn hier?",
+                "Ist hier eine U-Bahn?"
               ],
               "vocab": [
-                "v_la_rue",
-                "v_lhotel"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie décrit sa rue à Berlin dans un message à sa mère.",
-              "passageTitle": "Meine Straße",
-              "passage": "Ich wohne in Berlin, in der Bergstraße.\nIn der Straße gibt es einen Supermarkt, eine Bäckerei und ein Café.\nEs gibt auch einen Park.\nEs gibt kein Kino.\nAm Samstag fahre ich mit der U-Bahn ins Kino.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce qu'il n'y a pas dans la rue de Marie ?",
-                  "answer": "Un cinéma",
-                  "distractors": [
-                    "Un parc",
-                    "Une boulangerie"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Am Samstag fährt Marie mit der U-Bahn ins ___.",
-                  "answer": "Kino",
-                  "translation": "Samedi, Marie va au cinéma en métro.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Dans la rue, il y a une boulangerie.",
-                  "de": "In der Straße gibt es eine Bäckerei.",
-                  "altAnswers": [
-                    "Es gibt eine Bäckerei in der Straße."
-                  ],
-                  "vocab": [
-                    "v_il_y_a",
-                    "v_la_boulangerie"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Dans la rue, une touriste pose des questions à Tom.",
-              "audioScript": "Entschuldigung, gibt es hier ein Hotel? — Ja, in der Bahnhofstraße gibt es zwei Hotels. — Und gibt es hier eine U-Bahn? — Nein, hier gibt es keine U-Bahn. Nehmen Sie den Bus!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Combien d'hôtels y a-t-il dans la Bahnhofstraße ?",
-                  "answer": "Deux",
-                  "distractors": [
-                    "Un seul",
-                    "Aucun"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Nein, hier gibt es keine U-Bahn.",
-                  "fr": "Non, ici, il n'y a pas de métro."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Nehmen Sie den Bus!",
-                  "fr": "Prenez le bus !"
-                }
+                "v_le_metro",
+                "v_il_y_a"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_es_gibt"
           ]
         },
         {
           "id": "de_a1_u6_l2",
           "title": "Können, wollen, müssen — Les modaux",
+          "kind": "sentences",
+          "grammar": [
+            "de_g_es_gibt"
+          ],
           "newVocab": [
             "v_pouvoir",
             "v_vouloir",
             "v_devoir",
             "v_trouver",
-            "v_finir",
             "v_choisir",
             "v_reussir",
+            "v_finir",
             "v_lexamen"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "La veille de l'examen",
+              "context": "Jeudi soir. À l'hôpital, tout s'est bien passé. Mais demain, Marie passe son examen d'allemand.",
+              "passage": "Marie: Lena, morgen habe ich eine Prüfung!\nLena: Ich kann helfen! Was musst du machen?\nMarie: Ich muss viele Fragen hören und schnell sprechen.\nLena: Gut. Willst du eine Frage hören?\nMarie: Ja, bitte!\nLena: Was gibt es heute zum Abendessen?\nMarie: Lena! Das ist keine Prüfung!",
+              "translation": "Lena, demain, j'ai un examen !\nJe peux t'aider ! Qu'est-ce que tu dois faire ?\nJe dois écouter beaucoup de questions et parler vite.\nBon. Tu veux entendre une question ?\nOui, s'il te plaît !\nQu'est-ce qu'il y a au dîner, ce soir ?\nLena ! Ce n'est pas un examen, ça !",
+              "vocab": [
+                "v_lexamen",
+                "v_pouvoir",
+                "v_devoir",
+                "v_vouloir"
+              ],
+              "marks": [
+                "musst",
+                "muss",
+                "schnell",
+                "Gut",
+                "Willst"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_pouvoir",
                 "v_vouloir",
                 "v_devoir",
-                "v_lexamen"
+                "v_trouver"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "tip",
+              "passageTitle": "ich kann, ich will, ich muss",
+              "text": "Avec ich et er/sie, ces verbes n'ont pas de terminaison. Le deuxième verbe va à la fin.",
+              "fr": "Je dois travailler aujourd'hui.\nMarie veut parler allemand.",
+              "de": "Ich muss heute arbeiten.\nMarie will Deutsch sprechen.",
+              "rule": "de_g_modalverben",
               "vocab": [
-                "v_trouver",
-                "v_finir",
-                "v_choisir",
-                "v_reussir"
+                "v_devoir",
+                "v_vouloir"
               ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "können",
-              "person": 0,
-              "translation": "je peux"
-            },
-            {
-              "type": "conjugation",
-              "verb": "dürfen",
-              "person": 2,
-              "translation": "il a le droit"
-            },
-            {
-              "type": "conjugation",
-              "verb": "wollen",
-              "person": 4,
-              "translation": "vous voulez (ihr)"
             },
             {
               "type": "cloze",
-              "text": "Er ___ heute nicht kommen.",
+              "text": "Ich ___ den Bahnhof nicht finden.",
               "answer": "kann",
-              "translation": "Il ne peut pas venir aujourd'hui.",
+              "translation": "Je ne peux pas trouver la gare.",
               "choices": [
                 "kann",
-                "kannst",
-                "können"
+                "könne",
+                "kannst"
               ],
-              "hint": "er kann — sans terminaison"
+              "vocab": [
+                "v_pouvoir",
+                "v_trouver"
+              ]
             },
             {
-              "type": "wordOrder",
-              "de": "Ich muss die Prüfung machen.",
-              "fr": "Je dois passer l'examen."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich wille nach Hause gehen.",
-              "answer": "Ich will nach Hause gehen.",
-              "distractors": [
-                "Ich wollen nach Hause gehen.",
-                "Ich will nach Hause gehe."
-              ],
-              "translation": "Je veux rentrer à la maison.",
-              "hint": "ich will — sans e"
-            },
-            {
-              "type": "conjugation",
-              "verb": "müssen",
-              "person": 0,
-              "tense": "praesens",
-              "translation": "je dois",
-              "hint": "ich et er : même forme, sans terminaison",
+              "type": "cloze",
+              "text": "Marie ___ früh aufstehen.",
+              "answer": "muss",
+              "translation": "Marie doit se lever tôt.",
+              "hint": "müssen",
               "vocab": [
                 "v_devoir"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "können",
-              "person": 4,
-              "tense": "praesens",
-              "translation": "vous pouvez (ihr)",
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Lena veut acheter une lampe. »",
+              "answer": "Lena will eine Lampe kaufen.",
+              "distractors": [
+                "Lena will kaufen eine Lampe.",
+                "Lena willt eine Lampe kaufen."
+              ],
+              "vocab": [
+                "v_vouloir"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_choisir",
+                "v_reussir",
+                "v_finir",
+                "v_lexamen"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Morgen habe ich eine ___.",
+              "answer": "Prüfung",
+              "translation": "Demain, j'ai un examen.",
+              "vocab": [
+                "v_lexamen"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich will ou ich möchte",
+              "text": "ich will, c'est « je veux » : c'est très direct. Pour demander poliment, dis ich möchte.",
+              "fr": "Je veux dormir !\nJe voudrais un thé, s'il vous plaît.",
+              "de": "Ich will schlafen!\nIch möchte einen Tee, bitte.",
+              "rule": "de_g_modalverben",
+              "vocab": [
+                "v_vouloir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ du ins Kino gehen?",
+              "answer": "Willst",
+              "translation": "Tu veux aller au cinéma ?",
+              "choices": [
+                "Willst",
+                "Will",
+                "Wollst"
+              ],
+              "vocab": [
+                "v_vouloir"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Demain, Marie doit réussir l'examen",
+              "de": "Morgen muss Marie die Prüfung schaffen",
+              "altAnswers": [
+                "Marie muss morgen die Prüfung schaffen",
+                "Die Prüfung muss Marie morgen schaffen",
+                "Marie muss die Prüfung morgen schaffen"
+              ],
+              "vocab": [
+                "v_devoir",
+                "v_reussir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wir ___ ein Hotel wählen.",
+              "answer": "müssen",
+              "translation": "Nous devons choisir un hôtel.",
+              "choices": [
+                "müssen",
+                "muss",
+                "müsst"
+              ],
+              "vocab": [
+                "v_devoir",
+                "v_choisir"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_vouloir",
+                "v_devoir",
+                "v_trouver",
+                "v_choisir",
+                "v_reussir"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "La veille de l'examen",
+              "context": "Jeudi soir. À l'hôpital, tout s'est bien passé. Mais demain, Marie passe son examen d'allemand.",
+              "passage": "Marie: Lena, morgen habe ich eine Prüfung!\nLena: Ich kann helfen! Was musst du machen?\nMarie: Ich muss viele Fragen hören und schnell sprechen.\nLena: Gut. Willst du eine Frage hören?\nMarie: Ja, bitte!\nLena: Was gibt es heute zum Abendessen?\nMarie: Lena! Das ist keine Prüfung!",
+              "translation": "Lena, demain, j'ai un examen !\nJe peux t'aider ! Qu'est-ce que tu dois faire ?\nJe dois écouter beaucoup de questions et parler vite.\nBon. Tu veux entendre une question ?\nOui, s'il te plaît !\nQu'est-ce qu'il y a au dîner, ce soir ?\nLena ! Ce n'est pas un examen, ça !",
+              "vocab": [
+                "v_lexamen",
+                "v_devoir"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je ne peux pas venir.",
+              "de": "Ich kann nicht kommen.",
               "vocab": [
                 "v_pouvoir"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Du ___ heute fertig werden.",
-              "answer": "musst",
-              "translation": "Tu dois finir aujourd'hui.",
-              "hint": "(müssen) avec du",
-              "vocab": [
-                "v_devoir",
-                "v_finir"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich kann meine Katze nicht ___.",
-              "answer": "finden",
-              "translation": "Je n'arrive pas à trouver mon chat.",
-              "hint": "l'infinitif va à la fin",
-              "vocab": [
-                "v_trouver"
-              ]
-            },
-            {
               "type": "translate",
-              "fr": "Nous devons trouver un hôtel.",
-              "de": "Wir müssen ein Hotel finden.",
-              "hint": "l'infinitif va à la fin",
-              "vocab": [
-                "v_devoir",
-                "v_trouver"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Lena veut choisir la musique.",
-              "de": "Lena will die Musik auswählen.",
+              "fr": "Nous voulons parler allemand.",
+              "de": "Wir wollen Deutsch sprechen.",
               "altAnswers": [
-                "Lena will die Musik wählen.",
-                "Lena will die Musik aussuchen."
+                "Wir möchten Deutsch sprechen."
               ],
-              "hint": "l'infinitif va à la fin",
               "vocab": [
-                "v_vouloir",
-                "v_choisir",
-                "v_la_musique"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie a bientôt un examen d'allemand. Elle écrit à Lena.",
-              "passageTitle": "Die Prüfung",
-              "passage": "Hallo Lena,\nam Freitag habe ich die Deutschprüfung.\nIch muss viel lernen!\nHeute Abend kann ich nicht ins Kino gehen.\nIch will die Prüfung schaffen.\nAm Samstag habe ich Zeit. Wollen wir essen gehen?\nDu kannst das Restaurant auswählen!\nMarie",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quand Marie a-t-elle son examen ?",
-                  "answer": "Vendredi",
-                  "distractors": [
-                    "Samedi",
-                    "Ce soir"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Heute Abend kann Marie nicht ins Kino ___.",
-                  "answer": "gehen",
-                  "translation": "Ce soir, Marie ne peut pas aller au cinéma.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie veut réussir l'examen.",
-                  "de": "Marie will die Prüfung schaffen.",
-                  "altAnswers": [
-                    "Marie will die Prüfung bestehen."
-                  ],
-                  "vocab": [
-                    "v_reussir",
-                    "v_lexamen"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Lena parle à Paul de l'examen de Marie.",
-              "audioScript": "Paul, kannst du Marie helfen? Sie hat am Freitag eine Prüfung. — Ja, gern! Ich kann am Mittwoch mit Marie lernen.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quand Paul peut-il aider Marie ?",
-                  "answer": "Mercredi",
-                  "distractors": [
-                    "Vendredi",
-                    "Jeudi"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Kannst du Marie helfen?",
-                  "fr": "Tu peux aider Marie ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich kann am Mittwoch mit Marie lernen.",
-                  "fr": "Je peux réviser avec Marie mercredi."
-                }
+                "v_vouloir"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_modalverben"
           ]
         },
         {
           "id": "de_a1_u6_l3",
           "title": "Was hast du gemacht? — Le parfait",
+          "kind": "story",
+          "grammar": [
+            "de_g_perfekt_haben",
+            "de_g_praeteritum_sein_haben"
+          ],
           "newVocab": [
             "v_hier",
             "v_deja",
@@ -11024,12 +11058,67 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Alors, cet examen ?",
+              "context": "Samedi matin. Lena n'a pas vu Marie depuis l'examen.",
+              "passage": "Lena: Marie! Was hast du gestern gemacht?\nMarie: Ich bin fertig! Ich habe die Prüfung geschafft!\nLena: Super! Hast du schon eine Party gemacht?\nMarie: Ja. Ich habe ein Croissant gekauft.\nLena: Das war keine Party, Marie.\nLena: Heute Abend gibt es hier eine Party!",
+              "translation": "Marie ! Qu'est-ce que tu as fait, hier ?\nJ'ai fini ! J'ai réussi l'examen !\nSuper ! Tu as déjà fait une fête ?\nOui. J'ai acheté un croissant.\nCe n'était pas une fête, ça, Marie.\nCe soir, on fait la fête ici !",
+              "vocab": [
+                "v_hier",
+                "v_deja",
+                "v_la_fete"
+              ],
+              "marks": [
+                "gemacht",
+                "geschafft",
+                "gekauft",
+                "war"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_hier",
                 "v_deja",
                 "v_le_weekend",
                 "v_la_fete"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Lena veut-elle faire une fête ?",
+              "answer": "Marie a réussi son examen.",
+              "distractors": [
+                "C'est l'anniversaire de Marie.",
+                "Lena a réussi son examen."
+              ],
+              "vocab": [
+                "v_la_fete"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich habe … gekauft",
+              "text": "Pour raconter, prends haben et mets le participe à la fin. Souvent, il se forme avec ge- et -t.",
+              "fr": "J'ai acheté du thé.\nQu'est-ce que tu as fait hier ?",
+              "de": "Ich habe Tee gekauft.\nWas hast du gestern gemacht?",
+              "rule": "de_g_perfekt_haben",
+              "vocab": [
+                "v_hier"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie hat ein Brot ___.",
+              "answer": "gekauft",
+              "translation": "Marie a acheté un pain.",
+              "choices": [
+                "gekauft",
+                "kaufen",
+                "gekaufen"
+              ],
+              "vocab": [
+                "v_acheter"
               ]
             },
             {
@@ -11042,410 +11131,773 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "machen",
-              "person": 0,
-              "translation": "j'ai fait",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "spielen",
-              "person": 3,
-              "translation": "nous avons joué",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "arbeiten",
-              "person": 2,
-              "translation": "elle a travaillé",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 0,
-              "translation": "j'étais",
-              "tense": "praeteritum"
-            },
-            {
-              "type": "conjugation",
-              "verb": "haben",
-              "person": 3,
-              "translation": "nous avions",
-              "tense": "praeteritum"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich habe Fußball ___.",
-              "answer": "gespielt",
-              "translation": "J'ai joué au football.",
-              "choices": [
-                "gespielt",
-                "spielt",
-                "gespielen"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Was hast du gestern gemacht?",
-              "fr": "Qu'as-tu fait hier ?"
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich habe gekauft ein Brot.",
-              "answer": "Ich habe ein Brot gekauft.",
-              "distractors": [
-                "Ich habe ein Brot kauft.",
-                "Ich gekauft habe ein Brot."
-              ],
-              "translation": "J'ai acheté un pain.",
-              "hint": "participe à la fin"
-            },
-            {
-              "type": "conjugation",
-              "verb": "tanzen",
-              "person": 3,
-              "tense": "perfekt",
-              "translation": "nous avons dansé",
-              "vocab": [
-                "v_danser"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 1,
-              "tense": "praeteritum",
-              "translation": "tu étais"
-            },
-            {
-              "type": "cloze",
-              "text": "Gestern ___ ich keine Zeit.",
-              "answer": "hatte",
-              "translation": "Hier, je n'avais pas le temps.",
-              "hint": "(haben) au passé",
+              "type": "tip",
+              "passageTitle": "ich war, ich hatte",
+              "text": "Pour sein et haben, prends plutôt une forme courte : war (j'étais) et hatte (j'avais).",
+              "fr": "Hier, j'étais fatigué.\nLena avait faim.",
+              "de": "Gestern war ich müde.\nLena hatte Hunger.",
+              "rule": "de_g_praeteritum_sein_haben",
               "vocab": [
                 "v_hier"
               ]
             },
             {
               "type": "cloze",
-              "text": "Paul hat sein Projekt ___.",
-              "answer": "beendet",
-              "translation": "Paul a terminé son projet.",
-              "hint": "(beenden)",
-              "vocab": [
-                "v_le_projet",
-                "v_finir"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Hier, nous avons rencontré Paul.",
-              "de": "Gestern haben wir Paul getroffen.",
-              "altAnswers": [
-                "Wir haben gestern Paul getroffen.",
-                "Wir haben Paul gestern getroffen."
-              ],
-              "hint": "(treffen → getroffen)",
-              "vocab": [
-                "v_hier",
-                "v_rencontrer"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Hier, j'étais fatigué.",
-              "de": "Gestern war ich müde.",
-              "altAnswers": [
-                "Ich war gestern müde.",
-                "Gestern bin ich müde gewesen.",
-                "Ich bin gestern müde gewesen."
+              "text": "Gestern ___ ich in der Stadt.",
+              "answer": "war",
+              "translation": "Hier, j'étais en ville.",
+              "choices": [
+                "war",
+                "bin",
+                "hatte"
               ],
               "vocab": [
                 "v_hier",
-                "v_fatigue"
+                "v_la_ville"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Was hast du gestern ___?",
+              "answer": "gemacht",
+              "translation": "Qu'est-ce que tu as fait hier ?",
+              "altAnswers": [
+                "getan"
+              ],
+              "vocab": [
+                "v_hier",
+                "v_faire"
               ]
             },
             {
               "type": "reading",
-              "context": "Lundi, Marie écrit dans son journal ce qu'elle a fait le week-end.",
-              "passageTitle": "Mein Wochenende",
-              "passage": "Am Samstag habe ich viel gearbeitet.\nIch habe das Projekt beendet.\nAm Abend hat Lena eine Party gemacht.\nIch habe Paul getroffen und wir haben viel getanzt.\nAm Sonntag war ich sehr müde.\nIch habe keinen Sport gemacht.\nIch habe Musik gehört.",
+              "context": "Le lendemain, Lena raconte la fête à sa sœur.",
+              "passageTitle": "Lena écrit à Anna",
+              "passage": "Hallo, Anna!\nGestern war hier eine Party. Marie hat die Prüfung geschafft!\nTom hat Fisch und Reis gemacht. Der Reis war gut!\nFrau Yilmaz hat viel getanzt.\nUnd Herr Meier? Er war nicht zu Hause!\nLena",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'est-ce que Marie a fait dimanche ?",
-                  "answer": "Elle a écouté de la musique.",
+                  "question": "Comment était le riz de Tom ?",
+                  "answer": "Il était bon.",
                   "distractors": [
-                    "Elle a fait du sport.",
-                    "Elle a travaillé sur son projet."
+                    "Il était tout noir.",
+                    "Il était pour Bruno."
+                  ],
+                  "vocab": [
+                    "v_le_riz"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Où était Herr Meier pendant la fête ?",
+                  "answer": "On ne le sait pas.",
+                  "distractors": [
+                    "Dans la cuisine de Tom",
+                    "Chez lui, au lit"
+                  ],
+                  "vocab": [
+                    "v_la_fete"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Am Abend hat Lena eine Party ___.",
-                  "answer": "gemacht",
-                  "altAnswers": [
-                    "gefeiert"
-                  ],
-                  "translation": "Le soir, Lena a organisé une fête.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Dimanche, Marie était très fatiguée.",
-                  "de": "Am Sonntag war Marie sehr müde.",
-                  "altAnswers": [
-                    "Marie war am Sonntag sehr müde.",
-                    "Am Sonntag ist Marie sehr müde gewesen.",
-                    "Marie ist am Sonntag sehr müde gewesen."
-                  ],
+                  "text": "Frau Yilmaz hat viel ___.",
+                  "answer": "getanzt",
+                  "translation": "Madame Yilmaz a beaucoup dansé.",
                   "vocab": [
-                    "v_fatigue"
+                    "v_danser"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_la_fete",
+                "v_hier"
               ]
             },
             {
               "type": "listening",
-              "context": "Lundi matin, Marie croise Tom, son voisin, dans l'escalier.",
-              "audioScript": "Hallo Tom! Was hast du am Wochenende gemacht? — Ich habe Fußball gespielt. Wir haben gewonnen! Und du, Marie? — Ich habe viel gearbeitet und viel getanzt!",
+              "context": "Après la fête, Lena parle avec Tom.",
+              "passageTitle": "Le projet de Lena",
+              "audioScript": "Lena: Tom, ich habe nachgedacht.\nTom: Oh nein!\nLena: Doch! Mein Projekt heißt: Wer war das?\nLena: Und ich will gewinnen!\nTom: Und hast du schon eine Idee?\nLena: Ja! Gestern habe ich Frau Yilmaz getroffen. Sie hat Tee gekauft!\nTom: Lena, sie kauft jeden Tag Tee.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'a fait Tom ce week-end ?",
-                  "answer": "Il a joué au foot.",
+                  "question": "Qu'est-ce que Lena trouve bizarre ?",
+                  "answer": "Frau Yilmaz a acheté du thé.",
                   "distractors": [
-                    "Il a dansé.",
-                    "Il a beaucoup travaillé."
+                    "Tom a acheté du thé.",
+                    "Frau Yilmaz n'aime pas le thé."
+                  ],
+                  "vocab": [
+                    "v_le_projet"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Sie hat Tee ___.",
+                  "answer": "gekauft",
+                  "translation": "Elle a acheté du thé.",
+                  "vocab": [
+                    "v_acheter"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Was hast du am Wochenende gemacht?",
-                  "fr": "Qu'est-ce que tu as fait ce week-end ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich habe viel gearbeitet und viel getanzt.",
-                  "fr": "J'ai beaucoup travaillé et beaucoup dansé."
+                  "fr": "Tu as déjà une idée ?",
+                  "de": "Hast du schon eine Idee?",
+                  "vocab": [
+                    "v_deja"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_le_projet",
+                "v_rencontrer"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Hier, j'étais en ville.",
+              "de": "Gestern war ich in der Stadt.",
+              "vocab": [
+                "v_hier",
+                "v_la_ville"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Hier, j'ai acheté un manteau.",
+              "de": "Gestern habe ich einen Mantel gekauft.",
+              "altAnswers": [
+                "Ich habe gestern einen Mantel gekauft.",
+                "Einen Mantel habe ich gestern gekauft."
+              ],
+              "vocab": [
+                "v_hier",
+                "v_acheter"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_perfekt_haben",
-            "de_g_praeteritum_sein_haben"
           ]
         },
         {
           "id": "de_a1_u6_l4",
           "title": "Ich bin gefahren — Le parfait avec sein",
+          "kind": "apply",
+          "grammar": [
+            "de_g_perfekt_sein"
+          ],
           "newVocab": [
-            "v_grandir",
             "v_jeune",
             "v_vieux",
             "v_beau",
             "v_gentil",
-            "v_sympa"
+            "v_sympa",
+            "v_grandir"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "La vieille photo",
+              "context": "Frau Yilmaz montre à Marie une vieille photo de l'immeuble.",
+              "passage": "Frau Yilmaz: Das ist unser Haus. Es war schön, ja?\nMarie: Ja! Und wer ist der Mann hier? Er ist jung!\nFrau Yilmaz: Das ist Herr Meier.\nMarie: Herr Meier?!\nFrau Yilmaz: Ja. Er ist jeden Tag Zug gefahren.\nMarie: Und die Frau hier? Sie ist auch sehr schön!\nFrau Yilmaz: Oh … Möchten Sie Tee?",
+              "translation": "C'est notre immeuble. Il était beau, non ?\nOui ! Et qui est cet homme ? Il est jeune !\nC'est monsieur Meier.\nMonsieur Meier ?!\nOui. Il prenait le train tous les jours.\nEt cette femme ? Elle est très belle, elle aussi !\nOh… Vous voulez du thé ?",
               "vocab": [
-                "v_grand",
-                "v_petit",
-                "v_jeune",
-                "v_vieux"
+                "v_beau",
+                "v_jeune"
+              ],
+              "marks": [
+                "gefahren"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_beau",
+                "v_jeune",
+                "v_vieux",
+                "v_beau"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
                 "v_gentil",
                 "v_sympa",
                 "v_grandir"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "gehen",
-              "person": 0,
-              "translation": "je suis allé",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "kommen",
-              "person": 2,
-              "translation": "il est venu",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "fahren",
-              "person": 3,
-              "translation": "nous sommes allés (en véhicule)",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "bleiben",
-              "person": 1,
-              "translation": "tu es resté",
-              "tense": "perfekt"
-            },
-            {
-              "type": "conjugation",
-              "verb": "aufstehen",
-              "person": 0,
-              "translation": "je me suis levé",
-              "tense": "perfekt"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich ___ nach Hause gegangen.",
-              "answer": "bin",
-              "translation": "Je suis rentré à la maison.",
-              "choices": [
-                "bin",
-                "habe",
-                "ist"
+              "type": "mcSentence",
+              "question": "De qui Frau Yilmaz ne veut-elle pas parler ?",
+              "answer": "De la femme sur la photo",
+              "distractors": [
+                "De Herr Meier",
+                "De son fils"
               ],
-              "hint": "gehen : Perfekt avec sein"
+              "vocab": [
+                "v_beau"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich bin … gegangen",
+              "text": "Pour un déplacement, le parfait se fait avec sein : gegangen à pied, gefahren en véhicule.",
+              "fr": "J'ai pris le métro.\nNous sommes allés au cinéma.",
+              "de": "Ich bin mit der U-Bahn gefahren.\nWir sind ins Kino gegangen.",
+              "rule": "de_g_perfekt_sein",
+              "vocab": [
+                "v_le_metro"
+              ]
             },
             {
               "type": "cloze",
-              "text": "Wir ___ in Paris geblieben.",
+              "text": "Wir ___ in den Park gegangen.",
               "answer": "sind",
-              "translation": "Nous sommes restés à Paris.",
+              "translation": "Nous sommes allés au parc.",
               "choices": [
                 "sind",
                 "haben",
-                "seid"
+                "ist"
+              ],
+              "vocab": [
+                "v_aller"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Frau Yilmaz ist sehr ___.",
+              "answer": "nett",
+              "translation": "Madame Yilmaz est très gentille.",
+              "vocab": [
+                "v_gentil"
               ]
             },
             {
               "type": "wordOrder",
-              "de": "Er ist spät nach Hause gekommen.",
-              "fr": "Il est rentré tard à la maison."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich habe nach Berlin gefahren.",
-              "answer": "Ich bin nach Berlin gefahren.",
-              "distractors": [
-                "Ich bin nach Berlin fahren.",
-                "Ich habe nach Berlin fahre."
-              ],
-              "translation": "Je suis allé à Berlin.",
-              "hint": "verbe de déplacement → sein"
-            },
-            {
-              "type": "translate",
-              "fr": "Elle est venue hier.",
-              "de": "Sie ist gestern gekommen."
-            },
-            {
-              "type": "cloze",
-              "text": "Paul ___ gestern Fußball gespielt.",
-              "answer": "hat",
-              "translation": "Hier, Paul a joué au foot.",
-              "hint": "haben ou sein ?"
-            },
-            {
-              "type": "cloze",
-              "text": "Wann ___ du gestern nach Hause gekommen?",
-              "answer": "bist",
-              "translation": "Quand est-ce que tu es rentré à la maison hier ?",
-              "hint": "haben ou sein ?"
-            },
-            {
-              "type": "translate",
-              "fr": "Tu es resté à la maison ?",
-              "de": "Bist du zu Hause geblieben?",
+              "fr": "Hier, je suis allé en ville",
+              "de": "Gestern bin ich in die Stadt gefahren",
               "altAnswers": [
-                "Bist du zuhause geblieben?"
+                "Ich bin gestern in die Stadt gefahren",
+                "In die Stadt bin ich gestern gefahren"
               ],
-              "hint": "(bleiben) — à la maison : zu Hause"
-            },
-            {
-              "type": "translate",
-              "fr": "Le chat a beaucoup grandi.",
-              "de": "Die Katze ist sehr gewachsen.",
-              "altAnswers": [
-                "Die Katze ist viel gewachsen.",
-                "Die Katze ist groß geworden.",
-                "Die Katze ist sehr groß geworden."
-              ],
-              "hint": "(wachsen → gewachsen)",
               "vocab": [
-                "v_grandir",
-                "v_le_chat"
+                "v_hier",
+                "v_la_ville"
               ]
             },
             {
               "type": "reading",
-              "context": "Marie a passé le week-end à Hambourg. Elle écrit une carte postale à ses parents.",
-              "passageTitle": "Hallo aus Hamburg!",
-              "passage": "Hallo Mama, hallo Papa!\nAm Freitag bin ich mit Lena nach Hamburg gefahren.\nHamburg ist sehr groß und schön.\nDas Hotel ist klein und sehr nett.\nAm Samstag sind wir ins Museum gegangen.\nAm Sonntag ist Lena nach Berlin gefahren.\nIch bin in Hamburg geblieben.\nTschüs!\nMarie",
+              "context": "Lundi matin, Hugo t'écrit de Lyon. Réponds-lui.",
+              "passageTitle": "Hugo veut une histoire",
+              "passage": "Hallo, Marie!\nHast du die Prüfung geschafft?\nWas hast du gestern gemacht?\nUnd wie ist Herr Meier? Ist er sympathisch?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Comment est l'hôtel ?",
-                  "answer": "Petit et très sympa",
-                  "distractors": [
-                    "Grand et très beau",
-                    "Petit et pas sympa"
+                  "type": "translate",
+                  "fr": "Oui, j'ai réussi l'examen !",
+                  "de": "Ja, ich habe die Prüfung geschafft!",
+                  "altAnswers": [
+                    "Ich habe die Prüfung geschafft!",
+                    "Ja, ich habe sie geschafft!",
+                    "Ja, ich habe es geschafft!",
+                    "Ja, ich habe die Prüfung bestanden!",
+                    "Ich habe die Prüfung bestanden!"
+                  ],
+                  "vocab": [
+                    "v_reussir",
+                    "v_lexamen"
                   ]
                 },
                 {
-                  "type": "cloze",
-                  "text": "Am Sonntag ist Lena nach Berlin ___.",
-                  "answer": "gefahren",
-                  "translation": "Dimanche, Lena est rentrée à Berlin.",
-                  "hint": "Regarde dans le texte."
+                  "type": "translate",
+                  "fr": "Hier, je suis allée au cinéma.",
+                  "de": "Gestern bin ich ins Kino gegangen.",
+                  "altAnswers": [
+                    "Ich bin gestern ins Kino gegangen.",
+                    "Gestern bin ich ins Kino gefahren.",
+                    "Ich bin gestern ins Kino gefahren.",
+                    "Gestern war ich im Kino.",
+                    "Ich war gestern im Kino."
+                  ],
+                  "vocab": [
+                    "v_hier"
+                  ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Marie est restée à Hambourg.",
-                  "de": "Marie ist in Hamburg geblieben."
+                  "fr": "Herr Meier est vieux, mais gentil.",
+                  "de": "Herr Meier ist alt, aber nett.",
+                  "altAnswers": [
+                    "Er ist alt, aber nett.",
+                    "Herr Meier ist alt, aber er ist nett.",
+                    "Er ist alt, aber er ist nett."
+                  ],
+                  "vocab": [
+                    "v_vieux",
+                    "v_gentil"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_sympa",
+                "v_hier"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Le diplôme",
+              "context": "Lundi, à l'école de langues. Frau Klein te donne ton diplôme.",
+              "turns": [
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Madame Laurent ! Vous avez réussi l'examen !",
+                    "de": "Frau Laurent! Sie haben die Prüfung geschafft!"
+                  },
+                  "task": "Remercie et dis que tu es très contente.",
+                  "typed": {
+                    "fr": "Merci ! Je suis très contente.",
+                    "de": "Danke! Ich bin sehr froh.",
+                    "altAnswers": [
+                      "Vielen Dank! Ich bin sehr froh.",
+                      "Danke schön! Ich bin sehr froh.",
+                      "Ich bin sehr froh. Danke!",
+                      "Danke, ich bin so froh!",
+                      "Danke! Ich bin sehr glücklich.",
+                      "Vielen Dank! Ich bin sehr glücklich.",
+                      "Danke schön! Ich bin sehr glücklich.",
+                      "Danke! Ich bin sehr zufrieden."
+                    ],
+                    "reaction": {
+                      "fr": "Moi aussi !",
+                      "de": "Ich auch!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous n'êtes pas contente ?",
+                      "de": "Entschuldigung? Sind Sie nicht froh?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Et qu'avez-vous fait ce week-end ?",
+                    "de": "Und was haben Sie am Wochenende gemacht?"
+                  },
+                  "task": "Dis que vous avez fait la fête.",
+                  "options": [
+                    {
+                      "fr": "Nous avons fait une fête.",
+                      "de": "Wir haben eine Party gemacht.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Une fête ! Bien !",
+                        "de": "Eine Party! Schön!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Nous « sommes » fait une fête.",
+                      "de": "Wir sind eine Party gemacht.",
+                      "reaction": {
+                        "fr": "On dit : HABEN … gemacht !",
+                        "de": "Sie HABEN eine Party gemacht!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Nous avons acheté une fête.",
+                      "de": "Wir haben eine Party gekauft.",
+                      "reaction": {
+                        "fr": "Acheté ?! Elle était chère ?",
+                        "de": "Gekauft?! War sie teuer?",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Et comment êtes-vous venue, aujourd'hui ?",
+                    "de": "Und wie sind Sie heute gekommen?"
+                  },
+                  "task": "Tu as pris le métro.",
+                  "options": [
+                    {
+                      "fr": "J'ai pris le métro.",
+                      "de": "Ich bin mit der U-Bahn gefahren.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah, en métro !",
+                        "de": "Ah, mit der U-Bahn!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "J'« ai » allé en métro.",
+                      "de": "Ich habe mit der U-Bahn gefahren.",
+                      "reaction": {
+                        "fr": "On dit : ich BIN gefahren !",
+                        "de": "Ich BIN gefahren, Frau Laurent!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "J'ai mangé le métro.",
+                      "de": "Ich habe die U-Bahn gegessen.",
+                      "reaction": {
+                        "fr": "Mangé ? Vous avez faim ?",
+                        "de": "Gegessen? Haben Sie Hunger?",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Le cours est mardi. Vous venez ?",
+                    "de": "Der Kurs ist am Dienstag. Kommen Sie?"
+                  },
+                  "task": "Dis que oui, tu viens mardi.",
+                  "typed": {
+                    "fr": "Oui, je viens mardi.",
+                    "de": "Ja, ich komme am Dienstag.",
+                    "altAnswers": [
+                      "Ich komme am Dienstag.",
+                      "Ja, am Dienstag komme ich.",
+                      "Am Dienstag komme ich.",
+                      "Ja, ich komme.",
+                      "Ja, am Dienstag.",
+                      "Ja, gern! Ich komme am Dienstag.",
+                      "Ja, ich komme Dienstag.",
+                      "Ich komme Dienstag.",
+                      "Ja, ich komme gern.",
+                      "Ja, ich komme gerne."
+                    ],
+                    "reaction": {
+                      "fr": "Bien ! Au revoir !",
+                      "de": "Schön! Auf Wiedersehen!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous venez ?",
+                      "de": "Entschuldigung? Kommen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_reussir",
+                "v_le_weekend"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u6_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Où est Kaiser ?",
+              "context": "Mercredi. On sonne à la porte. C'est Herr Meier, sans chapeau et sans chat.",
+              "passage": "Herr Meier: Frau Laurent! Haben Sie Kaiser gesehen?\nMarie: Nein. Ist er nicht zu Hause?\nHerr Meier: Nein. Er ist gestern nicht nach Hause gekommen.\nMarie: Waren Sie schon bei Tom?\nHerr Meier: Ja. Bei Tom gibt es Fisch, aber keinen Kaiser!\nMarie: Ich suche in der Stadt!",
+              "translation": "Madame Laurent ! Avez-vous vu Kaiser ?\nNon. Il n'est pas à la maison ?\nNon. Il n'est pas rentré hier.\nVous êtes déjà allé chez Tom ?\nOui. Chez Tom, il y a du poisson, mais pas de Kaiser !\nJe vais chercher en ville !"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Herr Meier est-il inquiet ?",
+              "answer": "Kaiser n'est pas rentré.",
+              "distractors": [
+                "Kaiser est malade.",
+                "Kaiser a mangé le poisson de Tom."
+              ],
+              "vocab": [
+                "v_hier"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie hat gestern einen Tee ___.",
+              "answer": "getrunken",
+              "translation": "Marie a bu un thé hier.",
+              "hint": "trinken",
+              "vocab": [
+                "v_boire",
+                "v_hier"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Kaiser ___ nicht nach Hause gekommen.",
+              "answer": "ist",
+              "translation": "Kaiser n'est pas rentré à la maison.",
+              "choices": [
+                "ist",
+                "hat",
+                "sind"
+              ],
+              "vocab": [
+                "v_venir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Gestern ___ ich Hunger.",
+              "answer": "hatte",
+              "translation": "Hier, j'avais faim.",
+              "hint": "haben",
+              "vocab": [
+                "v_hier"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich habe in die Stadt gegangen.",
+              "answer": "Ich bin in die Stadt gegangen.",
+              "distractors": [
+                "Ich bin in die Stadt gegeht.",
+                "Ich bin in die Stadt gehen."
+              ],
+              "translation": "Je suis allé en ville.",
+              "vocab": [
+                "v_la_ville",
+                "v_aller"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Hier, nous avons beaucoup dansé",
+              "de": "Gestern haben wir viel getanzt",
+              "altAnswers": [
+                "Wir haben gestern viel getanzt"
+              ],
+              "vocab": [
+                "v_danser",
+                "v_hier"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie montre une photo à Tom.",
-              "audioScript": "Wer ist das, Marie? — Das ist mein Bruder Luc. Er ist gestern nach Berlin gekommen. — Er ist sehr groß! — Ja, und sehr nett. Wir sind heute ins Kino gegangen.",
+              "context": "Devant la gare, Marie montre une photo de Kaiser à un vendeur.",
+              "passageTitle": "Un témoin à la gare",
+              "audioScript": "Marie: Entschuldigung! Haben Sie die Katze gesehen?\nEin Mann: Ist sie grau und sehr groß?\nMarie: Ja! Wo war sie?\nEin Mann: Hier! Sie hat meinen Fisch gegessen!\nMarie: Oh nein! Und wann war das?\nEin Mann: Um halb zwei. Dann ist sie in die U-Bahn gegangen.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quand Luc est-il arrivé à Berlin ?",
-                  "answer": "Hier",
+                  "question": "Où est allé Kaiser après son repas ?",
+                  "answer": "Dans le métro",
                   "distractors": [
-                    "Aujourd'hui",
-                    "Ce week-end"
+                    "Dans un hôtel",
+                    "Dans un train"
+                  ],
+                  "vocab": [
+                    "v_le_metro"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Sie hat meinen Fisch ___!",
+                  "answer": "gegessen",
+                  "translation": "Il a mangé mon poisson !",
+                  "vocab": [
+                    "v_manger",
+                    "v_le_poisson"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Er ist gestern nach Berlin gekommen.",
-                  "fr": "Il est arrivé à Berlin hier."
+                  "fr": "Avez-vous vu le chat ?",
+                  "de": "Haben Sie die Katze gesehen?",
+                  "vocab": [
+                    "v_voir"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_la_gare",
+                "v_le_metro"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Hier, nous étions à la maison.",
+              "de": "Gestern waren wir zu Hause.",
+              "altAnswers": [
+                "Wir waren gestern zu Hause.",
+                "Gestern waren wir zuhause.",
+                "Wir waren gestern zuhause."
+              ],
+              "vocab": [
+                "v_hier"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Au guichet",
+              "context": "Tu entres dans la gare. Au guichet, une employée te regarde.",
+              "turns": [
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Bonjour ! Vous avez besoin d'un billet ?",
+                    "de": "Guten Tag! Brauchen Sie ein Ticket?"
+                  },
+                  "task": "Dis que non : tu cherches un chat.",
+                  "typed": {
+                    "fr": "Non, je cherche un chat.",
+                    "de": "Nein, ich suche eine Katze.",
+                    "altAnswers": [
+                      "Nein danke, ich suche eine Katze.",
+                      "Ich suche eine Katze.",
+                      "Guten Tag! Ich suche eine Katze.",
+                      "Guten Tag! Nein, ich suche eine Katze.",
+                      "Nein, ich suche einen Kater.",
+                      "Ich suche einen Kater.",
+                      "Guten Tag! Nein, ich suche einen Kater.",
+                      "Nein, ich suche die Katze."
+                    ],
+                    "reaction": {
+                      "fr": "Un chat ? Ici ?",
+                      "de": "Eine Katze? Hier?",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Un billet ?",
+                      "de": "Entschuldigung? Ein Ticket?",
+                      "mood": "thinking"
+                    }
+                  }
                 },
                 {
-                  "type": "dictation",
-                  "de": "Wir sind heute ins Kino gegangen.",
-                  "fr": "Aujourd'hui, nous sommes allés au cinéma."
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Il est comment, ce chat ?",
+                    "de": "Wie ist die Katze?"
+                  },
+                  "task": "Dis qu'il est gris et vieux.",
+                  "options": [
+                    {
+                      "fr": "Il est gris et vieux.",
+                      "de": "Sie ist grau und alt.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah ! Et gentil ?",
+                        "de": "Ah! Und nett?",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Il « a » gris et vieux.",
+                      "de": "Sie hat grau und alt.",
+                      "reaction": {
+                        "fr": "On dit : sie IST grau !",
+                        "de": "Sie IST grau!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Il est gris et cher.",
+                      "de": "Sie ist grau und teuer.",
+                      "reaction": {
+                        "fr": "Cher ? Un chat, ce n'est pas un manteau !",
+                        "de": "Teuer? Eine Katze ist kein Mantel!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Vous êtes déjà allée au parc ?",
+                    "de": "Waren Sie schon im Park?"
+                  },
+                  "task": "Dis que oui, tu es allée au parc.",
+                  "options": [
+                    {
+                      "fr": "Oui, je suis allée au parc.",
+                      "de": "Ja, ich bin in den Park gegangen.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Et le chat n'y était pas ? Hum.",
+                        "de": "Und die Katze war nicht da? Hm.",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, j'« ai » allée au parc.",
+                      "de": "Ja, ich habe in den Park gegangen.",
+                      "reaction": {
+                        "fr": "On dit : ich BIN gegangen !",
+                        "de": "Ich BIN gegangen!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, le parc est allé en ville.",
+                      "de": "Ja, der Park ist in die Stadt gegangen.",
+                      "reaction": {
+                        "fr": "Le PARC est parti ?!",
+                        "de": "Der PARK ist gegangen?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "J'ai vu un chat ! Dans le train pour Hambourg !",
+                    "de": "Ich habe eine Katze gesehen! Im Zug nach Hamburg!"
+                  },
+                  "task": "Dis : « Oh non ! C'était quand ? »",
+                  "typed": {
+                    "fr": "Oh non ! C'était quand ?",
+                    "de": "Oh nein! Wann war das?",
+                    "altAnswers": [
+                      "Oh nein! Wann?",
+                      "Wann war das?",
+                      "Wann?",
+                      "Oh nein! Und wann war das?",
+                      "Oh nein! Wann war es?",
+                      "Wann war es?"
+                    ],
+                    "reaction": {
+                      "fr": "Hier. Mais il était blanc.",
+                      "de": "Gestern. Aber sie war weiß.",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Que voulez-vous ?",
+                      "de": "Entschuldigung? Was möchten Sie?",
+                      "mood": "thinking"
+                    }
+                  }
                 }
+              ],
+              "vocab": [
+                "v_trouver",
+                "v_vieux"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "La photo",
+              "context": "Le soir, Marie rentre. Kaiser dort dans son armoire, sur ses pulls.",
+              "passage": "Lena: Marie! Kaiser ist hier! Er schläft im Schrank!\nMarie: Oh, Kaiser! Ich war im Park und am Bahnhof!\nMarie: Lena, Herr Meier war auch am Bahnhof.\nLena: Ja, er hat Kaiser gesucht.\nMarie: Nein. Er hatte ein Foto in der Hand.\nLena: Ein Foto von Kaiser?\nMarie: Nein. Ein Foto von einer Frau.",
+              "translation": "Marie ! Kaiser est ici ! Il dort dans l'armoire !\nOh, Kaiser ! Moi, j'étais au parc et à la gare !\nLena, monsieur Meier aussi était à la gare.\nOui, il a cherché Kaiser.\nNon. Il avait une photo à la main.\nUne photo de Kaiser ?\nNon. Une photo d'une femme.",
+              "marks": [
+                "von einer"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_perfekt_sein"
           ]
         }
       ]

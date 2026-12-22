@@ -144,7 +144,9 @@ final class VocabPresentationTests: XCTestCase {
                 }
                 XCTAssertTrue(expected.isEmpty, "\(lesson.id): ohne Tabelle konjugiert: \(expected.sorted())")
             }
-            XCTAssertGreaterThan(tables, 50)
+            // Nur gegen Leerlauf: Umgebaute Einheiten konjugieren nicht mehr, die Zahl sinkt
+            // mit jedem Umbau (DE nach A1: 37). Die Prüfung je Verb steht oben.
+            XCTAssertGreaterThan(tables, 20)
         }
     }
 

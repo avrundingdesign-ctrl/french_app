@@ -1246,6 +1246,133 @@
     "v_tous_les_jours": {
       "exampleFR": "Je bois du thé tous les jours.",
       "exampleDE": "Ich trinke jeden Tag Tee."
+    },
+    "v_il_y_a": {
+      "exampleFR": "Il n'y a pas d'hôtel ici.",
+      "exampleDE": "Es gibt hier kein Hotel."
+    },
+    "v_la_ville": {
+      "exampleFR": "Marie est en ville.",
+      "exampleDE": "Marie ist in der Stadt."
+    },
+    "v_la_rue": {
+      "exampleFR": "Voici notre rue.",
+      "exampleDE": "Hier ist unsere Straße."
+    },
+    "v_la_gare": {
+      "exampleFR": "Où est la gare ?",
+      "exampleDE": "Wo ist der Bahnhof?"
+    },
+    "v_le_train": {
+      "exampleFR": "Le train arrive à dix heures.",
+      "exampleDE": "Der Zug kommt um zehn Uhr."
+    },
+    "v_le_metro": {
+      "exampleFR": "Voici le métro.",
+      "exampleDE": "Hier ist die U-Bahn."
+    },
+    "v_lhotel": {
+      "exampleFR": "Il y a un hôtel, ici ?",
+      "exampleDE": "Gibt es hier ein Hotel?"
+    },
+    "v_dans": {
+      "exampleFR": "Tom mange dans la cuisine.",
+      "exampleDE": "Tom isst in der Küche."
+    },
+    "v_pouvoir": {
+      "exampleFR": "Je peux t'aider !",
+      "exampleDE": "Ich kann helfen!"
+    },
+    "v_vouloir": {
+      "exampleFR": "Nous voulons parler allemand.",
+      "exampleDE": "Wir wollen Deutsch sprechen."
+    },
+    "v_devoir": {
+      "exampleFR": "Je dois travailler aujourd'hui.",
+      "exampleDE": "Ich muss heute arbeiten."
+    },
+    "v_trouver": {
+      "exampleFR": "Je ne peux pas trouver Kaiser.",
+      "exampleDE": "Ich kann Kaiser nicht finden."
+    },
+    "v_choisir": {
+      "de": "wählen",
+      "exampleFR": "Nous devons choisir un hôtel.",
+      "exampleDE": "Wir müssen ein Hotel wählen."
+    },
+    "v_reussir": {
+      "de": "schaffen",
+      "exampleFR": "Tu peux réussir l'examen.",
+      "exampleDE": "Du kannst die Prüfung schaffen."
+    },
+    "v_finir": {
+      "de": "fertig sein",
+      "fr": "avoir fini",
+      "exampleFR": "J'ai fini !",
+      "exampleDE": "Ich bin fertig!"
+    },
+    "v_lexamen": {
+      "exampleFR": "Demain, j'ai un examen.",
+      "exampleDE": "Morgen habe ich eine Prüfung."
+    },
+    "v_hier": {
+      "exampleFR": "Hier, j'étais en ville.",
+      "exampleDE": "Gestern war ich in der Stadt."
+    },
+    "v_deja": {
+      "exampleFR": "Tu as déjà une idée ?",
+      "exampleDE": "Hast du schon eine Idee?"
+    },
+    "v_le_weekend": {
+      "exampleFR": "Qu'est-ce que tu fais ce week-end ?",
+      "exampleDE": "Was machst du am Wochenende?"
+    },
+    "v_la_fete": {
+      "de": "die Party",
+      "exampleFR": "Hier, il y avait une fête ici.",
+      "exampleDE": "Gestern war hier eine Party."
+    },
+    "v_rencontrer": {
+      "de": "treffen",
+      "exampleFR": "Nous rencontrons Tom.",
+      "exampleDE": "Wir treffen Tom."
+    },
+    "v_gagner": {
+      "de": "gewinnen",
+      "exampleFR": "Nous voulons gagner !",
+      "exampleDE": "Wir wollen gewinnen!"
+    },
+    "v_le_projet": {
+      "exampleFR": "Mon projet s'appelle : Qui était-ce ?",
+      "exampleDE": "Mein Projekt heißt: Wer war das?"
+    },
+    "v_reflechir": {
+      "exampleFR": "Je dois réfléchir.",
+      "exampleDE": "Ich muss nachdenken."
+    },
+    "v_jeune": {
+      "exampleFR": "Il est jeune !",
+      "exampleDE": "Er ist jung!"
+    },
+    "v_vieux": {
+      "exampleFR": "Kaiser est vieux.",
+      "exampleDE": "Kaiser ist alt."
+    },
+    "v_beau": {
+      "exampleFR": "L'immeuble est beau.",
+      "exampleDE": "Das Haus ist schön."
+    },
+    "v_gentil": {
+      "exampleFR": "Madame Yilmaz est très gentille.",
+      "exampleDE": "Frau Yilmaz ist sehr nett."
+    },
+    "v_sympa": {
+      "exampleFR": "Tom est sympa.",
+      "exampleDE": "Tom ist sympathisch."
+    },
+    "v_grandir": {
+      "exampleFR": "Les enfants grandissent.",
+      "exampleDE": "Kinder wachsen."
     }
   }
 }
