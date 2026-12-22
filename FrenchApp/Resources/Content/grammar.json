@@ -757,7 +757,7 @@
         {"fr": "Il y a un train à dix heures.", "de": "Es gibt einen Zug um zehn Uhr."}
       ],
       "typicalMistake": "„es gibt“ mit donner bauen: *Il donne un café ici.* — richtig: **Il y a** un café ici.\n*Il y a pas de pain.* — beide Teile der Verneinung: Il **n'y a pas de** pain.\n*Ils y ont des enfants.* — il y a bleibt gleich: **Il y a** des enfants.",
-      "opensAfter": "a1_u5_l4",
+      "opensAfter": "a1_u5_treff",
       "sections": [
         {
           "title": "Die Formen",

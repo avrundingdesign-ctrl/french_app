@@ -1243,14 +1243,16 @@
       "fr": "ne … pas",
       "de": "nicht (Verneinung)",
       "pos": "phrase",
-      "exampleFR": "Je ne parle pas anglais.",
-      "exampleDE": "Ich spreche kein Englisch."
+      "exampleFR": "Je ne travaille pas.",
+      "exampleDE": "Ich arbeite nicht."
     },
     {
       "id": "v_jamais",
       "fr": "ne … jamais",
       "de": "nie",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Il ne dort jamais.",
+      "exampleDE": "Er schläft nie."
     },
     {
       "id": "v_faire",
@@ -1265,33 +1267,41 @@
       "fr": "le sport",
       "de": "der Sport",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Je fais du sport.",
+      "exampleDE": "Ich mache Sport."
     },
     {
       "id": "v_fumer",
       "fr": "fumer",
       "de": "rauchen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je ne fume pas.",
+      "exampleDE": "Ich rauche nicht."
     },
     {
       "id": "v_danser",
       "fr": "danser",
       "de": "tanzen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Elle danse bien.",
+      "exampleDE": "Sie tanzt gut."
     },
     {
       "id": "v_chanter",
       "fr": "chanter",
       "de": "singen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Il chante souvent.",
+      "exampleDE": "Er singt oft."
     },
     {
       "id": "v_est_ce_que",
       "fr": "est-ce que",
       "de": "(macht einen Satz zur Frage)",
       "pos": "phrase",
-      "exampleFR": "Est-ce que tu parles français ?",
-      "exampleDE": "Sprichst du Französisch?"
+      "exampleFR": "Est-ce que tu as faim ?",
+      "exampleDE": "Hast du Hunger?"
     },
     {
       "id": "v_quest_ce_que",
@@ -1313,32 +1323,42 @@
       "id": "v_quand",
       "fr": "quand",
       "de": "wann",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Tu pars quand ?",
+      "exampleDE": "Wann gehst du los?"
     },
     {
       "id": "v_pourquoi",
       "fr": "pourquoi",
       "de": "warum",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Pourquoi est-ce que tu cherches Max ?",
+      "exampleDE": "Warum suchst du Max?"
     },
     {
       "id": "v_qui",
       "fr": "qui",
       "de": "wer",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "Qui est-ce ?",
+      "exampleDE": "Wer ist das?"
     },
     {
       "id": "v_parce_que",
       "fr": "parce que",
       "de": "weil",
-      "pos": "conjunction"
+      "pos": "conjunction",
+      "exampleFR": "Je dors parce que je suis fatigué.",
+      "exampleDE": "Ich schlafe, weil ich müde bin."
     },
     {
       "id": "v_la_question",
       "fr": "la question",
       "de": "die Frage",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est une question.",
+      "exampleDE": "Das ist eine Frage."
     },
     {
       "id": "v_aller",
@@ -1354,92 +1374,120 @@
       "de": "das Haus",
       "pos": "noun",
       "gender": "f",
-      "note": "à la maison — zu Hause / nach Hause"
+      "note": "à la maison — zu Hause / nach Hause",
+      "exampleFR": "Je suis à la maison.",
+      "exampleDE": "Ich bin zu Hause."
     },
     {
       "id": "v_lecole",
       "fr": "l'école",
       "de": "die Schule",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Les enfants sont à l'école.",
+      "exampleDE": "Die Kinder sind in der Schule."
     },
     {
       "id": "v_le_cinema",
       "fr": "le cinéma",
       "de": "das Kino",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le cinéma est ouvert.",
+      "exampleDE": "Das Kino hat geöffnet."
     },
     {
       "id": "v_le_travail",
       "fr": "le travail",
       "de": "die Arbeit",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Je suis au travail.",
+      "exampleDE": "Ich bin bei der Arbeit."
     },
     {
       "id": "v_la_boulangerie",
       "fr": "la boulangerie",
       "de": "die Bäckerei",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La boulangerie est fermée.",
+      "exampleDE": "Die Bäckerei ist geschlossen."
     },
     {
       "id": "v_le_parc",
       "fr": "le parc",
       "de": "der Park",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Il est au parc.",
+      "exampleDE": "Er ist im Park."
     },
     {
       "id": "v_le_supermarche",
       "fr": "le supermarché",
       "de": "der Supermarkt",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le supermarché est grand.",
+      "exampleDE": "Der Supermarkt ist groß."
     },
     {
       "id": "v_ce_soir",
       "fr": "ce soir",
       "de": "heute Abend",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Je travaille ce soir.",
+      "exampleDE": "Ich arbeite heute Abend."
     },
     {
       "id": "v_ce_weekend",
       "fr": "ce week-end",
       "de": "dieses Wochenende",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Ce week-end, je dors !",
+      "exampleDE": "Dieses Wochenende schlafe ich!"
     },
     {
       "id": "v_la_semaine_prochaine",
       "fr": "la semaine prochaine",
       "de": "nächste Woche",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "La semaine prochaine, je travaille.",
+      "exampleDE": "Nächste Woche arbeite ich."
     },
     {
       "id": "v_voyager",
       "fr": "voyager",
       "de": "reisen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "J'aime voyager.",
+      "exampleDE": "Ich reise gern."
     },
     {
       "id": "v_visiter",
       "fr": "visiter",
       "de": "besichtigen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je visite Paris.",
+      "exampleDE": "Ich besichtige Paris."
     },
     {
       "id": "v_rester",
       "fr": "rester",
       "de": "bleiben",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je reste ici.",
+      "exampleDE": "Ich bleibe hier."
     },
     {
       "id": "v_acheter",
       "fr": "acheter",
       "de": "kaufen",
       "pos": "verb",
-      "note": "j'achète — mit è!"
+      "note": "j'achète — mit è!",
+      "exampleFR": "J'achète du pain.",
+      "exampleDE": "Ich kaufe Brot."
     },
     {
       "id": "v_il_y_a",
