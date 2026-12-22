@@ -184,13 +184,8 @@
       },
       {
         "type": "translate",
-        "de": "Ich wohne in Deutschland.",
-        "fr": "J'habite en Allemagne.",
-        "altAnswers": [
-          "Moi, j'habite en Allemagne.",
-          "Je vis en Allemagne.",
-          "Moi, je vis en Allemagne."
-        ],
+        "de": "Meine Eltern sind in Deutschland.",
+        "fr": "Mes parents sont en Allemagne.",
         "vocab": [
           "v_lallemagne"
         ],

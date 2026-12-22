@@ -1249,7 +1249,9 @@
       "id": "v_ou_question",
       "fr": "où",
       "de": "wo",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "C'est où ?",
+      "exampleDE": "Wo ist das?"
     },
     {
       "id": "v_quand",
@@ -1439,8 +1441,8 @@
       "fr": "venir",
       "de": "kommen",
       "pos": "verb",
-      "exampleFR": "Tu viens ?",
-      "exampleDE": "Kommst du?"
+      "exampleFR": "Je viens de Cologne.",
+      "exampleDE": "Ich komme aus Köln."
     },
     {
       "id": "v_dans",
@@ -2067,8 +2069,8 @@
       "de": "der Arzt / die Ärztin",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Il est médecin.",
-      "exampleDE": "Er ist Arzt."
+      "exampleFR": "Madame Dupont est médecin.",
+      "exampleDE": "Madame Dupont ist Ärztin."
     },
     {
       "id": "v_malade",
@@ -2571,21 +2573,27 @@
       "de": "der Lehrer / die Lehrerin",
       "pos": "noun",
       "gender": "m",
-      "note": "Kurz: le/la prof."
+      "note": "Kurz: le/la prof.",
+      "exampleFR": "Madame Roux est professeur.",
+      "exampleDE": "Madame Roux ist Lehrerin."
     },
     {
       "id": "v_le_vendeur",
       "fr": "le vendeur / la vendeuse",
       "de": "der Verkäufer / die Verkäuferin",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Julie est vendeuse.",
+      "exampleDE": "Julie ist Verkäuferin."
     },
     {
       "id": "v_le_bureau",
       "fr": "le bureau",
       "de": "das Büro; der Schreibtisch",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Voilà mon bureau.",
+      "exampleDE": "Das ist mein Büro."
     },
     {
       "id": "v_lentreprise",
@@ -3358,8 +3366,8 @@
       "fr": "né(e)",
       "de": "geboren",
       "pos": "phrase",
-      "exampleFR": "Je suis née à Vienne.",
-      "exampleDE": "Ich bin in Wien geboren."
+      "exampleFR": "Je suis né à Cologne.",
+      "exampleDE": "Ich bin in Köln geboren."
     },
     {
       "id": "v_demenager",
@@ -4293,8 +4301,8 @@
       "de": "der Krankenpfleger / die Krankenpflegerin",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Elle est infirmière à l'hôpital.",
-      "exampleDE": "Sie ist Krankenpflegerin im Krankenhaus."
+      "exampleFR": "Ana est infirmière.",
+      "exampleDE": "Ana ist Krankenpflegerin."
     },
     {
       "id": "v_respirer",
@@ -11429,8 +11437,8 @@
       "de": "die Hauptstadt",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Paris est la capitale de la France.",
-      "exampleDE": "Paris ist die Hauptstadt von Frankreich."
+      "exampleFR": "La capitale, c'est Paris.",
+      "exampleDE": "Die Hauptstadt ist Paris."
     },
     {
       "id": "v_la_france",
@@ -11438,8 +11446,8 @@
       "de": "Frankreich",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "J'habite en France.",
-      "exampleDE": "Ich wohne in Frankreich.",
+      "exampleFR": "La France est belle.",
+      "exampleDE": "Frankreich ist schön.",
       "note": "Weiblich: en France, de France."
     },
     {
@@ -11448,8 +11456,8 @@
       "de": "Deutschland",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Berlin est en Allemagne.",
-      "exampleDE": "Berlin liegt in Deutschland.",
+      "exampleFR": "Voilà l'Allemagne !",
+      "exampleDE": "Das ist Deutschland!",
       "note": "Weiblich: en Allemagne, d'Allemagne."
     },
     {
@@ -11458,8 +11466,8 @@
       "de": "Österreich",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Vienne est la capitale de l'Autriche.",
-      "exampleDE": "Wien ist die Hauptstadt von Österreich.",
+      "exampleFR": "L'Autriche est un petit pays.",
+      "exampleDE": "Österreich ist ein kleines Land.",
       "note": "Weiblich: en Autriche, d'Autriche."
     },
     {
@@ -11468,8 +11476,8 @@
       "de": "Italien",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Rome est en Italie.",
-      "exampleDE": "Rom liegt in Italien.",
+      "exampleFR": "L'Italie est belle.",
+      "exampleDE": "Italien ist schön.",
       "note": "Weiblich: en Italie, d'Italie."
     },
     {
@@ -11478,8 +11486,8 @@
       "de": "Portugal",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Lisbonne est au Portugal.",
-      "exampleDE": "Lissabon liegt in Portugal.",
+      "exampleFR": "Le Portugal est un petit pays.",
+      "exampleDE": "Portugal ist ein kleines Land.",
       "note": "Männlich: au Portugal, du Portugal."
     },
     {
@@ -11488,8 +11496,8 @@
       "de": "Kanada",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Mon frère habite au Canada.",
-      "exampleDE": "Mein Bruder wohnt in Kanada.",
+      "exampleFR": "Le Canada est un grand pays.",
+      "exampleDE": "Kanada ist ein großes Land.",
       "note": "Männlich: au Canada, du Canada."
     },
     {
@@ -11498,8 +11506,8 @@
       "de": "Japan",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Tokyo est au Japon.",
-      "exampleDE": "Tokio liegt in Japan.",
+      "exampleFR": "Le Japon, c'est où ?",
+      "exampleDE": "Wo ist Japan?",
       "note": "Männlich: au Japon, du Japon."
     },
     {
@@ -11508,8 +11516,8 @@
       "de": "die USA",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Ma sœur habite aux États-Unis.",
-      "exampleDE": "Meine Schwester wohnt in den USA.",
+      "exampleFR": "Les États-Unis, c'est où ?",
+      "exampleDE": "Wo sind die USA?",
       "note": "Plural: aux États-Unis, des États-Unis."
     },
     {
@@ -11528,8 +11536,8 @@
       "de": "Englisch (Sprache)",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Tu parles anglais ?",
-      "exampleDE": "Sprichst du Englisch?",
+      "exampleFR": "Je comprends l'anglais.",
+      "exampleDE": "Ich verstehe Englisch.",
       "note": "Sprachen sind männlich und werden kleingeschrieben: le français, l'allemand, l'anglais. Nach parler meist ohne Artikel: je parle anglais."
     },
     {
@@ -11538,8 +11546,8 @@
       "de": "die Schweiz",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Sophie vient de Suisse.",
-      "exampleDE": "Sophie kommt aus der Schweiz.",
+      "exampleFR": "La Suisse est belle.",
+      "exampleDE": "Die Schweiz ist schön.",
       "note": "Weiblich: en Suisse, de Suisse."
     },
     {
@@ -11557,8 +11565,8 @@
       "de": "Belgien",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Bruxelles est la capitale de la Belgique.",
-      "exampleDE": "Brüssel ist die Hauptstadt von Belgien.",
+      "exampleFR": "La Belgique est un petit pays.",
+      "exampleDE": "Belgien ist ein kleines Land.",
       "note": "Weiblich: en Belgique, de Belgique."
     },
     {
@@ -11566,8 +11574,8 @@
       "fr": "belge",
       "de": "belgisch",
       "pos": "adjective",
-      "exampleFR": "Julien est belge.",
-      "exampleDE": "Julien ist Belgier.",
+      "exampleFR": "Mon ami est belge.",
+      "exampleDE": "Mein Freund ist Belgier.",
       "note": "Männlich und weiblich gleich: il est belge, elle est belge."
     },
     {
@@ -11576,8 +11584,8 @@
       "de": "Spanien",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Ana vient d'Espagne.",
-      "exampleDE": "Ana kommt aus Spanien.",
+      "exampleFR": "L'Espagne est belle.",
+      "exampleDE": "Spanien ist schön.",
       "note": "Weiblich: en Espagne, d'Espagne."
     },
     {
@@ -11622,8 +11630,8 @@
       "de": "der Koch / die Köchin",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Mon père est cuisinier.",
-      "exampleDE": "Mein Vater ist Koch."
+      "exampleFR": "Thomas est cuisinier.",
+      "exampleDE": "Thomas ist Koch."
     },
     {
       "id": "v_lingenieur",
@@ -11631,8 +11639,8 @@
       "de": "der Ingenieur / die Ingenieurin",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Ma mère est ingénieure.",
-      "exampleDE": "Meine Mutter ist Ingenieurin.",
+      "exampleFR": "Paul est ingénieur.",
+      "exampleDE": "Paul ist Ingenieur.",
       "note": "Für Frauen heute meist ingénieure, oft auch noch ingénieur."
     },
     {
@@ -11640,8 +11648,8 @@
       "fr": "bien",
       "de": "gut",
       "pos": "adverb",
-      "exampleFR": "Je parle bien anglais.",
-      "exampleDE": "Ich spreche gut Englisch.",
+      "exampleFR": "Je comprends bien.",
+      "exampleDE": "Ich verstehe gut.",
       "note": "Adverb: sagt, wie man etwas tut. Auch: Ça va bien ? — Geht es dir gut?"
     },
     {
@@ -11650,8 +11658,8 @@
       "de": "der Name; der Nachname",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Mon nom, c'est Martin.",
-      "exampleDE": "Mein Nachname ist Martin.",
+      "exampleFR": "Mon nom, c'est Becker.",
+      "exampleDE": "Mein Nachname ist Becker.",
       "note": "Im Formular: Nom = Nachname, Prénom = Vorname."
     },
     {
@@ -11731,8 +11739,8 @@
       "fr": "un peu",
       "de": "ein bisschen",
       "pos": "adverb",
-      "exampleFR": "Je parle un peu français.",
-      "exampleDE": "Ich spreche ein bisschen Französisch."
+      "exampleFR": "Je comprends un peu.",
+      "exampleDE": "Ich verstehe ein bisschen."
     },
     {
       "id": "v_quelle_heure_est_il",
