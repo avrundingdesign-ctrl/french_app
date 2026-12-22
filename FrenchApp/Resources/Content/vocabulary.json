@@ -1926,27 +1926,35 @@
       "fr": "le magasin",
       "de": "das Geschäft",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le magasin est ouvert.",
+      "exampleDE": "Das Geschäft ist geöffnet."
     },
     {
       "id": "v_le_marche",
       "fr": "le marché",
       "de": "der Markt",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le marché est ouvert le dimanche.",
+      "exampleDE": "Der Markt hat sonntags geöffnet."
     },
     {
       "id": "v_le_prix",
       "fr": "le prix",
       "de": "der Preis",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Voilà le prix.",
+      "exampleDE": "Hier ist der Preis."
     },
     {
       "id": "v_cher",
       "fr": "cher / chère",
       "de": "teuer",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Cette lampe est chère.",
+      "exampleDE": "Diese Lampe ist teuer."
     },
     {
       "id": "v_couter",
@@ -1974,7 +1982,9 @@
       "fr": "payer",
       "de": "bezahlen",
       "pos": "verb",
-      "note": "je paie — y wird zu i."
+      "note": "je paie — y wird zu i.",
+      "exampleFR": "Vous payez l'addition ?",
+      "exampleDE": "Bezahlen Sie die Rechnung?"
     },
     {
       "id": "v_le_client",
@@ -1989,7 +1999,9 @@
       "de": "die Kleidung",
       "pos": "noun",
       "gender": "m",
-      "note": "Im Französischen Plural."
+      "note": "Im Französischen Plural.",
+      "exampleFR": "Où sont tes vêtements ?",
+      "exampleDE": "Wo ist deine Kleidung?"
     },
     {
       "id": "v_le_pantalon",
@@ -1997,54 +2009,70 @@
       "de": "die Hose",
       "pos": "noun",
       "gender": "m",
-      "note": "Singular — anders als im Deutschen kein Plural."
+      "note": "Singular — anders als im Deutschen kein Plural.",
+      "exampleFR": "Ce pantalon est grand.",
+      "exampleDE": "Diese Hose ist groß."
     },
     {
       "id": "v_la_robe",
       "fr": "la robe",
       "de": "das Kleid",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Cette robe est belle.",
+      "exampleDE": "Dieses Kleid ist schön."
     },
     {
       "id": "v_la_chemise",
       "fr": "la chemise",
       "de": "das Hemd",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La chemise est propre.",
+      "exampleDE": "Das Hemd ist sauber."
     },
     {
       "id": "v_les_chaussures",
       "fr": "les chaussures",
       "de": "die Schuhe",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Les chaussures sont sous le lit.",
+      "exampleDE": "Die Schuhe sind unter dem Bett."
     },
     {
       "id": "v_la_veste",
       "fr": "la veste",
       "de": "die Jacke",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Où est ma veste ?",
+      "exampleDE": "Wo ist meine Jacke?"
     },
     {
       "id": "v_porter",
       "fr": "porter",
       "de": "tragen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Elle porte un manteau.",
+      "exampleDE": "Sie trägt einen Mantel."
     },
     {
       "id": "v_essayer",
       "fr": "essayer",
       "de": "versuchen; anprobieren",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "J'essaie cette robe.",
+      "exampleDE": "Ich probiere dieses Kleid an."
     },
     {
       "id": "v_la_taille",
       "fr": "la taille",
       "de": "die Größe",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est ma taille.",
+      "exampleDE": "Das ist meine Größe."
     },
     {
       "id": "v_premier",
@@ -2075,14 +2103,18 @@
       "fr": "le kilo",
       "de": "das Kilo",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est cinq euros le kilo.",
+      "exampleDE": "Das Kilo kostet fünf Euro."
     },
     {
       "id": "v_la_bouteille",
       "fr": "la bouteille",
       "de": "die Flasche",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Une bouteille de vin, s'il vous plaît.",
+      "exampleDE": "Eine Flasche Wein, bitte."
     },
     {
       "id": "v_beaucoup_de",
@@ -6491,22 +6523,26 @@
       "de": "der Mantel",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Mets ton manteau, il fait froid !",
-      "exampleDE": "Zieh deinen Mantel an, es ist kalt!"
+      "exampleFR": "Mon manteau est dans l'armoire.",
+      "exampleDE": "Mein Mantel ist im Schrank."
     },
     {
       "id": "v_le_pull",
       "fr": "le pull",
       "de": "der Pullover",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Ce pull est petit.",
+      "exampleDE": "Dieser Pullover ist klein."
     },
     {
       "id": "v_la_jupe",
       "fr": "la jupe",
       "de": "der Rock",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "J'aime ta jupe.",
+      "exampleDE": "Ich mag deinen Rock."
     },
     {
       "id": "v_les_chaussettes",
@@ -12292,8 +12328,8 @@
       "de": "das T-Shirt",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Il porte un t-shirt et un pantalon.",
-      "exampleDE": "Er trägt ein T-Shirt und eine Hose.",
+      "exampleFR": "J'ai un nouveau t-shirt.",
+      "exampleDE": "Ich habe ein neues T-Shirt.",
       "note": "Auch geschrieben: le tee-shirt."
     },
     {
@@ -12302,8 +12338,8 @@
       "de": "die Farbe",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "De quelle couleur est ta robe ?",
-      "exampleDE": "Welche Farbe hat dein Kleid?"
+      "exampleFR": "J'aime cette couleur.",
+      "exampleDE": "Ich mag diese Farbe."
     },
     {
       "id": "v_rouge",
@@ -12418,8 +12454,8 @@
       "de": "die Bankkarte",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Je paie par carte bancaire.",
-      "exampleDE": "Ich zahle mit der Bankkarte.",
+      "exampleFR": "Vous payez par carte bancaire ?",
+      "exampleDE": "Zahlen Sie mit Karte?",
       "note": "payer par carte = mit Karte zahlen."
     },
     {
