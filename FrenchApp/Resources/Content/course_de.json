@@ -1276,516 +1276,431 @@
       "title": "Die Familie — La famille",
       "level": "A1",
       "icon": "person.3",
+      "goal": "Je sais parler de ma famille et poser des questions.",
+      "postcard": {
+        "motif": "columnGate",
+        "from": "Mia",
+        "fr": "Salut, Marie ! Quel âge a Kaiser ? Il a des enfants ?",
+        "de": "Hallo, Marie! Wie alt ist Kaiser? Hat er Kinder?"
+      },
       "lessons": [
         {
           "id": "de_a1_u2_l1",
           "title": "Meine Familie — Ma famille",
+          "kind": "words",
           "newVocab": [
+            "v_cest",
             "v_la_famille",
+            "v_mon",
+            "v_ma",
             "v_le_pere",
             "v_la_mere",
-            "v_les_parents",
             "v_le_frere",
-            "v_la_soeur",
-            "v_le_fils",
+            "v_lenfant",
             "v_la_fille",
-            "v_avoir"
+            "v_le_fils",
+            "v_la_soeur",
+            "v_les_parents"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "La photo de Lyon",
+              "context": "Dans le paquet de sa mère, Marie a trouvé une photo. Sur la photo, son frère dort sur le canapé.",
+              "passage": "Lena: Oh! Wer ist das?\nMarie: Das ist meine Familie!\nMarie: Das ist mein Vater. Er heißt Luc.\nMarie: Und das ist meine Mutter, Claire.\nLena: Und wer ist das? Er ist sehr müde!\nMarie: Das ist mein Bruder, Hugo.",
+              "translation": "Oh ! C'est qui ?\nC'est ma famille !\nC'est mon père. Il s'appelle Luc.\nEt ça, c'est ma mère, Claire.\nEt lui, c'est qui ? Il est très fatigué !\nC'est mon frère, Hugo.",
               "vocab": [
+                "v_cest",
                 "v_la_famille",
+                "v_mon",
+                "v_ma",
                 "v_le_pere",
                 "v_la_mere",
+                "v_le_frere"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_cest",
+                "v_la_famille",
+                "v_mon",
+                "v_ma"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_pere",
+                "v_la_mere",
+                "v_le_frere"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "mein ou meine",
+              "text": "mein va avec un nom en der ou das, meine avec un nom en die.",
+              "fr": "mon père\nma mère",
+              "de": "mein Vater\nmeine Mutter",
+              "rule": "de_g_possessiv",
+              "vocab": [
+                "v_mon",
+                "v_ma"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Das ist ___ Mutter.",
+              "answer": "meine",
+              "translation": "C'est ma mère.",
+              "choices": [
+                "meine",
+                "mein",
+                "ich"
+              ],
+              "vocab": [
+                "v_ma",
+                "v_la_mere"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Das ist mein ___.",
+              "answer": "Vater",
+              "translation": "C'est mon père.",
+              "altAnswers": [
+                "Papa"
+              ],
+              "vocab": [
+                "v_le_pere",
+                "v_mon"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Les photos de Lena",
+              "context": "Maintenant, c'est Lena qui montre ses photos. Sur la dernière, il y a un jeune chien avec un chapeau.",
+              "passage": "Marie: Oh, ein Kind! Ist das deine Tochter?\nLena: Meine Tochter? Nein! Das ist Mia.\nLena: Anna ist meine Schwester, und Mia ist ihr Kind.\nMarie: Ah! Und wer ist das hier?\nLena: Hier sind meine Eltern.\nLena: Und das ist Bruno, der Sohn von Tom.\nMarie: Der Sohn von Tom?!",
+              "translation": "Oh, une enfant ! C'est ta fille ?\nMa fille ? Non ! C'est Mia.\nAnna est ma sœur, et Mia est son enfant.\nAh ! Et là, c'est qui ?\nIci, ce sont mes parents.\nEt ça, c'est Bruno, le fils de Tom.\nLe fils de Tom ?!",
+              "vocab": [
+                "v_lenfant",
+                "v_la_fille",
+                "v_le_fils",
+                "v_la_soeur",
+                "v_les_parents"
+              ],
+              "marks": [
+                "deine",
+                "ihr",
+                "von"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_lenfant",
+                "v_la_fille",
+                "v_le_fils"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_la_soeur",
                 "v_les_parents"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "mcSentence",
+              "question": "Lena plaisante. Qui est Bruno, en réalité ?",
+              "answer": "Le chien de Tom",
+              "distractors": [
+                "Le frère de Lena",
+                "Le père de Mia"
+              ],
               "vocab": [
+                "v_le_fils"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_le_pere",
+                "v_la_mere",
                 "v_le_frere",
                 "v_la_soeur",
-                "v_le_fils",
+                "v_les_parents"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Anna ist meine ___.",
+              "answer": "Schwester",
+              "translation": "Anna est ma sœur.",
+              "vocab": [
+                "v_la_soeur",
+                "v_ma"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Deux sons pour ch",
+              "text": "Après i et e, ch est doux, presque un souffle. Après a, o et u, il vient du fond de la gorge.",
+              "fr": "je\nla fille",
+              "de": "ich\ndie Tochter",
+              "vocab": [
                 "v_la_fille"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "haben",
-              "person": 0,
-              "translation": "j'ai"
+              "type": "listening",
+              "context": "Écoute la phrase.",
+              "audioScript": "Das ist meine Tochter.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Das ist meine ___.",
+                  "answer": "Tochter",
+                  "translation": "C'est ma fille.",
+                  "vocab": [
+                    "v_la_fille"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_la_fille"
+              ]
             },
             {
-              "type": "conjugation",
-              "verb": "haben",
-              "person": 1,
-              "translation": "tu as"
+              "type": "listening",
+              "context": "Écoute la phrase.",
+              "audioScript": "Ich bin die Mutter.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "___ bin die Mutter.",
+                  "answer": "Ich",
+                  "translation": "Je suis la mère.",
+                  "vocab": [
+                    "v_moi",
+                    "v_la_mere"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_la_mere"
+              ]
             },
             {
-              "type": "conjugation",
-              "verb": "haben",
-              "person": 2,
-              "translation": "il a"
+              "type": "speak",
+              "fr": "Je suis la fille de Luc.",
+              "de": "Ich bin die Tochter von Luc.",
+              "vocab": [
+                "v_la_fille"
+              ]
             },
             {
-              "type": "matching"
+              "type": "translate",
+              "fr": "C'est ma famille.",
+              "de": "Das ist meine Familie.",
+              "vocab": [
+                "v_la_famille",
+                "v_cest"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "C'est mon frère. Il s'appelle Hugo.",
+              "de": "Das ist mein Bruder. Er heißt Hugo.",
+              "altAnswers": [
+                "Das ist mein Bruder und er heißt Hugo."
+              ],
+              "vocab": [
+                "v_le_frere",
+                "v_mon"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u2_l2",
+          "title": "Hast du eine Schwester? — Avoir et les possessifs",
+          "kind": "sentences",
+          "grammar": [
+            "de_g_artikel",
+            "de_g_haben",
+            "de_g_possessiv"
+          ],
+          "newVocab": [
+            "v_avoir",
+            "v_ton",
+            "v_ta",
+            "v_un_ami",
+            "v_une_amie",
+            "v_un_homme",
+            "v_une_femme",
+            "v_son",
+            "v_sa",
+            "v_mes"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Le fils de Tom",
+              "context": "Marie rencontre Tom dans l'escalier. Derrière lui, un jeune chien. Elle veut comprendre l'histoire de Bruno.",
+              "passage": "Marie: Tom, hast du ein Kind?\nTom: Ich? Nein! Ich habe eine Schwester.\nMarie: Und Bruno? Ist er dein Sohn?\nTom: Mein Sohn?! Nein, er ist mein Freund!\nTom: Bruno! Das ist meine Freundin Marie.\nMarie: Deine … Freundin?\nTom: Oh! Nein, nein! Eine Freundin!",
+              "translation": "Tom, tu as un enfant ?\nMoi ? Non ! J'ai une sœur.\nEt Bruno ? C'est ton fils ?\nMon fils ?! Non, c'est mon ami !\nBruno ! C'est ma copine Marie.\nTa… copine ?\nOh ! Non, non ! Une amie !",
+              "vocab": [
+                "v_avoir",
+                "v_ton",
+                "v_ta",
+                "v_un_ami",
+                "v_une_amie"
+              ],
+              "marks": [
+                "hast",
+                "habe"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_avoir",
+                "v_ton",
+                "v_ta"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich habe, du hast",
+              "text": "Avec haben (avoir), tu dis ce que tu as ou qui tu as dans ta famille.",
+              "fr": "J'ai une sœur.\nTu as un enfant ?",
+              "de": "Ich habe eine Schwester.\nHast du ein Kind?",
+              "rule": "de_g_haben",
+              "vocab": [
+                "v_avoir"
+              ]
             },
             {
               "type": "cloze",
-              "text": "Ich ___ einen Bruder.",
+              "text": "Ich ___ eine Schwester.",
               "answer": "habe",
-              "translation": "J'ai un frère.",
+              "translation": "J'ai une sœur.",
               "choices": [
                 "habe",
                 "hast",
-                "hat"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Hast du eine Schwester?",
-              "fr": "As-tu une sœur ?"
-            },
-            {
-              "type": "translate",
-              "fr": "La famille est grande.",
-              "de": "Die Familie ist groß."
-            },
-            {
-              "type": "conjugation",
-              "verb": "haben",
-              "person": 4,
-              "translation": "vous avez (tutoiement, à plusieurs)"
-            },
-            {
-              "type": "cloze",
-              "text": "Herr und Frau Meier ___ eine Tochter.",
-              "answer": "haben",
-              "translation": "Monsieur et Madame Meier ont une fille.",
-              "hint": "(haben)",
-              "vocab": [
-                "v_la_fille"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Vous avez une sœur, Monsieur Meier ?",
-              "de": "Haben Sie eine Schwester, Herr Meier?",
-              "altAnswers": [
-                "Herr Meier, haben Sie eine Schwester?"
+                "bin"
               ],
               "vocab": [
+                "v_avoir",
                 "v_la_soeur"
               ]
             },
             {
               "type": "cloze",
-              "text": "Der Vater und die Mutter sind die ___.",
-              "answer": "Eltern",
-              "translation": "Le père et la mère sont les parents.",
+              "text": "___ du ein Kind?",
+              "answer": "Hast",
+              "translation": "Tu as un enfant ?",
               "vocab": [
-                "v_les_parents"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Un petit texte sur la famille de Marie.",
-              "passageTitle": "Die Familie von Marie",
-              "passage": "Marie wohnt in Berlin.\nDie Eltern von Marie wohnen in Lyon.\nDer Vater heißt Pierre, die Mutter heißt Anne.\nDie Schwester heißt Julie, der Bruder heißt Luc.\nJulie hat eine Tochter: Emma.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment s'appelle la sœur de Marie ?",
-                  "answer": "Julie",
-                  "distractors": [
-                    "Anne",
-                    "Emma"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Emma ist die ___ von Julie.",
-                  "answer": "Tochter",
-                  "translation": "Emma est la fille de Julie.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_la_fille"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Le père de Marie s'appelle Pierre.",
-                  "de": "Der Vater von Marie heißt Pierre.",
-                  "altAnswers": [
-                    "Maries Vater heißt Pierre."
-                  ],
-                  "vocab": [
-                    "v_le_pere"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Tom, le voisin de Marie, parle de sa famille.",
-              "audioScript": "Ich habe eine Schwester. Sie heißt Anna und wohnt in Hamburg. Und du, Marie? — Ich habe auch eine Schwester. Sie wohnt in Lyon.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Où habite la sœur de Tom ?",
-                  "answer": "À Hambourg",
-                  "distractors": [
-                    "À Lyon",
-                    "À Berlin"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich habe auch eine Schwester.",
-                  "fr": "J'ai aussi une sœur."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Sie heißt Anna und wohnt in Hamburg.",
-                  "fr": "Elle s'appelle Anna et habite à Hambourg."
-                }
-              ]
-            }
-          ],
-          "grammar": [
-            "de_g_haben"
-          ]
-        },
-        {
-          "id": "de_a1_u2_l2",
-          "title": "der, die, das — Le genre",
-          "newVocab": [
-            "v_lenfant",
-            "v_un_homme",
-            "v_une_femme",
-            "v_un_ami",
-            "v_une_amie",
-            "v_un_garcon",
-            "v_les_gens",
-            "v_une_personne"
-          ],
-          "exercises": [
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_lenfant",
-                "v_un_homme",
-                "v_une_femme",
-                "v_un_ami",
-                "v_une_amie"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_un_garcon",
-                "v_les_gens",
-                "v_une_personne"
-              ]
-            },
-            {
-              "type": "mcSentence",
-              "question": "Welcher Artikel? ___ Kind",
-              "answer": "das",
-              "distractors": [
-                "der",
-                "die"
-              ],
-              "translation": "Quel article pour « Kind » ?",
-              "hint": "Kind est neutre"
-            },
-            {
-              "type": "mcSentence",
-              "question": "Welcher Artikel? ___ Mann",
-              "answer": "der",
-              "distractors": [
-                "die",
-                "das"
-              ],
-              "translation": "Quel article pour « Mann » ?"
-            },
-            {
-              "type": "mcSentence",
-              "question": "Welcher Artikel? ___ Frau",
-              "answer": "die",
-              "distractors": [
-                "der",
-                "das"
-              ],
-              "translation": "Quel article pour « Frau » ?"
-            },
-            {
-              "type": "cloze",
-              "text": "Das ist ___ Freund.",
-              "answer": "ein",
-              "translation": "C'est un ami.",
-              "choices": [
-                "ein",
-                "eine",
-                "einen"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich habe ___ Auto.",
-              "answer": "kein",
-              "translation": "Je n'ai pas de voiture.",
-              "choices": [
-                "kein",
-                "keine",
-                "nicht"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Die Mann ist nett.",
-              "answer": "Der Mann ist nett.",
-              "distractors": [
-                "Das Mann ist nett.",
-                "Den Mann ist nett."
-              ],
-              "translation": "L'homme est gentil."
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "cloze",
-              "text": "Die ___ spielen hier.",
-              "answer": "Kinder",
-              "translation": "Les enfants jouent ici.",
-              "hint": "pluriel de « Kind »",
-              "vocab": [
+                "v_avoir",
                 "v_lenfant"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Herr Meier hat ___ Schwester.",
-              "answer": "keine",
-              "translation": "Monsieur Meier n'a pas de sœur.",
-              "hint": "pas de → kein / keine"
+              "type": "vocabIntro",
+              "vocab": [
+                "v_un_ami",
+                "v_une_amie",
+                "v_un_homme",
+                "v_une_femme"
+              ]
             },
             {
-              "type": "cloze",
-              "text": "Lena und Marie sind ___.",
-              "answer": "Freundinnen",
-              "translation": "Lena et Marie sont amies.",
-              "hint": "pluriel de « Freundin »",
+              "type": "tip",
+              "passageTitle": "meine Freundin",
+              "text": "eine Freundin, c'est une amie. Mais meine Freundin et eine Freundin haben veulent souvent dire « ma copine », « avoir une copine » !",
+              "fr": "C'est une amie.\nC'est ma copine.",
+              "de": "Das ist eine Freundin.\nDas ist meine Freundin.",
               "vocab": [
                 "v_une_amie"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Les gens sont gentils ici.",
-              "de": "Die Leute hier sind nett.",
-              "altAnswers": [
-                "Die Leute sind hier nett.",
-                "Hier sind die Leute nett."
+              "type": "cloze",
+              "text": "Das ist ___ Frau.",
+              "answer": "eine",
+              "translation": "C'est une femme.",
+              "choices": [
+                "eine",
+                "ein",
+                "mein"
               ],
-              "hint": "gentil → nett",
               "vocab": [
-                "v_les_gens"
+                "v_une_femme"
               ]
-            },
-            {
-              "type": "translate",
-              "fr": "Max n'est pas un homme, c'est un garçon.",
-              "de": "Max ist kein Mann, er ist ein Junge.",
-              "altAnswers": [
-                "Max ist kein Mann, sondern ein Junge."
-              ],
-              "hint": "pas un → kein",
-              "vocab": [
-                "v_un_homme",
-                "v_un_garcon"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Lena organise une petite fête. Marie demande qui vient.",
-              "passageTitle": "Die Party",
-              "passage": "Marie: Lena, wer kommt?\nLena: Tom kommt, und Herr Meier kommt auch.\nMarie: Hat Tom eine Freundin?\nLena: Nein, Tom hat keine Freundin.\nMarie: Und Herr Meier? Hat er Kinder?\nLena: Ja, ein Mädchen. Das Mädchen heißt Lisa. Lisa kommt auch.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui vient à la fête ?",
-                  "answer": "Tom, Monsieur Meier et sa fille",
-                  "distractors": [
-                    "Tom, sa copine et Monsieur Meier",
-                    "Seulement Tom et Monsieur Meier"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Tom hat ___ Freundin.",
-                  "answer": "keine",
-                  "translation": "Tom n'a pas de copine.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "cloze",
-                  "text": "Herr Meier hat ein Mädchen. ___ Mädchen heißt Lisa.",
-                  "answer": "Das",
-                  "translation": "Monsieur Meier a une fille. La fille s'appelle Lisa.",
-                  "hint": "Regarde dans le texte."
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Marie prend un café chez Madame Schmidt, sa propriétaire.",
-              "audioScript": "Frau Schmidt, haben Sie Kinder? — Ja, eine Tochter. Sie heißt Sabine. Und Sie, Marie? — Nein, ich habe keine Kinder.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui a des enfants ?",
-                  "answer": "Madame Schmidt",
-                  "distractors": [
-                    "Marie",
-                    "Marie et Madame Schmidt"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Haben Sie Kinder?",
-                  "fr": "Vous avez des enfants ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Nein, ich habe keine Kinder.",
-                  "fr": "Non, je n'ai pas d'enfants."
-                }
-              ]
-            }
-          ],
-          "grammar": [
-            "de_g_artikel",
-            "de_g_kein",
-            "de_g_plural"
-          ]
-        },
-        {
-          "id": "de_a1_u2_l3",
-          "title": "mein und dein — Les possessifs",
-          "newVocab": [
-            "v_mon",
-            "v_ma",
-            "v_mes",
-            "v_ton",
-            "v_ta",
-            "v_tes",
-            "v_son",
-            "v_sa"
-          ],
-          "exercises": [
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_mon",
-                "v_ma",
-                "v_ton",
-                "v_ta",
-                "v_son",
-                "v_sa"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___ Bruder heißt Tom.",
-              "answer": "Mein",
-              "translation": "Mon frère s'appelle Tom.",
-              "choices": [
-                "Mein",
-                "Meine",
-                "Meinen"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___ Schwester wohnt in Lyon.",
-              "answer": "Meine",
-              "translation": "Ma sœur habite à Lyon.",
-              "choices": [
-                "Meine",
-                "Mein",
-                "Meiner"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Das ist Paul. ___ Mutter ist Lehrerin.",
-              "answer": "Seine",
-              "translation": "Voici Paul. Sa mère est professeure.",
-              "choices": [
-                "Seine",
-                "Ihre",
-                "Sein"
-              ],
-              "hint": "possesseur masculin → sein-"
-            },
-            {
-              "type": "cloze",
-              "text": "Das ist Marie. ___ Vater arbeitet hier.",
-              "answer": "Ihr",
-              "translation": "Voici Marie. Son père travaille ici.",
-              "choices": [
-                "Ihr",
-                "Sein",
-                "Ihre"
-              ],
-              "hint": "possesseur féminin → ihr-"
             },
             {
               "type": "wordOrder",
-              "de": "Meine Familie wohnt in Paris.",
-              "fr": "Ma famille habite à Paris."
-            },
-            {
-              "type": "translate",
-              "fr": "Ton frère est jeune.",
-              "de": "Dein Bruder ist jung."
-            },
-            {
-              "type": "vocabProd",
+              "fr": "C'est ta sœur ?",
+              "de": "Ist das deine Schwester",
+              "altAnswers": [
+                "Das ist deine Schwester"
+              ],
               "vocab": [
-                "v_mon",
-                "v_ta"
+                "v_ta",
+                "v_la_soeur"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Lena und ___ Freund Paul wohnen in Berlin.",
-              "answer": "ihr",
-              "translation": "Lena et son copain Paul habitent à Berlin.",
-              "hint": "son (à elle)",
+              "type": "vocabIntro",
+              "vocab": [
+                "v_son",
+                "v_sa",
+                "v_mes"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "sein ou ihr",
+              "text": "Le français dit « son frère » pour lui et pour elle. L'allemand choisit : sein pour lui, ihr pour elle.",
+              "fr": "Voici Tom. Son ami s'appelle Bruno.\nVoici Marie. Son frère s'appelle Hugo.",
+              "de": "Das ist Tom. Sein Freund heißt Bruno.\nDas ist Marie. Ihr Bruder heißt Hugo.",
+              "rule": "de_g_possessiv",
               "vocab": [
                 "v_son"
               ]
             },
             {
               "type": "cloze",
-              "text": "Tom, wo wohnen ___ Eltern?",
-              "answer": "deine",
-              "translation": "Tom, où habitent tes parents ?",
-              "hint": "tes",
+              "text": "Das ist Marie. ___ Vater heißt Luc.",
+              "answer": "Ihr",
+              "translation": "Voici Marie. Son père s'appelle Luc.",
+              "choices": [
+                "Ihr",
+                "Sein",
+                "Ihre"
+              ],
               "vocab": [
-                "v_tes"
+                "v_son",
+                "v_le_pere"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Mes parents habitent à Lyon.",
-              "de": "Meine Eltern wohnen in Lyon.",
+              "type": "cloze",
+              "text": "Das ist Tom. ___ Schwester heißt Ina.",
+              "answer": "Seine",
+              "translation": "Voici Tom. Sa sœur s'appelle Ina.",
+              "vocab": [
+                "v_sa",
+                "v_la_soeur"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Mes parents habitent à Lyon",
+              "de": "Meine Eltern wohnen in Lyon",
               "altAnswers": [
-                "Meine Eltern leben in Lyon."
+                "In Lyon wohnen meine Eltern"
               ],
               "vocab": [
                 "v_mes",
@@ -1793,98 +1708,105 @@
               ]
             },
             {
-              "type": "translate",
-              "fr": "Madame Schmidt a une fille. Sa fille s'appelle Sabine.",
-              "de": "Frau Schmidt hat eine Tochter. Ihre Tochter heißt Sabine.",
-              "hint": "sa (à elle) → ihre",
+              "type": "matching",
               "vocab": [
-                "v_sa"
+                "v_avoir",
+                "v_un_ami",
+                "v_une_amie",
+                "v_un_homme",
+                "v_une_femme"
               ]
             },
             {
-              "type": "reading",
-              "context": "Marie montre des photos de sa famille à Lena.",
-              "passageTitle": "Fotos aus Lyon",
-              "passage": "Lena: Ist das deine Familie?\nMarie: Ja! Das ist mein Vater, und das ist meine Mutter.\nLena: Und wer ist das?\nMarie: Das ist meine Schwester Julie und ihr Mann Marc. Und das ist ihre Tochter Emma.\nLena: Und dein Bruder?\nMarie: Mein Bruder Luc wohnt auch in Lyon.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui est Emma ?",
-                  "answer": "La nièce de Marie",
-                  "distractors": [
-                    "La sœur de Marie",
-                    "La fille de Marie"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Das ist Julie und ___ Mann Marc.",
-                  "answer": "ihr",
-                  "translation": "Voici Julie et son mari Marc.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "cloze",
-                  "text": "Lena: Und ___ Bruder?",
-                  "answer": "dein",
-                  "translation": "Et ton frère ?",
-                  "hint": "Regarde dans le texte."
-                }
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Le fils de Tom",
+              "context": "Marie rencontre Tom dans l'escalier. Derrière lui, un jeune chien. Elle veut comprendre l'histoire de Bruno.",
+              "passage": "Marie: Tom, hast du ein Kind?\nTom: Ich? Nein! Ich habe eine Schwester.\nMarie: Und Bruno? Ist er dein Sohn?\nTom: Mein Sohn?! Nein, er ist mein Freund!\nTom: Bruno! Das ist meine Freundin Marie.\nMarie: Deine … Freundin?\nTom: Oh! Nein, nein! Eine Freundin!",
+              "translation": "Tom, tu as un enfant ?\nMoi ? Non ! J'ai une sœur.\nEt Bruno ? C'est ton fils ?\nMon fils ?! Non, c'est mon ami !\nBruno ! C'est ma copine Marie.\nTa… copine ?\nOh ! Non, non ! Une amie !",
+              "vocab": [
+                "v_avoir",
+                "v_un_ami"
               ]
             },
             {
-              "type": "listening",
-              "context": "Tom montre une photo à Marie.",
-              "audioScript": "Marie, das ist meine Schwester Anna. Und das ist ihr Freund Tim. Sie wohnen in Hamburg.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui est Tim ?",
-                  "answer": "Le copain d'Anna",
-                  "distractors": [
-                    "Le frère de Tom",
-                    "Le copain de Marie"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das ist meine Schwester Anna.",
-                  "fr": "C'est ma sœur Anna."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Und das ist ihr Freund Tim.",
-                  "fr": "Et voici son copain Tim."
-                }
+              "type": "translate",
+              "fr": "Tu as une sœur ?",
+              "de": "Hast du eine Schwester?",
+              "vocab": [
+                "v_avoir",
+                "v_la_soeur"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Voici Lena. Sa sœur s'appelle Anna.",
+              "de": "Das ist Lena. Ihre Schwester heißt Anna.",
+              "altAnswers": [
+                "Hier ist Lena. Ihre Schwester heißt Anna.",
+                "Das ist Lena und ihre Schwester heißt Anna.",
+                "Hier ist Lena und ihre Schwester heißt Anna."
+              ],
+              "vocab": [
+                "v_sa",
+                "v_la_soeur"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_possessiv"
           ]
         },
         {
-          "id": "de_a1_u2_l4",
-          "title": "Wie alt bist du? — L'âge",
+          "id": "de_a1_u2_l3",
+          "title": "Wer ist das? — Un visiteur",
+          "kind": "story",
+          "grammar": [
+            "de_g_kein"
+          ],
           "newVocab": [
+            "v_une_personne",
             "v_le_chat",
             "v_le_chien",
-            "v_un_an",
-            "v_quel",
-            "v_lage",
             "v_avoir_faim",
             "v_avoir_soif",
-            "v_cest"
+            "v_un_garcon",
+            "v_les_gens"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Un visiteur",
+              "context": "Dimanche soir, il y a du bruit dans la cuisine. Bruno, le chien de Tom, se cache sous la table. (En allemand, die Katze est féminin : on dit sie.)",
+              "passage": "Marie: Lena! Wer ist das? Eine Person?\nLena: Eine Person? Wo?\nMarie: Oh, nein. Das ist eine Katze!\nLena: Ah, du! Hallo, Katze! Hast du Hunger?\nMarie: Ja, sie hat Hunger. Und sie hat auch Durst!\nLena: Und wo ist der Hund? Bruno?\nMarie: Er ist hier. Er ist … sehr müde.",
+              "translation": "Lena ! C'est qui ? Une personne ?\nUne personne ? Où ?\nAh, non. C'est un chat !\nAh, c'est toi ! Salut, le chat ! Tu as faim ?\nOui, il a faim. Et il a soif aussi !\nEt où est le chien ? Bruno ?\nIl est là. Il est… très fatigué.",
               "vocab": [
+                "v_une_personne",
                 "v_le_chat",
                 "v_le_chien",
-                "v_un_an",
-                "v_quel",
-                "v_lage"
+                "v_avoir_faim",
+                "v_avoir_soif"
+              ],
+              "marks": [
+                "hat"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_une_personne",
+                "v_le_chat",
+                "v_le_chien"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Bruno est-il sous la table ?",
+              "answer": "Il a peur du chat.",
+              "distractors": [
+                "Il cherche Tom.",
+                "Il a soif."
+              ],
+              "vocab": [
+                "v_le_chien",
+                "v_le_chat"
               ]
             },
             {
@@ -1892,157 +1814,771 @@
               "vocab": [
                 "v_avoir_faim",
                 "v_avoir_soif",
-                "v_cest"
+                "v_un_garcon",
+                "v_les_gens"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich habe Hunger",
+              "text": "Comme en français, on « a » faim et soif : haben, sans article.",
+              "fr": "J'ai faim.\nTu as soif ?",
+              "de": "Ich habe Hunger.\nHast du Durst?",
+              "rule": "de_g_haben",
+              "vocab": [
+                "v_avoir_faim",
+                "v_avoir_soif"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich ___ zwanzig Jahre alt.",
-              "answer": "bin",
-              "translation": "J'ai vingt ans — attention : avec « sein » !",
+              "text": "Die Katze ___ Hunger.",
+              "answer": "hat",
+              "translation": "Le chat a faim.",
               "choices": [
-                "bin",
-                "habe",
-                "ist"
-              ],
-              "hint": "L'âge se dit avec sein"
-            },
-            {
-              "type": "mcSentence",
-              "question": "Wie sagt man « j'ai faim »?",
-              "answer": "Ich habe Hunger.",
-              "distractors": [
-                "Ich bin Hunger.",
-                "Ich habe hungrig."
-              ],
-              "translation": "« j'ai faim » en allemand"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Wie alt bist du?",
-              "fr": "Quel âge as-tu ?"
-            },
-            {
-              "type": "translate",
-              "fr": "Le chien est vieux.",
-              "de": "Der Hund ist alt."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich habe 30 Jahre alt.",
-              "answer": "Ich bin 30 Jahre alt.",
-              "distractors": [
-                "Ich bin 30 Jahre haben.",
-                "Ich habe 30 alt."
-              ],
-              "translation": "J'ai 30 ans.",
-              "hint": "sein, pas haben !"
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "translate",
-              "fr": "Vous avez faim, Monsieur Meier ?",
-              "de": "Haben Sie Hunger, Herr Meier?",
-              "altAnswers": [
-                "Herr Meier, haben Sie Hunger?"
+                "hat",
+                "ist",
+                "habe"
               ],
               "vocab": [
-                "v_avoir_faim"
+                "v_avoir_faim",
+                "v_le_chat"
               ]
             },
             {
               "type": "cloze",
-              "text": "___ du Durst?",
-              "answer": "Hast",
-              "translation": "Tu as soif ?",
-              "hint": "(haben)",
+              "text": "Ich habe ___.",
+              "answer": "Durst",
+              "translation": "J'ai soif.",
               "vocab": [
                 "v_avoir_soif"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Quel âge a ta sœur ?",
-              "de": "Wie alt ist deine Schwester?",
-              "hint": "l'âge : wie alt + sein",
+              "type": "reading",
+              "context": "Hugo apprend l'allemand au lycée. Marie lui écrit en allemand.",
+              "passageTitle": "Marie écrit à Hugo",
+              "passage": "Hallo, Hugo!\nDie Leute hier heißen Lena, Tom und Herr Meier.\nTom ist ein Freund. Sein Hund heißt Bruno.\nEin Junge wohnt auch hier. Er heißt Deniz.\nUnd hier ist eine Katze! Sie hat Hunger.\nWer ist sie?\nMarie",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Qui est Deniz ?",
+                  "answer": "Un garçon de l'immeuble",
+                  "distractors": [
+                    "Le chien de Tom",
+                    "Le frère de Lena"
+                  ],
+                  "vocab": [
+                    "v_un_garcon"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Que veut savoir Marie ?",
+                  "answer": "Qui est ce chat",
+                  "distractors": [
+                    "Où est Bruno",
+                    "Qui est Tom"
+                  ],
+                  "vocab": [
+                    "v_le_chat"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Bruno ist ein ___.",
+                  "answer": "Hund",
+                  "translation": "Bruno est un chien.",
+                  "vocab": [
+                    "v_le_chien"
+                  ]
+                }
+              ],
               "vocab": [
-                "v_ta",
-                "v_la_soeur"
+                "v_les_gens",
+                "v_un_garcon"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Lundi matin, Marie sonne chez Tom avec le chat dans les bras.",
+              "passageTitle": "Le lendemain",
+              "audioScript": "Marie: Tom, ist das deine Katze?\nTom: Meine Katze? Nein!\nMarie: Und wer hat eine Katze? Deniz?\nTom: Der Junge? Hmm …\nTom: Hat die Katze Hunger?\nMarie: Ja! Und ich habe auch Hunger!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "À qui est le chat ?",
+                  "answer": "On ne le sait pas encore.",
+                  "distractors": [
+                    "À Tom",
+                    "À Deniz"
+                  ],
+                  "vocab": [
+                    "v_le_chat"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Deniz ist ein ___.",
+                  "answer": "Junge",
+                  "translation": "Deniz est un garçon.",
+                  "vocab": [
+                    "v_un_garcon"
+                  ]
+                },
+                {
+                  "type": "dictation",
+                  "fr": "Qui a un chat ?",
+                  "de": "Wer hat eine Katze?",
+                  "vocab": [
+                    "v_le_chat",
+                    "v_avoir"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_le_chat",
+                "v_un_garcon"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "J'ai faim et soif.",
+              "de": "Ich habe Hunger und Durst.",
+              "vocab": [
+                "v_avoir_faim",
+                "v_avoir_soif"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Moi aussi, j'ai soif.",
+              "de": "Ich habe auch Durst.",
+              "altAnswers": [
+                "Auch ich habe Durst.",
+                "Ich auch, ich habe Durst."
+              ],
+              "vocab": [
+                "v_avoir_soif"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u2_l4",
+          "title": "Wie alt bist du? — L'âge",
+          "kind": "apply",
+          "grammar": [
+            "de_g_plural"
+          ],
+          "newVocab": [
+            "v_un_an",
+            "v_lage",
+            "v_quel",
+            "v_tes"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Mia pose des questions",
+              "context": "Anna passe avec sa fille Mia. Mia veut tout savoir.",
+              "passage": "Mia: Hallo! Wie alt bist du?\nMarie: Ich bin 25 Jahre alt. Und du?\nMia: Ich bin 6! Und Bruno ist ein Jahr alt.\nMia: Und wie alt ist die Katze?\nMarie: Welche Katze?\nMia: Die Katze hier! Wer sind ihre Eltern?\nMarie: Ihre Eltern? Oh, Mia …",
+              "translation": "Salut ! Tu as quel âge ?\nJ'ai 25 ans. Et toi ?\nMoi, 6 ans ! Et Bruno a un an.\nEt le chat, il a quel âge ?\nQuel chat ?\nLe chat, là ! Qui sont ses parents ?\nSes parents ? Oh, Mia…",
+              "vocab": [
+                "v_un_an",
+                "v_quel"
+              ],
+              "marks": [
+                "alt",
+                "Jahre"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_un_an",
+                "v_lage",
+                "v_quel",
+                "v_tes"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich bin 25 Jahre alt",
+              "text": "Pour l'âge, l'allemand prend sein (être), pas haben (avoir).",
+              "fr": "J'ai 25 ans.\nBruno a un an.",
+              "de": "Ich bin 25 Jahre alt.\nBruno ist ein Jahr alt.",
+              "rule": "de_g_haben",
+              "vocab": [
+                "v_un_an",
+                "v_lage"
               ]
             },
             {
               "type": "cloze",
-              "text": "Paul ___ eine Katze.",
-              "answer": "hat",
-              "translation": "Paul a un chat.",
-              "hint": "(haben)",
+              "text": "Ich ___ 25 Jahre alt.",
+              "answer": "bin",
+              "translation": "J'ai 25 ans.",
+              "choices": [
+                "bin",
+                "habe",
+                "ist"
+              ],
+              "vocab": [
+                "v_un_an",
+                "v_lage"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wie ___ bist du?",
+              "answer": "alt",
+              "translation": "Tu as quel âge ?",
+              "vocab": [
+                "v_lage"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ Katze ist das?",
+              "answer": "Welche",
+              "translation": "C'est quel chat ?",
+              "choices": [
+                "Welche",
+                "Welcher",
+                "Wer"
+              ],
+              "vocab": [
+                "v_quel",
+                "v_le_chat"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Quel âge ont tes parents",
+              "de": "Wie alt sind deine Eltern",
+              "vocab": [
+                "v_tes",
+                "v_les_parents"
+              ]
+            },
+            {
+              "type": "reading",
+              "context": "Deniz, le garçon du premier étage, a glissé un mot sous ta porte. Réponds-lui.",
+              "passageTitle": "Deniz t'écrit",
+              "passage": "Hallo, Marie! Ich heiße Deniz.\nIch bin 13 Jahre alt.\nWie alt bist du?\nIch habe eine Schwester. Und du?\nWie heißt dein Bruder?",
+              "questions": [
+                {
+                  "type": "translate",
+                  "fr": "Salut, Deniz ! J'ai 25 ans.",
+                  "de": "Hallo, Deniz! Ich bin 25 Jahre alt.",
+                  "altAnswers": [
+                    "Hallo, Deniz! Ich bin 25.",
+                    "Hallo, Deniz! Ich bin fünfundzwanzig Jahre alt.",
+                    "Hallo, Deniz! Ich bin fünfundzwanzig."
+                  ],
+                  "vocab": [
+                    "v_un_an"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Mon frère s'appelle Hugo.",
+                  "de": "Mein Bruder heißt Hugo.",
+                  "vocab": [
+                    "v_le_frere",
+                    "v_mon"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Et toi, tu as une sœur ?",
+                  "de": "Und du, hast du eine Schwester?",
+                  "altAnswers": [
+                    "Und hast du eine Schwester?"
+                  ],
+                  "vocab": [
+                    "v_la_soeur",
+                    "v_avoir"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_un_an",
+                "v_la_soeur"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "La photo",
+              "context": "Tu montres la photo de Lyon à Anna.",
+              "turns": [
+                {
+                  "speaker": "Anna",
+                  "line": {
+                    "fr": "Oh ! C'est ta famille ?",
+                    "de": "Oh! Ist das deine Familie?"
+                  },
+                  "task": "Dis que oui.",
+                  "options": [
+                    {
+                      "fr": "Oui, c'est ma famille.",
+                      "de": "Ja, das ist meine Familie.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ils sont très contents !",
+                        "de": "Sie sind sehr froh!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, c'est ta famille.",
+                      "de": "Ja, das ist deine Familie.",
+                      "reaction": {
+                        "fr": "Ma famille ? Non !",
+                        "de": "Meine Familie? Nein!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Non, c'est mon chien.",
+                      "de": "Nein, das ist mein Hund.",
+                      "reaction": {
+                        "fr": "Ton chien ?! C'est une femme !",
+                        "de": "Dein Hund?! Das ist eine Frau!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Anna",
+                  "line": {
+                    "fr": "Et lui, c'est qui ?",
+                    "de": "Und wer ist das?"
+                  },
+                  "task": "C'est ton frère. Dis-le.",
+                  "typed": {
+                    "fr": "C'est mon frère.",
+                    "de": "Das ist mein Bruder.",
+                    "altAnswers": [
+                      "Das ist mein Bruder Hugo.",
+                      "Mein Bruder.",
+                      "Mein Bruder Hugo.",
+                      "Das ist Hugo, mein Bruder.",
+                      "Er ist mein Bruder.",
+                      "Er ist mein Bruder Hugo.",
+                      "Er ist mein Bruder. Er heißt Hugo.",
+                      "Das ist mein Bruder. Er heißt Hugo.",
+                      "Das ist mein Bruder und er heißt Hugo."
+                    ],
+                    "reaction": {
+                      "fr": "Ah, ton frère !",
+                      "de": "Ah, dein Bruder!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? C'est qui ?",
+                      "de": "Entschuldigung? Wer ist das?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Anna",
+                  "line": {
+                    "fr": "Il a quel âge ?",
+                    "de": "Wie alt ist er?"
+                  },
+                  "task": "Hugo a 17 ans.",
+                  "options": [
+                    {
+                      "fr": "Il a 17 ans.",
+                      "de": "Er ist 17 Jahre alt.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah, 17 ans !",
+                        "de": "Ah, 17!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Il a 17 années.",
+                      "de": "Er hat 17 Jahre.",
+                      "reaction": {
+                        "fr": "Il a… ? Ah, il a 17 ans !",
+                        "de": "Er hat …? Ah, er ist 17!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Elle a 17 ans.",
+                      "de": "Sie ist 17 Jahre alt.",
+                      "reaction": {
+                        "fr": "« Elle » ? Ton frère ?",
+                        "de": "„Sie“? Dein Bruder?",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Anna",
+                  "line": {
+                    "fr": "Et il a une copine ?",
+                    "de": "Und hat er eine Freundin?"
+                  },
+                  "task": "Dis que oui : elle s'appelle Emma.",
+                  "typed": {
+                    "fr": "Oui, elle s'appelle Emma.",
+                    "de": "Ja, sie heißt Emma.",
+                    "altAnswers": [
+                      "Ja, Emma.",
+                      "Emma.",
+                      "Sie heißt Emma.",
+                      "Ja, seine Freundin heißt Emma.",
+                      "Seine Freundin heißt Emma.",
+                      "Ja, er hat eine Freundin. Sie heißt Emma.",
+                      "Er hat eine Freundin. Sie heißt Emma.",
+                      "Ja, er hat eine Freundin und sie heißt Emma.",
+                      "Er hat eine Freundin und sie heißt Emma."
+                    ],
+                    "reaction": {
+                      "fr": "Hugo et Emma ! Oh !",
+                      "de": "Hugo und Emma! Oh!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment elle s'appelle ?",
+                      "de": "Entschuldigung? Wie heißt sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Anna",
+                  "line": {
+                    "fr": "Tu as faim, Marie ?",
+                    "de": "Hast du Hunger, Marie?"
+                  },
+                  "task": "Tu as faim et soif.",
+                  "options": [
+                    {
+                      "fr": "Oui, j'ai faim et soif !",
+                      "de": "Ja, ich habe Hunger und Durst!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Moi aussi ! Tom !",
+                        "de": "Ich auch! Tom!",
+                        "mood": "wave"
+                      }
+                    },
+                    {
+                      "fr": "Oui, je suis faim !",
+                      "de": "Ja, ich bin Hunger!",
+                      "reaction": {
+                        "fr": "Tu es Faim ? Salut, Faim !",
+                        "de": "Du bist Hunger? Hallo, Hunger!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, tu as faim !",
+                      "de": "Ja, du hast Hunger!",
+                      "reaction": {
+                        "fr": "Moi ? Oui… Et toi ?",
+                        "de": "Ich? Ja … Und du?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_la_famille",
+                "v_le_frere"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u2_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Le chat de qui ?",
+              "context": "Le chat est revenu. Lena le connaît bien, mais elle ne sait pas à qui il est. Elle le montre à Deniz.",
+              "passage": "Marie: Hallo, Deniz! Ist das eure Katze?\nDeniz: Nein, wir haben keine Katze.\nLena: Und habt ihr einen Hund?\nDeniz: Nein. Meine Mutter hat Kinder, keine Hunde!\nMarie: Oh. Und wer hat hier Katzen?",
+              "translation": "Salut, Deniz ! C'est votre chat ?\nNon, nous n'avons pas de chat.\nEt vous avez un chien ?\nNon. Ma mère a des enfants, pas des chiens !\nOh. Et qui a des chats, ici ?"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qu'apprend-on sur Deniz ?",
+              "answer": "Sa famille n'a pas de chat.",
+              "distractors": [
+                "Il a un chien.",
+                "Le chat est à lui."
+              ],
               "vocab": [
                 "v_le_chat"
               ]
             },
             {
-              "type": "reading",
-              "context": "Dans l'escalier, Marie rencontre Tom et son chien.",
-              "passageTitle": "Bello",
-              "passage": "Marie: Hallo, Tom! Ist das dein Hund?\nTom: Ja! Er heißt Bello.\nMarie: Wie alt ist Bello?\nTom: Er ist sehr alt.\nMarie: Hat er Hunger?\nTom: Nein, er hat Durst. Und du, Marie? Hast du eine Katze?\nMarie: Nein, ich habe keine Katze.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Bello a-t-il faim ?",
-                  "answer": "Non, il a soif.",
-                  "distractors": [
-                    "Oui, il a très faim.",
-                    "Non, il est fatigué."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Bello ist sehr ___.",
-                  "answer": "alt",
-                  "translation": "Bello est très vieux.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie n'a pas de chat.",
-                  "de": "Marie hat keine Katze.",
-                  "vocab": [
-                    "v_le_chat"
-                  ]
-                }
+              "type": "cloze",
+              "text": "Wir haben ___ Katze.",
+              "answer": "keine",
+              "translation": "Nous n'avons pas de chat.",
+              "vocab": [
+                "v_le_chat",
+                "v_avoir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Das ist ___ Hund von Tom.",
+              "answer": "der",
+              "translation": "C'est le chien de Tom.",
+              "vocab": [
+                "v_le_chien"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die ___ haben Hunger.",
+              "answer": "Kinder",
+              "translation": "Les enfants ont faim.",
+              "hint": "le pluriel de Kind",
+              "vocab": [
+                "v_lenfant",
+                "v_avoir_faim"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Das ist Tom. Ihre Schwester heißt Ina.",
+              "answer": "Das ist Tom. Seine Schwester heißt Ina.",
+              "distractors": [
+                "Das ist Tom. Sein Schwester heißt Ina.",
+                "Das ist Tom. Ihr Schwester heißt Ina."
+              ],
+              "translation": "Voici Tom. Sa sœur, à lui, s'appelle Ina.",
+              "vocab": [
+                "v_sa",
+                "v_la_soeur"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Je n'ai pas de frère",
+              "de": "Ich habe keinen Bruder",
+              "vocab": [
+                "v_le_frere",
+                "v_avoir"
               ]
             },
             {
               "type": "listening",
-              "context": "À midi, Lena et Marie sont au café.",
-              "audioScript": "Marie, hast du Hunger? — Ja, sehr! Und du, Lena? — Ich habe Durst. Eine Cola, bitte!",
+              "context": "Tom demande à Lena des nouvelles de Marie.",
+              "passageTitle": "Une famille à Lyon",
+              "audioScript": "Tom: Hat Marie eine Schwester?\nLena: Nein, sie hat keine Schwester.\nTom: Und einen Bruder?\nLena: Ja, Hugo. Er ist 17 Jahre alt.\nTom: Und wo wohnen ihre Eltern?\nLena: Ihre Eltern wohnen in Lyon.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'est-ce que Lena commande ?",
-                  "answer": "Un coca",
+                  "question": "Marie a…",
+                  "answer": "un frère",
                   "distractors": [
-                    "Un café",
-                    "Une pizza"
+                    "une sœur",
+                    "un frère et une sœur"
+                  ],
+                  "vocab": [
+                    "v_le_frere"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Marie, hast du Hunger?",
-                  "fr": "Marie, tu as faim ?"
+                  "fr": "Elle n'a pas de sœur.",
+                  "de": "Sie hat keine Schwester.",
+                  "vocab": [
+                    "v_la_soeur",
+                    "v_avoir"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_le_frere",
+                "v_la_soeur"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je n'ai pas d'enfants.",
+              "de": "Ich habe keine Kinder.",
+              "altAnswers": [
+                "Ich habe kein Kind."
+              ],
+              "vocab": [
+                "v_lenfant",
+                "v_avoir"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "À travers la porte",
+              "context": "Lena est sous la douche. Elle te parle à travers la porte. Le chat est assis devant toi.",
+              "turns": [
+                {
+                  "speaker": "Lena",
+                  "line": {
+                    "fr": "Marie ? Le chat est là ?",
+                    "de": "Marie? Ist die Katze hier?"
+                  },
+                  "task": "Dis que oui, il est là. (die Katze = sie)",
+                  "options": [
+                    {
+                      "fr": "Oui, il est là.",
+                      "de": "Ja, sie ist hier.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oh non !",
+                        "de": "Oh nein!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, tu es là.",
+                      "de": "Ja, du bist hier.",
+                      "reaction": {
+                        "fr": "Moi ? Oui, je suis là…",
+                        "de": "Ich? Ja, ich bin hier …",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, il a ici.",
+                      "de": "Ja, sie hat hier.",
+                      "reaction": {
+                        "fr": "Il a… quoi ?",
+                        "de": "Sie hat … was?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Ich habe Durst.",
-                  "fr": "J'ai soif."
+                  "speaker": "Lena",
+                  "line": {
+                    "fr": "Il a faim ?",
+                    "de": "Hat sie Hunger?"
+                  },
+                  "task": "Dis que non, il n'a pas faim.",
+                  "typed": {
+                    "fr": "Non, il n'a pas faim.",
+                    "de": "Nein, sie hat keinen Hunger.",
+                    "altAnswers": [
+                      "Sie hat keinen Hunger.",
+                      "Nein, keinen Hunger.",
+                      "Nein, die Katze hat keinen Hunger.",
+                      "Die Katze hat keinen Hunger.",
+                      "Nein, er hat keinen Hunger.",
+                      "Er hat keinen Hunger."
+                    ],
+                    "reaction": {
+                      "fr": "Pas faim ? Et où est mon croissant ?!",
+                      "de": "Keinen Hunger? Und wo ist mein Croissant?!",
+                      "mood": "oops"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Il a faim ?",
+                      "de": "Entschuldigung? Hat sie Hunger?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Lena",
+                  "line": {
+                    "fr": "Et comment il s'appelle ?",
+                    "de": "Und wie heißt sie?"
+                  },
+                  "task": "Sur son collier, tu lis « Kaiser ». Réponds.",
+                  "typed": {
+                    "fr": "Il s'appelle Kaiser.",
+                    "de": "Sie heißt Kaiser.",
+                    "altAnswers": [
+                      "Er heißt Kaiser.",
+                      "Die Katze heißt Kaiser.",
+                      "Kaiser.",
+                      "Das ist Kaiser.",
+                      "Ihr Name ist Kaiser."
+                    ],
+                    "reaction": {
+                      "fr": "Kaiser ?! C'est un monsieur !",
+                      "de": "Kaiser?! Das ist ein Mann!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment il s'appelle ?",
+                      "de": "Entschuldigung? Wie heißt sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Lena",
+                  "line": {
+                    "fr": "Et toi ? Tu as un chat à Lyon ?",
+                    "de": "Und du? Hast du eine Katze in Lyon?"
+                  },
+                  "task": "Dis que non, tu n'as pas de chat.",
+                  "options": [
+                    {
+                      "fr": "Non, je n'ai pas de chat.",
+                      "de": "Nein, ich habe keine Katze.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Et qui a un chat, ici ?",
+                        "de": "Und wer hat hier eine Katze?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Non, je n'ai pas de chat.",
+                      "de": "Nein, ich habe kein Katze.",
+                      "reaction": {
+                        "fr": "« Kein » ? On dit « keine Katze », Marie !",
+                        "de": "„Kein“ Katze? Keine Katze, Marie!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Non, je ne suis pas un chat.",
+                      "de": "Nein, ich bin keine Katze.",
+                      "reaction": {
+                        "fr": "Non, toi, tu es Marie !",
+                        "de": "Nein, du bist Marie!",
+                        "mood": "happy"
+                      }
+                    }
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_le_chat",
+                "v_avoir"
               ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Kaiser",
+              "context": "Kaiser s'installe sur les genoux de Marie. Soudain, une voix appelle dans l'escalier.",
+              "passage": "Marie: Kaiser! Wo wohnst du?\nLena: Und wer ist deine Familie?\nEin Mann: Kaiser! Kaiser? Wo bist du?\nMarie: Oh! Wer ist das?",
+              "translation": "Kaiser ! Où habites-tu ?\nEt qui est ta famille ?\nKaiser ! Kaiser ? Où es-tu ?\nOh ! C'est qui ?"
             }
-          ],
-          "grammar": [
-            "de_g_haben"
           ]
         }
       ]

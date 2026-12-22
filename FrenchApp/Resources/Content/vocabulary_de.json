@@ -102,6 +102,148 @@
     "v_francais_adj": {
       "exampleFR": "C'est français.",
       "exampleDE": "Das ist französisch."
+    },
+    "v_cest": {
+      "exampleFR": "C'est Mia.",
+      "exampleDE": "Das ist Mia."
+    },
+    "v_la_famille": {
+      "exampleFR": "C'est ma famille !",
+      "exampleDE": "Das ist meine Familie!"
+    },
+    "v_mon": {
+      "de": "mein",
+      "exampleFR": "C'est mon père.",
+      "exampleDE": "Das ist mein Vater."
+    },
+    "v_ma": {
+      "de": "meine",
+      "exampleFR": "C'est ma mère.",
+      "exampleDE": "Das ist meine Mutter."
+    },
+    "v_le_pere": {
+      "exampleFR": "Mon père s'appelle Luc.",
+      "exampleDE": "Mein Vater heißt Luc."
+    },
+    "v_la_mere": {
+      "exampleFR": "Ma mère s'appelle Claire.",
+      "exampleDE": "Meine Mutter heißt Claire."
+    },
+    "v_le_frere": {
+      "exampleFR": "Mon frère s'appelle Hugo.",
+      "exampleDE": "Mein Bruder heißt Hugo."
+    },
+    "v_lenfant": {
+      "exampleFR": "Mia est son enfant.",
+      "exampleDE": "Mia ist ihr Kind."
+    },
+    "v_la_fille": {
+      "de": "die Tochter",
+      "exampleFR": "C'est ma fille.",
+      "exampleDE": "Das ist meine Tochter."
+    },
+    "v_le_fils": {
+      "exampleFR": "Le fils de Tom ?!",
+      "exampleDE": "Der Sohn von Tom?!"
+    },
+    "v_la_soeur": {
+      "exampleFR": "Anna est ma sœur.",
+      "exampleDE": "Anna ist meine Schwester."
+    },
+    "v_les_parents": {
+      "exampleFR": "Ici, ce sont mes parents.",
+      "exampleDE": "Hier sind meine Eltern."
+    },
+    "v_avoir": {
+      "exampleFR": "Mes parents ont un enfant.",
+      "exampleDE": "Meine Eltern haben ein Kind."
+    },
+    "v_ton": {
+      "de": "dein",
+      "exampleFR": "C'est ton fils ?",
+      "exampleDE": "Ist das dein Sohn?"
+    },
+    "v_ta": {
+      "de": "deine",
+      "exampleFR": "C'est ta sœur ?",
+      "exampleDE": "Ist das deine Schwester?"
+    },
+    "v_un_ami": {
+      "exampleFR": "Tom est un ami.",
+      "exampleDE": "Tom ist ein Freund."
+    },
+    "v_une_amie": {
+      "exampleFR": "C'est une amie.",
+      "exampleDE": "Das ist eine Freundin."
+    },
+    "v_un_homme": {
+      "exampleFR": "Monsieur Meier est un homme.",
+      "exampleDE": "Herr Meier ist ein Mann."
+    },
+    "v_une_femme": {
+      "exampleFR": "Anna est une femme.",
+      "exampleDE": "Anna ist eine Frau."
+    },
+    "v_son": {
+      "de": "sein / ihr",
+      "exampleFR": "Son ami s'appelle Bruno.",
+      "exampleDE": "Sein Freund heißt Bruno."
+    },
+    "v_sa": {
+      "de": "seine / ihre",
+      "exampleFR": "Sa sœur s'appelle Ina.",
+      "exampleDE": "Seine Schwester heißt Ina."
+    },
+    "v_mes": {
+      "de": "meine",
+      "exampleFR": "Mes parents habitent à Lyon.",
+      "exampleDE": "Meine Eltern wohnen in Lyon."
+    },
+    "v_une_personne": {
+      "exampleFR": "Une personne ? Où ?",
+      "exampleDE": "Eine Person? Wo?"
+    },
+    "v_le_chat": {
+      "exampleFR": "C'est un chat !",
+      "exampleDE": "Das ist eine Katze!"
+    },
+    "v_le_chien": {
+      "exampleFR": "Où est le chien ?",
+      "exampleDE": "Wo ist der Hund?"
+    },
+    "v_avoir_faim": {
+      "exampleFR": "Tu as faim ?",
+      "exampleDE": "Hast du Hunger?"
+    },
+    "v_avoir_soif": {
+      "exampleFR": "J'ai soif.",
+      "exampleDE": "Ich habe Durst."
+    },
+    "v_un_garcon": {
+      "exampleFR": "Un garçon habite aussi ici.",
+      "exampleDE": "Ein Junge wohnt auch hier."
+    },
+    "v_les_gens": {
+      "exampleFR": "Les gens s'appellent Lena et Tom.",
+      "exampleDE": "Die Leute heißen Lena und Tom."
+    },
+    "v_un_an": {
+      "exampleFR": "Bruno a un an.",
+      "exampleDE": "Bruno ist ein Jahr alt."
+    },
+    "v_lage": {
+      "exampleFR": "Et l'âge de Bruno ?",
+      "exampleDE": "Und das Alter von Bruno?"
+    },
+    "v_quel": {
+      "de": "welche",
+      "exampleFR": "Quel chat ?",
+      "exampleDE": "Welche Katze?"
+    },
+    "v_tes": {
+      "de": "deine",
+      "exampleFR": "Quel âge ont tes parents ?",
+      "exampleDE": "Wie alt sind deine Eltern?"
     }
   }
 }

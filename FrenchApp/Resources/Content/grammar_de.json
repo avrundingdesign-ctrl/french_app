@@ -121,7 +121,8 @@
       "typicalMistake": "L'âge se dit avec **sein**, pas avec haben : « Ich bin 30 » et non « Ich habe 30 » — le piège classique pour les francophones.",
       "verbTables": [
         "haben"
-      ]
+      ],
+      "opensAfter": "de_a1_u2_l1"
     },
     {
       "id": "de_g_artikel",
@@ -142,7 +143,8 @@
           "fr": "L'enfant joue."
         }
       ],
-      "typicalMistake": "Deviner le genre d'après le français ne marche pas : « die Sonne » (féminin) mais « le soleil », « der Mond » (masculin) mais « la lune ». Mémorise l'article avec le mot."
+      "typicalMistake": "Deviner le genre d'après le français ne marche pas : « die Sonne » (féminin) mais « le soleil », « der Mond » (masculin) mais « la lune ». Mémorise l'article avec le mot.",
+      "opensAfter": "de_a1_u2_l1"
     },
     {
       "id": "de_g_kein",
@@ -163,7 +165,8 @@
           "fr": "Il n'a pas de voiture."
         }
       ],
-      "typicalMistake": "Ne pas traduire « pas de » par « nicht ein » — l'allemand dit **kein** : « Ich habe kein Geld », jamais « Ich habe nicht ein Geld »."
+      "typicalMistake": "Ne pas traduire « pas de » par « nicht ein » — l'allemand dit **kein** : « Ich habe kein Geld », jamais « Ich habe nicht ein Geld ».",
+      "opensAfter": "de_a1_u2_l2"
     },
     {
       "id": "de_g_possessiv",
@@ -184,7 +187,8 @@
           "fr": "Sa mère (à elle) habite ici."
         }
       ],
-      "typicalMistake": "« sein » ou « ihr » ? En français « son/sa » ne dit pas qui possède — en allemand si : *le frère de Paul* → **sein** Bruder, *le frère de Marie* → **ihr** Bruder."
+      "typicalMistake": "« sein » ou « ihr » ? En français « son/sa » ne dit pas qui possède — en allemand si : *le frère de Paul* → **sein** Bruder, *le frère de Marie* → **ihr** Bruder.",
+      "opensAfter": "de_a1_u2_l1"
     },
     {
       "id": "de_g_plural",
@@ -205,7 +209,8 @@
           "fr": "Les jours sont longs."
         }
       ],
-      "typicalMistake": "Ne pas ajouter automatiquement un « -s » comme en français : « die Kinds » n'existe pas — c'est « die Kinder »."
+      "typicalMistake": "Ne pas ajouter automatiquement un « -s » comme en français : « die Kinds » n'existe pas — c'est « die Kinder ».",
+      "opensAfter": "de_a1_u2_l3"
     },
     {
       "id": "de_g_zahlen",
