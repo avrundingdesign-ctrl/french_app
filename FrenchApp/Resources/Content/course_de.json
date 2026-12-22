@@ -2588,10 +2588,18 @@
       "title": "Zahlen & Zeit — Nombres et temps",
       "level": "A1",
       "icon": "clock",
+      "goal": "Je sais compter, dire l'heure et parler de ma semaine.",
+      "postcard": {
+        "motif": "reichstag",
+        "from": "Tom",
+        "fr": "Salut, Marie ! Halb acht, c'est sept heures et demie. Aujourd'hui, demain et dimanche !",
+        "de": "Hallo, Marie! Halb acht ist sieben Uhr dreißig. Heute, morgen und am Sonntag!"
+      },
       "lessons": [
         {
           "id": "de_a1_u3_l1",
           "title": "Null bis zwölf — Compter",
+          "kind": "words",
           "newVocab": [
             "v_zero",
             "v_un_num",
@@ -2605,194 +2613,251 @@
             "v_neuf",
             "v_dix",
             "v_onze",
-            "v_douze"
+            "v_douze",
+            "v_combien"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Le chat de Herr Meier",
+              "context": "La voix dans l'escalier, c'était Herr Meier. Il compte jusqu'à trois.",
+              "passage": "Herr Meier: Eins, zwei, drei … Kaiser!\nMarie: Guten Tag, Herr Meier! Ist das Ihre Katze?\nHerr Meier: Ja. Kaiser ist elf Jahre alt.\nMarie: Elf? Und er hat Hunger!\nHerr Meier: Hunger? Nein! Er hat hier vier Familien!\nMarie: Vier Familien?! Oh, Kaiser …",
+              "translation": "Un, deux, trois… Kaiser !\nBonjour, monsieur Meier ! C'est votre chat ?\nOui. Kaiser a onze ans.\nOnze ans ? Et il a faim !\nFaim ? Non ! Il a quatre familles ici !\nQuatre familles ?! Oh, Kaiser…",
               "vocab": [
                 "v_un_num",
                 "v_deux",
                 "v_trois",
                 "v_quatre",
-                "v_cinq",
-                "v_six"
+                "v_onze"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
+                "v_zero",
+                "v_un_num",
+                "v_deux",
+                "v_trois",
+                "v_quatre"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Eins, zwei, ___, vier.",
+              "answer": "drei",
+              "translation": "Un, deux, trois, quatre.",
+              "altAnswers": [
+                "3"
+              ],
+              "vocab": [
+                "v_trois"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_cinq",
+                "v_six",
+                "v_sept",
+                "v_huit"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_neuf",
+                "v_dix",
+                "v_onze",
+                "v_douze",
+                "v_combien"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Kaiser n'a-t-il jamais faim ?",
+              "answer": "Il mange dans quatre appartements.",
+              "distractors": [
+                "Il a onze enfants.",
+                "Il est très fatigué."
+              ],
+              "vocab": [
+                "v_quatre"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Le numéro de Tom",
+              "context": "Tom donne son numéro de téléphone à Marie. Elle note : 030 23125 012.",
+              "passage": "Tom: Null drei null …\nMarie: Null drei null.\nTom: Zwei drei eins zwei fünf, null eins zwei.\nMarie: Null eins drei?\nTom: Nein! Null eins drei ist Herr Meier!\nMarie: Oh! Zwei! Zwei!",
+              "translation": "Zéro trois zéro…\nZéro trois zéro.\nDeux trois un deux cinq, zéro un deux.\nZéro un trois ?\nNon ! Zéro un trois, c'est monsieur Meier !\nOh ! Deux ! Deux !",
+              "vocab": [
+                "v_zero",
+                "v_trois",
+                "v_deux",
+                "v_un_num",
+                "v_cinq"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
                 "v_sept",
                 "v_huit",
                 "v_neuf",
-                "v_dix",
                 "v_onze",
                 "v_douze"
               ]
             },
             {
-              "type": "mcSentence",
-              "question": "drei + vier = ?",
-              "answer": "sieben",
-              "distractors": [
-                "sechs",
-                "acht"
-              ],
-              "translation": "3 + 4 = ?"
-            },
-            {
-              "type": "mcSentence",
-              "question": "fünf + fünf = ?",
-              "answer": "zehn",
-              "distractors": [
-                "elf",
-                "neun"
-              ],
-              "translation": "5 + 5 = ?"
-            },
-            {
               "type": "cloze",
-              "text": "Zwei, vier, sechs, ___, zehn.",
-              "answer": "acht",
-              "translation": "Deux, quatre, six, huit, dix.",
+              "text": "___ ist drei plus vier?",
+              "answer": "Wie viel",
+              "translation": "Combien font trois plus quatre ?",
               "choices": [
-                "acht",
-                "sieben",
-                "neun"
-              ]
-            },
-            {
-              "type": "vocabProd",
+                "Wie viel",
+                "Wer",
+                "Wo"
+              ],
               "vocab": [
-                "v_trois",
-                "v_sept",
-                "v_douze"
+                "v_combien"
               ]
-            },
-            {
-              "type": "matching"
             },
             {
               "type": "cloze",
-              "text": "Sieben plus fünf ist ___.",
-              "answer": "zwölf",
+              "text": "Drei plus vier ist ___.",
+              "answer": "sieben",
+              "translation": "Trois plus quatre font sept.",
               "altAnswers": [
-                "12"
+                "7"
               ],
-              "translation": "Sept plus cinq font douze.",
               "vocab": [
-                "v_douze"
+                "v_sept"
               ]
             },
             {
-              "type": "translate",
-              "fr": "J'ai deux sœurs.",
-              "de": "Ich habe zwei Schwestern.",
+              "type": "cloze",
+              "text": "Kaiser ist ___ Jahre alt.",
+              "answer": "elf",
+              "translation": "Kaiser a onze ans.",
               "altAnswers": [
-                "Ich habe 2 Schwestern."
+                "11"
               ],
-              "hint": "pluriel : die Schwestern",
+              "vocab": [
+                "v_onze"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "z se dit ts",
+              "text": "Le z allemand se prononce toujours « ts », comme dans « tsar ».",
+              "fr": "deux\ndix",
+              "de": "zwei\nzehn",
               "vocab": [
                 "v_deux",
-                "v_la_soeur"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Mon frère a neuf ans.",
-              "de": "Mein Bruder ist neun Jahre alt.",
-              "altAnswers": [
-                "Mein Bruder ist neun.",
-                "Mein Bruder ist 9 Jahre alt.",
-                "Mein Bruder ist 9."
-              ],
-              "hint": "l'âge : sein + Jahre alt",
-              "vocab": [
-                "v_neuf",
-                "v_un_an"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Un petit texte sur Emma, la nièce de Marie, à Lyon.",
-              "passageTitle": "Emma",
-              "passage": "Emma ist acht Jahre alt. Sie wohnt in Lyon.\nIn der Klasse sind zwölf Kinder: sieben Mädchen und fünf Jungen.\nEmma hat zwei Hunde und eine Katze.\nDie Katze ist sehr alt: Sie ist elf!",
-              "questions": [
-                {
-                  "type": "cloze",
-                  "text": "In der Klasse sind ___ Kinder.",
-                  "answer": "zwölf",
-                  "altAnswers": [
-                    "12"
-                  ],
-                  "translation": "Il y a douze enfants dans la classe.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "cloze",
-                  "text": "Emma hat ___ Hunde.",
-                  "answer": "zwei",
-                  "altAnswers": [
-                    "2"
-                  ],
-                  "translation": "Emma a deux chiens.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Le chat a onze ans.",
-                  "de": "Die Katze ist elf Jahre alt.",
-                  "altAnswers": [
-                    "Die Katze ist elf.",
-                    "Die Katze ist 11 Jahre alt.",
-                    "Die Katze ist 11."
-                  ],
-                  "vocab": [
-                    "v_onze",
-                    "v_le_chat"
-                  ]
-                }
+                "v_dix"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie achète le petit déjeuner à la boulangerie.",
-              "audioScript": "Guten Tag! Drei Croissants, bitte. — Drei? — Nein, vier! Und zwei Baguettes. — Das sind neun Euro. — Danke!",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Ich habe zwei Kinder.",
               "questions": [
                 {
-                  "type": "dictation",
-                  "de": "Nein, vier!",
-                  "fr": "Non, quatre !",
+                  "type": "cloze",
+                  "text": "Ich habe ___ Kinder.",
+                  "answer": "zwei",
+                  "translation": "J'ai deux enfants.",
                   "altAnswers": [
-                    "Nein, 4!"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Und zwei Baguettes.",
-                  "fr": "Et deux baguettes.",
-                  "altAnswers": [
-                    "Und 2 Baguettes."
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das sind neun Euro.",
-                  "fr": "Ça fait neuf euros.",
-                  "altAnswers": [
-                    "Das sind 9 Euro."
+                    "2"
+                  ],
+                  "vocab": [
+                    "v_deux"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_deux"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Mein Hund ist zehn Jahre alt.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Mein Hund ist ___ Jahre alt.",
+                  "answer": "zehn",
+                  "translation": "Mon chien a dix ans.",
+                  "altAnswers": [
+                    "10"
+                  ],
+                  "vocab": [
+                    "v_dix"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_dix"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "Deux, dix, douze !",
+              "de": "Zwei, zehn, zwölf!",
+              "vocab": [
+                "v_deux",
+                "v_dix"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Kaiser a quatre familles ici",
+              "de": "Kaiser hat hier vier Familien",
+              "altAnswers": [
+                "Kaiser hat vier Familien hier",
+                "Hier hat Kaiser vier Familien",
+                "Vier Familien hat Kaiser hier"
+              ],
+              "vocab": [
+                "v_quatre"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'ai trois enfants.",
+              "de": "Ich habe drei Kinder.",
+              "altAnswers": [
+                "Ich habe 3 Kinder."
+              ],
+              "vocab": [
+                "v_trois"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Mon chat a huit ans.",
+              "de": "Meine Katze ist acht Jahre alt.",
+              "altAnswers": [
+                "Meine Katze ist acht.",
+                "Meine Katze ist 8 Jahre alt.",
+                "Meine Katze ist 8.",
+                "Mein Kater ist acht Jahre alt.",
+                "Mein Kater ist 8 Jahre alt."
+              ],
+              "vocab": [
+                "v_huit"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_zahlen"
           ]
         },
         {
           "id": "de_a1_u3_l2",
-          "title": "Bis hundert — Jusqu'à cent",
+          "title": "Wie viele? — Jusqu'à soixante",
+          "kind": "sentences",
+          "grammar": [
+            "de_g_zahlen"
+          ],
           "newVocab": [
             "v_treize",
             "v_quatorze",
@@ -2805,18 +2870,77 @@
             "v_trente",
             "v_quarante",
             "v_cinquante",
-            "v_soixante",
-            "v_combien"
+            "v_soixante"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Quel âge a Herr Meier ?",
+              "context": "Lena, Marie et Tom sont dans l'escalier. Ils n'ont pas vu qui est derrière eux.",
+              "passage": "Marie: Wie alt ist Herr Meier?\nLena: Fünfzig?\nTom: Nein! Er ist sechzig!\nHerr Meier: Achtundsechzig.\nMarie: Oh! Entschuldigung, Herr Meier!\nMarie: Acht und …? Wie viel ist das?\nLena: Acht und sechzig: achtundsechzig!",
+              "translation": "Quel âge a monsieur Meier ?\nCinquante ans ?\nNon ! Il a soixante ans !\nSoixante-huit.\nOh ! Pardon, monsieur Meier !\nHuit et… ? Ça fait combien ?\nHuit et soixante : soixante-huit !",
+              "vocab": [
+                "v_cinquante",
+                "v_soixante"
+              ],
+              "marks": [
+                "Achtundsechzig"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_treize",
                 "v_quatorze",
                 "v_quinze",
-                "v_seize",
+                "v_seize"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "De 13 à 19",
+              "text": "Dis d'abord le chiffre, puis zehn. Deux nombres perdent un morceau : sechzehn et siebzehn.",
+              "fr": "13\n17",
+              "de": "dreizehn\nsiebzehn",
+              "rule": "de_g_zahlen",
+              "vocab": [
+                "v_treize",
+                "v_dix_sept"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Zehn plus drei ist ___.",
+              "answer": "dreizehn",
+              "translation": "Dix plus trois font treize.",
+              "altAnswers": [
+                "13"
+              ],
+              "vocab": [
+                "v_treize"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_dix_sept",
+                "v_dix_huit",
+                "v_dix_neuf",
                 "v_vingt"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Hugo ist ___ Jahre alt.",
+              "answer": "siebzehn",
+              "translation": "Hugo a dix-sept ans.",
+              "choices": [
+                "siebzehn",
+                "siebenzehn",
+                "zehnsieben"
+              ],
+              "vocab": [
+                "v_dix_sept"
               ]
             },
             {
@@ -2825,590 +2949,971 @@
                 "v_trente",
                 "v_quarante",
                 "v_cinquante",
-                "v_soixante",
+                "v_soixante"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "L'unité d'abord",
+              "text": "À partir de 21, dis l'unité, puis und, puis la dizaine, en un seul mot.",
+              "fr": "25 : « cinq et vingt »\n68 : « huit et soixante »",
+              "de": "fünfundzwanzig\nachtundsechzig",
+              "rule": "de_g_zahlen",
+              "vocab": [
+                "v_vingt",
+                "v_soixante"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie ist ___ Jahre alt.",
+              "answer": "fünfundzwanzig",
+              "translation": "Marie a vingt-cinq ans.",
+              "choices": [
+                "fünfundzwanzig",
+                "zwanzigfünf",
+                "zweiundfünfzig"
+              ],
+              "vocab": [
+                "v_vingt",
+                "v_cinq"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tom dit : « dreiundvierzig ». Quel nombre est-ce ?",
+              "answer": "43",
+              "distractors": [
+                "34",
+                "304"
+              ],
+              "vocab": [
+                "v_quarante",
+                "v_trois"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Zehn plus zehn ist ___.",
+              "answer": "zwanzig",
+              "translation": "Dix plus dix font vingt.",
+              "altAnswers": [
+                "20"
+              ],
+              "vocab": [
+                "v_vingt"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "wie viel, wie viele",
+              "text": "Devant un nom au pluriel, tu dis wie viele.",
+              "fr": "Ça fait combien ?\nCombien d'enfants avez-vous ?",
+              "de": "Wie viel ist das?\nWie viele Kinder haben Sie?",
+              "vocab": [
                 "v_combien"
               ]
             },
             {
-              "type": "mcSentence",
-              "question": "Wie sagt man 21?",
-              "answer": "einundzwanzig",
-              "distractors": [
-                "zwanzigeins",
-                "zweiundzehn"
-              ],
-              "translation": "Comment dit-on 21 ?",
-              "hint": "l'unité d'abord : ein-und-zwanzig"
-            },
-            {
-              "type": "mcSentence",
-              "question": "Wie sagt man 45?",
-              "answer": "fünfundvierzig",
-              "distractors": [
-                "vierzigfünf",
-                "vierundfünfzig"
-              ],
-              "translation": "Comment dit-on 45 ?"
-            },
-            {
-              "type": "cloze",
-              "text": "Dreißig plus zehn ist ___.",
-              "answer": "vierzig",
-              "translation": "Trente plus dix font quarante.",
-              "choices": [
-                "vierzig",
-                "fünfzig",
-                "vierzehn"
+              "type": "wordOrder",
+              "fr": "Combien d'amis as-tu",
+              "de": "Wie viele Freunde hast du",
+              "vocab": [
+                "v_combien"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Combien ça coûte ?",
-              "de": "Wie viel kostet das?",
-              "hint": "wie viel = combien"
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "cloze",
-              "text": "Zwanzig plus fünfzehn ist ___.",
-              "answer": "fünfunddreißig",
+              "type": "wordOrder",
+              "fr": "Monsieur Meier a soixante-huit ans",
+              "de": "Herr Meier ist achtundsechzig Jahre alt",
               "altAnswers": [
-                "35"
+                "Achtundsechzig Jahre alt ist Herr Meier"
               ],
-              "translation": "Vingt plus quinze font trente-cinq.",
-              "hint": "unité + und + dizaine",
               "vocab": [
-                "v_vingt",
-                "v_quinze"
+                "v_soixante",
+                "v_huit"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Monsieur Meier a cinquante-trois ans.",
-              "de": "Herr Meier ist dreiundfünfzig Jahre alt.",
-              "altAnswers": [
-                "Herr Meier ist dreiundfünfzig.",
-                "Herr Meier ist 53 Jahre alt.",
-                "Herr Meier ist 53."
-              ],
-              "hint": "53 = « trois-et-cinquante »",
+              "type": "matching",
               "vocab": [
+                "v_quatorze",
+                "v_quarante",
+                "v_quinze",
+                "v_cinquante",
+                "v_soixante"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Quel âge a Herr Meier ?",
+              "context": "Lena, Marie et Tom sont dans l'escalier. Ils n'ont pas vu qui est derrière eux.",
+              "passage": "Marie: Wie alt ist Herr Meier?\nLena: Fünfzig?\nTom: Nein! Er ist sechzig!\nHerr Meier: Achtundsechzig.\nMarie: Oh! Entschuldigung, Herr Meier!\nMarie: Acht und …? Wie viel ist das?\nLena: Acht und sechzig: achtundsechzig!",
+              "translation": "Quel âge a monsieur Meier ?\nCinquante ans ?\nNon ! Il a soixante ans !\nSoixante-huit.\nOh ! Pardon, monsieur Meier !\nHuit et… ? Ça fait combien ?\nHuit et soixante : soixante-huit !",
+              "vocab": [
+                "v_soixante",
                 "v_cinquante"
               ]
             },
             {
               "type": "translate",
-              "fr": "Le taxi coûte quarante euros.",
-              "de": "Das Taxi kostet vierzig Euro.",
+              "fr": "Quel âge a ton père ?",
+              "de": "Wie alt ist dein Vater?",
               "altAnswers": [
-                "Das Taxi kostet 40 Euro."
-              ],
-              "hint": "das Taxi ; « Euro » ne prend pas de -s",
-              "vocab": [
-                "v_quarante"
+                "Wie alt ist dein Papa?"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Eine Minute hat ___ Sekunden.",
-              "answer": "sechzig",
+              "type": "translate",
+              "fr": "Il a cinquante ans.",
+              "de": "Er ist fünfzig Jahre alt.",
               "altAnswers": [
-                "60"
+                "Er ist fünfzig.",
+                "Er ist 50 Jahre alt.",
+                "Er ist 50."
               ],
-              "translation": "Une minute a soixante secondes.",
               "vocab": [
-                "v_soixante"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Lena et Paul sont au restaurant.",
-              "passageTitle": "Im Restaurant",
-              "passage": "Lena: Wie viel kostet die Pizza?\nKellner: Vierzehn Euro.\nLena: Und die Pasta?\nKellner: Sechzehn Euro.\nPaul: Und eine Cola?\nKellner: Drei Euro.\nPaul: Gut! Eine Pizza, eine Pasta und zwei Cola, bitte.\nLena: Das sind sechsunddreißig Euro, Paul!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Combien coûtent les pâtes ?",
-                  "answer": "16 euros",
-                  "distractors": [
-                    "14 euros",
-                    "60 euros"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Eine Cola kostet ___ Euro.",
-                  "answer": "drei",
-                  "altAnswers": [
-                    "3"
-                  ],
-                  "translation": "Un coca coûte trois euros.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Ça fait trente-six euros.",
-                  "de": "Das sind sechsunddreißig Euro.",
-                  "altAnswers": [
-                    "Das sind 36 Euro.",
-                    "Das macht sechsunddreißig Euro.",
-                    "Das macht 36 Euro.",
-                    "Das kostet sechsunddreißig Euro.",
-                    "Das kostet 36 Euro."
-                  ],
-                  "hint": "Regarde dans le texte."
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Marie est au marché aux puces. Elle veut acheter une lampe.",
-              "audioScript": "Wie viel kostet die Lampe? — Fünfundzwanzig Euro. — Fünfundzwanzig? Zwanzig, bitte! — Okay, zwanzig Euro.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Combien Marie paie-t-elle la lampe ?",
-                  "answer": "20 euros",
-                  "distractors": [
-                    "25 euros",
-                    "52 euros"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Wie viel kostet die Lampe?",
-                  "fr": "Combien coûte la lampe ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Fünfundzwanzig Euro.",
-                  "fr": "Vingt-cinq euros.",
-                  "altAnswers": [
-                    "25 Euro"
-                  ]
-                }
+                "v_cinquante"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_zahlen"
           ]
         },
         {
           "id": "de_a1_u3_l3",
-          "title": "Wie spät ist es? — L'heure",
+          "title": "Halb acht — L'heure",
+          "kind": "story",
+          "grammar": [
+            "de_g_uhrzeit"
+          ],
           "newVocab": [
+            "v_aujourdhui",
+            "v_demain",
+            "v_le_jour",
+            "v_lheure",
+            "v_le_matin",
+            "v_le_soir",
             "v_soixante_dix",
-            "v_soixante_quinze",
             "v_quatre_vingts",
             "v_quatre_vingt_dix",
-            "v_cent",
-            "v_mille",
-            "v_lheure",
-            "v_le_jour"
+            "v_cent"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "L'invitation",
+              "context": "Tom veut cuisiner pour Marie. Elle se trompe d'une heure, mais elle ne le sait pas encore.",
+              "passage": "Tom: Marie, kommst du morgen Abend?\nTom: Ich habe hundert Ideen!\nMarie: Ja! Und ich habe Hunger! Welche Uhrzeit?\nTom: Halb acht.\nMarie: Halb acht. Acht Uhr dreißig …\nMarie: Ja, ich komme!",
+              "translation": "Marie, tu viens demain soir ?\nJ'ai cent idées !\nOui ! Et moi, j'ai faim ! À quelle heure ?\nSept heures et demie.\n« Halb acht ». Huit heures et demie…\nOui, je viens !",
+              "vocab": [
+                "v_demain",
+                "v_le_soir",
+                "v_cent",
+                "v_lheure"
+              ],
+              "marks": [
+                "Halb",
+                "Uhr"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_aujourdhui",
+                "v_demain",
+                "v_le_jour",
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "halb acht",
+              "text": "Attention : halb acht, c'est « à moitié vers huit heures », donc sept heures et demie !",
+              "fr": "Il est huit heures.\nIl est sept heures et demie.",
+              "de": "Es ist acht Uhr.\nEs ist halb acht.",
+              "rule": "de_g_uhrzeit",
+              "vocab": [
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tom dit « halb acht ». Il attend Marie à quelle heure ?",
+              "answer": "À 7 h 30",
+              "distractors": [
+                "À 8 h 30",
+                "À 8 h 00"
+              ],
+              "vocab": [
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_matin",
+                "v_le_soir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Es ist acht ___.",
+              "answer": "Uhr",
+              "translation": "Il est huit heures.",
+              "vocab": [
+                "v_lheure",
+                "v_huit"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_soixante_dix",
                 "v_quatre_vingts",
                 "v_quatre_vingt_dix",
-                "v_cent",
-                "v_mille"
+                "v_cent"
               ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_lheure",
-                "v_le_jour"
-              ]
-            },
-            {
-              "type": "mcSentence",
-              "question": "Es ist halb drei. Wie spät ist es?",
-              "answer": "2:30 Uhr",
-              "distractors": [
-                "3:30 Uhr",
-                "2:03 Uhr"
-              ],
-              "translation": "« halb drei » = quelle heure ?",
-              "hint": "halb = à moitié vers l'heure suivante"
-            },
-            {
-              "type": "mcSentence",
-              "question": "Es ist Viertel nach acht.",
-              "answer": "8:15 Uhr",
-              "distractors": [
-                "8:45 Uhr",
-                "7:45 Uhr"
-              ],
-              "translation": "« Viertel nach acht » = ?"
             },
             {
               "type": "cloze",
-              "text": "Wie viel ___ ist es?",
-              "answer": "Uhr",
-              "translation": "Quelle heure est-il ?",
+              "text": "Sechzig plus zehn ist ___.",
+              "answer": "siebzig",
+              "translation": "Soixante plus dix font soixante-dix.",
               "choices": [
-                "Uhr",
-                "Stunde",
-                "Zeit"
+                "siebzig",
+                "siebzehn",
+                "siebenzig"
+              ],
+              "vocab": [
+                "v_soixante_dix"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Der Zug kommt um zehn Uhr.",
-              "fr": "Le train arrive à dix heures."
-            },
-            {
-              "type": "translate",
-              "fr": "Il est neuf heures.",
-              "de": "Es ist neun Uhr."
-            },
-            {
               "type": "cloze",
-              "text": "Siebzig plus zwanzig ist ___.",
+              "text": "Siebzig, achtzig, ___, hundert.",
               "answer": "neunzig",
+              "translation": "Soixante-dix, quatre-vingts, quatre-vingt-dix, cent.",
               "altAnswers": [
                 "90"
               ],
-              "translation": "Soixante-dix plus vingt font quatre-vingt-dix.",
               "vocab": [
-                "v_soixante_dix",
                 "v_quatre_vingt_dix"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Es ist Viertel ___ neun.",
-              "answer": "vor",
-              "translation": "Il est neuf heures moins le quart.",
-              "hint": "8 h 45"
-            },
-            {
-              "type": "cloze",
-              "text": "Es ist ___ elf.",
-              "answer": "halb",
-              "translation": "Il est dix heures et demie.",
-              "hint": "10 h 30"
-            },
-            {
-              "type": "translate",
-              "fr": "Le bus arrive à huit heures et quart.",
-              "de": "Der Bus kommt um Viertel nach acht.",
-              "altAnswers": [
-                "Um Viertel nach acht kommt der Bus.",
-                "Der Bus kommt um acht Uhr fünfzehn.",
-                "Um acht Uhr fünfzehn kommt der Bus.",
-                "Der Bus kommt um Viertel nach 8.",
-                "Um Viertel nach 8 kommt der Bus.",
-                "Der Bus kommt um 8:15 Uhr.",
-                "Um 8:15 Uhr kommt der Bus.",
-                "Der Bus kommt um 8:15.",
-                "Um 8:15 kommt der Bus.",
-                "Der Bus kommt um 8 Uhr 15.",
-                "Um 8 Uhr 15 kommt der Bus."
-              ],
-              "hint": "der Bus ; arriver → kommen",
-              "vocab": [
-                "v_huit"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ein Tag hat vierundzwanzig ___.",
-              "answer": "Stunden",
-              "translation": "Une journée a vingt-quatre heures.",
-              "hint": "pluriel de « Stunde »",
-              "vocab": [
-                "v_lheure",
-                "v_le_jour"
-              ]
-            },
-            {
               "type": "reading",
-              "context": "Marie attend son frère Luc à la gare de Berlin. Elle demande l'heure à un homme.",
-              "passageTitle": "Der Zug aus Lyon",
-              "passage": "Marie: Entschuldigung, wie spät ist es?\nEin Mann: Es ist Viertel nach zehn.\nMarie: Danke! Und wann kommt der Zug aus Lyon?\nDer Mann: Um halb elf. Das ist in fünfzehn Minuten.\nMarie: Super! Mein Bruder ist im Zug.",
+              "context": "Le lendemain matin, le téléphone de Marie vibre. (der Morgen, avec une majuscule, c'est le matin.)",
+              "passageTitle": "Un message de Tom",
+              "passage": "Guten Morgen, Marie!\nHeute ist der Tag!\nWir sind zwei Personen und ein Hund.\nDie Uhrzeit: halb acht.\nIch bin sehr froh. Und Bruno hat Hunger!\nTom",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "À quelle heure le train arrive-t-il ?",
-                  "answer": "À 10 h 30",
+                  "question": "Combien de personnes vont dîner ?",
+                  "answer": "Deux",
                   "distractors": [
-                    "À 11 h 30",
-                    "À 10 h 15"
+                    "Trois",
+                    "Huit"
+                  ],
+                  "vocab": [
+                    "v_deux"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Le dîner est à quelle heure ?",
+                  "answer": "À 7 h 30",
+                  "distractors": [
+                    "À 8 h 30",
+                    "À 7 h 00"
+                  ],
+                  "vocab": [
+                    "v_lheure"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Es ist Viertel nach ___.",
-                  "answer": "zehn",
-                  "altAnswers": [
-                    "10"
-                  ],
-                  "translation": "Il est dix heures et quart.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "cloze",
-                  "text": "Der Zug kommt in ___ Minuten.",
-                  "answer": "fünfzehn",
-                  "altAnswers": [
-                    "15"
-                  ],
-                  "translation": "Le train arrive dans quinze minutes.",
-                  "hint": "Regarde dans le texte."
+                  "text": "___ ist der Tag!",
+                  "answer": "Heute",
+                  "translation": "C'est aujourd'hui, le grand jour !",
+                  "vocab": [
+                    "v_aujourdhui",
+                    "v_le_jour"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_aujourdhui",
+                "v_le_matin"
               ]
             },
             {
               "type": "listening",
-              "context": "Le matin, Marie croise Tom dans l'escalier. Elle est pressée.",
-              "audioScript": "Tom, wie spät ist es? — Es ist halb neun. — Oh nein! Der Bus kommt um Viertel vor neun! Tschüs!",
+              "context": "Lena appelle Marie depuis l'université.",
+              "passageTitle": "Lena s'étonne",
+              "audioScript": "Lena: Hallo, Marie! Wo bist du heute Abend?\nMarie: Hier. Tom hat hundert Ideen!\nLena: Ah! Und wann?\nMarie: Acht Uhr dreißig.\nLena: Halb neun? Hmm … Tom auch?\nMarie: Ja, Tom auch!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "À quelle heure passe le bus ?",
-                  "answer": "À 8 h 45",
+                  "question": "Quel est le problème ?",
+                  "answer": "Marie se trompe d'une heure.",
                   "distractors": [
-                    "À 9 h 15",
-                    "À 8 h 30"
+                    "Marie n'a pas faim.",
+                    "Lena veut venir aussi."
+                  ],
+                  "vocab": [
+                    "v_lheure"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Tom hat ___ Ideen!",
+                  "answer": "hundert",
+                  "translation": "Tom a cent idées !",
+                  "altAnswers": [
+                    "100"
+                  ],
+                  "vocab": [
+                    "v_cent"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Es ist halb neun.",
-                  "fr": "Il est huit heures et demie.",
-                  "altAnswers": [
-                    "Es ist halb 9."
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Der Bus kommt um Viertel vor neun.",
-                  "fr": "Le bus passe à neuf heures moins le quart.",
-                  "altAnswers": [
-                    "Der Bus kommt um Viertel vor 9."
+                  "fr": "Où es-tu ce soir ?",
+                  "de": "Wo bist du heute Abend?",
+                  "vocab": [
+                    "v_aujourdhui",
+                    "v_le_soir"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_soir",
+                "v_cent"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Il est sept heures et demie.",
+              "de": "Es ist halb acht.",
+              "altAnswers": [
+                "Es ist halb 8."
+              ],
+              "vocab": [
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Tu viens demain soir ?",
+              "de": "Kommst du morgen Abend?",
+              "vocab": [
+                "v_demain",
+                "v_le_soir"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_uhrzeit"
           ]
         },
         {
           "id": "de_a1_u3_l4",
           "title": "Die Woche — La semaine",
+          "kind": "apply",
+          "grammar": [
+            "de_g_verbzweit"
+          ],
           "newVocab": [
             "v_la_semaine",
-            "v_aujourdhui",
-            "v_demain",
-            "v_le_matin",
-            "v_le_soir",
             "v_lundi",
             "v_mardi",
             "v_mercredi",
             "v_jeudi",
             "v_vendredi",
             "v_samedi",
-            "v_dimanche"
+            "v_dimanche",
+            "v_soixante_quinze",
+            "v_mille"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Les règles de Herr Meier",
+              "context": "Dans l'entrée, Herr Meier accroche une longue liste.",
+              "passage": "Herr Meier: Frau Laurent! Am Sonntag: keine Musik!\nMarie: Ja, Herr Meier. Und am Montag?\nHerr Meier: Am Montag: keine Kinder!\nMarie: Und am Dienstag?\nHerr Meier: Am Dienstag: keine Hunde!\nMarie: Und Kaiser?\nHerr Meier: Kaiser? Er ist sieben Tage die Woche hier!",
+              "translation": "Madame Laurent ! Le dimanche : pas de musique !\nOui, monsieur Meier. Et le lundi ?\nLe lundi : pas d'enfants !\nEt le mardi ?\nLe mardi : pas de chiens !\nEt Kaiser ?\nKaiser ? Il est là sept jours sur sept !",
               "vocab": [
+                "v_dimanche",
                 "v_lundi",
                 "v_mardi",
-                "v_mercredi",
+                "v_la_semaine"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_la_semaine",
+                "v_lundi",
+                "v_mardi",
+                "v_mercredi"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
                 "v_jeudi",
+                "v_vendredi",
+                "v_samedi",
+                "v_dimanche"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Montag, Dienstag, ___, Donnerstag.",
+              "answer": "Mittwoch",
+              "translation": "Lundi, mardi, mercredi, jeudi.",
+              "vocab": [
+                "v_mercredi"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Am Montag kommt Tom",
+              "text": "Avec am, tu dis le jour. Si la phrase commence par le jour, le verbe vient tout de suite après.",
+              "fr": "Tom vient lundi.\nLundi, Tom vient.",
+              "de": "Tom kommt am Montag.\nAm Montag kommt Tom.",
+              "rule": "de_g_verbzweit",
+              "vocab": [
+                "v_lundi"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Vendredi, Tom est là. »",
+              "answer": "Am Freitag ist Tom hier.",
+              "distractors": [
+                "Am Freitag Tom ist hier.",
+                "Am Freitag Tom hier ist."
+              ],
+              "vocab": [
                 "v_vendredi"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_samedi",
-                "v_dimanche",
-                "v_la_semaine",
-                "v_aujourdhui",
-                "v_demain"
+                "v_soixante_quinze",
+                "v_mille"
               ]
             },
             {
               "type": "cloze",
-              "text": "Heute ist Montag, morgen ist ___.",
-              "answer": "Dienstag",
-              "translation": "Aujourd'hui lundi, demain mardi.",
-              "choices": [
-                "Dienstag",
-                "Mittwoch",
-                "Sonntag"
+              "text": "Eins, zehn, hundert, ___.",
+              "answer": "tausend",
+              "translation": "Un, dix, cent, mille.",
+              "altAnswers": [
+                "1000"
+              ],
+              "vocab": [
+                "v_mille",
+                "v_cent"
               ]
             },
             {
               "type": "wordOrder",
-              "de": "Heute arbeite ich nicht.",
-              "fr": "Aujourd'hui, je ne travaille pas."
-            },
-            {
-              "type": "cloze",
-              "text": "Morgen ___ meine Mutter.",
-              "answer": "kommt",
-              "translation": "Demain, ma mère vient. (verbe en 2e position !)",
-              "choices": [
-                "kommt",
-                "meine Mutter kommt",
-                "kommen"
-              ],
-              "hint": "Le verbe reste en 2e position"
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Heute ich gehe ins Kino.",
-              "answer": "Heute gehe ich ins Kino.",
-              "distractors": [
-                "Heute ich ins Kino gehe.",
-                "Ins Kino heute ich gehe."
-              ],
-              "translation": "Aujourd'hui, je vais au cinéma.",
-              "hint": "verbe en position 2"
-            },
-            {
-              "type": "translate",
-              "fr": "Le matin, je travaille.",
-              "de": "Am Morgen arbeite ich.",
+              "fr": "Samedi, ma famille vient",
+              "de": "Am Samstag kommt meine Familie",
               "altAnswers": [
-                "Morgens arbeite ich."
-              ]
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "translate",
-              "fr": "Le mardi, Paul joue au tennis.",
-              "de": "Am Dienstag spielt Paul Tennis.",
-              "altAnswers": [
-                "Paul spielt am Dienstag Tennis.",
-                "Dienstags spielt Paul Tennis.",
-                "Paul spielt dienstags Tennis."
+                "Meine Familie kommt am Samstag"
               ],
-              "hint": "(spielen)",
-              "vocab": [
-                "v_mardi"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Mes parents viennent dimanche.",
-              "de": "Am Sonntag kommen meine Eltern.",
-              "altAnswers": [
-                "Meine Eltern kommen am Sonntag.",
-                "Sonntag kommen meine Eltern.",
-                "Meine Eltern kommen Sonntag."
-              ],
-              "vocab": [
-                "v_dimanche",
-                "v_mes",
-                "v_les_parents"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Am Samstag ___ Tom im Restaurant.",
-              "answer": "arbeitet",
-              "translation": "Le samedi, Tom travaille au restaurant.",
-              "hint": "(arbeiten)",
               "vocab": [
                 "v_samedi"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Heute ___ ich sehr müde.",
-              "answer": "bin",
-              "translation": "Aujourd'hui, je suis très fatigué.",
-              "hint": "(sein) — le verbe en 2e position",
-              "vocab": [
-                "v_aujourdhui"
-              ]
-            },
-            {
               "type": "reading",
-              "context": "Marie raconte sa semaine à Berlin.",
-              "passageTitle": "Meine Woche",
-              "passage": "Am Montag habe ich Yoga.\nAm Mittwoch kommt Lena, und am Abend gehen wir ins Kino.\nAm Freitag bin ich sehr müde.\nAm Samstag spiele ich Tennis.\nUnd am Sonntag? Am Sonntag arbeite ich nicht!",
+              "context": "Anna t'écrit. Réponds-lui.",
+              "passageTitle": "Anna veut venir",
+              "passage": "Hallo, Marie!\nAm Samstag kommen Mia und ich.\nBist du hier? Und Tom?\nWie viele Personen seid ihr?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Quand Marie va-t-elle au cinéma ?",
-                  "answer": "Mercredi soir",
-                  "distractors": [
-                    "Vendredi soir",
-                    "Mercredi matin"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Am Montag ___ Marie Yoga.",
-                  "answer": "hat",
+                  "type": "translate",
+                  "fr": "Salut, Anna ! Samedi, je suis là.",
+                  "de": "Hallo, Anna! Am Samstag bin ich hier.",
                   "altAnswers": [
-                    "macht"
+                    "Hallo, Anna! Ich bin am Samstag hier.",
+                    "Hallo, Anna! Samstag bin ich hier.",
+                    "Hallo, Anna! Ich bin Samstag hier.",
+                    "Hallo, Anna! Am Samstag bin ich da.",
+                    "Hallo, Anna! Ich bin am Samstag da.",
+                    "Hallo, Anna! Samstag bin ich da.",
+                    "Hallo, Anna! Ich bin Samstag da."
                   ],
-                  "translation": "Le lundi, Marie fait du yoga.",
-                  "hint": "(haben) — le verbe en 2e position"
+                  "vocab": [
+                    "v_samedi"
+                  ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Le dimanche, Marie ne travaille pas.",
-                  "de": "Am Sonntag arbeitet Marie nicht.",
+                  "fr": "Nous sommes trois personnes et un chien.",
+                  "de": "Wir sind drei Personen und ein Hund.",
                   "altAnswers": [
-                    "Marie arbeitet am Sonntag nicht.",
-                    "Sonntags arbeitet Marie nicht.",
-                    "Marie arbeitet sonntags nicht."
+                    "Wir sind 3 Personen und ein Hund.",
+                    "Wir sind 3 Personen und 1 Hund."
                   ],
                   "vocab": [
-                    "v_dimanche"
+                    "v_trois"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Quand venez-vous ?",
+                  "de": "Wann kommt ihr?",
+                  "altAnswers": [
+                    "Um wie viel Uhr kommt ihr?"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_samedi"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Le cours d'allemand",
+              "context": "Tu appelles l'école de langues « Hallo Deutsch ». Frau Klein décroche.",
+              "turns": [
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "« Hallo Deutsch », bonjour !",
+                    "de": "„Hallo Deutsch“, guten Tag!"
+                  },
+                  "task": "Salue et présente-toi.",
+                  "options": [
+                    {
+                      "fr": "Bonjour ! Je m'appelle Marie Laurent.",
+                      "de": "Guten Tag! Ich heiße Marie Laurent.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Bonjour, madame Laurent !",
+                        "de": "Guten Tag, Frau Laurent!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Bonjour ! Tu t'appelles Marie Laurent.",
+                      "de": "Guten Tag! Du heißt Marie Laurent.",
+                      "reaction": {
+                        "fr": "Moi ? Non, je m'appelle Klein.",
+                        "de": "Ich? Nein, ich heiße Klein.",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Au revoir !",
+                      "de": "Auf Wiedersehen!",
+                      "reaction": {
+                        "fr": "Au revoir ? Oh…",
+                        "de": "Auf Wiedersehen? Oh …",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Quel âge avez-vous ?",
+                    "de": "Wie alt sind Sie?"
+                  },
+                  "task": "Tu as 25 ans. Écris le nombre en lettres.",
+                  "typed": {
+                    "fr": "J'ai vingt-cinq ans.",
+                    "de": "Ich bin fünfundzwanzig Jahre alt.",
+                    "altAnswers": [
+                      "Ich bin fünfundzwanzig.",
+                      "Fünfundzwanzig.",
+                      "Fünfundzwanzig Jahre.",
+                      "Ich bin 25 Jahre alt.",
+                      "Ich bin 25.",
+                      "25.",
+                      "25 Jahre."
+                    ],
+                    "reaction": {
+                      "fr": "Vingt-cinq ans. Merci !",
+                      "de": "Fünfundzwanzig. Danke!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Quel âge ?",
+                      "de": "Entschuldigung? Wie alt?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Et votre numéro ?",
+                    "de": "Und Ihre Nummer?"
+                  },
+                  "task": "Ton numéro : 030 23125 016.",
+                  "options": [
+                    {
+                      "fr": "Zéro trois zéro, deux trois un deux cinq, zéro un six.",
+                      "de": "Null drei null, zwei drei eins zwei fünf, null eins sechs.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Zéro un six. Merci !",
+                        "de": "Null eins sechs. Danke!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Zéro trois zéro, deux trois un deux cinq, zéro six un.",
+                      "de": "Null drei null, zwei drei eins zwei fünf, null sechs eins.",
+                      "reaction": {
+                        "fr": "Zéro six un ? Hum…",
+                        "de": "Null sechs eins? Hmm …",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Mon numéro, c'est sept heures et demie.",
+                      "de": "Meine Nummer ist halb acht.",
+                      "reaction": {
+                        "fr": "C'est une heure, madame Laurent !",
+                        "de": "Das ist eine Uhrzeit, Frau Laurent!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Vous venez jeudi ?",
+                    "de": "Kommen Sie am Donnerstag?"
+                  },
+                  "task": "Dis que oui, tu viens jeudi.",
+                  "typed": {
+                    "fr": "Oui, je viens jeudi.",
+                    "de": "Ja, ich komme am Donnerstag.",
+                    "altAnswers": [
+                      "Ich komme am Donnerstag.",
+                      "Ja, am Donnerstag komme ich.",
+                      "Am Donnerstag komme ich.",
+                      "Ja, am Donnerstag.",
+                      "Ja, ich komme."
+                    ],
+                    "reaction": {
+                      "fr": "Au revoir, madame Laurent !",
+                      "de": "Auf Wiedersehen, Frau Laurent!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous venez ?",
+                      "de": "Entschuldigung? Kommen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_jeudi",
+                "v_cinq"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u3_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "En retard",
+              "context": "C'est le soir du dîner. Marie n'est pas pressée du tout.",
+              "passage": "Lena: Marie! Es ist Viertel nach acht!\nMarie: Ja, ja. Um halb acht komme ich.\nLena: Marie … Wie spät ist „halb acht“?\nMarie: Acht Uhr dreißig!\nLena: Nein! Sieben Uhr dreißig!\nMarie: Oh nein! Tom!",
+              "translation": "Marie ! Il est huit heures et quart !\nOui, oui. J'arrive à « halb acht ».\nMarie… « Halb acht », c'est quelle heure ?\nHuit heures et demie !\nNon ! Sept heures et demie !\nOh non ! Tom !"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Marie a déjà combien de retard ?",
+              "answer": "45 minutes",
+              "distractors": [
+                "15 minutes",
+                "Deux heures"
+              ],
+              "vocab": [
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Es ist ___ acht.",
+              "answer": "halb",
+              "translation": "Il est sept heures et demie.",
+              "vocab": [
+                "v_lheure",
+                "v_huit"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Mein Vater ist ___ Jahre alt.",
+              "answer": "vierundfünfzig",
+              "translation": "Mon père a cinquante-quatre ans.",
+              "choices": [
+                "vierundfünfzig",
+                "fünfundvierzig",
+                "fünfzigvier"
+              ],
+              "vocab": [
+                "v_cinquante",
+                "v_quatre"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Am Abend ___ Marie Hunger.",
+              "answer": "hat",
+              "translation": "Le soir, Marie a faim.",
+              "hint": "haben",
+              "vocab": [
+                "v_le_soir"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Am Montag Tom kommt.",
+              "answer": "Am Montag kommt Tom.",
+              "distractors": [
+                "Am Montag Tom ist kommt.",
+                "Am kommt Montag Tom."
+              ],
+              "translation": "Lundi, Tom vient.",
+              "vocab": [
+                "v_lundi"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Lena vient à neuf heures",
+              "de": "Um neun Uhr kommt Lena",
+              "altAnswers": [
+                "Lena kommt um neun Uhr"
+              ],
+              "vocab": [
+                "v_neuf",
+                "v_lheure"
               ]
             },
             {
               "type": "listening",
-              "context": "Lena appelle Marie.",
-              "audioScript": "Hallo, Marie! Hast du am Samstag Zeit? — Nein, am Samstag spiele ich Tennis. Am Sonntag habe ich Zeit. — Super! Am Sonntag um zehn Uhr? — Ja, bis Sonntag!",
+              "context": "Marie écoute un message sur son téléphone.",
+              "passageTitle": "Le répondeur",
+              "audioScript": "Frau Klein: Guten Tag, Frau Laurent! Hier ist „Hallo Deutsch“.\nFrau Klein: Der Kurs ist am Donnerstag um halb sieben.\nFrau Klein: Wir sind dreizehn Personen. Auf Wiedersehen!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quand Lena et Marie se voient-elles ?",
-                  "answer": "Dimanche à 10 h",
+                  "question": "Le cours est à quelle heure ?",
+                  "answer": "À 18 h 30",
                   "distractors": [
-                    "Samedi à 10 h",
-                    "Dimanche à 20 h"
+                    "À 19 h 30",
+                    "À 17 h 30"
+                  ],
+                  "vocab": [
+                    "v_lheure"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Der Kurs ist am ___.",
+                  "answer": "Donnerstag",
+                  "translation": "Le cours est jeudi.",
+                  "vocab": [
+                    "v_jeudi"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Hast du am Samstag Zeit?",
-                  "fr": "Tu as le temps samedi ?"
+                  "fr": "Nous sommes treize personnes.",
+                  "de": "Wir sind dreizehn Personen.",
+                  "altAnswers": [
+                    "Wir sind 13 Personen."
+                  ],
+                  "vocab": [
+                    "v_treize"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_jeudi",
+                "v_treize"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Quelle heure est-il ?",
+              "de": "Wie spät ist es?",
+              "altAnswers": [
+                "Wie viel Uhr ist es?"
+              ],
+              "vocab": [
+                "v_lheure"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Dans l'escalier",
+              "context": "Tu t'habilles vite et tu descends en courant chez Tom. Herr Meier te barre le chemin.",
+              "turns": [
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Madame Laurent ! Quelle heure est-il ?",
+                    "de": "Frau Laurent! Wie spät ist es?"
+                  },
+                  "task": "Il est 8 h 30.",
+                  "options": [
+                    {
+                      "fr": "Il est huit heures et demie.",
+                      "de": "Es ist halb neun.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui ! Huit heures et demie !",
+                        "de": "Ja! Halb neun!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Il est sept heures et demie.",
+                      "de": "Es ist halb acht.",
+                      "reaction": {
+                        "fr": "Non ! HUIT heures et demie !",
+                        "de": "Nein! Halb NEUN!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Il est neuf heures.",
+                      "de": "Es ist neun Uhr.",
+                      "reaction": {
+                        "fr": "Neuf heures ? Non, non.",
+                        "de": "Neun Uhr? Nein, nein.",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Am Sonntag habe ich Zeit.",
-                  "fr": "Dimanche, j'ai le temps."
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et quel jour sommes-nous ?",
+                    "de": "Und welcher Tag ist heute?"
+                  },
+                  "task": "C'est lundi.",
+                  "typed": {
+                    "fr": "Aujourd'hui, c'est lundi.",
+                    "de": "Heute ist Montag.",
+                    "altAnswers": [
+                      "Es ist Montag.",
+                      "Montag.",
+                      "Heute ist es Montag.",
+                      "Es ist heute Montag."
+                    ],
+                    "reaction": {
+                      "fr": "Oui. Lundi. Pas d'enfants !",
+                      "de": "Ja. Montag. Keine Kinder!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Quel jour ?",
+                      "de": "Entschuldigung? Welcher Tag?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Vous avez faim, madame Laurent ?",
+                    "de": "Haben Sie Hunger, Frau Laurent?"
+                  },
+                  "task": "Dis que oui, et demande où est Tom.",
+                  "options": [
+                    {
+                      "fr": "Oui ! Où est Tom ?",
+                      "de": "Ja! Wo ist Tom?",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Tom ? Il est au restaurant.",
+                        "de": "Tom? Er ist im Restaurant.",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui ! Qui est Tom ?",
+                      "de": "Ja! Wer ist Tom?",
+                      "reaction": {
+                        "fr": "Qui ? Votre ami, madame Laurent !",
+                        "de": "Wer? Ihr Freund, Frau Laurent!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui ! Où suis-je ?",
+                      "de": "Ja! Wo bin ich?",
+                      "reaction": {
+                        "fr": "Vous êtes ici, madame Laurent. 8, Lindenstraße !",
+                        "de": "Sie sind hier, Frau Laurent. Lindenstraße acht!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Il y a beaucoup de monde au restaurant, aujourd'hui.",
+                    "de": "Heute sind viele Leute im Restaurant."
+                  },
+                  "task": "Dis « Oh non ! Merci, monsieur Meier. »",
+                  "typed": {
+                    "fr": "Oh non ! Merci, monsieur Meier.",
+                    "de": "Oh nein! Danke, Herr Meier.",
+                    "altAnswers": [
+                      "Oh nein! Danke.",
+                      "Oh nein, danke!"
+                    ],
+                    "reaction": {
+                      "fr": "De rien. Bonsoir.",
+                      "de": "Bitte. Guten Abend.",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment ?",
+                      "de": "Entschuldigung? Wie?",
+                      "mood": "thinking"
+                    }
+                  }
                 }
+              ],
+              "vocab": [
+                "v_lheure",
+                "v_lundi"
               ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Chez Tom",
+              "context": "La porte est ouverte. Sur la table, deux assiettes, vides. À côté, Kaiser se lèche les pattes.",
+              "passage": "Marie: Tom? Bist du hier?\nMarie: Oh nein … Kaiser!\nMarie: Und was ist das? „Morgen Abend, halb acht …“\nMarie: „… SIEBEN Uhr dreißig, Marie!“",
+              "translation": "Tom ? Tu es là ?\nOh non… Kaiser !\nEt ça, qu'est-ce que c'est ? « Demain soir, halb acht… »\n« … SEPT heures et demie, Marie ! »"
             }
-          ],
-          "grammar": [
-            "de_g_verbzweit"
           ]
         }
       ]

@@ -244,6 +244,191 @@
       "de": "deine",
       "exampleFR": "Quel âge ont tes parents ?",
       "exampleDE": "Wie alt sind deine Eltern?"
+    },
+    "v_zero": {
+      "exampleFR": "Zéro trois zéro.",
+      "exampleDE": "Null drei null."
+    },
+    "v_un_num": {
+      "exampleFR": "Un, deux, trois… Kaiser !",
+      "exampleDE": "Eins, zwei, drei … Kaiser!"
+    },
+    "v_deux": {
+      "exampleFR": "J'ai deux enfants.",
+      "exampleDE": "Ich habe zwei Kinder."
+    },
+    "v_trois": {
+      "exampleFR": "J'ai trois enfants.",
+      "exampleDE": "Ich habe drei Kinder."
+    },
+    "v_quatre": {
+      "exampleFR": "Kaiser a quatre familles.",
+      "exampleDE": "Kaiser hat vier Familien."
+    },
+    "v_cinq": {
+      "exampleFR": "Nous sommes cinq personnes.",
+      "exampleDE": "Wir sind fünf Personen."
+    },
+    "v_six": {
+      "exampleFR": "Mia a six ans.",
+      "exampleDE": "Mia ist sechs Jahre alt."
+    },
+    "v_sept": {
+      "exampleFR": "Trois plus quatre font sept.",
+      "exampleDE": "Drei plus vier ist sieben."
+    },
+    "v_huit": {
+      "exampleFR": "Quatre plus quatre font huit.",
+      "exampleDE": "Vier plus vier ist acht."
+    },
+    "v_neuf": {
+      "exampleFR": "Quatre plus cinq font neuf.",
+      "exampleDE": "Vier plus fünf ist neun."
+    },
+    "v_dix": {
+      "exampleFR": "Cinq plus cinq font dix.",
+      "exampleDE": "Fünf plus fünf ist zehn."
+    },
+    "v_onze": {
+      "exampleFR": "Kaiser a onze ans.",
+      "exampleDE": "Kaiser ist elf Jahre alt."
+    },
+    "v_douze": {
+      "exampleFR": "Deux, dix, douze !",
+      "exampleDE": "Zwei, zehn, zwölf!"
+    },
+    "v_combien": {
+      "exampleFR": "Ça fait combien ?",
+      "exampleDE": "Wie viel ist das?"
+    },
+    "v_treize": {
+      "exampleFR": "Dix plus trois font treize.",
+      "exampleDE": "Zehn plus drei ist dreizehn."
+    },
+    "v_quatorze": {
+      "exampleFR": "Dix plus quatre font quatorze.",
+      "exampleDE": "Zehn plus vier ist vierzehn."
+    },
+    "v_quinze": {
+      "exampleFR": "Dix plus cinq font quinze.",
+      "exampleDE": "Zehn plus fünf ist fünfzehn."
+    },
+    "v_seize": {
+      "exampleFR": "Dix plus six font seize.",
+      "exampleDE": "Zehn plus sechs ist sechzehn."
+    },
+    "v_dix_sept": {
+      "exampleFR": "Hugo a dix-sept ans.",
+      "exampleDE": "Hugo ist siebzehn Jahre alt."
+    },
+    "v_dix_huit": {
+      "exampleFR": "Dix plus huit font dix-huit.",
+      "exampleDE": "Zehn plus acht ist achtzehn."
+    },
+    "v_dix_neuf": {
+      "exampleFR": "Dix plus neuf font dix-neuf.",
+      "exampleDE": "Zehn plus neun ist neunzehn."
+    },
+    "v_vingt": {
+      "exampleFR": "Dix plus dix font vingt.",
+      "exampleDE": "Zehn plus zehn ist zwanzig."
+    },
+    "v_trente": {
+      "exampleFR": "Anna a trente ans.",
+      "exampleDE": "Anna ist dreißig Jahre alt."
+    },
+    "v_quarante": {
+      "exampleFR": "Vingt plus vingt font quarante.",
+      "exampleDE": "Zwanzig plus zwanzig ist vierzig."
+    },
+    "v_cinquante": {
+      "exampleFR": "Il a cinquante ans.",
+      "exampleDE": "Er ist fünfzig Jahre alt."
+    },
+    "v_soixante": {
+      "exampleFR": "Il a soixante ans !",
+      "exampleDE": "Er ist sechzig!"
+    },
+    "v_aujourdhui": {
+      "exampleFR": "Tom vient aujourd'hui.",
+      "exampleDE": "Tom kommt heute."
+    },
+    "v_demain": {
+      "exampleFR": "Demain, Tom vient.",
+      "exampleDE": "Morgen kommt Tom."
+    },
+    "v_le_jour": {
+      "exampleFR": "C'est aujourd'hui, le grand jour !",
+      "exampleDE": "Heute ist der Tag!"
+    },
+    "v_lheure": {
+      "de": "die Uhrzeit",
+      "exampleFR": "À quelle heure ?",
+      "exampleDE": "Welche Uhrzeit?"
+    },
+    "v_le_matin": {
+      "exampleFR": "Bonjour, Marie !",
+      "exampleDE": "Guten Morgen, Marie!"
+    },
+    "v_le_soir": {
+      "exampleFR": "Bonsoir, Marie !",
+      "exampleDE": "Guten Abend, Marie!"
+    },
+    "v_soixante_dix": {
+      "exampleFR": "Soixante plus dix font soixante-dix.",
+      "exampleDE": "Sechzig plus zehn ist siebzig."
+    },
+    "v_quatre_vingts": {
+      "exampleFR": "Soixante-dix plus dix font quatre-vingts.",
+      "exampleDE": "Siebzig plus zehn ist achtzig."
+    },
+    "v_quatre_vingt_dix": {
+      "exampleFR": "Quatre-vingts plus dix font quatre-vingt-dix.",
+      "exampleDE": "Achtzig plus zehn ist neunzig."
+    },
+    "v_cent": {
+      "exampleFR": "Tom a cent idées !",
+      "exampleDE": "Tom hat hundert Ideen!"
+    },
+    "v_la_semaine": {
+      "exampleFR": "Voilà ma semaine.",
+      "exampleDE": "Das ist meine Woche."
+    },
+    "v_lundi": {
+      "exampleFR": "Lundi, Tom vient.",
+      "exampleDE": "Am Montag kommt Tom."
+    },
+    "v_mardi": {
+      "exampleFR": "Aujourd'hui, c'est mardi.",
+      "exampleDE": "Heute ist Dienstag."
+    },
+    "v_mercredi": {
+      "exampleFR": "Demain, c'est mercredi.",
+      "exampleDE": "Morgen ist Mittwoch."
+    },
+    "v_jeudi": {
+      "exampleFR": "Jeudi, je suis là.",
+      "exampleDE": "Am Donnerstag bin ich hier."
+    },
+    "v_vendredi": {
+      "exampleFR": "Vendredi, Tom est là.",
+      "exampleDE": "Am Freitag ist Tom hier."
+    },
+    "v_samedi": {
+      "exampleFR": "Samedi, ma famille vient.",
+      "exampleDE": "Am Samstag kommt meine Familie."
+    },
+    "v_dimanche": {
+      "exampleFR": "Le dimanche : pas de musique !",
+      "exampleDE": "Am Sonntag: keine Musik!"
+    },
+    "v_soixante_quinze": {
+      "exampleFR": "Soixante-dix plus cinq font soixante-quinze.",
+      "exampleDE": "Siebzig plus fünf ist fünfundsiebzig."
+    },
+    "v_mille": {
+      "exampleFR": "J'ai mille idées !",
+      "exampleDE": "Ich habe tausend Ideen!"
     }
   }
 }

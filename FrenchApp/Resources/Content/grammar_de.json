@@ -231,7 +231,8 @@
           "fr": "Nous sommes douze personnes."
         }
       ],
-      "typicalMistake": "L'ordre inversé : 32 = **zweiunddreißig** (deux-et-trente), pas « dreißigzwei ». Il faut lire les nombres « à l'envers » par rapport au français."
+      "typicalMistake": "L'ordre inversé : 32 = **zweiunddreißig** (deux-et-trente), pas « dreißigzwei ». Il faut lire les nombres « à l'envers » par rapport au français.",
+      "opensAfter": "de_a1_u3_l1"
     },
     {
       "id": "de_g_uhrzeit",
@@ -252,7 +253,8 @@
           "fr": "Le train arrive à dix heures."
         }
       ],
-      "typicalMistake": "**halb drei** = 2 h 30, PAS 3 h 30 ! L'allemand regarde vers l'heure qui vient, le français vers l'heure passée."
+      "typicalMistake": "**halb drei** = 2 h 30, PAS 3 h 30 ! L'allemand regarde vers l'heure qui vient, le français vers l'heure passée.",
+      "opensAfter": "de_a1_u3_l2"
     },
     {
       "id": "de_g_akkusativ",
@@ -294,7 +296,8 @@
           "fr": "Le soir, nous mangeons ensemble."
         }
       ],
-      "typicalMistake": "Garder l'ordre français : « Heute ich gehe … » est faux. Après un complément en tête de phrase, il faut inverser : « Heute gehe ich … »."
+      "typicalMistake": "Garder l'ordre français : « Heute ich gehe … » est faux. Après un complément en tête de phrase, il faut inverser : « Heute gehe ich … ».",
+      "opensAfter": "de_a1_u3_l3"
     },
     {
       "id": "de_g_janein_fragen",
