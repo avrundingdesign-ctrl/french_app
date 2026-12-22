@@ -211,6 +211,28 @@ final class LessonTypesTests: XCTestCase {
 
     // MARK: - Satz legen
 
+    /// „Oui, madame, …" muss nicht als eigene Lösung hinterlegt sein.
+    func testRoleplayAnswerMayAddressTheSpeaker() {
+        var input = TextInputExercise(
+            instruction: "", prefix: "", suffix: "", answer: "Oui, je m'appelle Paul.",
+            hint: nil, translation: nil, fullSolution: "Oui, je m'appelle Paul."
+        )
+        func isCorrect(_ answer: String) -> Bool {
+            if case .correct = input.check(answer) { return true }
+            return false
+        }
+        XCTAssertFalse(isCorrect("Oui, madame, je m'appelle Paul."), "ohne Gespräch keine Anrede")
+
+        input.addressWords = AnswerChecker.addressWords(for: "Madame Roux")
+        XCTAssertTrue(isCorrect("Oui, madame, je m'appelle Paul."))
+        XCTAssertTrue(isCorrect("Oui, je m'appelle Paul, madame Roux !"))
+        XCTAssertFalse(isCorrect("Oui, monsieur, je m'appelle Paul."), "falsche Anrede")
+        XCTAssertFalse(isCorrect("Madame !"))
+
+        XCTAssertTrue(AnswerChecker.addressWords(for: "Junge Frau").contains("madame"))
+        XCTAssertEqual(AnswerChecker.addressWords(for: "Thomas"), ["thomas"])
+    }
+
     func testWordOrderAcceptsEveryCorrectOrder() throws {
         let lesson = UnitFixtures.lesson("t_l1", exercises: [
             ExerciseSpec(type: .wordOrder, fr: "Comment tu t'appelles", de: "Wie heißt du", altAnswers: ["Tu t'appelles comment"]),

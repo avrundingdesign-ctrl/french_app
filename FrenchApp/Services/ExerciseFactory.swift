@@ -90,6 +90,9 @@ struct TextInputExercise {
     /// Erklärung, die erst im Feedback erscheint (Diktat: die Übersetzung —
     /// vorher würde sie beim Hören helfen).
     var feedbackNote: String?
+    /// Anrede im Gespräch („madame", „Thomas"): darf in der Antwort stehen, ohne
+    /// dass jede Fassung („Oui, madame, …") einzeln hinterlegt ist.
+    var addressWords: Set<String> = []
 
     init(
         instruction: String,
@@ -119,6 +122,15 @@ struct TextInputExercise {
 
     /// Prüft die Eingabe gegen Haupt- und Alternativantworten; bestes Ergebnis zählt.
     func check(_ input: String) -> AnswerChecker.Result {
+        let result = compare(input)
+        guard case .wrong = result, !addressWords.isEmpty else { return result }
+        let words = AnswerChecker.normalize(input).split(separator: " ").map(String.init)
+        let withoutAddress = words.filter { !addressWords.contains($0) }
+        guard !withoutAddress.isEmpty, withoutAddress.count < words.count else { return result }
+        return compare(withoutAddress.joined(separator: " "))
+    }
+
+    private func compare(_ input: String) -> AnswerChecker.Result {
         var best: AnswerChecker.Result = .wrong
         for candidate in [answer] + altAnswers {
             switch AnswerChecker.check(input: input, answer: candidate) {
@@ -687,7 +699,7 @@ struct ExerciseFactory {
     ) -> RoleplayExercise? {
         if let typed = turn.typed {
             guard let own = line(DialogueLineSpec(fr: typed.fr, de: typed.de), role) else { return nil }
-            let input = TextInputExercise(
+            var input = TextInputExercise(
                 instruction: turn.task,
                 prefix: "",
                 suffix: "",
@@ -700,6 +712,7 @@ struct ExerciseFactory {
                 promptText: own.translation.map { "„\($0)“" },
                 feedbackNote: own.translation
             )
+            input.addressWords = AnswerChecker.addressWords(for: turn.speaker)
             return RoleplayExercise(
                 question: .typed(input), correctLine: own, spokenLines: [:], reactions: [:],
                 correctReaction: typed.reaction.flatMap { line($0, turn.speaker) },
@@ -1301,6 +1314,15 @@ enum AnswerChecker {
         // Handy ein Tippdetail, kein Sprachfehler — richtig mit Hinweis.
         if unhyphenated(stripDiacritics(a)) == unhyphenated(stripDiacritics(b)) { return .correctWithAccentHint }
         return .wrong
+    }
+
+    /// Womit man die Figur ansprechen darf: ihr Name, dazu „madame" oder „monsieur",
+    /// wenn sie als Dame oder Herr auftritt.
+    static func addressWords(for speaker: String) -> Set<String> {
+        var words = Set(normalize(speaker).split(separator: " ").map(String.init))
+        if !words.isDisjoint(with: ["dame", "frau", "femme", "vendeuse"]) { words.insert("madame") }
+        if !words.isDisjoint(with: ["herr", "mann", "homme", "vendeur"]) { words.insert("monsieur") }
+        return words
     }
 
     private static func unhyphenated(_ s: String) -> String {
