@@ -49,7 +49,8 @@
         "wohnen",
         "lernen",
         "arbeiten"
-      ]
+      ],
+      "opensAfter": "de_a1_u4_l1"
     },
     {
       "id": "de_g_heissen",
@@ -275,7 +276,8 @@
           "fr": "Nous n'achetons pas de vin."
         }
       ],
-      "typicalMistake": "Oublier le **-en** au masculin : « Ich habe ein Bruder » est faux — c'est « Ich habe ein**en** Bruder ». Le français n'a pas de cas, il faut y penser activement."
+      "typicalMistake": "Oublier le **-en** au masculin : « Ich habe ein Bruder » est faux — c'est « Ich habe ein**en** Bruder ». Le français n'a pas de cas, il faut y penser activement.",
+      "opensAfter": "de_a1_u4_l1"
     },
     {
       "id": "de_g_verbzweit",
@@ -339,7 +341,8 @@
           "fr": "Ce n'est pas cher."
         }
       ],
-      "typicalMistake": "nicht vs kein : « Ich habe nicht Zeit » est faux — on dit « Ich habe **keine** Zeit ». nicht pour les verbes et adjectifs, kein pour les noms."
+      "typicalMistake": "nicht vs kein : « Ich habe nicht Zeit » est faux — on dit « Ich habe **keine** Zeit ». nicht pour les verbes et adjectifs, kein pour les noms.",
+      "opensAfter": "de_a1_u4_l3"
     },
     {
       "id": "de_g_konnektoren",
@@ -429,7 +432,8 @@
         "sehen",
         "lesen",
         "sprechen"
-      ]
+      ],
+      "opensAfter": "de_a1_u4_l2"
     },
     {
       "id": "de_g_modalverben",
@@ -456,7 +460,8 @@
         "müssen",
         "wollen",
         "möchten"
-      ]
+      ],
+      "opensAfter": "de_a1_u4_l3"
     },
     {
       "id": "de_g_trennbar",

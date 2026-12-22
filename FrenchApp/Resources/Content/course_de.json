@@ -3923,673 +3923,744 @@
       "title": "Guten Appetit! — À table",
       "level": "A1",
       "icon": "fork.knife",
+      "goal": "Je sais commander, accepter et refuser poliment.",
+      "postcard": {
+        "motif": "cafe",
+        "from": "Tom",
+        "fr": "Salut, Marie ! Tu ne manges pas de viande et tu ne bois pas de vin. Tu veux du riz ?",
+        "de": "Hallo, Marie! Du isst kein Fleisch und du trinkst keinen Wein. Möchtest du Reis?"
+      },
       "lessons": [
         {
           "id": "de_a1_u4_l1",
           "title": "Frühstück — Le petit-déjeuner",
+          "kind": "words",
           "newVocab": [
             "v_le_pain",
             "v_le_cafe",
             "v_le_the",
-            "v_leau",
             "v_le_lait",
+            "v_leau",
             "v_le_sucre",
             "v_un_croissant",
-            "v_le_fromage"
+            "v_le_fromage",
+            "v_le_poisson",
+            "v_la_viande",
+            "v_les_legumes",
+            "v_le_riz"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Qui a bu le lait ?",
+              "context": "Mardi matin, petit-déjeuner. Kaiser est assis sur la table, les moustaches toutes blanches.",
+              "passage": "Lena: Guten Morgen! Hast du Hunger?\nMarie: Ja! Das Brot ist hier. Und der Kaffee?\nLena: Hier ist der Kaffee, und hier ist der Tee.\nMarie: Und wo ist die Milch?\nLena: Die Milch? … Kaiser!",
+              "translation": "Bonjour ! Tu as faim ?\nOui ! Le pain est là. Et le café ?\nVoici le café, et voici le thé.\nEt où est le lait ?\nLe lait ?… Kaiser !",
+              "vocab": [
+                "v_le_pain",
+                "v_le_cafe",
+                "v_le_the",
+                "v_le_lait"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_pain",
                 "v_le_cafe",
                 "v_le_the",
-                "v_leau"
+                "v_le_lait"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_le_lait",
+                "v_leau",
                 "v_le_sucre",
                 "v_un_croissant",
                 "v_le_fromage"
               ]
             },
             {
-              "type": "matching"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich trinke ___ Kaffee.",
-              "answer": "einen",
-              "translation": "Je bois un café. (accusatif masculin !)",
-              "choices": [
-                "einen",
-                "ein",
-                "eine"
+              "type": "mcSentence",
+              "question": "Où est passé le lait ?",
+              "answer": "Dans le ventre de Kaiser",
+              "distractors": [
+                "Dans le café",
+                "Chez Tom"
               ],
-              "hint": "der Kaffee → accusatif : einen"
-            },
-            {
-              "type": "cloze",
-              "text": "Er kauft ___ Brot.",
-              "answer": "das",
-              "translation": "Il achète le pain.",
-              "choices": [
-                "das",
-                "den",
-                "dem"
-              ],
-              "hint": "das Brot est neutre — pas de changement"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Ich trinke einen Tee mit Zucker.",
-              "fr": "Je bois un thé avec du sucre."
-            },
-            {
-              "type": "translate",
-              "fr": "L'eau est froide.",
-              "de": "Das Wasser ist kalt."
-            },
-            {
-              "type": "vocabProd",
               "vocab": [
-                "v_le_pain",
-                "v_leau",
+                "v_le_lait"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wo ist die ___?",
+              "answer": "Milch",
+              "translation": "Où est le lait ?",
+              "vocab": [
+                "v_le_lait"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ Kaffee ist hier.",
+              "answer": "Der",
+              "translation": "Le café est là.",
+              "choices": [
+                "Der",
+                "Die",
+                "Das"
+              ],
+              "vocab": [
                 "v_le_cafe"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Tom kauft ___ Tee.",
-              "answer": "einen",
-              "translation": "Tom achète un thé.",
-              "hint": "der Tee → accusatif masculin",
+              "type": "scene",
+              "passageTitle": "Deuxième essai",
+              "context": "Ce soir, Marie est à l'heure chez Tom. Dans la cuisine, ça sent un peu le brûlé.",
+              "passage": "Tom: Hallo, Marie! Es ist halb acht!\nMarie: Sieben Uhr dreißig! Und ich habe Hunger!\nTom: Hier sind der Fisch und das Gemüse.\nMarie: Und das? Ist das Fleisch?\nTom: Ja. Das ist das Fleisch von Bruno.\nMarie: Ah! Und wo ist der Reis?\nTom: Der Reis? … Oh nein! Der Reis!",
+              "translation": "Salut, Marie ! Il est sept heures et demie !\nSept heures trente ! Et j'ai faim !\nVoici le poisson et les légumes.\nEt ça ? C'est de la viande ?\nOui. C'est la viande de Bruno.\nAh ! Et où est le riz ?\nLe riz ?… Oh non ! Le riz !",
               "vocab": [
-                "v_le_the"
+                "v_le_poisson",
+                "v_la_viande",
+                "v_les_legumes",
+                "v_le_riz"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_poisson",
+                "v_la_viande",
+                "v_les_legumes",
+                "v_le_riz"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "das Gemüse",
+              "text": "Attention : das Gemüse veut dire « les légumes », mais c'est un singulier en allemand.",
+              "fr": "Les légumes sont ici.",
+              "de": "Das Gemüse ist hier.",
+              "vocab": [
+                "v_les_legumes"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_le_pain",
+                "v_leau",
+                "v_le_poisson",
+                "v_le_fromage",
+                "v_les_legumes"
               ]
             },
             {
               "type": "cloze",
-              "text": "Wir haben ___ Zucker.",
-              "answer": "keinen",
-              "translation": "Nous n'avons pas de sucre.",
-              "hint": "kein + der Zucker → accusatif",
+              "text": "Hier ist der ___.",
+              "answer": "Fisch",
+              "translation": "Voici le poisson.",
+              "vocab": [
+                "v_le_poisson"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ü et u",
+              "text": "ü se prononce comme le « u » de « lune ». u se prononce « ou ».",
+              "fr": "les légumes\nle sucre",
+              "de": "das Gemüse\nder Zucker",
+              "vocab": [
+                "v_les_legumes",
+                "v_le_sucre"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Wir haben kein Gemüse.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Wir haben kein ___.",
+                  "answer": "Gemüse",
+                  "translation": "Nous n'avons pas de légumes.",
+                  "vocab": [
+                    "v_les_legumes"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_les_legumes"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une question.",
+              "audioScript": "Wo ist der Zucker?",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Wo ist der ___?",
+                  "answer": "Zucker",
+                  "translation": "Où est le sucre ?",
+                  "vocab": [
+                    "v_le_sucre"
+                  ]
+                }
+              ],
               "vocab": [
                 "v_le_sucre"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Le matin, je bois un café.",
-              "de": "Am Morgen trinke ich einen Kaffee.",
-              "altAnswers": [
-                "Ich trinke am Morgen einen Kaffee.",
-                "Morgens trinke ich einen Kaffee.",
-                "Ich trinke morgens einen Kaffee.",
-                "Ich trinke einen Kaffee am Morgen.",
-                "Morgens trinke ich Kaffee.",
-                "Ich trinke morgens Kaffee."
-              ],
+              "type": "speak",
+              "fr": "Les légumes et le sucre.",
+              "de": "Das Gemüse und der Zucker.",
               "vocab": [
-                "v_le_cafe",
-                "v_le_matin"
+                "v_les_legumes",
+                "v_le_sucre"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Il achète le fromage et le pain.",
-              "de": "Er kauft den Käse und das Brot.",
+              "type": "wordOrder",
+              "fr": "Le thé et le pain sont ici",
+              "de": "Der Tee und das Brot sind hier",
               "altAnswers": [
-                "Er kauft das Brot und den Käse."
+                "Das Brot und der Tee sind hier",
+                "Hier sind der Tee und das Brot",
+                "Hier sind das Brot und der Tee"
               ],
-              "hint": "der Käse, das Brot",
               "vocab": [
-                "v_le_fromage",
+                "v_le_the",
                 "v_le_pain"
               ]
             },
             {
               "type": "translate",
-              "fr": "Elle a un croissant et un café.",
-              "de": "Sie hat ein Croissant und einen Kaffee.",
-              "altAnswers": [
-                "Sie hat einen Kaffee und ein Croissant."
-              ],
-              "hint": "das Croissant, der Kaffee",
+              "fr": "Où est le fromage ?",
+              "de": "Wo ist der Käse?",
               "vocab": [
-                "v_un_croissant",
-                "v_le_cafe"
+                "v_le_fromage"
               ]
             },
             {
-              "type": "reading",
-              "context": "Samedi matin, Marie et Lena prennent leur petit-déjeuner dans un café à Berlin.",
-              "passageTitle": "Frühstück im Café",
-              "passage": "Es ist Samstag, zehn Uhr.\nMarie und Lena sind im Café.\nMarie trinkt einen Kaffee mit Zucker.\nLena trinkt einen Tee und ein Wasser.\nMarie hat ein Croissant.\nLena hat Brot mit Käse.\nLena sagt: „Der Käse ist sehr gut!“",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que boit Lena ?",
-                  "answer": "Un thé et de l'eau",
-                  "distractors": [
-                    "Un café avec du sucre",
-                    "Un thé au lait"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Lena hat Brot mit ___.",
-                  "answer": "Käse",
-                  "translation": "Lena a du pain avec du fromage.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie boit un café avec du sucre.",
-                  "de": "Marie trinkt einen Kaffee mit Zucker.",
-                  "vocab": [
-                    "v_le_cafe",
-                    "v_le_sucre"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Dimanche matin, Lena prend le petit-déjeuner chez Paul.",
-              "audioScript": "Guten Morgen, Lena! Ich trinke einen Kaffee. Und du? — Einen Tee mit Milch, bitte. Und Brot mit Käse. — Ich habe kein Brot! Ich kaufe Croissants.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Paul n'a pas à la maison ?",
-                  "answer": "Du pain",
-                  "distractors": [
-                    "Du lait",
-                    "Du café"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Einen Tee mit Milch, bitte.",
-                  "fr": "Un thé au lait, s'il te plaît."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich habe kein Brot.",
-                  "fr": "Je n'ai pas de pain."
-                }
+              "type": "translate",
+              "fr": "Nous n'avons pas de pain.",
+              "de": "Wir haben kein Brot.",
+              "vocab": [
+                "v_le_pain"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_akkusativ"
           ]
         },
         {
           "id": "de_a1_u4_l2",
-          "title": "Essen und trinken — Manger et boire",
-          "newVocab": [
-            "v_la_viande",
-            "v_le_poisson",
-            "v_les_legumes",
-            "v_les_fruits",
-            "v_la_salade",
-            "v_le_riz",
-            "v_le_vin",
-            "v_manger"
-          ],
-          "exercises": [
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_la_viande",
-                "v_le_poisson",
-                "v_les_legumes",
-                "v_les_fruits"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_la_salade",
-                "v_le_riz",
-                "v_le_vin",
-                "v_manger"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "essen",
-              "person": 1,
-              "translation": "tu manges",
-              "hint": "e → i : du isst"
-            },
-            {
-              "type": "conjugation",
-              "verb": "essen",
-              "person": 2,
-              "translation": "il mange"
-            },
-            {
-              "type": "conjugation",
-              "verb": "trinken",
-              "person": 0,
-              "translation": "je bois"
-            },
-            {
-              "type": "cloze",
-              "text": "Er ___ einen Apfel.",
-              "answer": "isst",
-              "translation": "Il mange une pomme.",
-              "choices": [
-                "isst",
-                "esst",
-                "esst"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Du esst kein Fleisch.",
-              "answer": "Du isst kein Fleisch.",
-              "distractors": [
-                "Du essen kein Fleisch.",
-                "Du isst keinen Fleisch."
-              ],
-              "translation": "Tu ne manges pas de viande.",
-              "hint": "essen : du isst (e→i)"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Wir essen heute Fisch mit Reis.",
-              "fr": "Nous mangeons du poisson avec du riz aujourd'hui."
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "conjugation",
-              "verb": "essen",
-              "person": 4,
-              "tense": "praesens",
-              "translation": "vous mangez (ihr)",
-              "hint": "ihr : pas de changement de voyelle",
-              "vocab": [
-                "v_manger"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "fahren",
-              "person": 2,
-              "tense": "praesens",
-              "translation": "il/elle va (en véhicule)",
-              "hint": "a → ä avec du et er/sie/es"
-            },
-            {
-              "type": "cloze",
-              "text": "Lena ___ kein Fleisch.",
-              "answer": "isst",
-              "translation": "Lena ne mange pas de viande.",
-              "hint": "(essen)",
-              "vocab": [
-                "v_manger",
-                "v_la_viande"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Marie ___ gut Deutsch.",
-              "answer": "spricht",
-              "translation": "Marie parle bien allemand.",
-              "hint": "(sprechen) — e → i avec du et er/sie/es"
-            },
-            {
-              "type": "translate",
-              "fr": "Mon père mange beaucoup de légumes.",
-              "de": "Mein Vater isst viel Gemüse.",
-              "hint": "beaucoup de → viel",
-              "vocab": [
-                "v_les_legumes",
-                "v_manger"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Le vendredi, tu manges du poisson.",
-              "de": "Am Freitag isst du Fisch.",
-              "altAnswers": [
-                "Du isst am Freitag Fisch.",
-                "Freitags isst du Fisch.",
-                "Du isst freitags Fisch.",
-                "Du isst Fisch am Freitag."
-              ],
-              "vocab": [
-                "v_le_poisson",
-                "v_vendredi"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie écrit à sa mère ce que mangent ses amis à Berlin.",
-              "passageTitle": "Was essen meine Freunde?",
-              "passage": "Lena isst kein Fleisch.\nSie isst viel Gemüse und Salat.\nPaul isst Fisch mit Reis.\nTom isst Fleisch und Brot, er isst kein Obst.\nUnd ich? Ich esse Fisch, Fleisch, Gemüse und Obst.\nAm Abend trinke ich einen Tee.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui ne mange pas de viande ?",
-                  "answer": "Lena",
-                  "distractors": [
-                    "Tom",
-                    "Marie"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Paul isst Fisch mit ___.",
-                  "answer": "Reis",
-                  "translation": "Paul mange du poisson avec du riz.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Tom ne mange pas de fruits.",
-                  "de": "Tom isst kein Obst.",
-                  "vocab": [
-                    "v_les_fruits"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Le soir, Marie et Lena parlent du dîner.",
-              "audioScript": "Lena, was isst du heute Abend? — Ich esse Salat und Gemüse. Und du, Marie? — Ich esse Fisch mit Reis.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que mange Lena ce soir ?",
-                  "answer": "De la salade et des légumes",
-                  "distractors": [
-                    "Du poisson avec du riz",
-                    "De la viande avec des légumes"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Was isst du heute Abend?",
-                  "fr": "Qu'est-ce que tu manges ce soir ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich esse Fisch mit Reis.",
-                  "fr": "Je mange du poisson avec du riz."
-                }
-              ]
-            }
-          ],
+          "title": "Ich möchte Wasser — Manger et boire",
+          "kind": "sentences",
           "grammar": [
-            "de_g_praesens_stark"
-          ]
-        },
-        {
-          "id": "de_a1_u4_l3",
-          "title": "Im Restaurant — Au restaurant",
+            "de_g_akkusativ",
+            "de_g_praesens_schwach"
+          ],
           "newVocab": [
             "v_je_voudrais",
-            "v_commander",
-            "v_la_carte",
-            "v_laddition",
-            "v_prendre",
+            "v_le_vin",
+            "v_la_salade",
+            "v_manger",
             "v_boire",
-            "v_le_menu",
-            "v_une_table",
-            "v_le_serveur"
+            "v_prendre",
+            "v_les_fruits",
+            "v_ne_pas",
+            "v_jamais",
+            "v_faire"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Le riz de Tom",
+              "context": "Tom pose les plats sur la table. Le riz est tout noir.",
+              "passage": "Tom: Möchtest du Wein?\nMarie: Nein danke. Ich möchte Wasser.\nTom: Hier ist auch Salat. Isst du Salat?\nMarie: Ja! Und was isst du?\nTom: Ich esse Fisch und Reis. Möchtest du Reis?\nMarie: Reis? Oh … nein danke.\nTom: Bruno! Möchtest du Reis?",
+              "translation": "Tu veux du vin ?\nNon merci. Je voudrais de l'eau.\nVoici aussi de la salade. Tu manges de la salade ?\nOui ! Et toi, tu manges quoi ?\nJe mange du poisson et du riz. Tu veux du riz ?\nDu riz ? Oh… non merci.\nBruno ! Tu veux du riz ?",
+              "vocab": [
+                "v_je_voudrais",
+                "v_le_vin",
+                "v_la_salade"
+              ],
+              "marks": [
+                "Möchtest",
+                "Isst",
+                "esse"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_je_voudrais",
-                "v_commander",
-                "v_la_carte",
-                "v_laddition"
+                "v_le_vin",
+                "v_la_salade"
               ]
             },
             {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_prendre",
-                "v_le_menu",
-                "v_une_table",
-                "v_le_serveur"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "möchten",
-              "person": 0,
-              "translation": "je voudrais"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich möchte einen Kaffee ___.",
-              "answer": "trinken",
-              "translation": "Je voudrais boire un café. (infinitif à la fin !)",
-              "choices": [
-                "trinken",
-                "trinke",
-                "trinkt"
-              ],
-              "hint": "L'infinitif va à la fin"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Ich möchte eine Pizza bestellen.",
-              "fr": "Je voudrais commander une pizza."
-            },
-            {
-              "type": "mcSentence",
-              "question": "Was sagt man am Ende des Essens?",
-              "answer": "Die Rechnung, bitte!",
-              "distractors": [
-                "Die Karte, bitte!",
-                "Guten Appetit!"
-              ],
-              "translation": "Que dit-on à la fin du repas ?"
-            },
-            {
-              "type": "translate",
-              "fr": "La carte, s'il vous plaît.",
-              "de": "Die Karte, bitte."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich möchte trinken einen Tee.",
-              "answer": "Ich möchte einen Tee trinken.",
-              "distractors": [
-                "Ich möchte einen Tee trinke.",
-                "Ich einen Tee möchte trinken."
-              ],
-              "translation": "Je voudrais boire un thé.",
-              "hint": "infinitif à la fin"
-            },
-            {
-              "type": "conjugation",
-              "verb": "möchten",
-              "person": 1,
-              "tense": "praesens",
-              "translation": "tu voudrais",
+              "type": "tip",
+              "passageTitle": "Ich möchte …",
+              "text": "Avec ich möchte, tu demandes poliment. L'allemand ne traduit pas « du », « de la », « de l' » devant un aliment : le nom suffit.",
+              "fr": "Je voudrais de l'eau.\nTu veux du thé ?",
+              "de": "Ich möchte Wasser.\nMöchtest du Tee?",
               "vocab": [
                 "v_je_voudrais"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "nehmen",
-              "person": 2,
-              "tense": "praesens",
-              "translation": "il/elle prend",
-              "hint": "e → i avec du et er/sie/es",
+              "type": "cloze",
+              "text": "Ich ___ Wasser, bitte.",
+              "answer": "möchte",
+              "translation": "Je voudrais de l'eau, s'il vous plaît.",
+              "choices": [
+                "möchte",
+                "möchtest",
+                "möchten"
+              ],
               "vocab": [
+                "v_je_voudrais",
+                "v_leau"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_manger",
+                "v_boire",
+                "v_prendre",
+                "v_les_fruits"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "du isst, du nimmst",
+              "text": "Avec du et er/sie, essen et nehmen changent de voyelle. nehmen prend aussi deux m.",
+              "fr": "Je mange du pain. Tu manges des fruits.\nJe prends du thé. Tu prends du café.",
+              "de": "Ich esse Brot. Du isst Obst.\nIch nehme Tee. Du nimmst Kaffee.",
+              "rule": "de_g_praesens_stark",
+              "vocab": [
+                "v_manger",
                 "v_prendre"
               ]
             },
             {
               "type": "cloze",
-              "text": "Was ___ ihr trinken?",
-              "answer": "möchtet",
-              "translation": "Qu'est-ce que vous voulez boire ? (à deux amis)",
-              "hint": "(möchten) avec ihr",
+              "text": "Was ___ du?",
+              "answer": "isst",
+              "translation": "Tu manges quoi ?",
+              "choices": [
+                "isst",
+                "esst",
+                "esse"
+              ],
               "vocab": [
-                "v_je_voudrais",
-                "v_boire"
+                "v_manger"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Je voudrais un thé, s'il vous plaît.",
-              "de": "Ich möchte einen Tee, bitte.",
+              "type": "cloze",
+              "text": "Ich ___ Kaffee.",
+              "answer": "trinke",
+              "translation": "Je bois du café.",
+              "vocab": [
+                "v_boire",
+                "v_le_cafe"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Le matin, je bois du thé",
+              "de": "Am Morgen trinke ich Tee",
               "altAnswers": [
-                "Ich möchte bitte einen Tee.",
-                "Ich möchte gern einen Tee, bitte.",
-                "Ich möchte gerne einen Tee, bitte.",
-                "Ich möchte bitte gern einen Tee.",
-                "Ich hätte gern einen Tee, bitte.",
-                "Ich hätte gerne einen Tee, bitte.",
-                "Ich hätte bitte gern einen Tee.",
-                "Ich möchte bitte gerne einen Tee.",
-                "Ich hätte bitte gerne einen Tee."
+                "Ich trinke am Morgen Tee",
+                "Ich trinke Tee am Morgen",
+                "Tee trinke ich am Morgen"
               ],
               "vocab": [
-                "v_je_voudrais",
+                "v_boire",
                 "v_le_the"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Il voudrait boire de l'eau.",
-              "de": "Er möchte Wasser trinken.",
-              "altAnswers": [
-                "Er möchte gern Wasser trinken.",
-                "Er möchte gerne Wasser trinken.",
-                "Er möchte ein Wasser trinken."
+              "type": "tip",
+              "passageTitle": "den Käse",
+              "text": "Après nehmen ou haben, seul le masculin change : der devient den, ein devient einen.",
+              "fr": "Je prends le fromage.\nJe prends un thé.\nJe prends un pain.",
+              "de": "Ich nehme den Käse.\nIch nehme einen Tee.\nIch nehme ein Brot.",
+              "rule": "de_g_akkusativ",
+              "vocab": [
+                "v_prendre",
+                "v_le_fromage"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Ich nehme ___ Fisch.",
+              "answer": "den",
+              "translation": "Je prends le poisson.",
+              "choices": [
+                "den",
+                "der",
+                "das"
               ],
-              "hint": "l'infinitif va à la fin",
               "vocab": [
-                "v_je_voudrais",
-                "v_boire",
-                "v_leau"
+                "v_prendre",
+                "v_le_poisson"
               ]
             },
-            {
-              "type": "translate",
-              "fr": "Qu'est-ce que tu prends ?",
-              "de": "Was nimmst du?",
-              "vocab": [
-                "v_prendre"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie et Lena déjeunent au restaurant. Voici leur conversation avec le serveur.",
-              "passageTitle": "Im Restaurant",
-              "passage": "Kellner: Guten Tag! Hier ist die Speisekarte.\nLena: Danke! Ich möchte einen Salat, bitte.\nMarie: Ich nehme das Menü mit Fisch.\nKellner: Und was möchten Sie trinken?\nLena: Ein Wasser, bitte.\nMarie: Und ich möchte einen Tee.\nAm Ende sagt Lena: „Die Rechnung, bitte!“",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que boit Marie ?",
-                  "answer": "Du thé",
-                  "distractors": [
-                    "De l'eau",
-                    "Du café"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Marie nimmt das ___ mit Fisch.",
-                  "answer": "Menü",
-                  "translation": "Marie prend le menu avec du poisson.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Lena voudrait une salade.",
-                  "de": "Lena möchte einen Salat.",
-                  "altAnswers": [
-                    "Lena möchte gern einen Salat.",
-                    "Lena möchte gerne einen Salat."
-                  ],
-                  "vocab": [
-                    "v_je_voudrais",
-                    "v_la_salade"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Au restaurant, Paul appelle le serveur.",
-              "audioScript": "Entschuldigung! Wir möchten bestellen. — Gern. Was möchten Sie? — Ich nehme den Fisch. Meine Freundin möchte das Menü. — Und was möchten Sie trinken? — Zwei Wasser, bitte.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que prend Paul ?",
-                  "answer": "Le poisson",
-                  "distractors": [
-                    "Le menu",
-                    "Une salade"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich nehme den Fisch.",
-                  "fr": "Je prends le poisson."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Meine Freundin möchte das Menü.",
-                  "fr": "Ma copine voudrait le menu."
-                }
-              ]
-            }
-          ],
-          "grammar": [
-            "de_g_modalverben"
-          ]
-        },
-        {
-          "id": "de_a1_u4_l4",
-          "title": "Nein danke — Dire non",
-          "newVocab": [
-            "v_ne_pas",
-            "v_jamais",
-            "v_fumer",
-            "v_danser",
-            "v_chanter",
-            "v_faire",
-            "v_le_sport",
-            "v_la_musique"
-          ],
-          "exercises": [
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_ne_pas",
                 "v_jamais",
-                "v_fumer",
-                "v_danser"
+                "v_faire"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Ich trinke ___ Wein.",
+              "answer": "nie",
+              "translation": "Je ne bois jamais de vin.",
+              "altAnswers": [
+                "niemals"
+              ],
+              "vocab": [
+                "v_jamais",
+                "v_le_vin"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Tom ne vient pas. »",
+              "answer": "Tom kommt nicht.",
+              "distractors": [
+                "Tom nicht kommt.",
+                "Tom kommt kein."
+              ],
+              "vocab": [
+                "v_ne_pas"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_manger",
+                "v_boire",
+                "v_prendre",
+                "v_faire",
+                "v_jamais"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Le riz de Tom",
+              "context": "Tom pose les plats sur la table. Le riz est tout noir.",
+              "passage": "Tom: Möchtest du Wein?\nMarie: Nein danke. Ich möchte Wasser.\nTom: Hier ist auch Salat. Isst du Salat?\nMarie: Ja! Und was isst du?\nTom: Ich esse Fisch und Reis. Möchtest du Reis?\nMarie: Reis? Oh … nein danke.\nTom: Bruno! Möchtest du Reis?",
+              "translation": "Tu veux du vin ?\nNon merci. Je voudrais de l'eau.\nVoici aussi de la salade. Tu manges de la salade ?\nOui ! Et toi, tu manges quoi ?\nJe mange du poisson et du riz. Tu veux du riz ?\nDu riz ? Oh… non merci.\nBruno ! Tu veux du riz ?",
+              "vocab": [
+                "v_je_voudrais",
+                "v_le_vin"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je voudrais un café.",
+              "de": "Ich möchte einen Kaffee.",
+              "altAnswers": [
+                "Ich möchte gern einen Kaffee.",
+                "Ich möchte gerne einen Kaffee.",
+                "Ich hätte gern einen Kaffee.",
+                "Ich hätte gerne einen Kaffee."
+              ],
+              "vocab": [
+                "v_je_voudrais",
+                "v_le_cafe"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Lena ne boit jamais de lait.",
+              "de": "Lena trinkt nie Milch.",
+              "altAnswers": [
+                "Lena trinkt niemals Milch.",
+                "Milch trinkt Lena nie.",
+                "Milch trinkt Lena niemals."
+              ],
+              "vocab": [
+                "v_jamais",
+                "v_le_lait"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u4_l3",
+          "title": "Im Restaurant — Au restaurant",
+          "kind": "story",
+          "grammar": [
+            "de_g_praesens_stark"
+          ],
+          "newVocab": [
+            "v_une_table",
+            "v_la_carte",
+            "v_commander",
+            "v_le_menu",
+            "v_le_serveur",
+            "v_laddition"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Pas de poisson",
+              "context": "Vendredi soir, Marie et Lena vont dans le restaurant de Tom. Le serveur ne les connaît pas.",
+              "passage": "Kellner: Guten Abend! Zwei Personen? Hier ist ein Tisch.\nLena: Danke! Die Speisekarte, bitte.\nKellner: Bitte! Was möchten Sie bestellen?\nLena: Ich nehme das Menü.\nMarie: Und ich nehme den Fisch.\nKellner: Entschuldigung, wir haben heute keinen Fisch.\nMarie: Keinen Fisch? Wo ist Kaiser?!",
+              "translation": "Bonsoir ! Deux personnes ? Voici une table.\nMerci ! La carte, s'il vous plaît.\nTenez ! Que voulez-vous commander ?\nJe prends le menu.\nEt moi, je prends le poisson.\nDésolé, nous n'avons pas de poisson aujourd'hui.\nPas de poisson ? Où est Kaiser ?!",
+              "vocab": [
+                "v_une_table",
+                "v_la_carte",
+                "v_commander",
+                "v_le_menu"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_une_table",
+                "v_la_carte",
+                "v_commander"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Marie parle-t-elle de Kaiser ?",
+              "answer": "Pour elle, c'est lui qui a mangé le poisson.",
+              "distractors": [
+                "Elle a oublié de lui donner à manger.",
+                "Il est assis sous la table."
+              ],
+              "vocab": [
+                "v_le_poisson"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_menu",
+                "v_le_serveur",
+                "v_laddition"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Menü ou Speisekarte ?",
+              "text": "das Menü, c'est seulement la formule à plusieurs plats. La liste des plats s'appelle die Speisekarte.",
+              "fr": "Je prends le menu.\nLa carte, s'il vous plaît !",
+              "de": "Ich nehme das Menü.\nDie Speisekarte, bitte!",
+              "vocab": [
+                "v_le_menu",
+                "v_la_carte"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die ___, bitte!",
+              "answer": "Speisekarte",
+              "translation": "La carte, s'il vous plaît !",
+              "choices": [
+                "Speisekarte",
+                "Rechnung",
+                "Uhrzeit"
+              ],
+              "hint": "Tu veux voir les plats.",
+              "vocab": [
+                "v_la_carte"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Lena nimmt das ___.",
+              "answer": "Menü",
+              "translation": "Lena prend le menu.",
+              "vocab": [
+                "v_le_menu",
+                "v_prendre"
+              ]
+            },
+            {
+              "type": "reading",
+              "context": "Voici la carte du restaurant de Tom.",
+              "passageTitle": "La carte",
+              "passage": "Restaurant „Zur Linde“\nFisch und Reis – 14 Euro\nFleisch und Gemüse – 16 Euro\nKäse und Brot – 7 Euro\nDas Menü: Salat, Fleisch und Kaffee – 22 Euro\nAm Sonntag haben wir kein Menü!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Tu veux du poisson. Tu paies combien ?",
+                  "answer": "14 euros",
+                  "distractors": [
+                    "16 euros",
+                    "7 euros"
+                  ],
+                  "vocab": [
+                    "v_le_poisson"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Qu'est-ce qu'il y a dans le menu ?",
+                  "answer": "De la salade, de la viande et du café",
+                  "distractors": [
+                    "Du poisson et du riz",
+                    "Du fromage et du pain"
+                  ],
+                  "vocab": [
+                    "v_le_menu"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Am Sonntag haben wir ___ Menü.",
+                  "answer": "kein",
+                  "translation": "Le dimanche, nous n'avons pas de menu.",
+                  "vocab": [
+                    "v_le_menu"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_le_menu",
+                "v_le_poisson"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Marie et Lena ont fini de manger. Le serveur revient.",
+              "passageTitle": "L'addition",
+              "audioScript": "Kellner: Möchten Sie einen Kaffee?\nLena: Nein danke. Die Rechnung, bitte!\nKellner: Das macht null Euro.\nMarie: Null Euro? Entschuldigung?\nKellner: Sie sind Freundinnen von Tom!\nLena: Oh, danke, Tom!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Combien paient Marie et Lena ?",
+                  "answer": "Rien",
+                  "distractors": [
+                    "Neuf euros",
+                    "Deux euros"
+                  ],
+                  "vocab": [
+                    "v_laddition"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Die ___, bitte!",
+                  "answer": "Rechnung",
+                  "translation": "L'addition, s'il vous plaît !",
+                  "vocab": [
+                    "v_laddition"
+                  ]
+                },
+                {
+                  "type": "dictation",
+                  "fr": "Voulez-vous un café ?",
+                  "de": "Möchten Sie einen Kaffee?",
+                  "vocab": [
+                    "v_le_cafe",
+                    "v_je_voudrais"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_laddition",
+                "v_le_serveur"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Je prends la salade.",
+              "de": "Ich nehme den Salat.",
+              "vocab": [
+                "v_prendre",
+                "v_la_salade"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Nous voudrions commander, s'il vous plaît.",
+              "de": "Wir möchten bestellen, bitte.",
+              "altAnswers": [
+                "Wir möchten bitte bestellen.",
+                "Bitte, wir möchten bestellen.",
+                "Wir möchten gern bestellen, bitte.",
+                "Wir möchten gerne bestellen, bitte.",
+                "Wir würden gern bestellen, bitte.",
+                "Wir würden gerne bestellen, bitte."
+              ],
+              "vocab": [
+                "v_commander",
+                "v_je_voudrais"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u4_l4",
+          "title": "Nein danke — Dire non",
+          "kind": "apply",
+          "grammar": [
+            "de_g_modalverben",
+            "de_g_nicht"
+          ],
+          "newVocab": [
+            "v_chanter",
+            "v_danser",
+            "v_la_musique",
+            "v_fumer",
+            "v_le_sport"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Onze heures du soir",
+              "context": "Marie et Lena rentrent du restaurant. Lena chante dans l'escalier. Au rez-de-chaussée, une porte s'ouvre.",
+              "passage": "Herr Meier: Frau Laurent! Singen Sie?\nMarie: Ich? Nein, ich singe nicht!\nHerr Meier: Und wer macht hier Musik?\nLena: Ich! Ich singe und ich tanze!\nLena: Herr Meier, tanzen Sie nie?\nHerr Meier: Ich …? Nein. Nie. Auf Wiedersehen.",
+              "translation": "Madame Laurent ! Vous chantez ?\nMoi ? Non, je ne chante pas !\nEt qui fait de la musique, ici ?\nMoi ! Je chante et je danse !\nMonsieur Meier, vous ne dansez jamais ?\nMoi… ? Non. Jamais. Au revoir.",
+              "vocab": [
+                "v_chanter",
+                "v_danser",
+                "v_la_musique"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_chanter",
-                "v_faire",
-                "v_le_sport",
+                "v_danser",
                 "v_la_musique"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_fumer",
+                "v_le_sport"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "nicht ou kein",
+              "text": "Avec un verbe, tu dis non avec nicht. Avec un nom sans article ou avec ein, tu prends kein.",
+              "fr": "Je ne danse pas.\nJe ne bois pas de vin.",
+              "de": "Ich tanze nicht.\nIch trinke keinen Wein.",
+              "rule": "de_g_nicht",
+              "vocab": [
+                "v_ne_pas",
+                "v_danser"
               ]
             },
             {
@@ -4601,170 +4672,588 @@
                 "nicht",
                 "kein",
                 "nein"
+              ],
+              "vocab": [
+                "v_ne_pas",
+                "v_fumer"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich habe ___ Zeit.",
-              "answer": "keine",
-              "translation": "Je n'ai pas le temps.",
-              "choices": [
-                "keine",
-                "nicht",
-                "kein"
+              "text": "Herr Meier tanzt ___.",
+              "answer": "nie",
+              "translation": "Monsieur Meier ne danse jamais.",
+              "altAnswers": [
+                "niemals"
               ],
-              "hint": "Zeit est un nom féminin → keine"
-            },
-            {
-              "type": "mcSentence",
-              "question": "« Je ne danse jamais » heißt:",
-              "answer": "Ich tanze nie.",
-              "distractors": [
-                "Ich tanze nicht nie.",
-                "Ich nie tanze."
-              ],
-              "translation": "Comment dit-on « je ne danse jamais » ?"
+              "vocab": [
+                "v_jamais",
+                "v_danser"
+              ]
             },
             {
               "type": "wordOrder",
-              "de": "Er macht keinen Sport.",
-              "fr": "Il ne fait pas de sport."
-            },
-            {
-              "type": "translate",
-              "fr": "Je n'écoute pas de musique.",
-              "de": "Ich höre keine Musik."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich habe nicht Hunger.",
-              "answer": "Ich habe keinen Hunger.",
-              "distractors": [
-                "Ich habe nein Hunger.",
-                "Ich nicht habe Hunger."
+              "fr": "Samedi, Lena fait du sport",
+              "de": "Am Samstag macht Lena Sport",
+              "altAnswers": [
+                "Lena macht am Samstag Sport",
+                "Lena macht Sport am Samstag",
+                "Sport macht Lena am Samstag"
               ],
-              "translation": "Je n'ai pas faim.",
-              "hint": "nom → kein, pas nicht"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich esse den Fisch ___.",
-              "answer": "nicht",
-              "translation": "Je ne mange pas le poisson.",
-              "hint": "nom avec article défini → nicht, à la fin",
               "vocab": [
-                "v_ne_pas",
-                "v_le_poisson"
+                "v_faire",
+                "v_le_sport"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Lena hat ___ Bruder.",
-              "answer": "keinen",
-              "translation": "Lena n'a pas de frère.",
-              "hint": "der Bruder → accusatif : kein + en"
-            },
-            {
-              "type": "cloze",
-              "text": "Der Kaffee ist ___ kalt.",
-              "answer": "nicht",
-              "translation": "Le café n'est pas froid.",
-              "hint": "nier un adjectif",
-              "vocab": [
-                "v_ne_pas"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Marie ne chante jamais.",
-              "de": "Marie singt nie.",
+              "type": "reading",
+              "context": "Tom t'invite encore une fois. Il t'écrit.",
+              "passageTitle": "Tom a des questions",
+              "passage": "Hallo, Marie!\nAm Freitag isst du hier, ja?\nTrinkst du Wein?\nUnd machst du Musik? Bruno singt!",
+              "questions": [
+                {
+                  "type": "translate",
+                  "fr": "Salut, Tom ! Oui, je viens vendredi.",
+                  "de": "Hallo, Tom! Ja, ich komme am Freitag.",
+                  "altAnswers": [
+                    "Hallo, Tom! Ja, am Freitag komme ich.",
+                    "Hallo, Tom! Ja, ich komme Freitag.",
+                    "Hallo, Tom! Ich komme am Freitag.",
+                    "Hallo, Tom! Am Freitag komme ich.",
+                    "Hallo, Tom! Ich komme Freitag."
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Je ne bois jamais de vin.",
+                  "de": "Ich trinke nie Wein.",
+                  "altAnswers": [
+                    "Ich trinke niemals Wein.",
+                    "Wein trinke ich nie.",
+                    "Wein trinke ich niemals."
+                  ],
+                  "vocab": [
+                    "v_jamais",
+                    "v_le_vin"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Et je ne chante pas !",
+                  "de": "Und ich singe nicht!",
+                  "altAnswers": [
+                    "Ich singe nicht!"
+                  ],
+                  "vocab": [
+                    "v_chanter",
+                    "v_ne_pas"
+                  ]
+                }
+              ],
               "vocab": [
                 "v_jamais",
                 "v_chanter"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Nous ne mangeons pas de viande.",
-              "de": "Wir essen kein Fleisch.",
-              "hint": "un nom sans article → kein",
-              "vocab": [
-                "v_la_viande"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Aujourd'hui, je ne danse pas.",
-              "de": "Heute tanze ich nicht.",
-              "altAnswers": [
-                "Ich tanze heute nicht."
-              ],
-              "vocab": [
-                "v_ne_pas",
-                "v_danser"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Lena présente son ami Paul dans un petit texte.",
-              "passageTitle": "Mein Freund Paul",
-              "passage": "Mein Freund Paul ist sehr nett.\nEr raucht nicht und er trinkt keine Cola.\nEr macht viel Sport.\nPaul singt sehr gut.\nTanzen? Nein, Paul tanzt nie!\nAm Samstag tanze ich mit Marie.\nUnd Paul? Er trinkt ein Wasser und hört Musik.",
-              "questions": [
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Encore un peu ?",
+              "context": "Tu dînes chez Tom. Il aime voir les gens manger.",
+              "turns": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Paul ne fait jamais ?",
-                  "answer": "Danser",
-                  "distractors": [
-                    "Chanter",
-                    "Faire du sport"
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Tu veux du poisson, Marie ?",
+                    "de": "Möchtest du Fisch, Marie?"
+                  },
+                  "task": "Accepte poliment.",
+                  "options": [
+                    {
+                      "fr": "Oui, s'il te plaît !",
+                      "de": "Ja, bitte!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Tiens !",
+                        "de": "Hier, bitte!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Non, s'il te plaît !",
+                      "de": "Nein, bitte!",
+                      "reaction": {
+                        "fr": "« Non » ? Et « s'il te plaît » ? Comment ?",
+                        "de": "„Nein“? Und „bitte“? Wie?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, je ne mange jamais de poisson !",
+                      "de": "Ja, ich esse nie Fisch!",
+                      "reaction": {
+                        "fr": "Jamais ? Et aujourd'hui ?",
+                        "de": "Nie? Und heute?",
+                        "mood": "oops"
+                      }
+                    }
                   ]
                 },
                 {
-                  "type": "cloze",
-                  "text": "Paul trinkt ___ Cola.",
-                  "answer": "keine",
-                  "translation": "Paul ne boit pas de coca.",
-                  "hint": "Regarde dans le texte."
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Et de la viande ?",
+                    "de": "Und Fleisch?"
+                  },
+                  "task": "Dis que tu ne manges pas de viande.",
+                  "typed": {
+                    "fr": "Je ne mange pas de viande.",
+                    "de": "Ich esse kein Fleisch.",
+                    "altAnswers": [
+                      "Nein, ich esse kein Fleisch.",
+                      "Nein danke, ich esse kein Fleisch.",
+                      "Ich esse nie Fleisch.",
+                      "Nein, ich esse nie Fleisch.",
+                      "Nein danke, kein Fleisch.",
+                      "Kein Fleisch, danke.",
+                      "Fleisch esse ich nicht.",
+                      "Nein, Fleisch esse ich nicht."
+                    ],
+                    "reaction": {
+                      "fr": "Pas de viande ? Bruno est content !",
+                      "de": "Kein Fleisch? Bruno ist froh!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? De la viande, oui ?",
+                      "de": "Entschuldigung? Fleisch, ja?",
+                      "mood": "thinking"
+                    }
+                  }
                 },
                 {
-                  "type": "translate",
-                  "fr": "Paul ne fume pas.",
-                  "de": "Paul raucht nicht.",
-                  "vocab": [
-                    "v_fumer"
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Et qu'est-ce que tu veux boire ?",
+                    "de": "Und was möchtest du trinken?"
+                  },
+                  "task": "Demande poliment de l'eau.",
+                  "typed": {
+                    "fr": "Je voudrais de l'eau, s'il te plaît.",
+                    "de": "Ich möchte Wasser, bitte.",
+                    "altAnswers": [
+                      "Wasser, bitte.",
+                      "Ich möchte bitte Wasser.",
+                      "Ich möchte Wasser.",
+                      "Ich nehme Wasser.",
+                      "Ich nehme Wasser, bitte.",
+                      "Ich trinke Wasser.",
+                      "Ich möchte Wasser trinken.",
+                      "Ich möchte bitte Wasser trinken.",
+                      "Ein Wasser, bitte.",
+                      "Ich möchte ein Wasser, bitte.",
+                      "Ich hätte gern Wasser, bitte.",
+                      "Ich hätte gerne Wasser, bitte."
+                    ],
+                    "reaction": {
+                      "fr": "De l'eau. Et voici du pain, du riz et de la salade !",
+                      "de": "Wasser. Und hier sind Brot, Reis und Salat!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Du thé ? Du vin ?",
+                      "de": "Entschuldigung? Tee? Wein?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Tu veux du riz ?",
+                    "de": "Möchtest du Reis?"
+                  },
+                  "task": "Refuse : dis que tu n'as pas faim.",
+                  "options": [
+                    {
+                      "fr": "Non merci, je n'ai pas faim.",
+                      "de": "Nein danke, ich habe keinen Hunger.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Pas faim ? Et le fromage ?",
+                        "de": "Keinen Hunger? Und der Käse?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Non merci, je ne « suis » pas faim.",
+                      "de": "Nein danke, ich bin keinen Hunger.",
+                      "reaction": {
+                        "fr": "Tu ES Marie. Et tu n'AS pas faim !",
+                        "de": "Du BIST Marie. Und du HAST keinen Hunger!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, s'il te plaît, j'ai faim !",
+                      "de": "Ja, bitte, ich habe Hunger!",
+                      "reaction": {
+                        "fr": "Faim ? Voici aussi du fromage et des fruits !",
+                        "de": "Hunger? Hier sind auch Käse und Obst!",
+                        "mood": "happy"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Voici le fromage !",
+                    "de": "Hier ist der Käse!"
+                  },
+                  "task": "Refuse encore, avec un merci.",
+                  "options": [
+                    {
+                      "fr": "Non merci, Tom !",
+                      "de": "Nein danke, Tom!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Hum. Et des fruits ? Tiens !",
+                        "de": "Hm. Und Obst? Hier!",
+                        "mood": "wave"
+                      }
+                    },
+                    {
+                      "fr": "S'il te plaît, Tom !",
+                      "de": "Bitte, Tom!",
+                      "reaction": {
+                        "fr": "« S'il te plaît » ? Oui ! Tiens !",
+                        "de": "„Bitte“? Ja! Hier, bitte!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, Tom. Merci !",
+                      "de": "Ja, Tom. Danke!",
+                      "reaction": {
+                        "fr": "Tu as faim ! Je suis content !",
+                        "de": "Du hast Hunger! Ich bin froh!",
+                        "mood": "happy"
+                      }
+                    }
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_poisson",
+                "v_la_viande"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u4_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Dimanche matin",
+              "context": "Neuf heures. Lena est encore au lit. Dans la cuisine, quelqu'un mâche.",
+              "passage": "Marie: Lena, kannst du Kaffee machen?\nLena: Nein, ich kann nicht. Ich bin müde!\nMarie: Wir haben kein Brot und keinen Käse!\nLena: Keinen Käse? Und was isst Kaiser?\nMarie: Kaiser! Das darfst du nicht!",
+              "translation": "Lena, tu peux faire du café ?\nNon, je ne peux pas. Je suis fatiguée !\nNous n'avons ni pain ni fromage !\nPas de fromage ? Et qu'est-ce que Kaiser mange ?\nKaiser ! Tu n'as pas le droit !"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qui mange le fromage ?",
+              "answer": "Kaiser",
+              "distractors": [
+                "Lena",
+                "Marie"
+              ],
+              "vocab": [
+                "v_le_fromage"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wir haben ___ Käse.",
+              "answer": "keinen",
+              "translation": "Nous n'avons pas de fromage.",
+              "vocab": [
+                "v_le_fromage"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Lena ___ den Fisch.",
+              "answer": "nimmt",
+              "translation": "Lena prend le poisson.",
+              "hint": "nehmen",
+              "vocab": [
+                "v_prendre",
+                "v_le_poisson"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich möchte trinken einen Tee.",
+              "answer": "Ich möchte einen Tee trinken.",
+              "distractors": [
+                "Ich möchte einen trinken Tee.",
+                "Ich einen Tee möchte trinken."
+              ],
+              "translation": "Je voudrais boire un thé.",
+              "vocab": [
+                "v_boire",
+                "v_le_the"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Aujourd'hui, je ne peux pas venir",
+              "de": "Heute kann ich nicht kommen",
+              "altAnswers": [
+                "Ich kann heute nicht kommen",
+                "Kommen kann ich heute nicht"
+              ],
+              "vocab": [
+                "v_ne_pas"
               ]
             },
             {
               "type": "listening",
-              "context": "À une fête, Tom propose quelque chose à Marie.",
-              "audioScript": "Marie, möchtest du eine Pizza? — Nein danke, ich habe keinen Hunger. — Und einen Kaffee? — Nein, ich trinke am Abend keinen Kaffee. Ich möchte tanzen!",
+              "context": "Tom vient prendre le petit-déjeuner chez les deux amies.",
+              "passageTitle": "Tom passe",
+              "audioScript": "Tom: Guten Morgen! Habt ihr Kaffee?\nLena: Ja. Nimmst du Zucker?\nTom: Nein danke. Und habt ihr Brot?\nLena: Nein, wir haben kein Brot. Und du?\nTom: Ich habe Reis. Möchtet ihr Reis?\nLena: Nein danke, Tom!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Que veut faire Marie ?",
-                  "answer": "Danser",
+                  "question": "Qu'est-ce que Tom propose ?",
+                  "answer": "Du riz",
                   "distractors": [
-                    "Manger une pizza",
-                    "Boire un café"
+                    "Du pain",
+                    "Du sucre"
+                  ],
+                  "vocab": [
+                    "v_le_riz"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Nein danke, ich habe keinen Hunger.",
-                  "fr": "Non merci, je n'ai pas faim."
+                  "fr": "Tu prends du sucre ?",
+                  "de": "Nimmst du Zucker?",
+                  "vocab": [
+                    "v_prendre",
+                    "v_le_sucre"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_le_riz",
+                "v_le_sucre"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je ne mange pas de poisson.",
+              "de": "Ich esse keinen Fisch.",
+              "altAnswers": [
+                "Fisch esse ich nicht."
+              ],
+              "vocab": [
+                "v_manger",
+                "v_le_poisson"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "À la boulangerie",
+              "context": "Tu descends acheter du pain. Lena t'attend à la maison.",
+              "turns": [
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Bonjour ! Vous désirez ?",
+                    "de": "Guten Morgen! Was möchten Sie?"
+                  },
+                  "task": "Salue et demande un pain.",
+                  "options": [
+                    {
+                      "fr": "Bonjour ! Je voudrais un pain, s'il vous plaît.",
+                      "de": "Guten Morgen! Ich möchte ein Brot, bitte.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Un pain. Voilà !",
+                        "de": "Ein Brot. Hier, bitte!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Bonjour ! Je suis un pain.",
+                      "de": "Guten Morgen! Ich bin ein Brot.",
+                      "reaction": {
+                        "fr": "Vous êtes… un pain ?!",
+                        "de": "Sie sind … ein Brot?!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Bonjour ! Je voudrais « une » pain, s'il vous plaît.",
+                      "de": "Guten Morgen! Ich möchte einen Brot, bitte.",
+                      "reaction": {
+                        "fr": "« Einen » Brot ? EIN Brot !",
+                        "de": "„Einen“ Brot? EIN Brot!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Ich trinke am Abend keinen Kaffee.",
-                  "fr": "Le soir, je ne bois pas de café."
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Vous voulez aussi des croissants ?",
+                    "de": "Möchten Sie auch Croissants?"
+                  },
+                  "task": "Demande deux croissants.",
+                  "typed": {
+                    "fr": "Deux croissants, s'il vous plaît.",
+                    "de": "Zwei Croissants, bitte.",
+                    "altAnswers": [
+                      "2 Croissants, bitte.",
+                      "Zwei Croissants.",
+                      "2 Croissants.",
+                      "Ja, zwei Croissants, bitte.",
+                      "Ja, 2 Croissants, bitte.",
+                      "Ja, zwei Croissants.",
+                      "Ja, 2 Croissants.",
+                      "Ich möchte zwei Croissants, bitte.",
+                      "Ich möchte 2 Croissants, bitte.",
+                      "Ich möchte zwei Croissants.",
+                      "Ich möchte 2 Croissants.",
+                      "Ja, ich möchte zwei Croissants, bitte.",
+                      "Ja, ich möchte 2 Croissants, bitte.",
+                      "Ja, ich möchte zwei Croissants.",
+                      "Ja, ich möchte 2 Croissants.",
+                      "Ich nehme zwei Croissants, bitte.",
+                      "Ich nehme 2 Croissants, bitte.",
+                      "Ich nehme zwei Croissants.",
+                      "Ich nehme 2 Croissants.",
+                      "Ja, bitte. Zwei Croissants.",
+                      "Ja, bitte. 2 Croissants.",
+                      "Ja. Zwei Croissants.",
+                      "Ja. 2 Croissants.",
+                      "Zwei, bitte.",
+                      "2, bitte.",
+                      "Zwei.",
+                      "2.",
+                      "Ja, zwei, bitte.",
+                      "Ja, 2, bitte.",
+                      "Ja, zwei.",
+                      "Ja, 2.",
+                      "Ja, ich nehme zwei Croissants, bitte.",
+                      "Ja, ich nehme 2 Croissants, bitte.",
+                      "Ja, ich nehme zwei Croissants.",
+                      "Ja, ich nehme 2 Croissants."
+                    ],
+                    "reaction": {
+                      "fr": "Deux croissants ! Ça fait sept euros.",
+                      "de": "Zwei Croissants! Das macht sieben Euro.",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Combien ?",
+                      "de": "Entschuldigung? Wie viele?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Vous voulez boire un café ?",
+                    "de": "Möchten Sie einen Kaffee trinken?"
+                  },
+                  "task": "Tu ne peux pas, Lena attend.",
+                  "options": [
+                    {
+                      "fr": "Non merci, je ne peux pas.",
+                      "de": "Nein danke, ich kann nicht.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Pas de problème !",
+                        "de": "Kein Problem!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Non merci, je voudrais un café.",
+                      "de": "Nein danke, ich möchte einen Kaffee.",
+                      "reaction": {
+                        "fr": "Non ? Oui ? Pardon ?",
+                        "de": "Nein? Ja? Entschuldigung?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Non merci, je ne suis pas un café.",
+                      "de": "Nein danke, ich bin kein Kaffee.",
+                      "reaction": {
+                        "fr": "Non, vous êtes très fatiguée !",
+                        "de": "Nein, Sie sind sehr müde!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Voilà !",
+                    "de": "Hier, bitte!"
+                  },
+                  "task": "Remercie et dis au revoir.",
+                  "typed": {
+                    "fr": "Merci ! Au revoir !",
+                    "de": "Danke! Auf Wiedersehen!",
+                    "altAnswers": [
+                      "Danke! Tschüs!",
+                      "Danke! Tschüss!",
+                      "Danke und auf Wiedersehen!",
+                      "Danke schön! Auf Wiedersehen!",
+                      "Vielen Dank! Auf Wiedersehen!",
+                      "Auf Wiedersehen und danke!",
+                      "Auf Wiedersehen, danke!",
+                      "Danke und tschüs!",
+                      "Danke und tschüss!"
+                    ],
+                    "reaction": {
+                      "fr": "Au revoir !",
+                      "de": "Auf Wiedersehen!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment ?",
+                      "de": "Entschuldigung? Wie?",
+                      "mood": "thinking"
+                    }
+                  }
                 }
+              ],
+              "vocab": [
+                "v_le_pain",
+                "v_un_croissant"
               ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Encore un mot",
+              "context": "Devant la porte de l'appartement, il y a déjà un pain tout frais. Et un petit papier.",
+              "passage": "Marie: Lena! Hier ist ein Brot!\nLena: Ja, dein Brot.\nMarie: Nein! Hier: „Guten Appetit, Marie!“\nMarie: Tom! Danke!\nTom: Ich? Ich war das nicht!\nLena: Und wer war das?",
+              "translation": "Lena ! Il y a un pain ici !\nOui, ton pain.\nNon ! Là : « Bon appétit, Marie ! »\nTom ! Merci !\nMoi ? Ce n'était pas moi !\nC'était qui, alors ?"
             }
-          ],
-          "grammar": [
-            "de_g_nicht"
           ]
         }
       ]

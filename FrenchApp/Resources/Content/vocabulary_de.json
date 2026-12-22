@@ -429,6 +429,144 @@
     "v_mille": {
       "exampleFR": "J'ai mille idées !",
       "exampleDE": "Ich habe tausend Ideen!"
+    },
+    "v_le_pain": {
+      "exampleFR": "Le pain est là.",
+      "exampleDE": "Das Brot ist hier."
+    },
+    "v_le_cafe": {
+      "de": "der Kaffee",
+      "exampleFR": "Voici le café.",
+      "exampleDE": "Hier ist der Kaffee."
+    },
+    "v_le_the": {
+      "exampleFR": "Voici le thé.",
+      "exampleDE": "Hier ist der Tee."
+    },
+    "v_le_lait": {
+      "exampleFR": "Où est le lait ?",
+      "exampleDE": "Wo ist die Milch?"
+    },
+    "v_leau": {
+      "exampleFR": "Où est l'eau ?",
+      "exampleDE": "Wo ist das Wasser?"
+    },
+    "v_le_sucre": {
+      "exampleFR": "Où est le sucre ?",
+      "exampleDE": "Wo ist der Zucker?"
+    },
+    "v_un_croissant": {
+      "exampleFR": "Voici un croissant.",
+      "exampleDE": "Hier ist ein Croissant."
+    },
+    "v_le_fromage": {
+      "exampleFR": "Où est le fromage ?",
+      "exampleDE": "Wo ist der Käse?"
+    },
+    "v_le_poisson": {
+      "exampleFR": "Voici le poisson.",
+      "exampleDE": "Hier ist der Fisch."
+    },
+    "v_la_viande": {
+      "exampleFR": "C'est de la viande ?",
+      "exampleDE": "Ist das Fleisch?"
+    },
+    "v_les_legumes": {
+      "exampleFR": "Les légumes sont ici.",
+      "exampleDE": "Das Gemüse ist hier."
+    },
+    "v_le_riz": {
+      "exampleFR": "Où est le riz ?",
+      "exampleDE": "Wo ist der Reis?"
+    },
+    "v_je_voudrais": {
+      "de": "ich möchte",
+      "exampleFR": "Je voudrais de l'eau.",
+      "exampleDE": "Ich möchte Wasser."
+    },
+    "v_le_vin": {
+      "exampleFR": "Tu veux du vin ?",
+      "exampleDE": "Möchtest du Wein?"
+    },
+    "v_la_salade": {
+      "exampleFR": "Voici aussi de la salade.",
+      "exampleDE": "Hier ist auch Salat."
+    },
+    "v_manger": {
+      "exampleFR": "Tom et Lena mangent du pain.",
+      "exampleDE": "Tom und Lena essen Brot."
+    },
+    "v_boire": {
+      "exampleFR": "Tom et Lena boivent du thé.",
+      "exampleDE": "Tom und Lena trinken Tee."
+    },
+    "v_prendre": {
+      "exampleFR": "Nous prenons le fromage.",
+      "exampleDE": "Wir nehmen den Käse."
+    },
+    "v_les_fruits": {
+      "exampleFR": "Tu manges des fruits.",
+      "exampleDE": "Du isst Obst."
+    },
+    "v_ne_pas": {
+      "de": "nicht",
+      "exampleFR": "Tom ne vient pas.",
+      "exampleDE": "Tom kommt nicht."
+    },
+    "v_jamais": {
+      "exampleFR": "Je ne bois jamais de vin.",
+      "exampleDE": "Ich trinke nie Wein."
+    },
+    "v_faire": {
+      "de": "machen",
+      "exampleFR": "Nous faisons du café.",
+      "exampleDE": "Wir machen Kaffee."
+    },
+    "v_une_table": {
+      "exampleFR": "Voici une table.",
+      "exampleDE": "Hier ist ein Tisch."
+    },
+    "v_la_carte": {
+      "exampleFR": "La carte, s'il vous plaît !",
+      "exampleDE": "Die Speisekarte, bitte!"
+    },
+    "v_commander": {
+      "exampleFR": "Nous voudrions commander.",
+      "exampleDE": "Wir möchten bestellen."
+    },
+    "v_le_menu": {
+      "de": "das Menü",
+      "fr": "le menu (la formule)",
+      "exampleFR": "Je prends le menu.",
+      "exampleDE": "Ich nehme das Menü."
+    },
+    "v_le_serveur": {
+      "exampleFR": "Le serveur est là.",
+      "exampleDE": "Der Kellner ist hier."
+    },
+    "v_laddition": {
+      "exampleFR": "L'addition, s'il vous plaît !",
+      "exampleDE": "Die Rechnung, bitte!"
+    },
+    "v_chanter": {
+      "exampleFR": "Nous chantons vendredi.",
+      "exampleDE": "Wir singen am Freitag."
+    },
+    "v_danser": {
+      "exampleFR": "Nous ne dansons jamais.",
+      "exampleDE": "Wir tanzen nie."
+    },
+    "v_la_musique": {
+      "exampleFR": "Qui fait de la musique, ici ?",
+      "exampleDE": "Wer macht hier Musik?"
+    },
+    "v_fumer": {
+      "exampleFR": "Nous ne fumons pas.",
+      "exampleDE": "Wir rauchen nicht."
+    },
+    "v_le_sport": {
+      "exampleFR": "Lena fait du sport.",
+      "exampleDE": "Lena macht Sport."
     }
   }
 }
