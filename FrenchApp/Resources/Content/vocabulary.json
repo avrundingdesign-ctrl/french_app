@@ -960,21 +960,27 @@
       "fr": "le pain",
       "de": "das Brot",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le pain est ici.",
+      "exampleDE": "Das Brot ist hier."
     },
     {
       "id": "v_le_cafe",
       "fr": "le café",
       "de": "der Kaffee; das Café",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Un café, s'il vous plaît.",
+      "exampleDE": "Einen Kaffee, bitte."
     },
     {
       "id": "v_le_the",
       "fr": "le thé",
       "de": "der Tee",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Un thé, s'il vous plaît.",
+      "exampleDE": "Einen Tee, bitte."
     },
     {
       "id": "v_leau",
@@ -982,7 +988,9 @@
       "de": "das Wasser",
       "pos": "noun",
       "gender": "f",
-      "note": "Feminin: l'eau fraîche."
+      "note": "Feminin: l'eau fraîche.",
+      "exampleFR": "L'eau, c'est où ?",
+      "exampleDE": "Wo ist das Wasser?"
     },
     {
       "id": "v_le_lait",
@@ -990,35 +998,45 @@
       "de": "die Milch",
       "pos": "noun",
       "gender": "m",
-      "note": "Im Französischen maskulin!"
+      "note": "Im Französischen maskulin!",
+      "exampleFR": "Voilà le lait.",
+      "exampleDE": "Hier ist die Milch."
     },
     {
       "id": "v_le_sucre",
       "fr": "le sucre",
       "de": "der Zucker",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Voilà le sucre.",
+      "exampleDE": "Hier ist der Zucker."
     },
     {
       "id": "v_un_croissant",
       "fr": "un croissant",
       "de": "ein Croissant",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Un croissant, s'il vous plaît.",
+      "exampleDE": "Ein Croissant, bitte."
     },
     {
       "id": "v_le_fromage",
       "fr": "le fromage",
       "de": "der Käse",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le fromage est petit.",
+      "exampleDE": "Der Käse ist klein."
     },
     {
       "id": "v_le_vin",
       "fr": "le vin",
       "de": "der Wein",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le vin est vieux.",
+      "exampleDE": "Der Wein ist alt."
     },
     {
       "id": "v_parler",
@@ -1041,54 +1059,68 @@
       "fr": "habiter",
       "de": "wohnen",
       "pos": "verb",
-      "exampleFR": "J'habite à Berlin.",
-      "exampleDE": "Ich wohne in Berlin."
+      "exampleFR": "J'habite à Lyon.",
+      "exampleDE": "Ich wohne in Lyon."
     },
     {
       "id": "v_travailler",
       "fr": "travailler",
       "de": "arbeiten",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je travaille à Lyon.",
+      "exampleDE": "Ich arbeite in Lyon."
     },
     {
       "id": "v_manger",
       "fr": "manger",
       "de": "essen",
       "pos": "verb",
-      "note": "nous mangeons — mit e!"
+      "note": "nous mangeons — mit e!",
+      "exampleFR": "Il mange un croissant.",
+      "exampleDE": "Er isst ein Croissant."
     },
     {
       "id": "v_ecouter",
       "fr": "écouter",
       "de": "(zu)hören",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Tu écoutes ?",
+      "exampleDE": "Hörst du zu?"
     },
     {
       "id": "v_regarder",
       "fr": "regarder",
       "de": "anschauen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Elle regarde la photo.",
+      "exampleDE": "Sie schaut das Foto an."
     },
     {
       "id": "v_la_musique",
       "fr": "la musique",
       "de": "die Musik",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "J'aime la musique.",
+      "exampleDE": "Ich mag Musik."
     },
     {
       "id": "v_la_viande",
       "fr": "la viande",
       "de": "das Fleisch",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La viande est ici.",
+      "exampleDE": "Das Fleisch ist hier."
     },
     {
       "id": "v_le_poisson",
       "fr": "le poisson",
       "de": "der Fisch",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "J'aime le poisson.",
+      "exampleDE": "Ich mag Fisch."
     },
     {
       "id": "v_les_legumes",
@@ -1096,7 +1128,9 @@
       "de": "das Gemüse",
       "pos": "noun",
       "gender": "m",
-      "note": "Im Französischen Plural."
+      "note": "Im Französischen Plural.",
+      "exampleFR": "J'aime les légumes.",
+      "exampleDE": "Ich mag Gemüse."
     },
     {
       "id": "v_les_fruits",
@@ -1104,48 +1138,62 @@
       "de": "das Obst",
       "pos": "noun",
       "gender": "m",
-      "note": "Im Französischen Plural."
+      "note": "Im Französischen Plural.",
+      "exampleFR": "Tu aimes les fruits ?",
+      "exampleDE": "Magst du Obst?"
     },
     {
       "id": "v_la_salade",
       "fr": "la salade",
       "de": "der Salat",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Voilà la salade.",
+      "exampleDE": "Hier ist der Salat."
     },
     {
       "id": "v_le_riz",
       "fr": "le riz",
       "de": "der Reis",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "J'aime le riz.",
+      "exampleDE": "Ich mag Reis."
     },
     {
       "id": "v_je_voudrais",
       "fr": "je voudrais",
       "de": "ich möchte (gern)",
       "pos": "phrase",
-      "note": "Höfliche Form von «vouloir»."
+      "note": "Höfliche Form von «vouloir».",
+      "exampleFR": "Je voudrais un café.",
+      "exampleDE": "Ich möchte einen Kaffee."
     },
     {
       "id": "v_commander",
       "fr": "commander",
       "de": "bestellen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je commande un thé.",
+      "exampleDE": "Ich bestelle einen Tee."
     },
     {
       "id": "v_la_carte",
       "fr": "la carte",
       "de": "die Speisekarte",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La carte, s'il vous plaît.",
+      "exampleDE": "Die Speisekarte, bitte."
     },
     {
       "id": "v_laddition",
       "fr": "l'addition",
       "de": "die Rechnung",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "L'addition, s'il vous plaît.",
+      "exampleDE": "Die Rechnung, bitte."
     },
     {
       "id": "v_prendre",
@@ -1159,28 +1207,36 @@
       "id": "v_boire",
       "fr": "boire",
       "de": "trinken",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je bois du café.",
+      "exampleDE": "Ich trinke Kaffee."
     },
     {
       "id": "v_le_menu",
       "fr": "le menu",
       "de": "das Menü",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Je voudrais le menu.",
+      "exampleDE": "Ich möchte das Menü."
     },
     {
       "id": "v_une_table",
       "fr": "une table",
       "de": "ein Tisch",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Une table, s'il vous plaît.",
+      "exampleDE": "Einen Tisch, bitte."
     },
     {
       "id": "v_le_serveur",
       "fr": "le serveur",
       "de": "der Kellner",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le serveur est sympa.",
+      "exampleDE": "Der Kellner ist sympathisch."
     },
     {
       "id": "v_ne_pas",

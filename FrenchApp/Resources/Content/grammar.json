@@ -472,7 +472,7 @@
         {"fr": "Il est 14 h 30 : il est quatorze heures trente.", "de": "Es ist 14.30 Uhr."}
       ],
       "typicalMistake": "Für halb neun *Il est neuf heures et demie* — richtig: **Il est huit heures et demie.** (8.30 Uhr)\n*Il est huit.* — heure(s) fällt nie weg: **Il est huit heures.**",
-      "opensAfter": "a1_u4_l4",
+      "opensAfter": "a1_u4_treff",
       "sections": [
         {
           "title": "Die Formen",

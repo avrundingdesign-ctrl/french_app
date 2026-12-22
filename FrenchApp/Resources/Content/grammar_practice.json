@@ -2901,14 +2901,14 @@
       },
       {
         "type": "cloze",
-        "text": "___ fromage est-ce que vous prenez ?",
+        "text": "___ fromage est-ce que vous aimez ?",
         "answer": "Quel",
         "choices": [
           "Quel",
           "Quelle",
           "Quels"
         ],
-        "translation": "Welchen Käse nehmen Sie?",
+        "translation": "Welchen Käse mögen Sie?",
         "hint": "(le fromage)",
         "vocab": [
           "v_quel"
@@ -6152,14 +6152,14 @@
       },
       {
         "type": "cloze",
-        "text": "Les enfants ont soif : ils boivent ___ eau.",
+        "text": "Les enfants ont soif. Vous avez ___ eau ?",
         "answer": "de l'",
         "choices": [
           "de l'",
           "de la",
           "du"
         ],
-        "translation": "Die Kinder haben Durst: Sie trinken Wasser.",
+        "translation": "Die Kinder haben Durst. Haben Sie Wasser?",
         "hint": "l'eau → de l' vor Vokal",
         "vocab": [
           "v_leau"
