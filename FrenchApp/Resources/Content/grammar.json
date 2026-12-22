@@ -866,7 +866,7 @@
         {"fr": "Quelle belle robe !", "de": "Was für ein schönes Kleid!"}
       ],
       "typicalMistake": "Nach dem Klang schreiben: *Quel heure est-il ?* — l'heure ist feminin: **Quelle** heure est-il ?\n*Comment est ton prénom ?* — nach dem Namen fragst du mit quel: **Quel** est ton prénom ?\nBeim Ausruf mit Artikel: *Quelle une belle robe !* — richtig: **Quelle belle robe !**",
-      "opensAfter": "a1_maison_l4",
+      "opensAfter": "a1_maison_treff",
       "sections": [
         {
           "title": "Die Formen",

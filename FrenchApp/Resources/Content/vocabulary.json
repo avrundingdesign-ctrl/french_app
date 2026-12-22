@@ -1552,7 +1552,9 @@
       "id": "v_dans",
       "fr": "dans",
       "de": "in",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Max est dans la chambre.",
+      "exampleDE": "Max ist im Zimmer."
     },
     {
       "id": "v_pouvoir",
@@ -1662,7 +1664,9 @@
       "fr": "la fête",
       "de": "das Fest, die Party",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La fête est samedi.",
+      "exampleDE": "Die Party ist am Samstag."
     },
     {
       "id": "v_rencontrer",
@@ -1681,14 +1685,18 @@
       "fr": "l'appartement",
       "de": "die Wohnung",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'appartement est grand.",
+      "exampleDE": "Die Wohnung ist groß."
     },
     {
       "id": "v_la_chambre",
       "fr": "la chambre",
       "de": "das (Schlaf-)Zimmer",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Ma chambre est petite.",
+      "exampleDE": "Mein Zimmer ist klein."
     },
     {
       "id": "v_la_cuisine",
@@ -1696,66 +1704,86 @@
       "de": "die Küche",
       "pos": "noun",
       "gender": "f",
-      "note": "Auch: die Küche im Sinn von Kochkunst."
+      "note": "Auch: die Küche im Sinn von Kochkunst.",
+      "exampleFR": "La cuisine est petite.",
+      "exampleDE": "Die Küche ist klein."
     },
     {
       "id": "v_la_salle_de_bains",
       "fr": "la salle de bains",
       "de": "das Badezimmer",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Où est la salle de bains ?",
+      "exampleDE": "Wo ist das Badezimmer?"
     },
     {
       "id": "v_le_salon",
       "fr": "le salon",
       "de": "das Wohnzimmer",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le salon est grand.",
+      "exampleDE": "Das Wohnzimmer ist groß."
     },
     {
       "id": "v_la_fenetre",
       "fr": "la fenêtre",
       "de": "das Fenster",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La fenêtre est fermée.",
+      "exampleDE": "Das Fenster ist zu."
     },
     {
       "id": "v_la_porte",
       "fr": "la porte",
       "de": "die Tür",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La porte est ouverte.",
+      "exampleDE": "Die Tür ist offen."
     },
     {
       "id": "v_le_lit",
       "fr": "le lit",
       "de": "das Bett",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Mon lit est petit.",
+      "exampleDE": "Mein Bett ist klein."
     },
     {
       "id": "v_sur",
       "fr": "sur",
       "de": "auf",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Le chat est sur le lit.",
+      "exampleDE": "Die Katze liegt auf dem Bett."
     },
     {
       "id": "v_sous",
       "fr": "sous",
       "de": "unter",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Le chat est sous la chaise.",
+      "exampleDE": "Die Katze sitzt unter dem Stuhl."
     },
     {
       "id": "v_devant",
       "fr": "devant",
       "de": "vor (örtlich)",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Je suis devant la porte.",
+      "exampleDE": "Ich bin vor der Tür."
     },
     {
       "id": "v_derriere",
       "fr": "derrière",
       "de": "hinter",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Il est derrière la porte.",
+      "exampleDE": "Er ist hinter der Tür."
     },
     {
       "id": "v_entre",
@@ -1767,15 +1795,17 @@
       "id": "v_a_cote_de",
       "fr": "à côté de",
       "de": "neben",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Il est à côté de Léa.",
+      "exampleDE": "Er ist neben Léa."
     },
     {
       "id": "v_chez",
       "fr": "chez",
       "de": "bei, zu (jemandem)",
       "pos": "preposition",
-      "exampleFR": "Je suis chez Marie.",
-      "exampleDE": "Ich bin bei Marie."
+      "exampleFR": "Je suis chez Julie.",
+      "exampleDE": "Ich bin bei Julie."
     },
     {
       "id": "v_la_cle",
@@ -1857,7 +1887,9 @@
       "id": "v_calme",
       "fr": "calme",
       "de": "ruhig",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Cette chambre est calme.",
+      "exampleDE": "Dieses Zimmer ist ruhig."
     },
     {
       "id": "v_different",
@@ -1877,7 +1909,9 @@
       "fr": "le jardin",
       "de": "der Garten",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Les enfants sont dans le jardin.",
+      "exampleDE": "Die Kinder sind im Garten."
     },
     {
       "id": "v_jouer",
@@ -2453,7 +2487,9 @@
       "id": "v_inviter",
       "fr": "inviter",
       "de": "einladen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "On invite Marco ?",
+      "exampleDE": "Laden wir Marco ein?"
     },
     {
       "id": "v_appeler",
@@ -2644,7 +2680,9 @@
       "id": "v_ensemble",
       "fr": "ensemble",
       "de": "zusammen",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "On mange ensemble.",
+      "exampleDE": "Wir essen zusammen."
     },
     {
       "id": "v_le_voyage",
@@ -3869,7 +3907,9 @@
       "fr": "la lettre",
       "de": "der Brief; der Buchstabe",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est une lettre pour toi.",
+      "exampleDE": "Das ist ein Brief für dich."
     },
     {
       "id": "v_la_photo",
@@ -4524,8 +4564,8 @@
       "de": "das Viertel, der Stadtteil",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "J'habite dans un quartier calme.",
-      "exampleDE": "Ich wohne in einem ruhigen Viertel."
+      "exampleFR": "C'est un joli quartier.",
+      "exampleDE": "Das ist ein hübsches Viertel."
     },
     {
       "id": "v_la_banlieue",
@@ -6298,7 +6338,9 @@
       "fr": "l'armoire",
       "de": "der Schrank",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "L'armoire est grande.",
+      "exampleDE": "Der Schrank ist groß."
     },
     {
       "id": "v_letagere",
@@ -6320,8 +6362,8 @@
       "de": "das Sofa",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Le chat dort sur le canapé.",
-      "exampleDE": "Die Katze schläft auf dem Sofa."
+      "exampleFR": "Le canapé est petit.",
+      "exampleDE": "Das Sofa ist klein."
     },
     {
       "id": "v_le_fauteuil",
@@ -6440,8 +6482,8 @@
       "de": "die Miete",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Le loyer augmente chaque année.",
-      "exampleDE": "Die Miete steigt jedes Jahr."
+      "exampleFR": "Le loyer, c'est combien ?",
+      "exampleDE": "Wie hoch ist die Miete?"
     },
     {
       "id": "v_le_manteau",
@@ -12094,8 +12136,8 @@
       "de": "der Stuhl",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "Il y a quatre chaises dans la cuisine.",
-      "exampleDE": "In der Küche stehen vier Stühle."
+      "exampleFR": "Il y a deux chaises.",
+      "exampleDE": "Es gibt zwei Stühle."
     },
     {
       "id": "v_la_lampe",
@@ -12103,16 +12145,16 @@
       "de": "die Lampe",
       "pos": "noun",
       "gender": "f",
-      "exampleFR": "La lampe est sur la table.",
-      "exampleDE": "Die Lampe steht auf dem Tisch."
+      "exampleFR": "Il y a une lampe ici.",
+      "exampleDE": "Hier ist eine Lampe."
     },
     {
       "id": "v_nouveau",
       "fr": "nouveau / nouvelle",
       "de": "neu",
       "pos": "adjective",
-      "exampleFR": "J'ai une nouvelle lampe.",
-      "exampleDE": "Ich habe eine neue Lampe.",
+      "exampleFR": "J'ai une nouvelle chambre.",
+      "exampleDE": "Ich habe ein neues Zimmer.",
       "note": "Steht vor dem Nomen. Männlich vor Vokal: nouvel — un nouvel appartement."
     },
     {
@@ -12222,8 +12264,8 @@
       "fr": "lui",
       "de": "er, ihn, ihm (betont)",
       "pos": "pronoun",
-      "exampleFR": "Je vais au cinéma avec lui.",
-      "exampleDE": "Ich gehe mit ihm ins Kino.",
+      "exampleFR": "Je travaille avec lui.",
+      "exampleDE": "Ich arbeite mit ihm.",
       "note": "Betonte Form von il: chez lui, avec lui, c'est lui."
     },
     {
@@ -12231,8 +12273,8 @@
       "fr": "eux",
       "de": "sie, ihnen (betont, m Plural)",
       "pos": "pronoun",
-      "exampleFR": "Ce soir, je mange chez eux.",
-      "exampleDE": "Heute Abend esse ich bei ihnen.",
+      "exampleFR": "On mange chez eux.",
+      "exampleDE": "Wir essen bei ihnen.",
       "note": "Betonte Form von ils. Für rein weibliche Gruppen: elles."
     },
     {
