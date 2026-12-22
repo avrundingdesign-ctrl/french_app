@@ -908,6 +908,164 @@
     "v_sans": {
       "exampleFR": "Je bois du café sans sucre.",
       "exampleDE": "Ich trinke Kaffee ohne Zucker."
+    },
+    "v_est_ce_que": {
+      "de": "doch",
+      "fr": "si (réponse)",
+      "exampleFR": "Tu n'as pas faim ? – Si !",
+      "exampleDE": "Hast du keinen Hunger? – Doch!"
+    },
+    "v_quest_ce_que": {
+      "de": "was",
+      "fr": "quoi, que",
+      "exampleFR": "Qu'est-ce que c'est ?",
+      "exampleDE": "Was ist das?"
+    },
+    "v_ou_question": {
+      "de": "wo",
+      "exampleFR": "Tom, tu es où ?",
+      "exampleDE": "Tom, wo bist du?"
+    },
+    "v_quand": {
+      "de": "wann",
+      "exampleFR": "Tu viens quand ?",
+      "exampleDE": "Wann kommst du?"
+    },
+    "v_pourquoi": {
+      "de": "warum",
+      "exampleFR": "Et pourquoi Tom ?",
+      "exampleDE": "Und warum Tom?"
+    },
+    "v_qui": {
+      "de": "wer",
+      "exampleFR": "C'est qui ?",
+      "exampleDE": "Wer ist das?"
+    },
+    "v_parce_que": {
+      "de": "weil",
+      "exampleFR": "Parce que je suis fatigué.",
+      "exampleDE": "Weil ich müde bin."
+    },
+    "v_la_question": {
+      "de": "die Frage",
+      "exampleFR": "J'ai une question.",
+      "exampleDE": "Ich habe eine Frage."
+    },
+    "v_parler": {
+      "de": "sprechen",
+      "exampleFR": "Vous parlez français ?",
+      "exampleDE": "Sprechen Sie Französisch?"
+    },
+    "v_aimer": {
+      "de": "mögen",
+      "exampleFR": "Tom et Lena aiment le thé.",
+      "exampleDE": "Tom und Lena mögen Tee."
+    },
+    "v_habiter": {
+      "de": "wohnen",
+      "exampleFR": "Nous habitons à Berlin.",
+      "exampleDE": "Wir wohnen in Berlin."
+    },
+    "v_travailler": {
+      "de": "arbeiten",
+      "exampleFR": "Nous travaillons aujourd'hui.",
+      "exampleDE": "Wir arbeiten heute."
+    },
+    "v_ecouter": {
+      "de": "hören",
+      "fr": "écouter, entendre",
+      "exampleFR": "Nous écoutons de la musique.",
+      "exampleDE": "Wir hören Musik."
+    },
+    "v_regarder": {
+      "de": "schauen",
+      "exampleFR": "Nous regardons des photos.",
+      "exampleDE": "Wir schauen Fotos."
+    },
+    "v_aider": {
+      "de": "helfen",
+      "exampleFR": "Nous aimons aider.",
+      "exampleDE": "Wir helfen gern."
+    },
+    "v_chercher": {
+      "de": "suchen",
+      "exampleFR": "Nous cherchons le chat.",
+      "exampleDE": "Wir suchen die Katze."
+    },
+    "v_aller": {
+      "de": "gehen",
+      "exampleFR": "Nous allons au parc.",
+      "exampleDE": "Wir gehen in den Park."
+    },
+    "v_la_maison": {
+      "de": "das Haus",
+      "exampleFR": "La maison est calme.",
+      "exampleDE": "Das Haus ist ruhig."
+    },
+    "v_lecole": {
+      "de": "die Schule",
+      "exampleFR": "Voici l'école.",
+      "exampleDE": "Hier ist die Schule."
+    },
+    "v_le_cinema": {
+      "de": "das Kino",
+      "exampleFR": "Le cinéma est ici.",
+      "exampleDE": "Das Kino ist hier."
+    },
+    "v_le_travail": {
+      "de": "die Arbeit",
+      "exampleFR": "Il va au travail.",
+      "exampleDE": "Er geht zur Arbeit."
+    },
+    "v_la_boulangerie": {
+      "de": "die Bäckerei",
+      "exampleFR": "Il va à la boulangerie ?",
+      "exampleDE": "Geht er in die Bäckerei?"
+    },
+    "v_le_parc": {
+      "de": "der Park",
+      "exampleFR": "Tom va au parc.",
+      "exampleDE": "Tom geht in den Park."
+    },
+    "v_le_supermarche": {
+      "de": "der Supermarkt",
+      "exampleFR": "Lena va au supermarché.",
+      "exampleDE": "Lena geht in den Supermarkt."
+    },
+    "v_ce_soir": {
+      "de": "heute Abend",
+      "exampleFR": "Ce soir, je reste ici.",
+      "exampleDE": "Heute Abend bleibe ich hier."
+    },
+    "v_ce_weekend": {
+      "de": "dieses Wochenende",
+      "exampleFR": "Ce week-end aussi ?",
+      "exampleDE": "Auch dieses Wochenende?"
+    },
+    "v_la_semaine_prochaine": {
+      "de": "nächste Woche",
+      "exampleFR": "La semaine prochaine, Ina vient.",
+      "exampleDE": "Nächste Woche kommt Ina."
+    },
+    "v_voyager": {
+      "de": "reisen",
+      "exampleFR": "Marie et Hugo aiment voyager.",
+      "exampleDE": "Marie und Hugo reisen gern."
+    },
+    "v_visiter": {
+      "de": "besichtigen",
+      "exampleFR": "Nous visitons Berlin.",
+      "exampleDE": "Wir besichtigen Berlin."
+    },
+    "v_rester": {
+      "de": "bleiben",
+      "exampleFR": "Nous restons ici.",
+      "exampleDE": "Wir bleiben hier."
+    },
+    "v_venir": {
+      "de": "kommen",
+      "exampleFR": "Vous venez ce soir ?",
+      "exampleDE": "Kommen Sie heute Abend?"
     }
   }
 }

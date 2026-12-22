@@ -7925,211 +7925,248 @@
       "title": "Der Alltag — Le quotidien",
       "level": "A1",
       "icon": "sun.max",
+      "goal": "Je sais poser des questions et proposer une sortie.",
+      "postcard": {
+        "motif": "bakery",
+        "from": "Deniz",
+        "fr": "Salut, Marie ! J'aime bien aider. Et j'ai une question : est-ce que Kaiser aime le thé ?",
+        "de": "Hallo, Marie! Ich helfe gern. Und ich habe eine Frage: Mag Kaiser Tee?"
+      },
       "lessons": [
         {
           "id": "de_a1_u5_l1",
           "title": "Fragen stellen — Poser des questions",
+          "kind": "words",
           "newVocab": [
-            "v_est_ce_que",
+            "v_la_question",
+            "v_qui",
             "v_quest_ce_que",
             "v_ou_question",
             "v_quand",
             "v_pourquoi",
-            "v_qui",
             "v_parce_que",
-            "v_la_question"
+            "v_est_ce_que"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Les détectives",
+              "context": "Lena a acheté un petit carnet. Elle veut savoir qui écrit à Marie.",
+              "passage": "Lena: Marie, ich habe eine Frage!\nMarie: Ja, bitte?\nLena: Wer war das? Wann? Und warum?\nMarie: Das sind drei Fragen.\nLena: Das war Tom! Sein Pullover ist grau!\nMarie: Und warum Tom?\nLena: Weil er gern Tee trinkt!",
+              "translation": "Marie, j'ai une question !\nOui, je t'écoute.\nC'était qui ? Quand ? Et pourquoi ?\nÇa fait trois questions.\nC'était Tom ! Son pull est gris !\nEt pourquoi Tom ?\nParce qu'il aime boire du thé !",
               "vocab": [
-                "v_ou_question",
+                "v_la_question",
+                "v_qui",
                 "v_quand",
                 "v_pourquoi",
+                "v_parce_que"
+              ],
+              "marks": [
+                "war",
+                "Fragen"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_la_question",
+                "v_qui",
+                "v_quest_ce_que",
+                "v_ou_question"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_quand",
+                "v_pourquoi"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Lena soupçonne-t-elle Tom ?",
+              "answer": "Son pull est gris, comme les poils.",
+              "distractors": [
+                "Il a acheté une tasse.",
+                "Il a un petit carnet."
+              ],
+              "vocab": [
+                "v_pourquoi"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ ist das? – Das ist Tom.",
+              "answer": "Wer",
+              "translation": "C'est qui ? – C'est Tom.",
+              "choices": [
+                "Wer",
+                "Was",
+                "Wo"
+              ],
+              "vocab": [
                 "v_qui"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "cloze",
+              "text": "___ kommst du? – Um acht Uhr.",
+              "answer": "Wann",
+              "translation": "Tu viens quand ? – À huit heures.",
               "vocab": [
-                "v_est_ce_que",
-                "v_quest_ce_que",
-                "v_parce_que",
-                "v_la_question"
+                "v_quand"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Kommst du heute mit?",
-              "fr": "Tu viens avec nous aujourd'hui ?"
+              "type": "scene",
+              "passageTitle": "Tom répond",
+              "context": "Tom mange une pomme dans sa cuisine. Lena ouvre son carnet.",
+              "passage": "Lena: Tom, wo bist du am Abend?\nTom: Im Restaurant. Warum?\nLena: Weil wir Fragen haben! Und warum trägst du Grau?\nTom: Weil der Pullover neu ist.\nMarie: Hast du keine Katze, Tom?\nTom: Doch! Kaiser. Er wohnt auch hier.",
+              "translation": "Tom, tu es où, le soir ?\nAu restaurant. Pourquoi ?\nParce que nous avons des questions ! Et pourquoi portes-tu du gris ?\nParce que le pull est neuf.\nTu n'as pas de chat, Tom ?\nSi ! Kaiser. Il habite ici aussi.",
+              "vocab": [
+                "v_ou_question",
+                "v_pourquoi",
+                "v_parce_que",
+                "v_est_ce_que"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_parce_que",
+                "v_est_ce_que"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "weil",
+              "text": "Après weil (parce que), le verbe va à la fin.",
+              "fr": "Parce que je suis fatigué.\nParce que nous avons des questions.",
+              "de": "Weil ich müde bin.\nWeil wir Fragen haben.",
+              "vocab": [
+                "v_parce_que"
+              ]
             },
             {
               "type": "mcSentence",
-              "question": "Wie fragt man « as-tu le temps ? »",
-              "answer": "Hast du Zeit?",
+              "question": "Tu veux dire : « Parce que j'ai faim. »",
+              "answer": "Weil ich Hunger habe.",
               "distractors": [
-                "Du hast Zeit?",
-                "Ist du Zeit?"
+                "Weil ich habe Hunger.",
+                "Weil habe ich Hunger."
               ],
-              "translation": "Question oui/non : verbe d'abord"
-            },
-            {
-              "type": "cloze",
-              "text": "___ wohnst du? — In Berlin.",
-              "answer": "Wo",
-              "translation": "Où habites-tu ? — À Berlin.",
-              "choices": [
-                "Wo",
-                "Wer",
-                "Was"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___ ist das? — Das ist mein Bruder.",
-              "answer": "Wer",
-              "translation": "Qui est-ce ? — C'est mon frère.",
-              "choices": [
-                "Wer",
-                "Wo",
-                "Wie"
-              ],
-              "hint": "wer = qui, wo = où"
-            },
-            {
-              "type": "translate",
-              "fr": "Pourquoi apprends-tu l'allemand ?",
-              "de": "Warum lernst du Deutsch?"
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Du kommst mit?",
-              "answer": "Kommst du mit?",
-              "distractors": [
-                "Mit du kommst?",
-                "Kommst mit du?"
-              ],
-              "translation": "Tu viens ? (question : verbe d'abord)"
-            },
-            {
-              "type": "translate",
-              "fr": "Tu as faim ?",
-              "de": "Hast du Hunger?",
               "vocab": [
-                "v_avoir_faim"
+                "v_parce_que"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Est-ce que Lena habite à Berlin ?",
-              "de": "Wohnt Lena in Berlin?",
-              "hint": "le verbe en premier",
+              "type": "tip",
+              "passageTitle": "doch",
+              "text": "Pour répondre « si » à une question avec kein ou nicht, dis doch.",
+              "fr": "Tu n'as pas faim ? – Si !\nTu ne viens pas ? – Si !",
+              "de": "Hast du keinen Hunger? – Doch!\nKommst du nicht? – Doch!",
+              "rule": "de_g_janein_fragen",
               "vocab": [
                 "v_est_ce_que"
               ]
             },
             {
               "type": "cloze",
-              "text": "___ du Kaffee?",
-              "answer": "Trinkst",
-              "translation": "Tu bois du café ?",
-              "hint": "(trinken) — le verbe en premier"
-            },
-            {
-              "type": "cloze",
-              "text": "___ ihr Deutsch?",
-              "answer": "Lernt",
-              "translation": "Vous apprenez l'allemand ? (à deux amis)",
-              "hint": "(lernen) — le verbe en premier"
-            },
-            {
-              "type": "translate",
-              "fr": "Vous êtes fatigués ? (à deux amis)",
-              "de": "Seid ihr müde?",
-              "vocab": [
-                "v_fatigue"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Hast du keinen Durst? — ___, ich habe Durst!",
+              "text": "Trinkst du keinen Kaffee? – ___, ich trinke Kaffee.",
               "answer": "Doch",
-              "translation": "Tu n'as pas soif ? — Si, j'ai soif !",
-              "hint": "« si » après une question négative",
+              "translation": "Tu ne bois pas de café ? – Si, je bois du café.",
+              "choices": [
+                "Doch",
+                "Ja",
+                "Nein"
+              ],
               "vocab": [
-                "v_avoir_soif"
+                "v_est_ce_que"
               ]
             },
             {
-              "type": "reading",
-              "context": "Marie vient d'arriver à Berlin. Elle reçoit un message de sa collègue Lena.",
-              "passageTitle": "Hallo Marie!",
-              "passage": "Hallo Marie!\nWie geht's? Bist du müde?\nWo wohnst du in Berlin?\nHast du am Samstag Zeit?\nPaul und ich gehen um acht Uhr ins Kino.\nPaul ist mein Freund.\nKommst du mit?\nTschüs, Lena",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que propose Lena à Marie ?",
-                  "answer": "D'aller au cinéma samedi",
-                  "distractors": [
-                    "D'aller au cinéma dimanche",
-                    "D'aller au restaurant samedi"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Paul und Lena gehen um ___ Uhr ins Kino.",
-                  "answer": "acht",
-                  "altAnswers": [
-                    "8"
-                  ],
-                  "translation": "Paul et Lena vont au cinéma à huit heures.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Est-ce que Marie est fatiguée ?",
-                  "de": "Ist Marie müde?",
-                  "vocab": [
-                    "v_est_ce_que",
-                    "v_fatigue"
-                  ]
-                }
+              "type": "matching",
+              "vocab": [
+                "v_qui",
+                "v_quest_ce_que",
+                "v_ou_question",
+                "v_quand",
+                "v_pourquoi"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ei et ie",
+              "text": "ei se prononce comme « aille ». ie se prononce comme un long « i ».",
+              "fr": "Parce que je suis fatigué.\nÇa fait combien ?",
+              "de": "Weil ich müde bin.\nWie viel ist das?",
+              "vocab": [
+                "v_parce_que"
               ]
             },
             {
               "type": "listening",
-              "context": "Au bureau, Lena pose des questions à Marie.",
-              "audioScript": "Marie, hast du Hunger? — Nein, ich habe Durst. — Möchtest du einen Tee? — Ja, gern! Wo ist der Zucker? — Hier, bitte.",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Warum? Weil Tom hier ist.",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Que veut Marie ?",
-                  "answer": "Un thé",
-                  "distractors": [
-                    "Un café",
-                    "Quelque chose à manger"
+                  "type": "cloze",
+                  "text": "Warum? ___ Tom hier ist.",
+                  "answer": "Weil",
+                  "translation": "Pourquoi ? Parce que Tom est là.",
+                  "vocab": [
+                    "v_parce_que"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Möchtest du einen Tee?",
-                  "fr": "Tu veux un thé ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Wo ist der Zucker?",
-                  "fr": "Où est le sucre ?"
                 }
+              ],
+              "vocab": [
+                "v_parce_que"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "J'ai une question : ça fait combien ?",
+              "de": "Ich habe eine Frage: Wie viel ist das?",
+              "vocab": [
+                "v_la_question"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Pourquoi Tom porte-t-il un pull ?",
+              "de": "Warum trägt Tom einen Pullover",
+              "vocab": [
+                "v_pourquoi"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'ai une question.",
+              "de": "Ich habe eine Frage.",
+              "vocab": [
+                "v_la_question"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Pourquoi tu ne viens pas ?",
+              "de": "Warum kommst du nicht?",
+              "altAnswers": [
+                "Wieso kommst du nicht?"
+              ],
+              "vocab": [
+                "v_pourquoi"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_janein_fragen"
           ]
         },
         {
           "id": "de_a1_u5_l2",
-          "title": "Mein Tag — Ma journée",
+          "title": "Hörst du Musik? — Questions et verbes",
+          "kind": "sentences",
+          "grammar": [
+            "de_g_janein_fragen"
+          ],
           "newVocab": [
             "v_parler",
             "v_aimer",
@@ -8142,11 +8179,64 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Un témoin",
+              "context": "Deniz est assis dans l'escalier, un casque sur les oreilles.",
+              "passage": "Marie: Hallo, Deniz! Hörst du Musik?\nDeniz: Ja. Was sucht ihr?\nMarie: Wir suchen eine Person. Sie mag Tee.\nDeniz: Meine Mutter mag Tee!\nLena: Arbeitet sie heute?\nDeniz: Ja, auf dem Markt. Kann ich helfen?\nMarie: Ja! Hast du auch Fragen?\nDeniz: Ja! Habt ihr Hunger?",
+              "translation": "Salut, Deniz ! Tu écoutes de la musique ?\nOui. Vous cherchez quoi ?\nNous cherchons quelqu'un. C'est une personne qui aime le thé.\nMa mère aime le thé !\nElle travaille, aujourd'hui ?\nOui, au marché. Je peux aider ?\nOui ! Toi aussi, tu as des questions ?\nOui ! Vous avez faim ?",
+              "vocab": [
+                "v_ecouter",
+                "v_chercher",
+                "v_aimer",
+                "v_travailler",
+                "v_aider"
+              ],
+              "marks": [
+                "Hörst",
+                "sucht",
+                "Arbeitet"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_parler",
                 "v_aimer",
                 "v_habiter",
+                "v_travailler"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Le verbe d'abord",
+              "text": "Pour une question à réponse oui ou non, mets le verbe en premier. « Est-ce que » n'existe pas.",
+              "fr": "Est-ce que tu habites ici ?\nEst-ce que Tom travaille aujourd'hui ?",
+              "de": "Wohnst du hier?\nArbeitet Tom heute?",
+              "rule": "de_g_janein_fragen",
+              "vocab": [
+                "v_habiter",
+                "v_travailler"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Est-ce que ta famille habite à Lyon ?",
+              "de": "Wohnt deine Familie in Lyon",
+              "vocab": [
+                "v_habiter"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ du heute?",
+              "answer": "Arbeitest",
+              "translation": "Tu travailles aujourd'hui ?",
+              "choices": [
+                "Arbeitest",
+                "Arbeitst",
+                "Arbeitet"
+              ],
+              "vocab": [
                 "v_travailler"
               ]
             },
@@ -8160,193 +8250,136 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "aufstehen",
-              "person": 0,
-              "translation": "je me lève",
-              "hint": "verbe séparable : la particule part à la fin"
-            },
-            {
-              "type": "conjugation",
-              "verb": "einkaufen",
-              "person": 3,
-              "translation": "nous faisons les courses"
-            },
-            {
-              "type": "conjugation",
-              "verb": "fernsehen",
-              "person": 2,
-              "translation": "il regarde la télé"
+              "type": "tip",
+              "passageTitle": "du sprichst, er hilft",
+              "text": "Avec du et er/sie, le e de sprechen et de helfen devient i.",
+              "fr": "Tu parles allemand ?\nTom aime aider.",
+              "de": "Sprichst du Deutsch?\nTom hilft gern.",
+              "rule": "de_g_praesens_stark",
+              "vocab": [
+                "v_parler",
+                "v_aider"
+              ]
             },
             {
               "type": "cloze",
-              "text": "Ich stehe um sieben Uhr ___.",
-              "answer": "auf",
-              "translation": "Je me lève à sept heures.",
+              "text": "___ du Deutsch?",
+              "answer": "Sprichst",
+              "translation": "Tu parles allemand ?",
               "choices": [
-                "auf",
-                "an",
-                "aus"
+                "Sprichst",
+                "Sprechst",
+                "Sprecht"
               ],
-              "hint": "aufstehen — la particule à la fin"
+              "vocab": [
+                "v_parler"
+              ]
             },
             {
-              "type": "wordOrder",
-              "de": "Sie ruft ihre Mutter an.",
-              "fr": "Elle appelle sa mère."
+              "type": "cloze",
+              "text": "Ich ___ gern Musik.",
+              "answer": "höre",
+              "translation": "J'aime écouter de la musique.",
+              "vocab": [
+                "v_ecouter"
+              ],
+              "hint": "hören"
             },
             {
-              "type": "errorCorrection",
-              "text": "Ich aufstehe um acht Uhr.",
-              "answer": "Ich stehe um acht Uhr auf.",
+              "type": "cloze",
+              "text": "Was ___ du?",
+              "answer": "suchst",
+              "translation": "Tu cherches quoi ?",
+              "vocab": [
+                "v_chercher"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu demandes à Herr Meier : « Vous parlez français ? »",
+              "answer": "Sprechen Sie Französisch?",
               "distractors": [
-                "Ich stehe auf um acht Uhr.",
-                "Ich um acht Uhr aufstehe."
+                "Sprichst Sie Französisch?",
+                "Sie Französisch sprechen?"
               ],
-              "translation": "Je me lève à huit heures.",
-              "hint": "particule séparée, à la fin"
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "conjugation",
-              "verb": "arbeiten",
-              "person": 2,
-              "tense": "praesens",
-              "translation": "il/elle travaille",
-              "hint": "radical en -t : on ajoute -et",
               "vocab": [
-                "v_travailler"
+                "v_parler"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "aufstehen",
-              "person": 1,
-              "tense": "praesens",
-              "translation": "tu te lèves",
-              "hint": "verbe séparable : auf va à la fin"
-            },
-            {
-              "type": "cloze",
-              "text": "Du ___ in Berlin.",
-              "answer": "wohnst",
-              "translation": "Tu habites à Berlin.",
-              "hint": "(wohnen)",
+              "type": "tip",
+              "passageTitle": "mögen ou gern",
+              "text": "Avec un nom, dis ich mag. Avec un verbe, ajoute gern.",
+              "fr": "J'aime le thé.\nJ'aime boire du thé.",
+              "de": "Ich mag Tee.\nIch trinke gern Tee.",
+              "rule": "de_g_gern",
               "vocab": [
-                "v_habiter"
+                "v_aimer"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich kaufe heute ___.",
-              "answer": "ein",
-              "translation": "Aujourd'hui, je fais les courses.",
-              "hint": "(einkaufen) — la particule va à la fin"
-            },
-            {
-              "type": "translate",
-              "fr": "Tu appelles Lena ?",
-              "de": "Rufst du Lena an?",
-              "hint": "(anrufen) — le verbe en premier, an à la fin"
-            },
-            {
-              "type": "translate",
-              "fr": "Le soir, il regarde la télé.",
-              "de": "Am Abend sieht er fern.",
+              "text": "Lena ___ Musik.",
+              "answer": "mag",
+              "translation": "Lena aime la musique.",
               "altAnswers": [
-                "Er sieht am Abend fern.",
-                "Abends sieht er fern.",
-                "Er sieht abends fern."
+                "liebt"
               ],
-              "hint": "(fernsehen)",
+              "hint": "mögen",
               "vocab": [
-                "v_le_soir"
+                "v_aimer"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Je cherche mon chat.",
-              "de": "Ich suche meine Katze.",
+              "type": "matching",
+              "vocab": [
+                "v_travailler",
+                "v_ecouter",
+                "v_regarder",
+                "v_aider",
+                "v_chercher"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Un témoin",
+              "context": "Deniz est assis dans l'escalier, un casque sur les oreilles.",
+              "passage": "Marie: Hallo, Deniz! Hörst du Musik?\nDeniz: Ja. Was sucht ihr?\nMarie: Wir suchen eine Person. Sie mag Tee.\nDeniz: Meine Mutter mag Tee!\nLena: Arbeitet sie heute?\nDeniz: Ja, auf dem Markt. Kann ich helfen?\nMarie: Ja! Hast du auch Fragen?\nDeniz: Ja! Habt ihr Hunger?",
+              "translation": "Salut, Deniz ! Tu écoutes de la musique ?\nOui. Vous cherchez quoi ?\nNous cherchons quelqu'un. C'est une personne qui aime le thé.\nMa mère aime le thé !\nElle travaille, aujourd'hui ?\nOui, au marché. Je peux aider ?\nOui ! Toi aussi, tu as des questions ?\nOui ! Vous avez faim ?",
               "vocab": [
                 "v_chercher",
-                "v_le_chat"
+                "v_ecouter"
               ]
             },
             {
-              "type": "reading",
-              "context": "Tom, le voisin de Marie, raconte sa journée.",
-              "passageTitle": "Toms Tag",
-              "passage": "Ich heiße Tom und ich wohne in Berlin.\nIch stehe um sieben Uhr auf.\nIch arbeite viel, von Montag bis Freitag.\nAm Abend kaufe ich ein.\nUm acht Uhr rufe ich meine Mutter an.\nSie wohnt in Hamburg.\nUm zehn Uhr sehe ich fern.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Où habite la mère de Tom ?",
-                  "answer": "À Hambourg",
-                  "distractors": [
-                    "À Berlin",
-                    "À Lyon"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Um acht Uhr ruft Tom seine Mutter ___.",
-                  "answer": "an",
-                  "translation": "À huit heures, Tom appelle sa mère.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Tom se lève à sept heures.",
-                  "de": "Tom steht um sieben Uhr auf.",
-                  "altAnswers": [
-                    "Um sieben Uhr steht Tom auf.",
-                    "Tom steht um sieben auf.",
-                    "Um sieben steht Tom auf.",
-                    "Tom steht um 7 Uhr auf.",
-                    "Um 7 Uhr steht Tom auf.",
-                    "Tom steht um 7 auf.",
-                    "Um 7 steht Tom auf."
-                  ]
-                }
+              "type": "translate",
+              "fr": "Est-ce que tu parles allemand ?",
+              "de": "Sprichst du Deutsch?",
+              "vocab": [
+                "v_parler"
               ]
             },
             {
-              "type": "listening",
-              "context": "En fin de journée, Lena et Marie parlent de leur soirée.",
-              "audioScript": "Lena, was machst du heute Abend? — Ich kaufe ein und sehe fern. Und du, Marie? — Ich rufe meinen Bruder in Lyon an.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Que fait Marie ce soir ?",
-                  "answer": "Elle téléphone à son frère.",
-                  "distractors": [
-                    "Elle fait les courses.",
-                    "Elle regarde la télé."
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich kaufe ein und sehe fern.",
-                  "fr": "Je fais les courses et je regarde la télé."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich rufe meinen Bruder an.",
-                  "fr": "J'appelle mon frère."
-                }
+              "type": "translate",
+              "fr": "Nous cherchons le chat.",
+              "de": "Wir suchen die Katze.",
+              "altAnswers": [
+                "Wir suchen den Kater."
+              ],
+              "vocab": [
+                "v_chercher"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_trennbar",
-            "de_g_praesens_schwach"
           ]
         },
         {
           "id": "de_a1_u5_l3",
           "title": "Komm mit! — L'impératif",
+          "kind": "story",
+          "grammar": [
+            "de_g_imperativ"
+          ],
           "newVocab": [
             "v_aller",
             "v_la_maison",
@@ -8359,12 +8392,40 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "La filature",
+              "context": "Samedi matin. Tom sort avec un grand sac. Lena a son carnet à la main.",
+              "passage": "Lena: Marie, komm! Tom geht!\nMarie: Geht er in die Bäckerei?\nLena: Nein. Schau, er geht in den Park!\nMarie: Und was macht er im Park?\nLena: Er sucht Bruno!\nMarie: Oh nein … Bruno kommt!\nTom: Lena? Marie? Was macht ihr hier?",
+              "translation": "Marie, viens ! Tom s'en va !\nIl va à la boulangerie ?\nNon. Regarde, il va au parc !\nEt qu'est-ce qu'il fait au parc ?\nIl cherche Bruno !\nOh non… Bruno arrive !\nLena ? Marie ? Qu'est-ce que vous faites là ?",
+              "vocab": [
+                "v_aller",
+                "v_la_boulangerie",
+                "v_le_parc"
+              ],
+              "marks": [
+                "komm",
+                "Schau"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_aller",
                 "v_la_maison",
                 "v_lecole",
                 "v_le_cinema"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Lena et Marie sont-elles au parc ?",
+              "answer": "Elles suivent Tom.",
+              "distractors": [
+                "Elles cherchent Bruno.",
+                "Elles font du sport."
+              ],
+              "vocab": [
+                "v_le_parc"
               ]
             },
             {
@@ -8377,182 +8438,188 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "kommen",
-              "person": 1,
-              "translation": "viens ! (impératif du)",
-              "tense": "imperativ"
-            },
-            {
-              "type": "conjugation",
-              "verb": "nehmen",
-              "person": 5,
-              "translation": "prenez ! (forme de politesse)",
-              "tense": "imperativ"
-            },
-            {
-              "type": "conjugation",
-              "verb": "essen",
-              "person": 1,
-              "translation": "mange ! (impératif du)",
-              "tense": "imperativ",
-              "hint": "e→i reste à l'impératif : iss !"
+              "type": "tip",
+              "passageTitle": "in den Park, ins Kino",
+              "text": "Pour dire où tu vas, prends in + accusatif. in + das devient ins.",
+              "fr": "Nous allons au parc.\nJe vais à l'école.\nJe vais au cinéma.",
+              "de": "Wir gehen in den Park.\nIch gehe in die Schule.\nIch gehe ins Kino.",
+              "vocab": [
+                "v_aller",
+                "v_le_parc"
+              ]
             },
             {
               "type": "cloze",
-              "text": "___ bitte langsam!",
-              "answer": "Sprich",
-              "translation": "Parle lentement, s'il te plaît !",
+              "text": "Lena geht in ___ Supermarkt.",
+              "answer": "den",
+              "translation": "Lena va au supermarché.",
               "choices": [
-                "Sprich",
-                "Sprichst",
-                "Sprechen"
+                "den",
+                "der",
+                "die"
               ],
-              "hint": "impératif du de sprechen"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Kommen Sie bitte mit!",
-              "fr": "Venez avec moi, s'il vous plaît !"
-            },
-            {
-              "type": "translate",
-              "fr": "Va à la maison !",
-              "de": "Geh nach Hause!"
-            },
-            {
-              "type": "conjugation",
-              "verb": "helfen",
-              "person": 1,
-              "tense": "imperativ",
-              "translation": "aide ! (tu)",
-              "hint": "e → i, comme au présent (du hilfst)",
               "vocab": [
-                "v_aider"
+                "v_le_supermarche"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "aufstehen",
-              "person": 1,
-              "tense": "imperativ",
-              "translation": "lève-toi !",
-              "hint": "la particule va à la fin"
+              "type": "tip",
+              "passageTitle": "Komm!",
+              "text": "Pour dire à un ami de faire quelque chose, prends la forme de du, sans -st et sans du.",
+              "fr": "Viens, Marie !\nVa à l'école !",
+              "de": "Komm, Marie!\nGeh in die Schule!",
+              "rule": "de_g_imperativ",
+              "vocab": [
+                "v_aller",
+                "v_lecole"
+              ]
             },
             {
               "type": "cloze",
-              "text": "Kinder, ___ bitte nach Hause!",
-              "answer": "geht",
-              "translation": "Les enfants, rentrez à la maison, s'il vous plaît !",
-              "hint": "(gehen) — impératif avec ihr",
-              "vocab": [
-                "v_aller"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Parle allemand, s'il te plaît !",
-              "de": "Sprich bitte Deutsch!",
-              "altAnswers": [
-                "Sprich Deutsch, bitte!",
-                "Bitte sprich Deutsch!"
+              "text": "___, Lena! Das Kino ist hier.",
+              "answer": "Komm",
+              "translation": "Viens, Lena ! Le cinéma est ici.",
+              "choices": [
+                "Komm",
+                "Kommst",
+                "Kommen"
               ],
               "vocab": [
-                "v_parler"
+                "v_le_cinema"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Écoutez ! (vouvoiement)",
-              "de": "Hören Sie zu!",
-              "hint": "(zuhören)",
+              "type": "cloze",
+              "text": "Wir gehen ins ___.",
+              "answer": "Kino",
+              "translation": "Nous allons au cinéma.",
               "vocab": [
-                "v_ecouter"
+                "v_le_cinema"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Mange ta salade !",
-              "de": "Iss deinen Salat!",
-              "hint": "der Salat",
+              "type": "matching",
               "vocab": [
-                "v_manger",
-                "v_la_salade"
+                "v_la_maison",
+                "v_lecole",
+                "v_le_cinema",
+                "v_le_travail",
+                "v_la_boulangerie"
               ]
             },
             {
               "type": "reading",
-              "context": "Lena laisse un petit mot à Paul sur la table de la cuisine.",
-              "passageTitle": "Hallo Paul!",
-              "passage": "Hallo Paul!\nIch arbeite heute bis sieben Uhr.\nGeh bitte einkaufen: Milch, Käse und Gemüse.\nKauf bitte auch Brot in der Bäckerei.\nMarie und Tom kommen um acht Uhr.\nWir essen Fisch mit Reis.\nBis heute Abend!\nLena",
+              "context": "Lena note tout ce que fait Tom. (zur Arbeit : au travail)",
+              "passageTitle": "Le carnet de Lena",
+              "passage": "8 Uhr: Das Haus ist ruhig.\n9 Uhr: Tom geht in den Park. Bruno auch.\n11 Uhr: Er geht in die Bäckerei.\n12 Uhr: Er geht in den Supermarkt.\nEr kauft Fisch, Reis und … eine Lampe!\n17 Uhr: Er geht zur Arbeit.\nFrage: Ist die Lampe für Marie?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Jusqu'à quelle heure Lena travaille-t-elle ?",
-                  "answer": "Jusqu'à 19 h",
+                  "question": "Que fait Tom à 17 heures ?",
+                  "answer": "Il va au travail.",
                   "distractors": [
-                    "Jusqu'à 20 h",
-                    "Jusqu'à 17 h"
+                    "Il va au parc.",
+                    "Il achète une lampe."
+                  ],
+                  "vocab": [
+                    "v_le_travail"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Pourquoi Lena s'intéresse-t-elle à la lampe ?",
+                  "answer": "Marie a déjà reçu une lampe.",
+                  "distractors": [
+                    "Lena veut acheter une lampe.",
+                    "Tom n'aime pas les lampes."
+                  ],
+                  "vocab": [
+                    "v_pourquoi"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Paul kauft Brot in der ___.",
-                  "answer": "Bäckerei",
-                  "translation": "Paul achète du pain à la boulangerie.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Achète du lait, s'il te plaît !",
-                  "de": "Kauf bitte Milch!",
-                  "altAnswers": [
-                    "Kauf Milch, bitte!",
-                    "Bitte kauf Milch!",
-                    "Kaufe bitte Milch!",
-                    "Kaufe Milch, bitte!",
-                    "Bitte kaufe Milch!"
-                  ],
+                  "text": "Um neun Uhr geht Tom in den ___.",
+                  "answer": "Park",
+                  "translation": "À neuf heures, Tom va au parc.",
                   "vocab": [
-                    "v_le_lait"
+                    "v_le_parc"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_parc",
+                "v_le_travail"
               ]
             },
             {
               "type": "listening",
-              "context": "Un samedi soir, Tom sonne chez Marie.",
-              "audioScript": "Marie, komm mit! Wir gehen ins Kino. — Heute? Ich bin sehr müde. — Komm bitte! Paul und Lena kommen auch. — Gut, ich komme mit!",
+              "context": "Tom appelle sa sœur. Lena écoute derrière la porte.",
+              "passageTitle": "Tom téléphone",
+              "audioScript": "Tom: Hallo, Ina! Ich habe deine Lampe!\nIna: Danke, Tom! Ist sie groß?\nTom: Nein, sie ist klein und gelb.\nIna: Gelb? Hübsch! Und wann kommst du?\nTom: Am Sonntag. Ina, hier ist eine Person …\nTom: Lena! Bist du das?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Que décide Marie ?",
-                  "answer": "Elle va au cinéma.",
+                  "question": "Pour qui est la lampe ?",
+                  "answer": "Pour la sœur de Tom",
                   "distractors": [
-                    "Elle reste à la maison.",
-                    "Elle va au parc."
+                    "Pour Marie",
+                    "Pour Lena"
+                  ],
+                  "vocab": [
+                    "v_qui"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Die Lampe ist ___ und gelb.",
+                  "answer": "klein",
+                  "translation": "La lampe est petite et jaune.",
+                  "vocab": [
+                    "v_petit"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Wir gehen ins Kino.",
-                  "fr": "Nous allons au cinéma."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Gut, ich komme mit!",
-                  "fr": "Bon, je viens avec vous !"
+                  "fr": "Tu viens quand ?",
+                  "de": "Wann kommst du?",
+                  "vocab": [
+                    "v_quand"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_quand"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Nous allons au parc.",
+              "de": "Wir gehen in den Park.",
+              "vocab": [
+                "v_aller",
+                "v_le_parc"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Viens, nous allons au cinéma !",
+              "de": "Komm, wir gehen ins Kino!",
+              "altAnswers": [
+                "Komm mit, wir gehen ins Kino!",
+                "Komm, gehen wir ins Kino!"
+              ],
+              "vocab": [
+                "v_aller",
+                "v_le_cinema"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_imperativ"
           ]
         },
         {
           "id": "de_a1_u5_l4",
           "title": "Pläne machen — Faire des projets",
+          "kind": "apply",
           "newVocab": [
             "v_ce_soir",
             "v_ce_weekend",
@@ -8564,11 +8631,38 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Herr Meier répond",
+              "context": "Dans l'entrée, Herr Meier répare la porte. Lena ouvre son carnet.",
+              "passage": "Lena: Herr Meier, reisen Sie gern?\nHerr Meier: Nein. Ich bleibe hier.\nLena: Auch dieses Wochenende?\nHerr Meier: Ja. Ordnung muss sein.\nMarie: Sprechen Sie Französisch?\nHerr Meier: Non! … Nein!\nLena: Danke. Keine Fragen!",
+              "translation": "Monsieur Meier, aimez-vous voyager ?\nNon. Je reste ici.\nCe week-end aussi ?\nOui. Il faut de l'ordre.\nVous parlez français ?\nNon !… « Nein » !\nMerci. Pas d'autres questions !",
+              "vocab": [
+                "v_voyager",
+                "v_rester",
+                "v_ce_weekend"
+              ],
+              "marks": [
+                "Ordnung"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_ce_soir",
                 "v_ce_weekend",
                 "v_la_semaine_prochaine",
+                "v_voyager"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qu'est-ce qui est bizarre dans la réponse de Herr Meier ?",
+              "answer": "Il répond d'abord en français.",
+              "distractors": [
+                "Il adore voyager.",
+                "Il a déjà un carnet."
+              ],
+              "vocab": [
                 "v_voyager"
               ]
             },
@@ -8577,200 +8671,563 @@
               "vocab": [
                 "v_visiter",
                 "v_rester",
-                "v_acheter",
                 "v_venir"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "wollen",
-              "person": 0,
-              "translation": "je veux"
-            },
-            {
-              "type": "conjugation",
-              "verb": "können",
-              "person": 1,
-              "translation": "tu peux"
-            },
-            {
-              "type": "conjugation",
-              "verb": "müssen",
-              "person": 3,
-              "translation": "nous devons"
-            },
-            {
-              "type": "cloze",
-              "text": "Wir wollen nach Berlin ___.",
-              "answer": "fahren",
-              "translation": "Nous voulons aller à Berlin. (infinitif à la fin)",
-              "choices": [
-                "fahren",
-                "fahre",
-                "fährt"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Kannst du heute Abend kommen?",
-              "fr": "Peux-tu venir ce soir ?"
-            },
-            {
-              "type": "translate",
-              "fr": "Je dois travailler ce week-end.",
-              "de": "Ich muss dieses Wochenende arbeiten."
-            },
-            {
-              "type": "mcSentence",
-              "question": "« Ich kann gut kochen » bedeutet:",
-              "answer": "Je sais bien cuisiner.",
-              "distractors": [
-                "Je dois bien cuisiner.",
-                "Je veux bien cuisiner."
-              ],
-              "translation": "Que signifie « Ich kann gut kochen » ?"
-            },
-            {
-              "type": "conjugation",
-              "verb": "wollen",
-              "person": 2,
-              "tense": "praesens",
-              "translation": "il/elle veut",
-              "hint": "ich et er : même forme, sans terminaison"
-            },
-            {
-              "type": "cloze",
-              "text": "Was ___ ihr in Berlin besichtigen?",
-              "answer": "wollt",
-              "translation": "Qu'est-ce que vous voulez visiter à Berlin ? (à deux amis)",
-              "hint": "(wollen) avec ihr",
-              "vocab": [
-                "v_visiter"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Du ___ dieses Wochenende reisen.",
-              "answer": "kannst",
-              "translation": "Tu peux voyager ce week-end.",
-              "hint": "(können)",
-              "vocab": [
-                "v_ce_weekend",
-                "v_voyager"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Ce soir, je veux rester à la maison.",
-              "de": "Heute Abend will ich zu Hause bleiben.",
-              "altAnswers": [
-                "Ich will heute Abend zu Hause bleiben.",
-                "Heute Abend will ich zuhause bleiben.",
-                "Ich will heute Abend zuhause bleiben.",
-                "Heute Abend möchte ich zu Hause bleiben.",
-                "Ich möchte heute Abend zu Hause bleiben.",
-                "Heute Abend möchte ich zuhause bleiben.",
-                "Ich möchte heute Abend zuhause bleiben."
-              ],
-              "hint": "(wollen … bleiben) — rester à la maison : zu Hause bleiben",
+              "type": "tip",
+              "passageTitle": "Heute Abend bleibe ich …",
+              "text": "Si tu commences par le moment, le verbe vient juste après, puis le sujet.",
+              "fr": "Ce soir, je reste ici.\nLa semaine prochaine, Ina vient.",
+              "de": "Heute Abend bleibe ich hier.\nNächste Woche kommt Ina.",
+              "rule": "de_g_verbzweit",
               "vocab": [
                 "v_ce_soir",
                 "v_rester"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Nous voulons voyager la semaine prochaine.",
-              "de": "Wir wollen nächste Woche reisen.",
-              "altAnswers": [
-                "Nächste Woche wollen wir reisen.",
-                "Wir möchten nächste Woche reisen.",
-                "Nächste Woche möchten wir reisen."
+              "type": "cloze",
+              "text": "Heute Abend ___ ich hier.",
+              "answer": "bleibe",
+              "translation": "Ce soir, je reste ici.",
+              "choices": [
+                "bleibe",
+                "bleiben",
+                "bleibt"
               ],
               "vocab": [
-                "v_la_semaine_prochaine",
+                "v_rester",
+                "v_ce_soir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie und Hugo ___ gern.",
+              "answer": "reisen",
+              "translation": "Marie et Hugo aiment voyager.",
+              "vocab": [
                 "v_voyager"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Elle doit acheter du pain.",
-              "de": "Sie muss Brot kaufen.",
+              "type": "wordOrder",
+              "fr": "Ce week-end, nous allons au cinéma",
+              "de": "Dieses Wochenende gehen wir ins Kino",
               "altAnswers": [
-                "Sie muss ein Brot kaufen."
+                "Wir gehen dieses Wochenende ins Kino",
+                "Ins Kino gehen wir dieses Wochenende"
               ],
               "vocab": [
-                "v_le_pain"
+                "v_ce_weekend"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Tom a trouvé le carnet",
+              "context": "Tom t'arrête dans l'escalier. Il tient le carnet de Lena.",
+              "turns": [
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Marie ! Pourquoi avez-vous cent questions ?",
+                    "de": "Marie! Warum habt ihr hundert Fragen?"
+                  },
+                  "task": "Dis la vérité : vous cherchez une personne.",
+                  "typed": {
+                    "fr": "Nous cherchons une personne.",
+                    "de": "Wir suchen eine Person.",
+                    "altAnswers": [
+                      "Weil wir eine Person suchen.",
+                      "Lena und ich suchen eine Person.",
+                      "Ich suche eine Person.",
+                      "Wir suchen hier eine Person.",
+                      "Wir suchen jemanden."
+                    ],
+                    "reaction": {
+                      "fr": "Une personne ? Moi, je suis une personne !",
+                      "de": "Eine Person? Ich bin eine Person!",
+                      "mood": "oops"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous cherchez quoi ?",
+                      "de": "Entschuldigung? Was sucht ihr?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Et pourquoi moi ?",
+                    "de": "Und warum ich?"
+                  },
+                  "task": "Dis : parce que son pull est gris.",
+                  "options": [
+                    {
+                      "fr": "Parce que ton pull est gris.",
+                      "de": "Weil dein Pullover grau ist.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Mon pull ? Oh, Marie…",
+                        "de": "Mein Pullover? Oh, Marie …",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Parce que ton chat est gris.",
+                      "de": "Weil deine Katze grau ist.",
+                      "reaction": {
+                        "fr": "Kaiser ? Oui, il est gris. Et moi ?",
+                        "de": "Kaiser? Ja, er ist grau. Und ich?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Parce que tu es un pull.",
+                      "de": "Weil du ein Pullover bist.",
+                      "reaction": {
+                        "fr": "Je suis… un pull ?!",
+                        "de": "Ich bin … ein Pullover?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Ce n'était pas moi ! On va au cinéma ce soir ?",
+                    "de": "Ich war das nicht! Gehen wir heute Abend ins Kino?"
+                  },
+                  "task": "Accepte avec plaisir et demande l'heure.",
+                  "options": [
+                    {
+                      "fr": "Oui, avec plaisir ! À quelle heure ?",
+                      "de": "Ja, gern! Um wie viel Uhr?",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "À sept heures et demie. SEPT heures trente, Marie !",
+                        "de": "Um halb acht. SIEBEN Uhr dreißig, Marie!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, avec plaisir ! Quel âge ?",
+                      "de": "Ja, gern! Wie alt?",
+                      "reaction": {
+                        "fr": "Quel âge ? Moi ? Ou le cinéma ?",
+                        "de": "Wie alt? Ich? Oder das Kino?",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Non, je reste ici.",
+                      "de": "Nein, ich bleibe hier.",
+                      "reaction": {
+                        "fr": "Non ? Oh… Et Lena ?",
+                        "de": "Nein? Oh … Und Lena?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Tom",
+                  "line": {
+                    "fr": "Lena vient aussi ?",
+                    "de": "Kommt Lena auch?"
+                  },
+                  "task": "Dis que non : elle reste ici.",
+                  "typed": {
+                    "fr": "Non, elle reste ici.",
+                    "de": "Nein, sie bleibt hier.",
+                    "altAnswers": [
+                      "Nein, Lena bleibt hier.",
+                      "Sie bleibt hier.",
+                      "Lena bleibt hier.",
+                      "Nein, sie bleibt heute Abend hier.",
+                      "Nein, heute Abend bleibt sie hier.",
+                      "Nein, sie kommt nicht. Sie bleibt hier.",
+                      "Nein, Lena kommt nicht. Sie bleibt hier.",
+                      "Nein, Lena bleibt heute Abend hier."
+                    ],
+                    "reaction": {
+                      "fr": "Ah ! Une soirée sans questions !",
+                      "de": "Ah! Ein Abend ohne Fragen!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Elle vient ?",
+                      "de": "Entschuldigung? Kommt sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_parce_que",
+                "v_rester"
               ]
             },
             {
               "type": "reading",
-              "context": "Marie écrit à Lena : ses parents viennent la voir à Berlin.",
-              "passageTitle": "Meine Eltern kommen!",
-              "passage": "Hallo Lena,\ndieses Wochenende kommen meine Eltern aus Lyon nach Berlin!\nAm Samstag wollen wir Berlin besichtigen.\nAm Sonntag möchte meine Mutter einkaufen.\nMein Vater ist müde, er will im Hotel bleiben.\nKannst du am Sonntag kommen? Wir essen um sieben Uhr.\nMarie",
+              "context": "Hugo t'écrit de Lyon. Réponds-lui.",
+              "passageTitle": "Hugo veut tout savoir",
+              "passage": "Hallo, Marie!\nWas machst du heute Abend?\nUnd was macht ihr dieses Wochenende?\nBesichtigt ihr Berlin?\nIch bleibe hier. Emma auch!",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qui vient à Berlin ce week-end ?",
-                  "answer": "Les parents de Marie",
-                  "distractors": [
-                    "La sœur de Marie",
-                    "Les parents de Lena"
+                  "type": "translate",
+                  "fr": "Ce soir, je vais au cinéma.",
+                  "de": "Heute Abend gehe ich ins Kino.",
+                  "altAnswers": [
+                    "Ich gehe heute Abend ins Kino."
+                  ],
+                  "vocab": [
+                    "v_ce_soir",
+                    "v_le_cinema"
                   ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Am Sonntag möchte die Mutter ___.",
-                  "answer": "einkaufen",
-                  "translation": "Dimanche, la mère voudrait faire les courses.",
-                  "hint": "Regarde dans le texte."
                 },
                 {
                   "type": "translate",
-                  "fr": "Samedi, nous voulons visiter Berlin.",
-                  "de": "Am Samstag wollen wir Berlin besichtigen.",
+                  "fr": "Oui, ce week-end, nous visitons Berlin.",
+                  "de": "Ja, dieses Wochenende besichtigen wir Berlin.",
                   "altAnswers": [
-                    "Wir wollen am Samstag Berlin besichtigen.",
-                    "Wir wollen Berlin am Samstag besichtigen.",
-                    "Am Samstag möchten wir Berlin besichtigen.",
-                    "Wir möchten am Samstag Berlin besichtigen.",
-                    "Wir möchten Berlin am Samstag besichtigen."
+                    "Ja, wir besichtigen dieses Wochenende Berlin.",
+                    "Ja, wir besichtigen Berlin dieses Wochenende.",
+                    "Ja, am Wochenende besichtigen wir Berlin.",
+                    "Ja, wir besichtigen am Wochenende Berlin.",
+                    "Dieses Wochenende besichtigen wir Berlin.",
+                    "Wir besichtigen dieses Wochenende Berlin.",
+                    "Wir besichtigen Berlin dieses Wochenende.",
+                    "Am Wochenende besichtigen wir Berlin.",
+                    "Wir besichtigen am Wochenende Berlin."
                   ],
                   "vocab": [
-                    "v_visiter"
+                    "v_visiter",
+                    "v_ce_weekend"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Et toi, tu viens quand ?",
+                  "de": "Und du, wann kommst du?",
+                  "altAnswers": [
+                    "Und wann kommst du?",
+                    "Wann kommst du?"
+                  ],
+                  "vocab": [
+                    "v_venir",
+                    "v_quand"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_ce_soir",
+                "v_visiter"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u5_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Après le cinéma",
+              "context": "Il est tard. Lena attend Marie dans la cuisine, avec son carnet.",
+              "passage": "Lena: Und? War das Tom?\nMarie: Nein, er war das nicht.\nLena: Hm. Frau Yilmaz mag Tee …\nMarie: Lena! Viele Leute mögen Tee!\nLena: Aber sie hat viele Tassen!\nLena: Bleib hier, Marie! Ich habe eine Idee.",
+              "translation": "Alors ? C'était Tom ?\nNon, ce n'était pas lui.\nHum. Madame Yilmaz aime le thé…\nLena ! Beaucoup de gens aiment le thé !\nMais elle a beaucoup de tasses !\nReste là, Marie ! J'ai une idée."
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qui Lena soupçonne-t-elle maintenant ?",
+              "answer": "Frau Yilmaz",
+              "distractors": [
+                "Tom",
+                "Herr Meier"
+              ],
+              "vocab": [
+                "v_qui"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ bitte, Marie!",
+              "answer": "Komm",
+              "translation": "Viens, s'il te plaît, Marie !",
+              "altAnswers": [
+                "Komme"
+              ],
+              "hint": "kommen",
+              "vocab": [
+                "v_venir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ ihr heute in den Park?",
+              "answer": "Geht",
+              "translation": "Vous allez au parc aujourd'hui ?",
+              "choices": [
+                "Geht",
+                "Gehst",
+                "Gehen"
+              ],
+              "vocab": [
+                "v_aller",
+                "v_le_parc"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ Sie bitte hier!",
+              "answer": "Bleiben",
+              "translation": "Restez ici, s'il vous plaît !",
+              "hint": "bleiben",
+              "vocab": [
+                "v_rester"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Gehst in den Supermarkt!",
+              "answer": "Geh in den Supermarkt!",
+              "distractors": [
+                "Gehen in den Supermarkt!",
+                "Geh in der Supermarkt!"
+              ],
+              "translation": "Va au supermarché !",
+              "vocab": [
+                "v_aller",
+                "v_le_supermarche"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Pourquoi ne vas-tu pas au cinéma aujourd'hui ?",
+              "de": "Warum gehst du heute nicht ins Kino",
+              "altAnswers": [
+                "Warum gehst du nicht heute ins Kino"
+              ],
+              "vocab": [
+                "v_pourquoi",
+                "v_le_cinema"
               ]
             },
             {
               "type": "listening",
-              "context": "Paul appelle Lena pour faire des projets.",
-              "audioScript": "Lena, was machen wir nächste Woche? — Ich muss viel arbeiten. Am Freitag habe ich Zeit. — Super! Wollen wir ins Kino gehen? — Ja, gern!",
+              "context": "Au marché, Lena parle avec Elif, la fille de Frau Yilmaz.",
+              "passageTitle": "Elif répond",
+              "audioScript": "Lena: Hallo, Elif! Arbeitest du heute hier?\nElif: Ja, ich helfe gern. Möchtest du Äpfel?\nLena: Nein danke. Trinkt deine Mutter gern Tee?\nElif: Ja, am Morgen und am Abend.\nLena: Sind eure Tassen alt?\nElif: Ja, sehr alt. Warum?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quand Lena a-t-elle le temps ?",
-                  "answer": "Vendredi",
+                  "question": "Comment sont les tasses de Frau Yilmaz ?",
+                  "answer": "Elles sont vieilles.",
                   "distractors": [
-                    "Ce soir",
-                    "Samedi"
+                    "Elles sont neuves.",
+                    "Elles sont grises."
+                  ],
+                  "vocab": [
+                    "v_la_question"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Elif ___ heute auf dem Markt.",
+                  "answer": "arbeitet",
+                  "translation": "Aujourd'hui, Elif travaille au marché.",
+                  "vocab": [
+                    "v_travailler"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Ich muss viel arbeiten.",
-                  "fr": "Je dois beaucoup travailler."
+                  "fr": "Est-ce que ta mère aime boire du thé ?",
+                  "de": "Trinkt deine Mutter gern Tee?"
+                }
+              ],
+              "vocab": [
+                "v_travailler",
+                "v_aider"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Est-ce que tu aimes aller au cinéma ?",
+              "de": "Gehst du gern ins Kino?",
+              "altAnswers": [
+                "Gehst du gerne ins Kino?",
+                "Magst du Kino?",
+                "Magst du das Kino?"
+              ],
+              "vocab": [
+                "v_aller",
+                "v_le_cinema"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Une question pour Frau Yilmaz",
+              "context": "Tu trouves Frau Yilmaz derrière ses pommes. Lena, à côté, note tout.",
+              "turns": [
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Bonjour, madame Laurent ! Vous cherchez des tomates ?",
+                    "de": "Guten Morgen, Frau Laurent! Suchen Sie Tomaten?"
+                  },
+                  "task": "Dis que non : tu as une question.",
+                  "typed": {
+                    "fr": "Non, j'ai une question.",
+                    "de": "Nein, ich habe eine Frage.",
+                    "altAnswers": [
+                      "Ich habe eine Frage.",
+                      "Nein danke, ich habe eine Frage.",
+                      "Nein, aber ich habe eine Frage.",
+                      "Guten Morgen! Nein, ich habe eine Frage.",
+                      "Guten Morgen! Ich habe eine Frage.",
+                      "Nein danke, aber ich habe eine Frage.",
+                      "Nein, ich suche keine Tomaten. Ich habe eine Frage."
+                    ],
+                    "reaction": {
+                      "fr": "Une question ? Oui, je vous en prie !",
+                      "de": "Eine Frage? Ja, bitte!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Des tomates ?",
+                      "de": "Entschuldigung? Tomaten?",
+                      "mood": "thinking"
+                    }
+                  }
                 },
                 {
-                  "type": "dictation",
-                  "de": "Wollen wir ins Kino gehen?",
-                  "fr": "On va au cinéma ?"
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Que désirez-vous, madame Laurent ?",
+                    "de": "Was möchten Sie, Frau Laurent?"
+                  },
+                  "task": "Demande-lui si elle aime le thé.",
+                  "options": [
+                    {
+                      "fr": "Vous aimez le thé ?",
+                      "de": "Mögen Sie Tee?",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui, beaucoup ! Vous en voulez une tasse ?",
+                        "de": "Ja, sehr! Möchten Sie eine Tasse?",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Tu aimes le thé ?",
+                      "de": "Magst du Tee?",
+                      "reaction": {
+                        "fr": "« Du » ? Je suis madame Yilmaz !",
+                        "de": "„Du“? Ich bin Frau Yilmaz!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Vous êtes du thé ?",
+                      "de": "Sind Sie Tee?",
+                      "reaction": {
+                        "fr": "Je suis… du thé ?!",
+                        "de": "Ich bin … Tee?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Vous n'avez pas de thé, madame Laurent ?",
+                    "de": "Haben Sie keinen Tee, Frau Laurent?"
+                  },
+                  "task": "Réponds que si, tu as du thé.",
+                  "options": [
+                    {
+                      "fr": "Si, j'ai du thé.",
+                      "de": "Doch, ich habe Tee.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah ! Et une tasse !",
+                        "de": "Ah! Und eine Tasse!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Non, j'ai du thé.",
+                      "de": "Nein, ich habe Tee.",
+                      "reaction": {
+                        "fr": "Non ? Ou si ?",
+                        "de": "Nein? Oder doch?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, je n'ai pas de thé.",
+                      "de": "Ja, ich habe keinen Tee.",
+                      "reaction": {
+                        "fr": "Oui ? Ou non ?",
+                        "de": "Ja? Oder nein?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Et votre question, c'est… ?",
+                    "de": "Und Ihre Frage ist …?"
+                  },
+                  "task": "Demande : « C'était qui ? »",
+                  "typed": {
+                    "fr": "C'était qui ?",
+                    "de": "Wer war das?",
+                    "altAnswers": [
+                      "Und wer war das?",
+                      "Wer war es?",
+                      "Meine Frage ist: Wer war das?"
+                    ],
+                    "reaction": {
+                      "fr": "Hum ! C'est toute la question !",
+                      "de": "Hm! Das ist die Frage!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Qui ?",
+                      "de": "Entschuldigung? Wer?",
+                      "mood": "thinking"
+                    }
+                  }
                 }
+              ],
+              "vocab": [
+                "v_la_question",
+                "v_qui"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Pas à moi",
+              "context": "Frau Yilmaz sourit et range ses pommes.",
+              "passage": "Lena: Frau Yilmaz! Sie mögen Tee …\nFrau Yilmaz: Ja. Viele Leute mögen Tee!\nLena: Und Ihre Tassen sind alt!\nFrau Yilmaz: Oh! Fragen Sie nicht mich!\nLena: Marie, schau! Ihre Jacke ist grau!\nMarie: Lena! Kaiser ist auch grau!",
+              "translation": "Madame Yilmaz ! Vous aimez le thé…\nOui. Beaucoup de gens aiment le thé !\nEt vos tasses sont vieilles !\nOh ! Ce n'est pas à moi qu'il faut le demander !\nMarie, regarde ! Sa veste est grise !\nLena ! Kaiser aussi est gris !",
+              "marks": [
+                "Fragen",
+                "mich"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_modalverben"
           ]
         }
       ]
