@@ -1502,14 +1502,18 @@
       "fr": "la ville",
       "de": "die Stadt",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "J'aime cette ville.",
+      "exampleDE": "Ich mag diese Stadt."
     },
     {
       "id": "v_la_rue",
       "fr": "la rue",
       "de": "die Straße",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est une petite rue.",
+      "exampleDE": "Das ist eine kleine Straße."
     },
     {
       "id": "v_la_gare",
@@ -1517,28 +1521,36 @@
       "de": "der Bahnhof",
       "pos": "noun",
       "gender": "f",
-      "note": "Im Französischen feminin!"
+      "note": "Im Französischen feminin!",
+      "exampleFR": "Je suis devant la gare.",
+      "exampleDE": "Ich bin vor dem Bahnhof."
     },
     {
       "id": "v_le_train",
       "fr": "le train",
       "de": "der Zug",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le train part à midi.",
+      "exampleDE": "Der Zug fährt um zwölf ab."
     },
     {
       "id": "v_le_metro",
       "fr": "le métro",
       "de": "die U-Bahn",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Je prends le métro tous les jours.",
+      "exampleDE": "Ich nehme jeden Tag die U-Bahn."
     },
     {
       "id": "v_lhotel",
       "fr": "l'hôtel",
       "de": "das Hotel",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'hôtel est fermé.",
+      "exampleDE": "Das Hotel ist geschlossen."
     },
     {
       "id": "v_venir",
@@ -1568,19 +1580,25 @@
       "id": "v_vouloir",
       "fr": "vouloir",
       "de": "wollen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je veux dormir.",
+      "exampleDE": "Ich will schlafen."
     },
     {
       "id": "v_devoir",
       "fr": "devoir",
       "de": "müssen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je dois partir.",
+      "exampleDE": "Ich muss los."
     },
     {
       "id": "v_aider",
       "fr": "aider",
       "de": "helfen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "J'aide mes parents.",
+      "exampleDE": "Ich helfe meinen Eltern."
     },
     {
       "id": "v_chercher",
@@ -1594,70 +1612,92 @@
       "id": "v_trouver",
       "fr": "trouver",
       "de": "finden",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je ne trouve pas mes chaussures.",
+      "exampleDE": "Ich finde meine Schuhe nicht."
     },
     {
       "id": "v_finir",
       "fr": "finir",
       "de": "beenden, fertig werden",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je finis à cinq heures.",
+      "exampleDE": "Ich bin um fünf fertig."
     },
     {
       "id": "v_choisir",
       "fr": "choisir",
       "de": "(aus)wählen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je choisis cette veste.",
+      "exampleDE": "Ich suche mir diese Jacke aus."
     },
     {
       "id": "v_reflechir",
       "fr": "réfléchir",
       "de": "nachdenken",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Il réfléchit toujours.",
+      "exampleDE": "Er denkt immer nach."
     },
     {
       "id": "v_reussir",
       "fr": "réussir",
       "de": "schaffen, bestehen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Elle réussit l'examen.",
+      "exampleDE": "Sie besteht die Prüfung."
     },
     {
       "id": "v_grandir",
       "fr": "grandir",
       "de": "wachsen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Ton fils grandit !",
+      "exampleDE": "Dein Sohn wächst!"
     },
     {
       "id": "v_lexamen",
       "fr": "l'examen",
       "de": "die Prüfung",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'examen est demain.",
+      "exampleDE": "Die Prüfung ist morgen."
     },
     {
       "id": "v_le_projet",
       "fr": "le projet",
       "de": "das Projekt",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est un beau projet.",
+      "exampleDE": "Das ist ein schönes Projekt."
     },
     {
       "id": "v_hier",
       "fr": "hier",
       "de": "gestern",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Hier, j'ai travaillé.",
+      "exampleDE": "Gestern habe ich gearbeitet."
     },
     {
       "id": "v_deja",
       "fr": "déjà",
       "de": "schon",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Il est déjà tard.",
+      "exampleDE": "Es ist schon spät."
     },
     {
       "id": "v_le_weekend",
       "fr": "le week-end",
       "de": "das Wochenende",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le week-end, je dors.",
+      "exampleDE": "Am Wochenende schlafe ich."
     },
     {
       "id": "v_la_fete",
@@ -1672,13 +1712,17 @@
       "id": "v_rencontrer",
       "fr": "rencontrer",
       "de": "treffen, begegnen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je rencontre souvent mes voisins.",
+      "exampleDE": "Ich treffe oft meine Nachbarn."
     },
     {
       "id": "v_gagner",
       "fr": "gagner",
       "de": "gewinnen, verdienen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je ne gagne jamais !",
+      "exampleDE": "Ich gewinne nie!"
     },
     {
       "id": "v_lappartement",
