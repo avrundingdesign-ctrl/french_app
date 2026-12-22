@@ -13,66 +13,82 @@
       "fr": "salut",
       "de": "Hallo (locker)",
       "pos": "interjection",
-      "note": "Unter Freunden — auch zum Abschied."
+      "note": "Unter Freunden — auch zum Abschied.",
+      "exampleFR": "Salut, Léa !",
+      "exampleDE": "Hallo, Léa!"
     },
     {
       "id": "v_bonsoir",
       "fr": "bonsoir",
       "de": "Guten Abend",
-      "pos": "interjection"
+      "pos": "interjection",
+      "exampleFR": "Bonsoir, monsieur !",
+      "exampleDE": "Guten Abend!"
     },
     {
       "id": "v_au_revoir",
       "fr": "au revoir",
       "de": "Auf Wiedersehen",
-      "pos": "interjection"
+      "pos": "interjection",
+      "exampleFR": "Au revoir, madame !",
+      "exampleDE": "Auf Wiedersehen!"
     },
     {
       "id": "v_merci",
       "fr": "merci",
       "de": "danke",
       "pos": "interjection",
-      "exampleFR": "Merci beaucoup !",
-      "exampleDE": "Vielen Dank!"
+      "exampleFR": "Merci, madame !",
+      "exampleDE": "Danke!"
     },
     {
       "id": "v_oui",
       "fr": "oui",
       "de": "ja",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Oui, madame !",
+      "exampleDE": "Ja!"
     },
     {
       "id": "v_non",
       "fr": "non",
       "de": "nein",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Non, merci.",
+      "exampleDE": "Nein, danke."
     },
     {
       "id": "v_sil_vous_plait",
       "fr": "s'il vous plaît",
       "de": "bitte (höflich)",
       "pos": "phrase",
-      "note": "Wörtlich: „wenn es Ihnen gefällt\"."
+      "note": "Wörtlich: „wenn es Ihnen gefällt\".",
+      "exampleFR": "Oui, s'il vous plaît.",
+      "exampleDE": "Ja, bitte."
     },
     {
       "id": "v_pardon",
       "fr": "pardon",
       "de": "Entschuldigung",
-      "pos": "interjection"
+      "pos": "interjection",
+      "exampleFR": "Oh, pardon, madame !",
+      "exampleDE": "Oh, Entschuldigung!"
     },
     {
       "id": "v_je_mappelle",
       "fr": "je m'appelle",
       "de": "ich heiße",
       "pos": "phrase",
-      "exampleFR": "Je m'appelle Anna.",
-      "exampleDE": "Ich heiße Anna."
+      "exampleFR": "Je m'appelle Paul.",
+      "exampleDE": "Ich heiße Paul."
     },
     {
       "id": "v_tu_tappelles",
       "fr": "tu t'appelles",
       "de": "du heißt",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Tu t'appelles Léa ?",
+      "exampleDE": "Heißt du Léa?"
     },
     {
       "id": "v_comment",
@@ -87,40 +103,52 @@
       "fr": "monsieur",
       "de": "der Herr",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Bonjour, monsieur !",
+      "exampleDE": "Guten Tag!"
     },
     {
       "id": "v_madame",
       "fr": "madame",
       "de": "die Frau (Anrede)",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Bonjour, madame !",
+      "exampleDE": "Guten Tag!"
     },
     {
       "id": "v_et",
       "fr": "et",
       "de": "und",
-      "pos": "conjunction"
+      "pos": "conjunction",
+      "exampleFR": "Voilà Paul et Léa.",
+      "exampleDE": "Hier sind Paul und Léa."
     },
     {
       "id": "v_moi",
       "fr": "moi",
       "de": "ich (betont)",
       "pos": "pronoun",
-      "note": "Betonte Form: Moi, je m'appelle…"
+      "note": "Betonte Form: Moi, je m'appelle…",
+      "exampleFR": "Moi, je m'appelle Léa.",
+      "exampleDE": "Ich heiße Léa."
     },
     {
       "id": "v_toi",
       "fr": "toi",
       "de": "du (betont)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "Et toi ?",
+      "exampleDE": "Und du?"
     },
     {
       "id": "v_enchante",
       "fr": "enchanté",
       "de": "sehr erfreut",
       "pos": "adjective",
-      "note": "Eine Frau sagt/schreibt: enchantée."
+      "note": "Eine Frau sagt/schreibt: enchantée.",
+      "exampleFR": "Enchanté, Léa !",
+      "exampleDE": "Freut mich, Léa!"
     },
     {
       "id": "v_etre",
@@ -134,45 +162,57 @@
       "id": "v_allemand",
       "fr": "allemand(e)",
       "de": "deutsch",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Je suis allemand.",
+      "exampleDE": "Ich bin Deutscher."
     },
     {
       "id": "v_francais_adj",
       "fr": "français(e)",
       "de": "französisch",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Tu es française ?",
+      "exampleDE": "Bist du Französin?"
     },
     {
       "id": "v_fatigue",
       "fr": "fatigué(e)",
       "de": "müde",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Paul est fatigué.",
+      "exampleDE": "Paul ist müde."
     },
     {
       "id": "v_content",
       "fr": "content(e)",
       "de": "froh, zufrieden",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Léa est contente.",
+      "exampleDE": "Léa freut sich."
     },
     {
       "id": "v_ici",
       "fr": "ici",
       "de": "hier",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Paul est ici.",
+      "exampleDE": "Paul ist hier."
     },
     {
       "id": "v_aussi",
       "fr": "aussi",
       "de": "auch",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Moi aussi !",
+      "exampleDE": "Ich auch!"
     },
     {
       "id": "v_ca_va",
       "fr": "ça va",
       "de": "es geht (mir gut)",
       "pos": "phrase",
-      "exampleFR": "— Ça va ? — Oui, ça va bien.",
-      "exampleDE": "— Wie geht's? — Ja, gut."
+      "exampleFR": "Oui, ça va !",
+      "exampleDE": "Ja, alles gut!"
     },
     {
       "id": "v_avoir",
@@ -187,14 +227,18 @@
       "fr": "le chat",
       "de": "die Katze",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le chat a faim.",
+      "exampleDE": "Die Katze hat Hunger."
     },
     {
       "id": "v_le_chien",
       "fr": "le chien",
       "de": "der Hund",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Oh ! Un chien !",
+      "exampleDE": "Oh! Ein Hund!"
     },
     {
       "id": "v_un_an",
@@ -202,8 +246,8 @@
       "de": "ein Jahr",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "J'ai trente ans.",
-      "exampleDE": "Ich bin dreißig (Jahre alt).",
+      "exampleFR": "J'ai 24 ans.",
+      "exampleDE": "Ich bin 24 Jahre alt.",
       "note": "Alter: avoir + Zahl + ans — nicht mit „sein\"!"
     },
     {
@@ -219,40 +263,52 @@
       "fr": "l'âge",
       "de": "das Alter",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Quel âge as-tu ?",
+      "exampleDE": "Wie alt bist du?"
     },
     {
       "id": "v_avoir_faim",
       "fr": "avoir faim",
       "de": "Hunger haben",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "J'ai faim.",
+      "exampleDE": "Ich habe Hunger."
     },
     {
       "id": "v_avoir_soif",
       "fr": "avoir soif",
       "de": "Durst haben",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "Tu as soif ?",
+      "exampleDE": "Hast du Durst?"
     },
     {
       "id": "v_la_famille",
       "fr": "la famille",
       "de": "die Familie",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Voilà la famille !",
+      "exampleDE": "Hier ist die Familie!"
     },
     {
       "id": "v_le_pere",
       "fr": "le père",
       "de": "der Vater",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le père est fatigué.",
+      "exampleDE": "Der Vater ist müde."
     },
     {
       "id": "v_la_mere",
       "fr": "la mère",
       "de": "die Mutter",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La mère est ici.",
+      "exampleDE": "Die Mutter ist hier."
     },
     {
       "id": "v_les_parents",
@@ -260,21 +316,27 @@
       "de": "die Eltern",
       "pos": "noun",
       "gender": "m",
-      "note": "Immer Plural."
+      "note": "Immer Plural.",
+      "exampleFR": "Les parents sont contents.",
+      "exampleDE": "Die Eltern freuen sich."
     },
     {
       "id": "v_le_frere",
       "fr": "le frère",
       "de": "der Bruder",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le frère a soif.",
+      "exampleDE": "Der Bruder hat Durst."
     },
     {
       "id": "v_la_soeur",
       "fr": "la sœur",
       "de": "die Schwester",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La sœur est contente.",
+      "exampleDE": "Die Schwester freut sich."
     },
     {
       "id": "v_le_fils",
@@ -282,56 +344,72 @@
       "de": "der Sohn",
       "pos": "noun",
       "gender": "m",
-      "note": "Das s am Ende wird gesprochen: [fis]."
+      "note": "Das s am Ende wird gesprochen: [fis].",
+      "exampleFR": "Le fils a un chien.",
+      "exampleDE": "Der Sohn hat einen Hund."
     },
     {
       "id": "v_la_fille",
       "fr": "la fille",
       "de": "die Tochter; das Mädchen",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "La fille a un chat.",
+      "exampleDE": "Die Tochter hat eine Katze."
     },
     {
       "id": "v_lenfant",
       "fr": "l'enfant",
       "de": "das Kind",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "L'enfant a faim.",
+      "exampleDE": "Das Kind hat Hunger."
     },
     {
       "id": "v_un_homme",
       "fr": "un homme",
       "de": "ein Mann",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est un homme.",
+      "exampleDE": "Das ist ein Mann."
     },
     {
       "id": "v_une_femme",
       "fr": "une femme",
       "de": "eine Frau",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est une femme.",
+      "exampleDE": "Das ist eine Frau."
     },
     {
       "id": "v_un_ami",
       "fr": "un ami",
       "de": "ein Freund",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est un ami.",
+      "exampleDE": "Das ist ein Freund."
     },
     {
       "id": "v_une_amie",
       "fr": "une amie",
       "de": "eine Freundin",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "C'est une amie.",
+      "exampleDE": "Das ist eine Freundin."
     },
     {
       "id": "v_un_garcon",
       "fr": "un garçon",
       "de": "ein Junge",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le garçon a faim.",
+      "exampleDE": "Der Junge hat Hunger."
     },
     {
       "id": "v_les_gens",
@@ -339,7 +417,9 @@
       "de": "die Leute",
       "pos": "noun",
       "gender": "m",
-      "note": "Immer Plural."
+      "note": "Immer Plural.",
+      "exampleFR": "Les gens sont contents.",
+      "exampleDE": "Die Leute freuen sich."
     },
     {
       "id": "v_une_personne",
@@ -347,7 +427,9 @@
       "de": "eine Person",
       "pos": "noun",
       "gender": "f",
-      "note": "Immer feminin — auch für Männer."
+      "note": "Immer feminin — auch für Männer.",
+      "exampleFR": "La personne ici, c'est Paul.",
+      "exampleDE": "Die Person hier ist Paul."
     },
     {
       "id": "v_cest",
@@ -361,100 +443,132 @@
       "id": "v_mon",
       "fr": "mon",
       "de": "mein (m)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "C'est mon père.",
+      "exampleDE": "Das ist mein Vater."
     },
     {
       "id": "v_ma",
       "fr": "ma",
       "de": "meine (f)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "C'est ma mère.",
+      "exampleDE": "Das ist meine Mutter."
     },
     {
       "id": "v_mes",
       "fr": "mes",
       "de": "meine (Plural)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "Mes parents sont ici.",
+      "exampleDE": "Meine Eltern sind hier."
     },
     {
       "id": "v_ton",
       "fr": "ton",
       "de": "dein (m)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "Ton frère est ici ?",
+      "exampleDE": "Ist dein Bruder hier?"
     },
     {
       "id": "v_ta",
       "fr": "ta",
       "de": "deine (f)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "C'est ta sœur ?",
+      "exampleDE": "Ist das deine Schwester?"
     },
     {
       "id": "v_tes",
       "fr": "tes",
       "de": "deine (Plural)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "Tes parents sont ici ?",
+      "exampleDE": "Sind deine Eltern hier?"
     },
     {
       "id": "v_son",
       "fr": "son",
       "de": "sein/ihr (m)",
       "pos": "pronoun",
-      "note": "Richtet sich nach dem Nomen, nicht nach der Person: son père = sein ODER ihr Vater."
+      "note": "Richtet sich nach dem Nomen, nicht nach der Person: son père = sein ODER ihr Vater.",
+      "exampleFR": "C'est son père.",
+      "exampleDE": "Das ist sein Vater."
     },
     {
       "id": "v_sa",
       "fr": "sa",
       "de": "seine/ihre (f)",
-      "pos": "pronoun"
+      "pos": "pronoun",
+      "exampleFR": "C'est sa mère.",
+      "exampleDE": "Das ist ihre Mutter."
     },
     {
       "id": "v_grand",
       "fr": "grand(e)",
       "de": "groß",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Thomas est grand.",
+      "exampleDE": "Thomas ist groß."
     },
     {
       "id": "v_petit",
       "fr": "petit(e)",
       "de": "klein",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Le chat est petit.",
+      "exampleDE": "Die Katze ist klein."
     },
     {
       "id": "v_jeune",
       "fr": "jeune",
       "de": "jung",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Elle est jeune.",
+      "exampleDE": "Sie ist jung."
     },
     {
       "id": "v_vieux",
       "fr": "vieux / vieille",
       "de": "alt",
       "pos": "adjective",
-      "note": "vieux (m), vieille (f)"
+      "note": "vieux (m), vieille (f)",
+      "exampleFR": "L'homme est vieux.",
+      "exampleDE": "Der Mann ist alt."
     },
     {
       "id": "v_beau",
       "fr": "beau / belle",
       "de": "schön",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Elle est belle.",
+      "exampleDE": "Sie ist schön."
     },
     {
       "id": "v_gentil",
       "fr": "gentil(le)",
       "de": "nett",
-      "pos": "adjective"
+      "pos": "adjective",
+      "exampleFR": "Elle est gentille.",
+      "exampleDE": "Sie ist nett."
     },
     {
       "id": "v_sympa",
       "fr": "sympa",
       "de": "sympathisch",
       "pos": "adjective",
-      "note": "Umgangssprachlich; im Singular unveränderlich."
+      "note": "Umgangssprachlich; im Singular unveränderlich.",
+      "exampleFR": "Thomas est sympa.",
+      "exampleDE": "Thomas ist sympathisch."
     },
     {
       "id": "v_tres",
       "fr": "très",
       "de": "sehr",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Je suis très fatigué.",
+      "exampleDE": "Ich bin sehr müde."
     },
     {
       "id": "v_zero",
