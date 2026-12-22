@@ -710,7 +710,8 @@
           "fr": "Demain, Jenny prend l'avion pour les États-Unis."
         }
       ],
-      "typicalMistake": "« Je vais à Berlin » ne se dit pas « Ich fahre in Berlin » (ça veut dire « je roule dans Berlin ») : pour aller vers une ville ou un pays, c'est **nach** — « Ich fahre **nach** Berlin ». Avec **in**, on y est déjà : « Ich bin **in** Berlin ». Et pour l'origine, « je viens de France », c'est « Ich komme **aus** Frankreich », pas « von Frankreich »."
+      "typicalMistake": "« Je vais à Berlin » ne se dit pas « Ich fahre in Berlin » (ça veut dire « je roule dans Berlin ») : pour aller vers une ville ou un pays, c'est **nach** — « Ich fahre **nach** Berlin ». Avec **in**, on y est déjà : « Ich bin **in** Berlin ». Et pour l'origine, « je viens de France », c'est « Ich komme **aus** Frankreich », pas « von Frankreich ».",
+      "opensAfter": "de_a1_leute_l1"
     },
     {
       "id": "de_g_dativ",

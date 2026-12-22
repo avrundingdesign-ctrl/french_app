@@ -1373,6 +1373,221 @@
     "v_grandir": {
       "exampleFR": "Les enfants grandissent.",
       "exampleDE": "Kinder wachsen."
+    },
+    "v_le_nom": {
+      "de": "der Name",
+      "exampleDE": "Mein Name ist Laurent.",
+      "exampleFR": "Mon nom, c'est Laurent."
+    },
+    "v_le_prenom": {
+      "de": "der Vorname",
+      "exampleDE": "Mein Vorname ist Jenny.",
+      "exampleFR": "Mon prénom, c'est Jenny."
+    },
+    "v_le_pays": {
+      "de": "das Land",
+      "exampleDE": "Mein Land ist Frankreich.",
+      "exampleFR": "Mon pays, c'est la France."
+    },
+    "v_la_langue": {
+      "de": "die Sprache",
+      "exampleDE": "Welche Sprache sprichst du?",
+      "exampleFR": "Tu parles quelle langue ?"
+    },
+    "v_lallemagne": {
+      "de": "Deutschland",
+      "exampleDE": "Kommst du aus Deutschland?",
+      "exampleFR": "Tu viens d'Allemagne ?"
+    },
+    "v_la_france": {
+      "de": "Frankreich",
+      "exampleDE": "Ich komme aus Frankreich.",
+      "exampleFR": "Je viens de France."
+    },
+    "v_lautriche": {
+      "de": "Österreich",
+      "exampleDE": "Carlos war in Österreich.",
+      "exampleFR": "Carlos est allé en Autriche."
+    },
+    "v_la_suisse": {
+      "de": "die Schweiz",
+      "exampleDE": "Das ist die Schweiz.",
+      "exampleFR": "C'est la Suisse."
+    },
+    "v_litalie": {
+      "de": "Italien",
+      "exampleDE": "Warst du schon in Italien?",
+      "exampleFR": "Tu es déjà allé en Italie ?"
+    },
+    "v_lespagne": {
+      "de": "Spanien",
+      "exampleDE": "Carlos kommt aus Spanien.",
+      "exampleFR": "Carlos vient d'Espagne."
+    },
+    "v_les_etats_unis": {
+      "de": "die USA",
+      "exampleDE": "Jenny kommt aus den USA.",
+      "exampleFR": "Jenny vient des États-Unis."
+    },
+    "v_langlais": {
+      "de": "Englisch",
+      "exampleDE": "Jenny spricht Englisch.",
+      "exampleFR": "Jenny parle anglais."
+    },
+    "v_le_metier": {
+      "de": "der Beruf",
+      "exampleDE": "Was ist dein Beruf?",
+      "exampleFR": "Quel est ton métier ?"
+    },
+    "v_le_professeur": {
+      "de": "der Lehrer / die Lehrerin",
+      "exampleDE": "Frau Klein ist Lehrerin.",
+      "exampleFR": "Madame Klein est professeure."
+    },
+    "v_letudiant": {
+      "de": "der Student / die Studentin",
+      "exampleDE": "Lena ist Studentin.",
+      "exampleFR": "Lena est étudiante."
+    },
+    "v_le_cuisinier": {
+      "de": "der Koch / die Köchin",
+      "exampleDE": "Tom ist Koch.",
+      "exampleFR": "Tom est cuisinier."
+    },
+    "v_le_vendeur": {
+      "de": "der Verkäufer / die Verkäuferin",
+      "exampleDE": "Frau Yilmaz ist Verkäuferin.",
+      "exampleFR": "Madame Yilmaz est vendeuse."
+    },
+    "v_lingenieur": {
+      "de": "der Ingenieur / die Ingenieurin",
+      "exampleDE": "Carlos ist Ingenieur.",
+      "exampleFR": "Carlos est ingénieur."
+    },
+    "v_linfirmier": {
+      "de": "der Krankenpfleger / die Krankenpflegerin",
+      "exampleDE": "Marie ist Krankenpflegerin.",
+      "exampleFR": "Marie est infirmière."
+    },
+    "v_le_bureau": {
+      "de": "das Büro",
+      "exampleDE": "Das ist mein Büro.",
+      "exampleFR": "C'est mon bureau."
+    },
+    "v_ladresse": {
+      "de": "die Adresse",
+      "exampleDE": "Wie ist Ihre Adresse?",
+      "exampleFR": "Quelle est votre adresse ?"
+    },
+    "v_le_numero_de_telephone": {
+      "de": "die Telefonnummer",
+      "exampleDE": "Wie ist deine Telefonnummer?",
+      "exampleFR": "Quel est ton numéro de téléphone ?"
+    },
+    "v_marie": {
+      "de": "verheiratet",
+      "exampleDE": "Sind Sie verheiratet?",
+      "exampleFR": "Vous êtes mariée ?"
+    },
+    "v_celibataire": {
+      "de": "ledig",
+      "exampleDE": "Marie ist ledig.",
+      "exampleFR": "Marie est célibataire."
+    },
+    "v_le_bus": {
+      "de": "der Bus",
+      "exampleDE": "Wo ist der Bus?",
+      "exampleFR": "Où est le bus ?"
+    },
+    "v_larret_de_bus": {
+      "de": "die Bushaltestelle",
+      "exampleDE": "Wo ist die Bushaltestelle?",
+      "exampleFR": "Où est l'arrêt de bus ?"
+    },
+    "v_la_voiture": {
+      "de": "das Auto",
+      "exampleDE": "Hast du ein Auto?",
+      "exampleFR": "Tu as une voiture ?"
+    },
+    "v_le_velo": {
+      "de": "das Fahrrad",
+      "exampleDE": "Ich habe ein Fahrrad.",
+      "exampleFR": "J'ai un vélo."
+    },
+    "v_a_pied": {
+      "de": "zu Fuß",
+      "exampleDE": "Ich gehe zu Fuß.",
+      "exampleFR": "Je vais à pied."
+    },
+    "v_lavion": {
+      "de": "das Flugzeug",
+      "exampleDE": "Kommst du mit dem Flugzeug?",
+      "exampleFR": "Tu viens en avion ?"
+    },
+    "v_la_capitale": {
+      "de": "die Hauptstadt",
+      "exampleDE": "Berlin ist die Hauptstadt.",
+      "exampleFR": "Berlin est la capitale."
+    },
+    "v_la_belgique": {
+      "de": "Belgien",
+      "exampleDE": "Wir fahren nach Belgien.",
+      "exampleFR": "Nous allons en Belgique."
+    },
+    "v_le_canada": {
+      "de": "Kanada",
+      "exampleDE": "Jenny reist nach Kanada.",
+      "exampleFR": "Jenny part au Canada."
+    },
+    "v_le_japon": {
+      "de": "Japan",
+      "exampleDE": "Wir reisen nach Japan.",
+      "exampleFR": "Nous partons au Japon."
+    },
+    "v_le_billet": {
+      "de": "die Fahrkarte",
+      "exampleDE": "Hier ist meine Fahrkarte.",
+      "exampleFR": "Voici mon billet."
+    },
+    "v_le_depart": {
+      "de": "die Abfahrt",
+      "exampleDE": "Die Abfahrt ist um acht Uhr.",
+      "exampleFR": "Le départ est à huit heures."
+    },
+    "v_larrivee": {
+      "de": "die Ankunft",
+      "exampleDE": "Die Ankunft ist um sieben Uhr.",
+      "exampleFR": "L'arrivée est à sept heures."
+    },
+    "v_la_voie": {
+      "de": "das Gleis",
+      "exampleDE": "Wo ist das Gleis?",
+      "exampleFR": "Où est la voie ?"
+    },
+    "v_partir": {
+      "de": "abfahren",
+      "exampleDE": "Der Zug fährt um acht Uhr ab.",
+      "exampleFR": "Le train part à huit heures."
+    },
+    "v_arriver": {
+      "de": "ankommen",
+      "exampleDE": "Wann kommst du an?",
+      "exampleFR": "Tu arrives quand ?"
+    },
+    "v_comprendre": {
+      "de": "verstehen",
+      "exampleDE": "Verstehst du Deutsch?",
+      "exampleFR": "Tu comprends l'allemand ?"
+    },
+    "v_un_peu": {
+      "de": "ein bisschen",
+      "exampleDE": "Ja, ein bisschen.",
+      "exampleFR": "Oui, un peu."
+    },
+    "v_bien": {
+      "de": "gut",
+      "exampleDE": "Du sprichst gut Deutsch.",
+      "exampleFR": "Tu parles bien allemand."
     }
   }
 }

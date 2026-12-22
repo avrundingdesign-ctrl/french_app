@@ -11907,230 +11907,247 @@
       "title": "Leute & Länder — Gens et pays",
       "level": "A1",
       "icon": "globe.europe.africa",
+      "goal": "Je sais dire d'où je viens, ce que je fais et comment je me déplace.",
+      "postcard": {
+        "motif": "church",
+        "from": "Hugo",
+        "fr": "Salut, Marie ! Berlin, c'est super ! Maintenant, je comprends un peu l'allemand. Et un peu le chat !",
+        "de": "Hallo, Marie! Berlin ist super! Ich verstehe jetzt ein bisschen Deutsch. Und ein bisschen Katze!"
+      },
       "lessons": [
         {
           "id": "de_a1_leute_l1",
           "title": "Länder und Sprachen — Pays et langues",
-          "grammar": [
-            "de_g_lokal"
-          ],
+          "kind": "words",
           "newVocab": [
             "v_le_nom",
             "v_le_prenom",
             "v_le_pays",
-            "v_la_france",
+            "v_la_langue",
             "v_lallemagne",
+            "v_la_france",
             "v_lautriche",
             "v_la_suisse",
             "v_litalie",
             "v_lespagne",
             "v_les_etats_unis",
-            "v_la_langue",
             "v_langlais"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Les nouveaux",
+              "context": "Mardi soir, au cours d'allemand. Il y a deux nouveaux.",
+              "passage": "Frau Klein: Guten Abend! Wie ist Ihr Name?\nCarlos: Ich heiße Carlos und komme aus Spanien!\nJenny: Mein Vorname ist Jenny. Ich komme aus den USA.\nCarlos: Und du? Kommst du aus Deutschland?\nMarie: Ich? Nein! Aus Frankreich!\nCarlos: Aber dein Deutsch ist sehr gut!\nMarie: Danke! Ich spreche jeden Tag mit Kaiser.",
+              "translation": "Bonsoir ! Quel est votre nom ?\nJe m'appelle Carlos et je viens d'Espagne !\nMon prénom, c'est Jenny. Je viens des États-Unis.\nEt toi ? Tu viens d'Allemagne ?\nMoi ? Non ! De France !\nMais ton allemand est très bon !\nMerci ! Je parle à Kaiser tous les jours.",
+              "vocab": [
+                "v_le_nom",
+                "v_le_prenom",
+                "v_lespagne",
+                "v_les_etats_unis",
+                "v_lallemagne",
+                "v_la_france"
+              ],
+              "marks": [
+                "gut"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_nom",
                 "v_le_prenom",
                 "v_le_pays",
-                "v_la_france"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Frankreich ist ein ___, Lyon ist eine Stadt.",
-              "answer": "Land",
-              "translation": "La France est un pays, Lyon est une ville.",
-              "vocab": [
-                "v_le_pays",
-                "v_la_france"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Marie kommt von Frankreich.",
-              "answer": "Marie kommt aus Frankreich.",
-              "distractors": [
-                "Marie kommt in Frankreich.",
-                "Marie kommt aus der Frankreich."
-              ],
-              "translation": "Marie vient de France.",
-              "hint": "« venir de » + pays → aus",
-              "vocab": [
-                "v_la_france"
+                "v_la_langue"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_lallemagne",
+                "v_la_france",
                 "v_lautriche",
-                "v_la_suisse",
-                "v_litalie"
+                "v_la_suisse"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Marie wohnt jetzt ___ Deutschland.",
-              "answer": "in",
-              "choices": [
-                "in",
-                "aus",
-                "nach"
+              "type": "mcSentence",
+              "question": "Qu'est-ce que Carlos croit d'abord ?",
+              "answer": "Que Marie est allemande",
+              "distractors": [
+                "Que Marie est professeure",
+                "Que Marie est espagnole"
               ],
-              "translation": "Maintenant, Marie habite en Allemagne.",
               "vocab": [
                 "v_lallemagne"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Frau Keller kommt ___.",
-              "answer": "aus der Schweiz",
-              "choices": [
-                "aus der Schweiz",
-                "aus die Schweiz",
-                "aus Schweiz"
-              ],
-              "translation": "Madame Keller vient de Suisse.",
-              "hint": "die Schweiz : un des rares pays avec article (bloc à retenir)",
+              "type": "tip",
+              "passageTitle": "Ich komme aus …",
+              "text": "Pour dire d'où tu viens, prends aus. La plupart des pays n'ont pas d'article ; la Suisse et les États-Unis, si : aus der Schweiz, aus den USA.",
+              "fr": "Je viens de France.\nJenny vient des États-Unis.",
+              "de": "Ich komme aus Frankreich.\nJenny kommt aus den USA.",
+              "rule": "de_g_lokal",
               "vocab": [
-                "v_la_suisse"
+                "v_la_france",
+                "v_les_etats_unis"
               ]
             },
             {
-              "type": "translate",
-              "fr": "J'habite en Autriche, à Vienne.",
-              "de": "Ich wohne in Österreich, in Wien.",
-              "altAnswers": [
-                "Ich wohne in Wien, in Österreich.",
-                "Ich lebe in Österreich, in Wien.",
-                "Ich lebe in Wien, in Österreich."
+              "type": "cloze",
+              "text": "Marie kommt ___ Frankreich.",
+              "answer": "aus",
+              "translation": "Marie vient de France.",
+              "choices": [
+                "aus",
+                "in",
+                "nach"
               ],
-              "hint": "Vienne = Wien",
               "vocab": [
-                "v_lautriche"
+                "v_la_france"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Mein ___ ist Marie.",
+              "answer": "Vorname",
+              "translation": "Mon prénom, c'est Marie.",
+              "vocab": [
+                "v_le_prenom"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "La pause",
+              "context": "Pendant la pause, Jenny pose beaucoup de questions.",
+              "passage": "Jenny: Carlos, welche Sprachen sprichst du?\nCarlos: Spanisch, Englisch und Italienisch.\nJenny: Warst du schon in Italien?\nCarlos: Ja! Und in Österreich, und in der Schweiz!\nJenny: Und du, Marie?\nMarie: Ich spreche Französisch, Deutsch … und Katze.",
+              "translation": "Carlos, tu parles quelles langues ?\nL'espagnol, l'anglais et l'italien.\nTu es déjà allé en Italie ?\nOui ! Et en Autriche, et en Suisse !\nEt toi, Marie ?\nJe parle français, allemand… et chat.",
+              "vocab": [
+                "v_langlais",
+                "v_litalie",
+                "v_lautriche",
+                "v_la_suisse"
+              ],
+              "marks": [
+                "Sprachen",
+                "Spanisch",
+                "Italienisch"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
+                "v_litalie",
                 "v_lespagne",
                 "v_les_etats_unis",
-                "v_la_langue",
                 "v_langlais"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Quelle « langue » bizarre parle Marie ?",
+              "answer": "Le chat",
+              "distractors": [
+                "L'italien",
+                "L'espagnol"
+              ],
+              "vocab": [
+                "v_la_langue"
               ]
             },
             {
               "type": "matching",
               "vocab": [
-                "v_la_france",
                 "v_lallemagne",
+                "v_la_france",
                 "v_lautriche",
                 "v_la_suisse",
-                "v_litalie",
                 "v_lespagne"
               ]
             },
             {
               "type": "cloze",
-              "text": "Woher kommt ihr? — Wir kommen ___ Italien.",
-              "answer": "aus",
-              "translation": "D'où venez-vous ? — Nous venons d'Italie.",
+              "text": "Jenny spricht ___.",
+              "answer": "Englisch",
+              "translation": "Jenny parle anglais.",
               "vocab": [
-                "v_litalie"
+                "v_langlais"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "sprechen",
-              "person": 2,
-              "translation": "il/elle parle (une langue)",
-              "hint": "e → i avec du et er/sie"
-            },
-            {
-              "type": "translate",
-              "fr": "Mon frère habite aux États-Unis.",
-              "de": "Mein Bruder wohnt in den USA.",
-              "altAnswers": [
-                "Mein Bruder lebt in den USA."
-              ],
-              "hint": "aux États-Unis = in den USA (bloc à retenir)",
+              "type": "tip",
+              "passageTitle": "sp au début",
+              "text": "Au début d'un mot, sp se prononce « chp ».",
+              "fr": "la langue\nl'Espagne",
+              "de": "die Sprache\nSpanien",
               "vocab": [
-                "v_les_etats_unis"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Am Sonntag fährt Marie nach Lyon.",
-              "fr": "Dimanche, Marie va à Lyon."
-            },
-            {
-              "type": "reading",
-              "context": "Premier jour au cours d'allemand à Berlin : les participants se présentent.",
-              "passageTitle": "Im Deutschkurs",
-              "passage": "Marie: Mein Vorname ist Marie, mein Nachname ist Dubois. Ich komme aus Frankreich, aus Lyon. Jetzt wohne ich in Berlin.\nCarlos: Ich heiße Carlos Ruiz. Ich komme aus Spanien, aus Madrid. Ich spreche Spanisch und Englisch.\nAnna: Ich komme aus der Schweiz, aus Lugano. Ich spreche Italienisch.\nJenny: Hallo! Ich komme aus den USA. Meine Eltern wohnen in New York.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "D'où vient Anna ?",
-                  "answer": "De Suisse",
-                  "distractors": [
-                    "D'Italie",
-                    "D'Autriche"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Madrid ist in ___.",
-                  "answer": "Spanien",
-                  "translation": "Madrid est en Espagne.",
-                  "hint": "Regarde dans le texte (Carlos).",
-                  "vocab": [
-                    "v_lespagne"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Jenny vient des États-Unis.",
-                  "de": "Jenny kommt aus den USA.",
-                  "altAnswers": [
-                    "Sie kommt aus den USA.",
-                    "Jenny ist aus den USA.",
-                    "Sie ist aus den USA."
-                  ],
-                  "vocab": [
-                    "v_les_etats_unis"
-                  ]
-                }
+                "v_la_langue",
+                "v_lespagne"
               ]
             },
             {
               "type": "listening",
-              "context": "À une fête, Lena présente Marie à Ben, un ami de Paul.",
-              "audioScript": "Ben, das ist Marie. — Hallo Marie! Woher kommst du? — Ich komme aus Frankreich, aus Lyon. — Und welche Sprachen sprichst du? — Französisch, Englisch und Deutsch.",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Carlos kommt aus Spanien.",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Quelles langues Marie parle-t-elle ?",
-                  "answer": "Français, anglais et allemand",
-                  "distractors": [
-                    "Français et allemand",
-                    "Français, anglais et italien"
+                  "type": "cloze",
+                  "text": "Carlos kommt aus ___.",
+                  "answer": "Spanien",
+                  "translation": "Carlos vient d'Espagne.",
+                  "vocab": [
+                    "v_lespagne"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich komme aus Frankreich, aus Lyon.",
-                  "fr": "Je viens de France, de Lyon."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Welche Sprachen sprichst du?",
-                  "fr": "Quelles langues parles-tu ?"
                 }
+              ],
+              "vocab": [
+                "v_lespagne"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "Tu parles espagnol ?",
+              "de": "Sprichst du Spanisch?",
+              "vocab": [
+                "v_lespagne"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Ici, nous parlons trois langues",
+              "de": "Hier sprechen wir drei Sprachen",
+              "altAnswers": [
+                "Wir sprechen hier drei Sprachen",
+                "Drei Sprachen sprechen wir hier",
+                "Wir sprechen drei Sprachen hier"
+              ],
+              "vocab": [
+                "v_la_langue"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je viens de France.",
+              "de": "Ich komme aus Frankreich.",
+              "altAnswers": [
+                "Aus Frankreich komme ich.",
+                "Ich bin aus Frankreich.",
+                "Aus Frankreich bin ich."
+              ],
+              "vocab": [
+                "v_la_france"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Est-ce que tu parles anglais ?",
+              "de": "Sprichst du Englisch?",
+              "altAnswers": [
+                "Kannst du Englisch?"
+              ],
+              "vocab": [
+                "v_langlais"
               ]
             }
           ]
@@ -12138,8 +12155,9 @@
         {
           "id": "de_a1_leute_l2",
           "title": "Was sind Sie von Beruf? — Les métiers",
+          "kind": "sentences",
           "grammar": [
-            "de_g_heissen"
+            "de_g_lokal"
           ],
           "newVocab": [
             "v_le_metier",
@@ -12157,6 +12175,23 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Le premier jour",
+              "context": "Marie a eu le poste ! C'est son premier jour à l'hôpital. Au bureau, un monsieur remplit une fiche.",
+              "passage": "Ein Mann: Guten Morgen! Was sind Sie von Beruf?\nMarie: Ich bin Krankenpflegerin.\nEin Mann: Und wie ist Ihre Adresse?\nMarie: Lindenstraße acht, in Berlin.\nEin Mann: Sind Sie verheiratet oder ledig?\nMarie: Ledig. Aber manchmal habe ich eine Katze.\nEin Mann: Manchmal? Hm …",
+              "translation": "Bonjour ! Quelle est votre profession ?\nJe suis infirmière.\nEt quelle est votre adresse ?\n8, Lindenstraße, à Berlin.\nVous êtes mariée ou célibataire ?\nCélibataire. Mais parfois, j'ai un chat.\nParfois ? Hum…",
+              "vocab": [
+                "v_le_metier",
+                "v_linfirmier",
+                "v_ladresse",
+                "v_marie",
+                "v_celibataire"
+              ],
+              "marks": [
+                "Lindenstraße"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_metier",
@@ -12166,47 +12201,34 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Frau Wolf, was sind Sie von Beruf? — Ich bin ___.",
-              "answer": "Lehrerin",
-              "choices": [
-                "Lehrerin",
-                "ein Lehrer",
-                "die Lehrerin"
-              ],
-              "translation": "Madame Wolf, quel est votre métier ? — Je suis professeure.",
-              "hint": "Métier après « sein » : sans article. Une femme → -in.",
+              "type": "tip",
+              "passageTitle": "Tom ist Koch",
+              "text": "Comme en français, pas d'article devant ton métier. Au féminin, ajoute -in, parfois avec un tréma : der Koch, die Köchin.",
+              "fr": "Tom est cuisinier.\nLena est étudiante.",
+              "de": "Tom ist Koch.\nLena ist Studentin.",
               "vocab": [
-                "v_le_metier",
-                "v_le_professeur"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich bin ein Student.",
-              "answer": "Ich bin Student.",
-              "distractors": [
-                "Ich bin der Student.",
-                "Ich bin einen Student."
-              ],
-              "translation": "Je suis étudiant.",
-              "hint": "Avec un métier ou « étudiant » : pas d'article.",
-              "vocab": [
+                "v_le_cuisinier",
                 "v_letudiant"
               ]
             },
             {
               "type": "cloze",
-              "text": "Tom ist ___. Er kocht im Restaurant.",
-              "answer": "Koch",
-              "choices": [
-                "Koch",
-                "Kellner",
-                "Lehrer"
-              ],
-              "translation": "Tom est cuisinier. Il cuisine au restaurant.",
+              "text": "Lena ist ___.",
+              "answer": "Studentin",
+              "translation": "Lena est étudiante.",
               "vocab": [
-                "v_le_cuisinier"
+                "v_letudiant"
+              ],
+              "hint": "der Student"
+            },
+            {
+              "type": "cloze",
+              "text": "Tom ist ___ von Beruf.",
+              "answer": "Koch",
+              "translation": "Tom est cuisinier de métier.",
+              "vocab": [
+                "v_le_cuisinier",
+                "v_le_metier"
               ]
             },
             {
@@ -12219,42 +12241,15 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Mein Bruder arbeitet im Supermarkt. Er ist ___.",
-              "answer": "Verkäufer",
-              "translation": "Mon frère travaille au supermarché. Il est vendeur.",
-              "hint": "(vendeur)",
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Frau Yilmaz est vendeuse. »",
+              "answer": "Frau Yilmaz ist Verkäuferin.",
+              "distractors": [
+                "Frau Yilmaz ist Verkäufer.",
+                "Frau Yilmaz hat Verkäuferin."
+              ],
               "vocab": [
                 "v_le_vendeur"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Je suis infirmière.",
-              "de": "Ich bin Krankenpflegerin.",
-              "altAnswers": [
-                "Ich bin Krankenschwester.",
-                "Ich bin Pflegerin.",
-                "Ich bin Pflegefachfrau."
-              ],
-              "hint": "une femme → -in",
-              "vocab": [
-                "v_linfirmier"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "arbeiten",
-              "person": 1,
-              "translation": "tu travailles",
-              "hint": "radical en -t → on ajoute -e-"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Lena und Marie arbeiten im Büro.",
-              "fr": "Lena et Marie travaillent au bureau.",
-              "vocab": [
-                "v_le_bureau"
               ]
             },
             {
@@ -12267,112 +12262,97 @@
               ]
             },
             {
-              "type": "matching",
+              "type": "tip",
+              "passageTitle": "in ou nach",
+              "text": "in Berlin : tu y es. nach Berlin : tu y vas. C'est pareil pour une ville et pour un pays.",
+              "fr": "J'habite à Berlin.\nJe pars en Italie.",
+              "de": "Ich wohne in Berlin.\nIch reise nach Italien.",
+              "rule": "de_g_lokal",
               "vocab": [
-                "v_le_professeur",
-                "v_letudiant",
-                "v_le_cuisinier",
-                "v_le_vendeur",
-                "v_lingenieur",
-                "v_linfirmier"
+                "v_litalie"
               ]
             },
             {
               "type": "cloze",
-              "text": "Wie ist Ihre ___? — Bergstraße 12, Berlin.",
+              "text": "Carlos arbeitet ___ Deutschland.",
+              "answer": "in",
+              "translation": "Carlos travaille en Allemagne.",
+              "choices": [
+                "in",
+                "nach",
+                "aus"
+              ],
+              "vocab": [
+                "v_lallemagne",
+                "v_travailler"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Sind Sie ___?",
+              "answer": "verheiratet",
+              "translation": "Vous êtes marié ?",
+              "vocab": [
+                "v_marie"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Quelle est votre profession ?",
+              "de": "Was sind Sie von Beruf",
+              "vocab": [
+                "v_le_metier"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wie ist Ihre ___?",
               "answer": "Adresse",
-              "translation": "Quelle est votre adresse ? — 12, Bergstraße, Berlin.",
+              "translation": "Quelle est votre adresse ?",
               "vocab": [
                 "v_ladresse"
               ]
             },
             {
+              "type": "matching",
+              "vocab": [
+                "v_le_metier",
+                "v_le_bureau",
+                "v_ladresse",
+                "v_marie",
+                "v_celibataire"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Le premier jour",
+              "context": "Marie a eu le poste ! C'est son premier jour à l'hôpital. Au bureau, un monsieur remplit une fiche.",
+              "passage": "Ein Mann: Guten Morgen! Was sind Sie von Beruf?\nMarie: Ich bin Krankenpflegerin.\nEin Mann: Und wie ist Ihre Adresse?\nMarie: Lindenstraße acht, in Berlin.\nEin Mann: Sind Sie verheiratet oder ledig?\nMarie: Ledig. Aber manchmal habe ich eine Katze.\nEin Mann: Manchmal? Hm …",
+              "translation": "Bonjour ! Quelle est votre profession ?\nJe suis infirmière.\nEt quelle est votre adresse ?\n8, Lindenstraße, à Berlin.\nVous êtes mariée ou célibataire ?\nCélibataire. Mais parfois, j'ai un chat.\nParfois ? Hum…",
+              "vocab": [
+                "v_le_metier",
+                "v_linfirmier"
+              ]
+            },
+            {
               "type": "translate",
-              "fr": "Quel est ton numéro de téléphone ?",
-              "de": "Wie ist deine Telefonnummer?",
+              "fr": "Je suis étudiant.",
+              "de": "Ich bin Student.",
+              "vocab": [
+                "v_letudiant"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Mon père travaille à Lyon.",
+              "de": "Mein Vater arbeitet in Lyon.",
               "altAnswers": [
-                "Was ist deine Telefonnummer?",
-                "Wie ist deine Nummer?",
-                "Was ist deine Nummer?",
-                "Wie lautet deine Telefonnummer?",
-                "Welche Telefonnummer hast du?"
+                "In Lyon arbeitet mein Vater."
               ],
               "vocab": [
-                "v_le_numero_de_telephone"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie s'inscrit dans un club de sport à Berlin. Voici son formulaire.",
-              "passageTitle": "Anmeldung — Sportclub Berlin",
-              "passage": "Name: Dubois\nVorname: Marie\nNationalität: französisch\nAdresse: Bergstraße 12, 10115 Berlin\nTelefonnummer: 0176 24 53 98 10\nFamilienstand: ledig\nBeruf: Ingenieurin\nSprachen: Französisch, Englisch, Deutsch",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Marie est-elle mariée ?",
-                  "answer": "Non, elle est célibataire.",
-                  "distractors": [
-                    "Oui, elle est mariée.",
-                    "Le formulaire ne le dit pas."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Die ___ von Marie ist 0176 24 53 98 10.",
-                  "answer": "Telefonnummer",
-                  "altAnswers": [
-                    "Nummer"
-                  ],
-                  "translation": "Le numéro de téléphone de Marie est le 0176 24 53 98 10.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_le_numero_de_telephone"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie n'est pas étudiante, elle est ingénieure.",
-                  "de": "Marie ist keine Studentin, sie ist Ingenieurin.",
-                  "altAnswers": [
-                    "Marie ist nicht Studentin, sie ist Ingenieurin.",
-                    "Sie ist keine Studentin, sie ist Ingenieurin.",
-                    "Sie ist nicht Studentin, sie ist Ingenieurin.",
-                    "Marie ist keine Studentin, sondern Ingenieurin.",
-                    "Sie ist keine Studentin, sondern Ingenieurin.",
-                    "Marie ist nicht Studentin, sondern Ingenieurin.",
-                    "Sie ist nicht Studentin, sondern Ingenieurin."
-                  ],
-                  "vocab": [
-                    "v_letudiant",
-                    "v_lingenieur"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Paul s'inscrit aussi au club de sport. L'employé lui pose des questions.",
-              "audioScript": "Wie ist Ihr Name? — Paul Becker. — Und was sind Sie von Beruf? — Ich bin Lehrer. — Sind Sie verheiratet? — Nein, ich bin ledig. — Danke, Herr Becker!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quel est le métier de Paul ?",
-                  "answer": "Professeur",
-                  "distractors": [
-                    "Étudiant",
-                    "Cuisinier"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Was sind Sie von Beruf?",
-                  "fr": "Quel est votre métier ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Nein, ich bin ledig.",
-                  "fr": "Non, je suis célibataire."
-                }
+                "v_travailler",
+                "v_le_pere"
               ]
             }
           ]
@@ -12380,10 +12360,7 @@
         {
           "id": "de_a1_leute_l3",
           "title": "Unterwegs — Se déplacer",
-          "grammar": [
-            "de_g_lokal",
-            "de_g_dativ_wendungen"
-          ],
+          "kind": "story",
           "newVocab": [
             "v_le_bus",
             "v_larret_de_bus",
@@ -12398,96 +12375,72 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "À l'arrêt de bus",
+              "context": "Deuxième jour de travail. Marie attend le bus depuis longtemps. Tom arrive avec Bruno.",
+              "passage": "Marie: Wo ist der Bus? Es ist Viertel nach sieben!\nTom: Guten Morgen! Heute fährt kein Bus.\nMarie: Oh nein! Hast du ein Auto?\nTom: Nein, aber ich habe ein Fahrrad.\nMarie: Für zwei Personen und einen Hund?!\nTom: Nein, nein. Bruno geht zu Fuß.",
+              "translation": "Où est le bus ? Il est sept heures et quart !\nBonjour ! Il n'y a pas de bus, aujourd'hui.\nOh non ! Tu as une voiture ?\nNon, mais j'ai un vélo.\nPour deux personnes et un chien ?!\nMais non. Bruno, lui, va à pied.",
+              "vocab": [
+                "v_le_bus",
+                "v_la_voiture",
+                "v_le_velo",
+                "v_a_pied"
+              ],
+              "marks": [
+                "fährt"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_bus",
                 "v_larret_de_bus",
-                "v_la_voiture"
+                "v_la_voiture",
+                "v_le_velo",
+                "v_a_pied"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Fährst du mit dem Bus nach Hause?",
-              "fr": "Tu rentres à la maison en bus ?",
+              "type": "mcSentence",
+              "question": "Comment Marie va-t-elle au travail, ce matin ?",
+              "answer": "À vélo avec Tom",
+              "distractors": [
+                "En bus avec Bruno",
+                "En voiture avec Tom"
+              ],
+              "vocab": [
+                "v_le_velo"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "mit dem Bus",
+              "text": "Pour dire comment tu te déplaces : mit dem devant un nom en der ou das, mit der devant un nom en die.",
+              "fr": "Je prends le bus.\nNous prenons le métro.",
+              "de": "Ich fahre mit dem Bus.\nWir fahren mit der U-Bahn.",
+              "rule": "de_g_dativ_wendungen",
               "vocab": [
                 "v_le_bus"
               ]
             },
             {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_le_velo",
-                "v_a_pied",
-                "v_lavion"
-              ]
-            },
-            {
               "type": "cloze",
-              "text": "Lena kommt heute ___ Fuß.",
-              "answer": "zu",
+              "text": "Tom fährt mit ___ Fahrrad.",
+              "answer": "dem",
+              "translation": "Tom se déplace à vélo.",
               "choices": [
-                "zu",
-                "mit",
-                "auf"
-              ],
-              "translation": "Aujourd'hui, Lena vient à pied.",
-              "vocab": [
-                "v_a_pied"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Tom fährt heute mit dem ___ nach Hamburg.",
-              "answer": "Auto",
-              "choices": [
-                "Auto",
-                "Flugzeug",
-                "Fuß"
-              ],
-              "translation": "Aujourd'hui, Tom va à Hambourg en voiture.",
-              "hint": "fahren ≠ fliegen",
-              "vocab": [
-                "v_la_voiture",
-                "v_lavion"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "fliegen",
-              "person": 1,
-              "translation": "tu prends l'avion (fliegen)",
-              "vocab": [
-                "v_lavion"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Tu viens en bus ou à pied ?",
-              "de": "Kommst du mit dem Bus oder zu Fuß?",
-              "altAnswers": [
-                "Kommst du zu Fuß oder mit dem Bus?",
-                "Fährst du mit dem Bus oder gehst du zu Fuß?",
-                "Kommst du mit dem Bus oder gehst du zu Fuß?"
+                "dem",
+                "der",
+                "das"
               ],
               "vocab": [
-                "v_le_bus",
-                "v_a_pied"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_le_bus",
-                "v_larret_de_bus",
-                "v_la_voiture",
-                "v_le_velo",
-                "v_a_pied",
-                "v_lavion"
+                "v_le_velo"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
+                "v_lavion",
                 "v_la_capitale",
                 "v_la_belgique",
                 "v_le_canada",
@@ -12495,132 +12448,150 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Tokio ist die ___ von Japan.",
-              "answer": "Hauptstadt",
-              "translation": "Tokyo est la capitale du Japon.",
+              "type": "tip",
+              "passageTitle": "in die Schweiz",
+              "text": "Tu vas dans un pays : nach. Mais quelques pays gardent leur article, et on dit alors in : in die Schweiz, in die USA.",
+              "fr": "Nous partons au Japon.\nJe vais en Suisse.",
+              "de": "Wir reisen nach Japan.\nIch fahre in die Schweiz.",
+              "rule": "de_g_lokal",
               "vocab": [
-                "v_la_capitale",
-                "v_le_japon"
+                "v_le_japon",
+                "v_la_suisse"
               ]
             },
             {
               "type": "cloze",
-              "text": "Meine Schwester wohnt ___ Kanada.",
-              "answer": "in",
-              "translation": "Ma sœur habite au Canada.",
-              "hint": "wo ? (on y est)",
-              "vocab": [
-                "v_le_canada"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Am Samstag fahren wir in Belgien.",
-              "answer": "Am Samstag fahren wir nach Belgien.",
-              "distractors": [
-                "Am Samstag wir fahren nach Belgien.",
-                "Am Samstag fahren wir zu Belgien."
+              "text": "Wir fahren ___ Belgien.",
+              "answer": "nach",
+              "translation": "Nous allons en Belgique.",
+              "choices": [
+                "nach",
+                "aus",
+                "zu"
               ],
-              "translation": "Samedi, nous allons en Belgique.",
-              "hint": "vers un pays → nach",
               "vocab": [
                 "v_la_belgique"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Nous prenons l'avion pour Tokyo.",
-              "de": "Wir fliegen nach Tokio.",
-              "altAnswers": [
-                "Wir fliegen nach Tokyo.",
-                "Wir fliegen mit dem Flugzeug nach Tokio.",
-                "Wir fliegen mit dem Flugzeug nach Tokyo.",
-                "Wir nehmen das Flugzeug nach Tokio.",
-                "Wir nehmen das Flugzeug nach Tokyo."
-              ],
-              "hint": "(fliegen)",
+              "type": "cloze",
+              "text": "Berlin ist die ___ von Deutschland.",
+              "answer": "Hauptstadt",
+              "translation": "Berlin est la capitale de l'Allemagne.",
               "vocab": [
-                "v_lavion"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_le_velo",
-                "v_la_capitale"
+                "v_la_capitale",
+                "v_lallemagne"
               ]
             },
             {
               "type": "reading",
-              "context": "Dans le journal interne de l'entreprise de Marie, quatre collègues répondent à une question.",
-              "passageTitle": "Wie kommen Sie zur Arbeit?",
-              "passage": "Lena: Ich fahre mit dem Auto.\nMarie: Ich nehme den Bus um halb acht. Die Bushaltestelle ist in der Bergstraße.\nHerr Schulz: Ich wohne in Potsdam. Ich fahre mit dem Zug und dann mit dem Fahrrad.\nFrau Yilmaz: Ich komme aus der Türkei, aber jetzt wohne ich hier in der Stadt. Ich gehe zu Fuß.",
+              "context": "Jenny a accroché son programme dans la salle de cours.",
+              "passageTitle": "Le grand voyage de Jenny",
+              "passage": "Ich will reisen!\nZuerst: mit dem Zug nach Belgien.\nDann: mit dem Auto in die Schweiz.\nDann: mit dem Flugzeug nach Japan.\nUnd dann: mit dem Fahrrad nach Kanada!\nWer kommt mit? Jenny",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Où habite Monsieur Schulz ?",
-                  "answer": "À Potsdam",
+                  "question": "Comment Jenny veut-elle aller en Belgique ?",
+                  "answer": "En train",
                   "distractors": [
-                    "À Berlin",
-                    "En Turquie"
+                    "En voiture",
+                    "En avion"
+                  ],
+                  "vocab": [
+                    "v_la_belgique"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Quelle partie du voyage est impossible ?",
+                  "answer": "Aller au Canada à vélo",
+                  "distractors": [
+                    "Aller en Suisse en voiture",
+                    "Aller au Japon en avion"
+                  ],
+                  "vocab": [
+                    "v_le_canada"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Herr Schulz fährt mit dem Zug und dann mit dem ___.",
-                  "answer": "Fahrrad",
-                  "altAnswers": [
-                    "Rad"
-                  ],
-                  "translation": "Monsieur Schulz prend le train, puis le vélo.",
-                  "hint": "Regarde dans le texte.",
+                  "text": "Jenny reist mit dem ___ nach Japan.",
+                  "answer": "Flugzeug",
+                  "translation": "Jenny va au Japon en avion.",
                   "vocab": [
-                    "v_le_velo"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Madame Yilmaz va au travail à pied.",
-                  "de": "Frau Yilmaz geht zu Fuß zur Arbeit.",
-                  "altAnswers": [
-                    "Sie geht zu Fuß zur Arbeit.",
-                    "Frau Yilmaz geht zur Arbeit zu Fuß.",
-                    "Sie geht zur Arbeit zu Fuß.",
-                    "Frau Yilmaz kommt zu Fuß zur Arbeit.",
-                    "Sie kommt zu Fuß zur Arbeit.",
-                    "Zu Fuß geht Frau Yilmaz zur Arbeit."
-                  ],
-                  "vocab": [
-                    "v_a_pied"
+                    "v_lavion",
+                    "v_le_japon"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_lavion",
+                "v_la_belgique"
               ]
             },
             {
               "type": "listening",
-              "context": "Paul laisse un message vocal à Marie : Lena et lui partent en voyage.",
-              "audioScript": "Hallo Marie, hier ist Paul! Nächste Woche fliegen wir nach Kanada, nach Montreal. Dann fahren wir mit dem Auto nach Ottawa. Das ist die Hauptstadt.",
+              "context": "Hugo appelle de Lyon.",
+              "audioScript": "Hugo: Marie! Morgen komme ich nach Berlin!\nMarie: Super! Kommst du mit dem Flugzeug?\nHugo: Nein, mit dem Zug.\nMarie: Und um wie viel Uhr bist du hier?\nHugo: Am Abend, um Viertel nach sechs.\nMarie: Gut! Ich bin am Bahnhof. Tom macht Reis!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Comment vont-ils de Montréal à Ottawa ?",
-                  "answer": "En voiture",
+                  "question": "Demain, Hugo arrive à…",
+                  "answer": "18 h 15",
                   "distractors": [
-                    "En avion",
-                    "En train"
+                    "17 h 45",
+                    "18 h 45"
+                  ],
+                  "vocab": [
+                    "v_venir"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Hugo kommt mit dem ___.",
+                  "answer": "Zug",
+                  "translation": "Hugo vient en train.",
+                  "vocab": [
+                    "v_le_train"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Nächste Woche fliegen wir nach Kanada.",
-                  "fr": "La semaine prochaine, nous prenons l'avion pour le Canada."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das ist die Hauptstadt.",
-                  "fr": "C'est la capitale."
+                  "fr": "Je suis à la gare.",
+                  "de": "Ich bin am Bahnhof.",
+                  "vocab": [
+                    "v_la_gare"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_lavion",
+                "v_le_train"
+              ],
+              "passageTitle": "Une bonne nouvelle"
+            },
+            {
+              "type": "dictation",
+              "fr": "Nous prenons la voiture.",
+              "de": "Wir fahren mit dem Auto.",
+              "vocab": [
+                "v_la_voiture"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je vais au travail en bus.",
+              "de": "Ich fahre mit dem Bus zur Arbeit.",
+              "altAnswers": [
+                "Mit dem Bus fahre ich zur Arbeit.",
+                "Zur Arbeit fahre ich mit dem Bus.",
+                "Ich nehme den Bus zur Arbeit.",
+                "Ich fahre zur Arbeit mit dem Bus.",
+                "Zur Arbeit nehme ich den Bus."
+              ],
+              "vocab": [
+                "v_le_bus",
+                "v_le_travail"
               ]
             }
           ]
@@ -12628,272 +12599,640 @@
         {
           "id": "de_a1_leute_l4",
           "title": "Am Bahnhof — À la gare",
-          "grammar": [
-            "de_g_lokal",
-            "de_g_trennbar"
-          ],
+          "kind": "apply",
           "newVocab": [
             "v_le_billet",
             "v_le_depart",
             "v_larrivee",
+            "v_la_voie",
             "v_partir",
             "v_arriver",
-            "v_la_voie",
             "v_comprendre",
             "v_un_peu",
             "v_bien"
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Sur le quai",
+              "context": "Vendredi, six heures du soir. Marie cherche le train de Hugo. Sur le quai, elle reconnaît quelqu'un.",
+              "passage": "Marie: Herr Meier? Fahren Sie heute ab?\nHerr Meier: Nein. Ich … mag Züge.\nMarie: Mein Bruder Hugo kommt aus Lyon!\nHerr Meier: Aus Lyon? Ankunft um 18.15 Uhr, Gleis sieben.\nMarie: Danke! Und was haben Sie in der Hand?\nHerr Meier: Eine Fahrkarte. Auf Wiedersehen!",
+              "translation": "Monsieur Meier ? Vous partez aujourd'hui ?\nNon. Je… j'aime les trains.\nMon frère Hugo arrive de Lyon !\nDe Lyon ? Arrivée à 18 h 15, voie sept.\nMerci ! Et qu'est-ce que vous avez à la main ?\nUn billet. Au revoir !",
+              "vocab": [
+                "v_larrivee",
+                "v_la_voie",
+                "v_le_billet",
+                "v_partir"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_billet",
                 "v_le_depart",
                 "v_larrivee",
-                "v_partir",
-                "v_arriver"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Der Zug ___ um 9.15 Uhr ab.",
-              "answer": "fährt",
-              "choices": [
-                "fährt",
-                "fahrt",
-                "abfährt"
-              ],
-              "translation": "Le train part à 9 h 15.",
-              "hint": "abfahren : verbe séparable",
-              "vocab": [
-                "v_partir"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Un billet pour Vienne, s'il vous plaît.",
-              "de": "Eine Fahrkarte nach Wien, bitte.",
-              "altAnswers": [
-                "Ein Ticket nach Wien, bitte.",
-                "Bitte eine Fahrkarte nach Wien.",
-                "Bitte ein Ticket nach Wien.",
-                "Ich möchte eine Fahrkarte nach Wien.",
-                "Ich möchte eine Fahrkarte nach Wien, bitte.",
-                "Ich möchte bitte eine Fahrkarte nach Wien.",
-                "Ich möchte ein Ticket nach Wien.",
-                "Ich möchte ein Ticket nach Wien, bitte.",
-                "Ich möchte bitte ein Ticket nach Wien.",
-                "Ich möchte gern eine Fahrkarte nach Wien.",
-                "Ich möchte gern ein Ticket nach Wien.",
-                "Einen Fahrschein nach Wien, bitte.",
-                "Ich möchte einen Fahrschein nach Wien.",
-                "Einmal nach Wien, bitte.",
-                "Bitte einmal nach Wien."
-              ],
-              "hint": "Vienne = Wien",
-              "vocab": [
-                "v_le_billet"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "ankommen",
-              "person": 2,
-              "translation": "il/elle arrive (le train)",
-              "hint": "verbe séparable : an va à la fin",
-              "vocab": [
-                "v_arriver"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "À quelle heure part le train pour Munich ?",
-              "de": "Um wie viel Uhr fährt der Zug nach München ab?",
-              "altAnswers": [
-                "Wann fährt der Zug nach München ab?",
-                "Um wie viel Uhr fährt der Zug nach München?",
-                "Wann fährt der Zug nach München?",
-                "Um wieviel Uhr fährt der Zug nach München ab?",
-                "Um wieviel Uhr fährt der Zug nach München?"
-              ],
-              "hint": "Munich = München",
-              "vocab": [
-                "v_partir"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Wann abfährt der Bus?",
-              "answer": "Wann fährt der Bus ab?",
-              "distractors": [
-                "Wann fährt ab der Bus?",
-                "Wann der Bus abfährt?"
-              ],
-              "translation": "Quand est-ce que le bus part ?",
-              "hint": "verbe séparable : la particule va à la fin, même dans une question",
-              "vocab": [
-                "v_partir"
+                "v_la_voie"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_la_voie",
+                "v_partir",
+                "v_arriver",
                 "v_comprendre",
                 "v_un_peu",
                 "v_bien"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Der Zug nach Hamburg fährt von ___ 7 ab.",
-              "answer": "Gleis",
-              "altAnswers": [
-                "Bahnsteig"
+              "type": "mcSentence",
+              "question": "Qu'est-ce qui est bizarre chez Herr Meier ?",
+              "answer": "Il a un billet, mais il dit qu'il ne part pas.",
+              "distractors": [
+                "Il attend Hugo avec Marie.",
+                "Il ne connaît pas les trains."
               ],
-              "translation": "Le train pour Hambourg part de la voie 7.",
               "vocab": [
-                "v_la_voie"
+                "v_le_billet"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Woher kommt der Zug? — ___ Frankfurt.",
-              "answer": "Aus",
-              "altAnswers": [
-                "Von"
-              ],
-              "translation": "D'où vient le train ? — De Francfort.",
-              "hint": "woher ?"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich wohne in Zürich, ___ der Schweiz.",
-              "answer": "in",
-              "choices": [
-                "in",
-                "aus",
-                "nach"
-              ],
-              "translation": "J'habite à Zurich, en Suisse."
-            },
-            {
-              "type": "cloze",
-              "text": "Paul ___ gut Französisch.",
-              "answer": "versteht",
-              "translation": "Paul comprend bien le français.",
-              "hint": "(verstehen)",
+              "type": "tip",
+              "passageTitle": "Der Zug kommt … an",
+              "text": "abfahren et ankommen se coupent aussi en deux : ab et an vont à la fin.",
+              "fr": "Le train part à huit heures.\nTu arrives quand ?",
+              "de": "Der Zug fährt um acht Uhr ab.\nWann kommst du an?",
+              "rule": "de_g_trennbar",
               "vocab": [
-                "v_comprendre",
-                "v_bien"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Sprechen Sie Englisch? — Ja, ein ___.",
-              "answer": "bisschen",
-              "altAnswers": [
-                "wenig"
-              ],
-              "translation": "Vous parlez anglais ? — Oui, un peu.",
-              "vocab": [
-                "v_un_peu"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_le_billet",
-                "v_le_depart",
-                "v_larrivee",
                 "v_partir",
-                "v_arriver",
-                "v_la_voie"
+                "v_arriver"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Der Zug aus Zürich kommt um acht Uhr an.",
-              "fr": "Le train en provenance de Zurich arrive à huit heures.",
+              "type": "cloze",
+              "text": "Der Zug kommt um sechs Uhr ___.",
+              "answer": "an",
+              "translation": "Le train arrive à six heures.",
               "vocab": [
                 "v_arriver"
               ]
             },
             {
-              "type": "vocabProd",
+              "type": "cloze",
+              "text": "Hugo spricht ein ___ Deutsch.",
+              "answer": "bisschen",
+              "translation": "Hugo parle un peu allemand.",
+              "altAnswers": [
+                "wenig"
+              ],
               "vocab": [
-                "v_la_voie"
+                "v_un_peu"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich verstehe nur Bahnhof!",
+              "text": "Mot à mot : “Je comprends seulement gare.” Les Allemands le disent quand ils ne comprennent rien du tout !",
+              "fr": "Je n'y comprends rien !\nTu comprends l'allemand ?",
+              "de": "Ich verstehe nur Bahnhof!\nVerstehst du Deutsch?",
+              "vocab": [
+                "v_comprendre",
+                "v_la_gare"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Le train part à huit heures",
+              "de": "Der Zug fährt um acht Uhr ab",
+              "altAnswers": [
+                "Um acht Uhr fährt der Zug ab"
+              ],
+              "vocab": [
+                "v_partir"
               ]
             },
             {
               "type": "reading",
-              "context": "Marie va voir une amie à Vienne. Elle regarde son billet de train.",
-              "passageTitle": "Fahrkarte",
-              "passage": "Von: Berlin Hauptbahnhof\nNach: Wien Hauptbahnhof\nAbfahrt: Freitag, 8.12 Uhr, Gleis 6\nAnkunft: Freitag, 17.45 Uhr\nPreis: 79,90 Euro\nName: Marie Dubois",
+              "context": "Hugo t'écrit. Il est presque arrivé.",
+              "passageTitle": "Hugo est dans le train",
+              "passage": "Hallo, Marie! Ich bin im Zug.\nDer Mann hier spricht sehr schnell.\nIch verstehe nur Bahnhof!\nWo bist du? Und wann bin ich in Berlin?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "À quelle heure Marie arrive-t-elle à Vienne ?",
-                  "answer": "À 17 h 45",
-                  "distractors": [
-                    "À 8 h 12",
-                    "À 7 h 45"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Der Zug fährt von Gleis ___ ab.",
-                  "answer": "sechs",
+                  "type": "translate",
+                  "fr": "Je suis à la gare.",
+                  "de": "Ich bin am Bahnhof.",
                   "altAnswers": [
-                    "6"
+                    "Ich bin auf dem Bahnhof.",
+                    "Ich bin im Bahnhof."
                   ],
-                  "translation": "Le train part de la voie six.",
-                  "hint": "Regarde dans le texte.",
                   "vocab": [
-                    "v_la_voie"
+                    "v_la_gare"
                   ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Vendredi, Marie va à Vienne.",
-                  "de": "Am Freitag fährt Marie nach Wien.",
+                  "fr": "Le train arrive à six heures et quart.",
+                  "de": "Der Zug kommt um Viertel nach sechs an.",
                   "altAnswers": [
-                    "Marie fährt am Freitag nach Wien.",
-                    "Am Freitag fährt sie nach Wien.",
-                    "Sie fährt am Freitag nach Wien.",
-                    "Freitag fährt Marie nach Wien.",
-                    "Marie fährt Freitag nach Wien."
+                    "Um Viertel nach sechs kommt der Zug an.",
+                    "Der Zug kommt um sechs Uhr fünfzehn an.",
+                    "Um sechs Uhr fünfzehn kommt der Zug an.",
+                    "Der Zug kommt um 18.15 Uhr an.",
+                    "Der Zug kommt um 6.15 Uhr an.",
+                    "Um 18.15 Uhr kommt der Zug an.",
+                    "Um 6.15 Uhr kommt der Zug an.",
+                    "Der Zug kommt um Viertel nach 6 an.",
+                    "Um Viertel nach 6 kommt der Zug an."
+                  ],
+                  "vocab": [
+                    "v_arriver",
+                    "v_le_train"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Tu parles bien allemand !",
+                  "de": "Du sprichst gut Deutsch!",
+                  "altAnswers": [
+                    "Dein Deutsch ist gut!",
+                    "Du sprichst Deutsch gut!",
+                    "Du kannst gut Deutsch!"
+                  ],
+                  "vocab": [
+                    "v_bien",
+                    "v_parler"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_comprendre",
+                "v_le_train"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Où est Hugo ?",
+              "context": "Le train est là, mais pas Hugo. Tu demandes à une employée.",
+              "turns": [
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Bonsoir ! Je peux vous aider ?",
+                    "de": "Guten Abend! Kann ich helfen?"
+                  },
+                  "task": "Dis que tu cherches ton frère.",
+                  "typed": {
+                    "fr": "Je cherche mon frère.",
+                    "de": "Ich suche meinen Bruder.",
+                    "altAnswers": [
+                      "Ja, ich suche meinen Bruder.",
+                      "Ja, bitte! Ich suche meinen Bruder.",
+                      "Guten Abend! Ich suche meinen Bruder.",
+                      "Ja, bitte. Ich suche meinen Bruder.",
+                      "Ja, danke! Ich suche meinen Bruder.",
+                      "Guten Abend! Ja, ich suche meinen Bruder.",
+                      "Ich suche meinen Bruder Hugo.",
+                      "Ja, ich suche meinen Bruder Hugo."
+                    ],
+                    "reaction": {
+                      "fr": "Votre frère ? Hum…",
+                      "de": "Ihren Bruder? Hm …",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Que cherchez-vous ?",
+                      "de": "Entschuldigung? Was suchen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "D'où vient-il ?",
+                    "de": "Woher kommt er?"
+                  },
+                  "task": "Il vient de Lyon.",
+                  "options": [
+                    {
+                      "fr": "Il vient de Lyon.",
+                      "de": "Er kommt aus Lyon.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "De Lyon ! Le train est déjà là.",
+                        "de": "Aus Lyon! Der Zug ist schon hier.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Il vient à Lyon.",
+                      "de": "Er kommt nach Lyon.",
+                      "reaction": {
+                        "fr": "« Nach » ? Ou « aus » Lyon ?",
+                        "de": "NACH Lyon? Oder AUS Lyon?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "C'est un train de Lyon.",
+                      "de": "Er ist ein Zug aus Lyon.",
+                      "reaction": {
+                        "fr": "Votre frère est… un train ?!",
+                        "de": "Ihr Bruder ist … ein Zug?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Il parle allemand ?",
+                    "de": "Spricht er Deutsch?"
+                  },
+                  "task": "Dis que oui, un peu.",
+                  "options": [
+                    {
+                      "fr": "Oui, un peu.",
+                      "de": "Ja, ein bisschen.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "C'est bien !",
+                        "de": "Das ist gut!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, un kilo.",
+                      "de": "Ja, ein Kilo.",
+                      "reaction": {
+                        "fr": "Un KILO d'allemand ?!",
+                        "de": "Ein KILO Deutsch?!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, jamais.",
+                      "de": "Ja, nie.",
+                      "reaction": {
+                        "fr": "Oui… ou jamais ?",
+                        "de": "Ja … oder nie?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Eine Frau",
+                  "line": {
+                    "fr": "Il y a un garçon, là. Il mange un croissant. C'est lui ?",
+                    "de": "Hier ist ein Junge. Er isst ein Croissant. Ist er das?"
+                  },
+                  "task": "Dis que oui, c'est ton frère.",
+                  "typed": {
+                    "fr": "Oui, c'est mon frère !",
+                    "de": "Ja, das ist mein Bruder!",
+                    "altAnswers": [
+                      "Ja, das ist er!",
+                      "Das ist mein Bruder!",
+                      "Ja! Das ist Hugo!",
+                      "Ja, das ist Hugo!",
+                      "Ja, er ist mein Bruder!",
+                      "Ja, mein Bruder!",
+                      "Ja! Das ist mein Bruder! Danke!",
+                      "Ja, das ist mein Bruder, danke!",
+                      "Das ist Hugo!",
+                      "Das ist er!",
+                      "Er ist mein Bruder!",
+                      "Ja, das ist mein Bruder Hugo!",
+                      "Das ist mein Bruder Hugo!"
+                    ],
+                    "reaction": {
+                      "fr": "Super ! Au revoir !",
+                      "de": "Super! Auf Wiedersehen!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? C'est votre frère ?",
+                      "de": "Entschuldigung? Ist das Ihr Bruder?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_le_frere",
+                "v_chercher"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_leute_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Le dîner de Tom",
+              "context": "Vendredi soir. Tom a fait la cuisine pour Hugo.",
+              "passage": "Tom: Hallo, Hugo! Um wie viel Uhr bist du abgefahren?\nHugo: Um acht Uhr. Und ich habe Hunger!\nLena: Dein Deutsch ist sehr gut!\nHugo: Danke! Ich verstehe „essen“ und „trinken“.\nTom: Gut! Hier ist der Reis.\nHugo: Warum ist er schwarz?",
+              "translation": "Salut, Hugo ! Tu es parti à quelle heure ?\nÀ huit heures. Et j'ai faim !\nTon allemand est très bon !\nMerci ! Je comprends « manger » et « boire ».\nParfait ! Voilà le riz.\nPourquoi est-il noir ?",
+              "vocab": [
+                "v_comprendre",
+                "v_bien"
+              ],
+              "marks": [
+                "abgefahren"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qu'est-ce qui étonne Hugo ?",
+              "answer": "La couleur du riz",
+              "distractors": [
+                "Le nom de Tom",
+                "L'heure du dîner"
+              ],
+              "vocab": [
+                "v_le_riz"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Hugo kommt ___ Lyon.",
+              "answer": "aus",
+              "translation": "Hugo vient de Lyon.",
+              "vocab": [
+                "v_venir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Am Samstag fahren wir ___ Hamburg.",
+              "answer": "nach",
+              "translation": "Samedi, nous allons à Hambourg.",
+              "choices": [
+                "nach",
+                "aus",
+                "zu"
+              ],
+              "vocab": [
+                "v_voyager"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Der Zug fährt um neun Uhr ___.",
+              "answer": "ab",
+              "translation": "Le train part à neuf heures.",
+              "altAnswers": [
+                "los"
+              ],
+              "vocab": [
+                "v_partir",
+                "v_le_train"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich fahre mit der Bus.",
+              "answer": "Ich fahre mit dem Bus.",
+              "distractors": [
+                "Ich fahre mit das Bus.",
+                "Ich fahre mit den Bus."
+              ],
+              "translation": "Je prends le bus.",
+              "vocab": [
+                "v_le_bus"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Carlos vient d'Espagne et travaille à Berlin",
+              "de": "Carlos kommt aus Spanien und arbeitet in Berlin",
+              "altAnswers": [
+                "Carlos arbeitet in Berlin und kommt aus Spanien"
+              ],
+              "vocab": [
+                "v_lespagne",
+                "v_travailler"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie attend voie 6. Elle entend une annonce, puis elle parle à un homme sur le quai.",
-              "audioScript": "Information zu Gleis sechs: Der Zug nach Wien fährt heute von Gleis acht ab. — Entschuldigung, ich verstehe das nicht. — Gleis acht, nicht Gleis sechs!",
+              "context": "Retour à jeudi matin. À l'hôpital, Marie rencontre quelqu'un qu'elle connaît déjà.",
+              "audioScript": "Dr. Weber: Frau Laurent! Arbeiten Sie jetzt hier?\nMarie: Ja, Frau Dr. Weber! Ich bin Krankenpflegerin.\nDr. Weber: Schön! Und wie sind Sie heute gekommen?\nMarie: Mit dem Fahrrad. Und Sie?\nDr. Weber: Zu Fuß. Mein Büro ist im ersten Stock.\nMarie: Gibt es im ersten Stock auch Tee?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "De quelle voie part le train pour Vienne aujourd'hui ?",
-                  "answer": "De la voie 8",
+                  "question": "Comment Dr. Weber est-elle venue ?",
+                  "answer": "À pied",
                   "distractors": [
-                    "De la voie 6",
-                    "De la voie 12"
+                    "À vélo",
+                    "En voiture"
+                  ],
+                  "vocab": [
+                    "v_a_pied"
                   ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Der Zug fährt heute von Gleis acht ab.",
-                  "fr": "Aujourd'hui, le train part de la voie huit.",
+                  "type": "cloze",
+                  "text": "Marie ist mit dem ___ gekommen.",
+                  "answer": "Fahrrad",
+                  "translation": "Marie est venue à vélo.",
                   "altAnswers": [
-                    "Der Zug fährt heute von Gleis 8 ab."
+                    "Rad"
+                  ],
+                  "vocab": [
+                    "v_le_velo"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Entschuldigung, ich verstehe das nicht.",
-                  "fr": "Pardon, je ne comprends pas."
+                  "fr": "Vous travaillez ici, maintenant ?",
+                  "de": "Arbeiten Sie jetzt hier?",
+                  "vocab": [
+                    "v_travailler"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_linfirmier",
+                "v_a_pied"
+              ],
+              "passageTitle": "Une collègue"
+            },
+            {
+              "type": "translate",
+              "fr": "Quelle est ton adresse ?",
+              "de": "Wie ist deine Adresse?",
+              "altAnswers": [
+                "Was ist deine Adresse?"
+              ],
+              "vocab": [
+                "v_ladresse"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "L'interview de Hugo",
+              "context": "Hugo prépare un exposé pour l'école : « Ma sœur à Berlin ».",
+              "turns": [
+                {
+                  "speaker": "Hugo",
+                  "line": {
+                    "fr": "Quel est ton métier ?",
+                    "de": "Was bist du von Beruf?"
+                  },
+                  "task": "Tu es infirmière.",
+                  "typed": {
+                    "fr": "Je suis infirmière.",
+                    "de": "Ich bin Krankenpflegerin.",
+                    "altAnswers": [
+                      "Krankenpflegerin.",
+                      "Ich bin Krankenpflegerin von Beruf.",
+                      "Von Beruf bin ich Krankenpflegerin.",
+                      "Ich bin Krankenschwester.",
+                      "Krankenschwester.",
+                      "Ich bin Krankenschwester von Beruf.",
+                      "Ich arbeite als Krankenpflegerin."
+                    ],
+                    "reaction": {
+                      "fr": "Bien ! C'est pour l'école.",
+                      "de": "Gut! Das ist für die Schule.",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Ton métier ?",
+                      "de": "Entschuldigung? Dein Beruf?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Hugo",
+                  "line": {
+                    "fr": "Et comment vas-tu au travail ?",
+                    "de": "Und wie fährst du zur Arbeit?"
+                  },
+                  "task": "Tu prends le bus.",
+                  "options": [
+                    {
+                      "fr": "Je prends le bus.",
+                      "de": "Ich fahre mit dem Bus.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah, en bus !",
+                        "de": "Ah, mit dem Bus!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Je vais après le bus.",
+                      "de": "Ich fahre nach dem Bus.",
+                      "reaction": {
+                        "fr": "« Nach » ? « Mit » dem Bus !",
+                        "de": "NACH dem Bus? MIT dem Bus!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Je suis le bus.",
+                      "de": "Ich bin der Bus.",
+                      "reaction": {
+                        "fr": "Tu es… le bus ?!",
+                        "de": "Du bist … der Bus?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Hugo",
+                  "line": {
+                    "fr": "Et Carlos, il vient d'où ?",
+                    "de": "Und woher kommt Carlos?"
+                  },
+                  "task": "Il vient d'Espagne.",
+                  "typed": {
+                    "fr": "Il vient d'Espagne.",
+                    "de": "Er kommt aus Spanien.",
+                    "altAnswers": [
+                      "Carlos kommt aus Spanien.",
+                      "Aus Spanien.",
+                      "Er ist aus Spanien.",
+                      "Carlos ist aus Spanien."
+                    ],
+                    "reaction": {
+                      "fr": "D'Espagne ! Super !",
+                      "de": "Aus Spanien! Super!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? D'où ?",
+                      "de": "Entschuldigung? Woher?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Hugo",
+                  "line": {
+                    "fr": "Et Herr Meier, il est comment ?",
+                    "de": "Und wie ist Herr Meier?"
+                  },
+                  "task": "Décris-le : vieux, mais gentil.",
+                  "options": [
+                    {
+                      "fr": "Il est vieux, mais gentil.",
+                      "de": "Er ist alt, aber nett.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Gentil ? Hum…",
+                        "de": "Nett? Hm …",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "C'est une gare.",
+                      "de": "Er ist ein Bahnhof.",
+                      "reaction": {
+                        "fr": "Je n'y comprends rien !",
+                        "de": "Ich verstehe nur Bahnhof!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Il est marié et célibataire.",
+                      "de": "Er ist verheiratet und ledig.",
+                      "reaction": {
+                        "fr": "Marié ET célibataire ?",
+                        "de": "Verheiratet UND ledig?",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_linfirmier",
+                "v_le_bus"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "C'est évident !",
+              "context": "Samedi matin. Kaiser dort sur la valise de Hugo. À la porte, il y a un nouveau papier.",
+              "passage": "Hugo: Marie! „Willkommen, Hugo!“ Wer war das?\nMarie: Oh! Wir suchen die Person!\nLena: Tom? Nein. Frau Yilmaz? Hm …\nHugo: Und hier ist ein Haar von Kaiser.\nMarie: Ja, immer!\nHugo: Marie! Das ist doch klar!",
+              "translation": "Marie ! « Bienvenue, Hugo ! » C'était qui ?\nOh ! Nous cherchons cette personne !\nTom ? Non. Madame Yilmaz ? Hum…\nEt là, il y a un poil de Kaiser.\nOui, toujours !\nMarie ! Mais c'est évident !",
+              "marks": [
+                "Willkommen",
+                "doch",
+                "klar"
               ]
             }
           ]

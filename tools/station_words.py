@@ -48,6 +48,9 @@ NAMES = {
     "martin", "lena", "tom", "meier", "anna", "max", "paris", "lyon", "berlin", "marseille",
     "nice", "bordeaux", "toulouse", "genève", "bruxelles", "rome", "tokyo", "madrid", "londres",
     "monet",
+    # Figuren und Orte der DE-Geschichte
+    "hugo", "mia", "yilmaz", "deniz", "elif", "ina", "kaiser", "bruno", "claire", "laurent",
+    "carlos", "jenny", "weber", "klein", "karl", "jeanne", "hamburg",
 }
 
 # Pronomen der Tabellenkarte (Conjugator/GermanConjugator.displayPronoun).
