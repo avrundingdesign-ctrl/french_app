@@ -5,245 +5,309 @@
       "title": "Hallo! — Premiers pas",
       "level": "A1",
       "icon": "hand.wave",
+      "goal": "Je sais me présenter et dire d'où je viens.",
+      "postcard": {
+        "motif": "tvTower",
+        "from": "Lena",
+        "fr": "Salut, Marie ! Tu es là, et je suis très contente. Tom aussi !",
+        "de": "Hallo, Marie! Du bist hier, und ich bin sehr froh. Tom auch!"
+      },
       "lessons": [
         {
           "id": "de_a1_u1_l1",
-          "title": "Hallo und Tschüs — Saluer",
+          "title": "Guten Tag! — Saluer",
+          "kind": "words",
           "newVocab": [
             "v_bonjour",
-            "v_salut",
-            "v_bonsoir",
-            "v_au_revoir",
-            "v_merci",
+            "v_monsieur",
+            "v_madame",
             "v_oui",
-            "v_non",
-            "v_pardon"
+            "v_sil_vous_plait",
+            "v_merci",
+            "v_au_revoir",
+            "v_bonsoir",
+            "v_pardon",
+            "v_salut",
+            "v_non"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Dans l'entrée",
+              "context": "Marie arrive à Berlin avec deux valises. Dans l'entrée de l'immeuble, un vieux monsieur l'attend, une clé à la main.",
+              "passage": "Herr Meier: Guten Tag! Frau …?\nMarie: Guten Tag! Laurent. Marie Laurent.\nHerr Meier: Ah ja. Bitte, Frau Laurent!\nMarie: Danke, Herr …?\nHerr Meier: Meier. Auf Wiedersehen!\nMarie: Auf Wiedersehen, Herr Meier!",
+              "translation": "Bonjour ! Madame… ?\nBonjour ! Laurent. Marie Laurent.\nAh oui. Tenez, madame Laurent !\nMerci, monsieur… ?\nMeier. Au revoir !\nAu revoir, monsieur Meier !",
               "vocab": [
                 "v_bonjour",
-                "v_salut",
-                "v_bonsoir",
+                "v_monsieur",
+                "v_madame",
+                "v_oui",
+                "v_sil_vous_plait",
+                "v_merci",
                 "v_au_revoir"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_merci",
-                "v_oui",
-                "v_non",
-                "v_pardon"
-              ]
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "cloze",
-              "text": "Guten ___, Herr Meier!",
-              "answer": "Tag",
-              "translation": "Bonjour, monsieur Meier ! (le jour)",
-              "choices": [
-                "Tag",
-                "Abend",
-                "Nacht"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Guten ___! Es ist 20 Uhr.",
-              "answer": "Abend",
-              "translation": "Bonsoir ! Il est 20 heures.",
-              "choices": [
-                "Abend",
-                "Morgen",
-                "Tag"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
                 "v_bonjour",
+                "v_monsieur",
+                "v_madame"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_oui",
+                "v_sil_vous_plait",
                 "v_merci",
                 "v_au_revoir"
               ]
             },
             {
               "type": "mcSentence",
-              "question": "Was sagt man beim Abschied?",
-              "answer": "Auf Wiedersehen!",
+              "question": "Marie croise Herr Meier devant l'immeuble. Que dit-elle en premier ?",
+              "answer": "Guten Tag, Herr Meier!",
               "distractors": [
-                "Guten Tag!",
-                "Danke!"
+                "Danke, Herr Meier!",
+                "Auf Wiedersehen, Herr Meier!"
               ],
-              "translation": "Que dit-on en partant ?"
+              "translation": "Bonjour, monsieur Meier !",
+              "vocab": [
+                "v_bonjour",
+                "v_monsieur"
+              ]
             },
             {
-              "type": "translate",
-              "fr": "merci",
-              "de": "danke"
+              "type": "cloze",
+              "text": "Guten ___, Herr Meier!",
+              "answer": "Tag",
+              "translation": "Bonjour, monsieur Meier !",
+              "altAnswers": [
+                "Morgen"
+              ],
+              "vocab": [
+                "v_bonjour",
+                "v_monsieur"
+              ]
             },
             {
-              "type": "reading",
-              "context": "Lena commande un café à Berlin.",
-              "passageTitle": "Im Café",
-              "passage": "Lena: Hallo!\nDer Kellner: Guten Tag! Ein Kaffee?\nLena: Ja, bitte.\nDer Kellner: Bitte schön.\nLena: Danke! Tschüs!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment le serveur salue-t-il Lena ?",
-                  "answer": "Guten Tag!",
-                  "distractors": [
-                    "Guten Abend!",
-                    "Auf Wiedersehen!"
-                  ]
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Lena veut-elle un café ?",
-                  "answer": "Oui, s'il vous plaît.",
-                  "distractors": [
-                    "Non, merci.",
-                    "Elle ne sait pas."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Lena: ___! Tschüs!",
-                  "answer": "Danke",
-                  "translation": "Merci ! Salut !",
-                  "hint": "Regarde dans le texte."
-                }
+              "type": "cloze",
+              "text": "Ja, ___!",
+              "answer": "bitte",
+              "translation": "Oui, s'il vous plaît !",
+              "vocab": [
+                "v_sil_vous_plait",
+                "v_oui"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Au mauvais étage",
+              "context": "Il est sept heures du soir. Marie monte avec ses valises, se trompe d'étage et sonne.",
+              "passage": "Tom: Ja?\nMarie: Guten Abend! Lena?\nTom: Lena? Nein. Tom!\nMarie: Oh! Entschuldigung!\nTom: Kein Problem! Hallo, Marie!\nMarie: „Marie“? Oh! Hallo!",
+              "translation": "Oui ?\nBonsoir ! Lena ?\nLena ? Non. Tom !\nOh ! Pardon !\nPas de problème ! Salut, Marie !\n« Marie » ? Oh ! Salut !",
+              "vocab": [
+                "v_bonsoir",
+                "v_pardon",
+                "v_salut",
+                "v_non"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_bonsoir",
+                "v_pardon"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_salut",
+                "v_non"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_bonjour",
+                "v_bonsoir",
+                "v_salut",
+                "v_au_revoir",
+                "v_pardon"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tom a à peu près l'âge de Marie. Comment le salue-t-elle la prochaine fois ?",
+              "answer": "Hallo, Tom!",
+              "distractors": [
+                "Guten Tag, Herr Tom!",
+                "Auf Wiedersehen, Tom!"
+              ],
+              "translation": "Salut, Tom !",
+              "vocab": [
+                "v_salut"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Nein, ___!",
+              "answer": "danke",
+              "translation": "Non, merci !",
+              "vocab": [
+                "v_merci",
+                "v_non"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Le h s'entend",
+              "text": "En allemand, le h au début d'un mot s'entend : souffle un peu d'air.",
+              "fr": "Salut !\nmonsieur Meier",
+              "de": "Hallo!\nHerr Meier",
+              "vocab": [
+                "v_salut",
+                "v_monsieur"
               ]
             },
             {
               "type": "listening",
-              "context": "Tu croises ta voisine dans l'escalier.",
-              "audioScript": "Guten Abend, Frau Schmidt!",
+              "context": "Tu entends Marie.",
+              "audioScript": "Hallo, Tom!",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Quel moment de la journée est-ce probablement ?",
-                  "answer": "Le soir",
-                  "distractors": [
-                    "Le matin",
-                    "Midi"
+                  "type": "cloze",
+                  "text": "___, Tom!",
+                  "answer": "Hallo",
+                  "translation": "Salut, Tom !",
+                  "vocab": [
+                    "v_salut"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Danke, auf Wiedersehen!",
-                  "fr": "Merci, au revoir !"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ja, bitte.",
-                  "fr": "Oui, s'il vous plaît."
                 }
+              ],
+              "vocab": [
+                "v_salut"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Guten Tag! Ich ___ Lena.",
-              "answer": "bin",
-              "translation": "Bonjour ! Je suis Lena.",
-              "hint": "(sein)",
+              "type": "listening",
+              "context": "Tu entends Marie.",
+              "audioScript": "Guten Abend, Herr Meier!",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Guten Abend, ___ Meier!",
+                  "answer": "Herr",
+                  "translation": "Bonsoir, monsieur Meier !",
+                  "vocab": [
+                    "v_monsieur",
+                    "v_bonsoir"
+                  ]
+                }
+              ],
               "vocab": [
-                "v_bonjour"
+                "v_monsieur",
+                "v_bonsoir"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "Salut ! Salut, Tom !",
+              "de": "Hallo! Hallo, Tom!",
+              "vocab": [
+                "v_salut"
               ]
             },
             {
               "type": "translate",
-              "fr": "Bonjour ! Vous êtes Monsieur Meier ?",
-              "de": "Guten Tag! Sind Sie Herr Meier?",
+              "fr": "Non, merci. Au revoir !",
+              "de": "Nein, danke. Auf Wiedersehen!",
               "altAnswers": [
-                "Hallo! Sind Sie Herr Meier?"
+                "Nein, danke. Tschüs!",
+                "Nein, danke. Tschüss!",
+                "Nein, danke und auf Wiedersehen!",
+                "Nein, danke und tschüs!",
+                "Nein, danke und tschüss!"
               ],
-              "hint": "vous (vouvoiement) → Sie",
               "vocab": [
-                "v_bonjour"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ein Kaffee? — Nein, ___.",
-              "answer": "danke",
-              "translation": "Un café ? — Non, merci.",
-              "vocab": [
-                "v_non",
+                "v_au_revoir",
                 "v_merci"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Auf ___, Herr Meier!",
-              "answer": "Wiedersehen",
-              "translation": "Au revoir, Monsieur Meier !",
-              "vocab": [
-                "v_au_revoir"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___! Sind Sie Frau Schmidt?",
-              "answer": "Entschuldigung",
+              "type": "translate",
+              "fr": "Pardon, monsieur Meier !",
+              "de": "Entschuldigung, Herr Meier!",
               "altAnswers": [
-                "Entschuldigen Sie"
+                "Entschuldigen Sie, Herr Meier!",
+                "Verzeihung, Herr Meier!"
               ],
-              "translation": "Pardon ! Vous êtes Madame Schmidt ?",
               "vocab": [
-                "v_pardon"
+                "v_pardon",
+                "v_monsieur"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_sein"
           ]
         },
         {
           "id": "de_a1_u1_l2",
-          "title": "Ich heiße … — Se présenter",
+          "title": "Ich heiße Marie — Se présenter",
+          "kind": "sentences",
+          "grammar": [
+            "de_g_sein"
+          ],
           "newVocab": [
             "v_je_mappelle",
             "v_tu_tappelles",
             "v_comment",
-            "v_monsieur",
-            "v_madame",
             "v_et",
             "v_moi",
-            "v_toi"
+            "v_toi",
+            "v_enchante",
+            "v_etre"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Une heure de retard",
+              "context": "La clé de Marie n'ouvre que la porte de l'immeuble. Tom a monté ses valises, et elle attend depuis une heure au troisième étage. Une jeune femme arrive en courant. Est-ce que c'est elle, Lena ?",
+              "passage": "Lena: Hallo! Entschuldigung!\nMarie: Hallo! Wie heißt du?\nLena: Ich heiße Lena. Und du?\nMarie: Ich heiße Marie. Sehr erfreut!\nLena: „Sehr erfreut“? Oh, Marie!\nLena: Ich bin Lena, und du bist Marie. Hallo!",
+              "translation": "Salut ! Désolée !\nSalut ! Comment tu t'appelles ?\nJe m'appelle Lena. Et toi ?\nJe m'appelle Marie. Enchantée !\n« Enchantée » ? Oh, Marie !\nMoi, c'est Lena, et toi, c'est Marie. Salut !",
+              "vocab": [
+                "v_je_mappelle",
+                "v_tu_tappelles",
+                "v_comment",
+                "v_et",
+                "v_moi",
+                "v_toi",
+                "v_enchante"
+              ],
+              "marks": [
+                "bin",
+                "bist"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_je_mappelle",
                 "v_tu_tappelles",
-                "v_comment",
-                "v_monsieur",
-                "v_madame"
+                "v_comment"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "heißen",
-              "person": 0,
-              "translation": "je m'appelle"
-            },
-            {
-              "type": "conjugation",
-              "verb": "heißen",
-              "person": 1,
-              "translation": "tu t'appelles",
-              "hint": "heißen + -st : le ß et le s fusionnent"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Wie heißt du?",
-              "fr": "Comment t'appelles-tu ?"
+              "type": "tip",
+              "passageTitle": "ich heiße, du heißt",
+              "text": "La fin du verbe change avec la personne : ich heiße (je), du heißt (tu).",
+              "fr": "Je m'appelle Marie.\nTu t'appelles Lena.",
+              "de": "Ich heiße Marie.\nDu heißt Lena.",
+              "rule": "de_g_heissen",
+              "vocab": [
+                "v_je_mappelle",
+                "v_tu_tappelles"
+              ]
             },
             {
               "type": "cloze",
@@ -254,487 +318,955 @@
                 "heiße",
                 "heißt",
                 "heißen"
+              ],
+              "vocab": [
+                "v_je_mappelle"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Comment tu t'appelles",
+              "de": "Wie heißt du",
+              "vocab": [
+                "v_comment",
+                "v_tu_tappelles"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_et",
+                "v_moi",
+                "v_toi",
+                "v_enchante"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Ich heiße Marie. Und ___?",
+              "answer": "du",
+              "translation": "Je m'appelle Marie. Et toi ?",
+              "vocab": [
+                "v_toi",
+                "v_et"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Une dame âgée se présente : « Ich heiße Schulz. » Que répond Marie, très poliment ?",
+              "answer": "Sehr erfreut, Frau Schulz!",
+              "distractors": [
+                "Sehr erfreut, Herr Schulz!",
+                "Und du?"
+              ],
+              "translation": "Enchantée, madame Schulz !",
+              "vocab": [
+                "v_enchante",
+                "v_madame"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_etre"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich bin, du bist",
+              "text": "Avec sein (être), tu dis qui tu es ou comment tu es.",
+              "fr": "Je suis Marie.\nTu es Lena.",
+              "de": "Ich bin Marie.\nDu bist Lena.",
+              "rule": "de_g_sein",
+              "vocab": [
+                "v_etre"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Ich ___ Lena.",
+              "answer": "bin",
+              "translation": "Je suis Lena.",
+              "choices": [
+                "bin",
+                "bist",
+                "ist"
+              ],
+              "vocab": [
+                "v_etre"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Du ___ Tom!",
+              "answer": "bist",
+              "translation": "Tu es Tom !",
+              "hint": "sein",
+              "vocab": [
+                "v_etre"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Une jeune voisine te dit « Hallo! ». Tu veux savoir son nom. Que dis-tu ?",
+              "answer": "Wie heißt du?",
+              "distractors": [
+                "Ich heiße du?",
+                "Wie bist du?"
+              ],
+              "translation": "Comment tu t'appelles ?",
+              "vocab": [
+                "v_comment",
+                "v_tu_tappelles"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Je suis Marie et tu es Lena",
+              "de": "Ich bin Marie und du bist Lena",
+              "altAnswers": [
+                "Du bist Lena und ich bin Marie"
+              ],
+              "vocab": [
+                "v_etre",
+                "v_et"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_comment",
+                "v_et",
+                "v_etre",
+                "v_enchante",
+                "v_je_mappelle"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Une heure de retard",
+              "context": "La clé de Marie n'ouvre que la porte de l'immeuble. Tom a monté ses valises, et elle attend depuis une heure au troisième étage. Une jeune femme arrive en courant. Est-ce que c'est elle, Lena ?",
+              "passage": "Lena: Hallo! Entschuldigung!\nMarie: Hallo! Wie heißt du?\nLena: Ich heiße Lena. Und du?\nMarie: Ich heiße Marie. Sehr erfreut!\nLena: „Sehr erfreut“? Oh, Marie!",
+              "translation": "Salut ! Désolée !\nSalut ! Comment tu t'appelles ?\nJe m'appelle Lena. Et toi ?\nJe m'appelle Marie. Enchantée !\n« Enchantée » ? Oh, Marie !",
+              "vocab": [
+                "v_je_mappelle",
+                "v_comment"
               ]
             },
             {
               "type": "translate",
-              "fr": "Je m'appelle Paul.",
-              "de": "Ich heiße Paul."
-            },
-            {
-              "type": "matching"
-            },
-            {
-              "type": "mcSentence",
-              "question": "„Wie heißen Sie?“ — Was antwortet man?",
-              "answer": "Ich heiße Anna Dupont.",
-              "distractors": [
-                "Du heißt Anna.",
-                "Ja, bitte."
-              ],
-              "translation": "Que répond-on à « Comment vous appelez-vous ? » ?"
-            },
-            {
-              "type": "conjugation",
-              "verb": "heißen",
-              "person": 4,
-              "translation": "vous vous appelez (tutoiement, à plusieurs)"
-            },
-            {
-              "type": "cloze",
-              "text": "Sie heißt Lena, und er ___ Paul.",
-              "answer": "heißt",
-              "translation": "Elle s'appelle Lena, et lui, il s'appelle Paul.",
-              "hint": "(heißen)"
-            },
-            {
-              "type": "translate",
-              "fr": "Et toi, tu t'appelles comment ?",
-              "de": "Und wie heißt du?",
+              "fr": "Comment tu t'appelles ?",
+              "de": "Wie heißt du?",
               "altAnswers": [
-                "Und du, wie heißt du?"
+                "Wie ist dein Name?"
               ],
               "vocab": [
-                "v_et",
                 "v_comment",
                 "v_tu_tappelles"
               ]
             },
             {
               "type": "translate",
-              "fr": "Bonjour, Madame Schmidt ! Je m'appelle Marie.",
-              "de": "Guten Tag, Frau Schmidt! Ich heiße Marie.",
+              "fr": "Je m'appelle Marie. Et toi ?",
+              "de": "Ich heiße Marie. Und du?",
               "altAnswers": [
-                "Guten Tag, Frau Schmidt! Ich bin Marie.",
-                "Hallo, Frau Schmidt! Ich heiße Marie.",
-                "Hallo, Frau Schmidt! Ich bin Marie."
+                "Ich bin Marie. Und du?",
+                "Mein Name ist Marie. Und du?",
+                "Ich heiße Marie. Und wie heißt du?",
+                "Ich bin Marie. Und wie heißt du?",
+                "Mein Name ist Marie. Und wie heißt du?"
               ],
               "vocab": [
-                "v_madame",
-                "v_je_mappelle"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Premier jour de travail de Marie à Berlin. Elle fait la connaissance de ses collègues.",
-              "passageTitle": "Im Büro",
-              "passage": "Lena: Hallo! Ich bin Lena. Und wie heißt du?\nMarie: Hallo, Lena! Ich heiße Marie.\nHerr Meier: Guten Tag! Ich heiße Thomas Meier. Und wie heißen Sie?\nMarie: Guten Tag, Herr Meier! Ich heiße Marie.\nHerr Meier: Wie bitte?\nMarie: Marie. Ich heiße Marie.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qui vouvoie Marie ?",
-                  "answer": "Monsieur Meier",
-                  "distractors": [
-                    "Lena",
-                    "Lena et Monsieur Meier"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Herr Meier: Und wie ___ Sie?",
-                  "answer": "heißen",
-                  "translation": "Et vous, comment vous appelez-vous ?",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Pourquoi Marie répète-t-elle son prénom ?",
-                  "answer": "Monsieur Meier n'a pas compris.",
-                  "distractors": [
-                    "Lena n'a pas compris.",
-                    "Marie ne comprend pas Monsieur Meier."
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Marie arrive à son nouvel appartement, à Berlin. Une dame l'attend devant la porte.",
-              "audioScript": "Guten Abend! Sind Sie Marie? — Ja, ich heiße Marie. Und wie heißen Sie? — Ich bin Frau Schmidt. — Guten Abend, Frau Schmidt!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment s'appelle la dame ?",
-                  "answer": "Madame Schmidt",
-                  "distractors": [
-                    "Madame Meier",
-                    "Madame Weber"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ja, ich heiße Marie.",
-                  "fr": "Oui, je m'appelle Marie."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Guten Abend, Frau Schmidt!",
-                  "fr": "Bonsoir, Madame Schmidt !"
-                }
+                "v_je_mappelle",
+                "v_toi"
               ]
             }
-          ],
-          "grammar": [
-            "de_g_heissen"
           ]
         },
         {
           "id": "de_a1_u1_l3",
-          "title": "Woher kommst du? — Origines",
+          "title": "Wie geht's? — Ça va ?",
+          "kind": "story",
+          "grammar": [
+            "de_g_heissen"
+          ],
           "newVocab": [
-            "v_allemand",
-            "v_francais_adj",
             "v_ici",
             "v_aussi",
-            "v_enchante",
-            "v_ca_va"
+            "v_tres",
+            "v_ca_va",
+            "v_fatigue",
+            "v_content"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Dans la cuisine",
+              "context": "Marie a posé son gâteau de Lyon sur la table de la cuisine. Cinq minutes plus tard, Tom est assis devant, la bouche pleine.",
+              "passage": "Lena: Marie, Tom ist auch hier!\nTom: Hallo, Marie! Wie geht's?\nMarie: Es geht. Ich bin sehr müde.\nLena: Du bist hier, und ich bin sehr froh!\nTom: Ich bin auch froh!\nMarie: Danke, Tom … Oh! Nein!",
+              "translation": "Marie, Tom est là aussi !\nSalut, Marie ! Ça va ?\nBof, ça va. Je suis très fatiguée.\nTu es là, et je suis très contente !\nMoi aussi, je suis content !\nMerci, Tom… Oh ! Non !",
               "vocab": [
-                "v_allemand",
-                "v_francais_adj",
                 "v_ici",
                 "v_aussi",
-                "v_enchante",
+                "v_tres",
+                "v_ca_va",
+                "v_fatigue",
+                "v_content"
+              ],
+              "marks": [
+                "ist",
+                "geht's"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_ici",
+                "v_aussi",
+                "v_tres"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Marie dit-elle « Nein! » ?",
+              "answer": "Tom mange le gâteau de Marie.",
+              "distractors": [
+                "Tom s'en va.",
+                "Lena est fatiguée."
+              ],
+              "vocab": [
+                "v_non"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_ca_va",
+                "v_fatigue",
+                "v_content"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Wie geht's?",
+              "text": "Wie geht's? veut dire « ça va ? ». Es geht tout seul veut dire « ça va, sans plus ».",
+              "fr": "Ça va ?\nBof, ça va.",
+              "de": "Wie geht's?\nEs geht.",
+              "vocab": [
                 "v_ca_va"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "kommen",
-              "person": 0,
-              "translation": "je viens"
-            },
-            {
-              "type": "conjugation",
-              "verb": "wohnen",
-              "person": 1,
-              "translation": "tu habites"
-            },
-            {
               "type": "cloze",
-              "text": "Ich komme ___ Frankreich.",
-              "answer": "aus",
-              "translation": "Je viens de France.",
+              "text": "Ich bin ___ müde.",
+              "answer": "sehr",
+              "translation": "Je suis très fatiguée.",
               "choices": [
-                "aus",
-                "in",
-                "nach"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Woher kommst du?",
-              "fr": "D'où viens-tu ?"
-            },
-            {
-              "type": "translate",
-              "fr": "J'habite ici.",
-              "de": "Ich wohne hier."
-            },
-            {
-              "type": "mcSentence",
-              "question": "„Woher kommen Sie?“",
-              "answer": "Ich komme aus Paris.",
-              "distractors": [
-                "Ich wohne gut.",
-                "Ich heiße Paris."
+                "sehr",
+                "auch",
+                "hier"
               ],
-              "translation": "« D'où venez-vous ? »"
-            },
-            {
-              "type": "vocabProd",
               "vocab": [
-                "v_ici",
-                "v_aussi"
+                "v_tres",
+                "v_fatigue"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "wohnen",
-              "person": 2,
-              "translation": "il habite"
-            },
-            {
               "type": "cloze",
-              "text": "___ wohnst du? — In Berlin.",
-              "answer": "Wo",
-              "translation": "Où habites-tu ? — À Berlin."
-            },
-            {
-              "type": "cloze",
-              "text": "___ bist du? — Ich bin Tom.",
-              "answer": "Wer",
-              "translation": "Qui es-tu ? — Je suis Tom."
-            },
-            {
-              "type": "translate",
-              "fr": "Marie vient de Lyon et elle habite à Berlin.",
-              "de": "Marie kommt aus Lyon und wohnt in Berlin.",
-              "altAnswers": [
-                "Marie kommt aus Lyon und sie wohnt in Berlin."
-              ],
-              "hint": "venir de → kommen aus"
+              "text": "Tom ist ___ hier.",
+              "answer": "auch",
+              "translation": "Tom est là aussi.",
+              "vocab": [
+                "v_aussi",
+                "v_ici"
+              ]
             },
             {
               "type": "reading",
-              "context": "À Berlin, Marie rencontre son voisin dans l'escalier.",
-              "passageTitle": "Tom und Marie",
-              "passage": "Tom: Hallo! Ich bin Tom. Ich wohne hier.\nMarie: Hallo, Tom! Ich heiße Marie. Ich wohne auch hier.\nTom: Ah, super! Woher kommst du?\nMarie: Ich komme aus Frankreich, aus Lyon. Und du?\nTom: Ich komme aus Hamburg.",
+              "context": "Le soir, Lena envoie un message à sa sœur Anna.",
+              "passageTitle": "Lena écrit à sa sœur",
+              "passage": "Hallo, Anna! Wie geht's?\nMarie ist hier!\nMarie ist sehr müde.\nTom ist auch hier.\nTom ist sehr, sehr froh.\nUnd ich bin auch froh!\nLena",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "D'où vient Tom ?",
-                  "answer": "De Hambourg",
+                  "question": "Qu'est-ce que Lena écrit sur Marie ?",
+                  "answer": "Elle est très fatiguée.",
                   "distractors": [
-                    "De Lyon",
-                    "De Berlin"
+                    "Elle est très contente.",
+                    "Elle n'est pas là."
+                  ],
+                  "vocab": [
+                    "v_fatigue"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Qui est là aussi ?",
+                  "answer": "Tom",
+                  "distractors": [
+                    "Anna",
+                    "Herr Meier"
+                  ],
+                  "vocab": [
+                    "v_aussi",
+                    "v_ici"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Marie wohnt ___ hier.",
-                  "answer": "auch",
-                  "translation": "Marie habite ici, elle aussi.",
-                  "hint": "Regarde dans le texte.",
+                  "text": "Marie ist sehr ___.",
+                  "answer": "müde",
+                  "translation": "Marie est très fatiguée.",
                   "vocab": [
-                    "v_aussi"
+                    "v_fatigue",
+                    "v_tres"
                   ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "D'où vient Marie ?",
-                  "de": "Woher kommt Marie?"
                 }
+              ],
+              "vocab": [
+                "v_fatigue",
+                "v_content"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie va pour la première fois chez le médecin. Elle rencontre la docteure Weber.",
-              "audioScript": "Guten Tag! Ich bin Dr. Weber. — Sehr erfreut! Ich heiße Marie. — Woher kommen Sie? — Ich komme aus Frankreich. — Und wo wohnen Sie? — Hier in Berlin.",
+              "context": "Anna appelle tout de suite. Elle est curieuse.",
+              "passageTitle": "Anna appelle",
+              "audioScript": "Anna: Hallo, Lena! Wie geht's?\nLena: Hallo, Anna! Ich bin sehr froh!\nAnna: Und Marie?\nLena: Marie ist müde.\nAnna: Und Tom?\nLena: Tom ist auch hier.\nAnna: Oh nein! Tom!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Où habite Marie ?",
-                  "answer": "À Berlin",
+                  "question": "Qui est fatigué ?",
+                  "answer": "Marie",
                   "distractors": [
-                    "À Lyon",
-                    "À Paris"
+                    "Lena",
+                    "Tom"
+                  ],
+                  "vocab": [
+                    "v_fatigue"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Lena ist sehr ___.",
+                  "answer": "froh",
+                  "translation": "Lena est très contente.",
+                  "altAnswers": [
+                    "glücklich",
+                    "zufrieden"
+                  ],
+                  "vocab": [
+                    "v_content",
+                    "v_tres"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Sehr erfreut! Ich heiße Marie.",
-                  "fr": "Enchantée ! Je m'appelle Marie."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Und wo wohnen Sie?",
-                  "fr": "Et où habitez-vous ?"
+                  "fr": "Tom est là aussi.",
+                  "de": "Tom ist auch hier.",
+                  "vocab": [
+                    "v_aussi",
+                    "v_ici"
+                  ]
                 }
-              ]
-            }
-          ],
-          "grammar": [
-            "de_g_wfragen"
-          ]
-        },
-        {
-          "id": "de_a1_u1_l4",
-          "title": "Wie geht's? — Ça va ?",
-          "newVocab": [
-            "v_etre",
-            "v_fatigue",
-            "v_content",
-            "v_tres",
-            "v_sil_vous_plait"
-          ],
-          "exercises": [
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_etre",
-                "v_fatigue",
-                "v_content",
-                "v_tres",
-                "v_sil_vous_plait"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 0,
-              "translation": "je suis"
-            },
-            {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 1,
-              "translation": "tu es"
-            },
-            {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 3,
-              "translation": "nous sommes"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich ___ müde.",
-              "answer": "bin",
-              "translation": "Je suis fatigué.",
-              "choices": [
-                "bin",
-                "bist",
-                "ist"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Wie geht es ___?",
-              "answer": "dir",
-              "translation": "Comment vas-tu ?",
-              "choices": [
-                "dir",
-                "du",
-                "dich"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Ich bin sehr müde.",
-              "fr": "Je suis très fatigué."
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich bist müde.",
-              "answer": "Ich bin müde.",
-              "distractors": [
-                "Ich bin müde sein.",
-                "Ich müde bin."
               ],
-              "translation": "Je suis fatigué.",
-              "hint": "ich → bin"
-            },
-            {
-              "type": "translate",
-              "fr": "Je suis content.",
-              "de": "Ich bin froh.",
-              "altAnswers": [
-                "Ich bin zufrieden."
+              "vocab": [
+                "v_content",
+                "v_fatigue"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "sein",
-              "person": 4,
-              "translation": "vous êtes (tutoiement, à plusieurs)"
-            },
-            {
-              "type": "cloze",
-              "text": "Paul und Lena ___ sehr froh.",
-              "answer": "sind",
-              "translation": "Paul et Lena sont très contents.",
-              "hint": "(sein)",
+              "type": "dictation",
+              "fr": "Je suis très fatiguée.",
+              "de": "Ich bin sehr müde.",
               "vocab": [
-                "v_content",
+                "v_fatigue",
                 "v_tres"
               ]
             },
             {
               "type": "translate",
-              "fr": "Vous êtes fatiguée, Madame Schmidt ?",
-              "de": "Sind Sie müde, Frau Schmidt?",
+              "fr": "Moi aussi, je suis fatiguée.",
+              "de": "Ich bin auch müde.",
               "altAnswers": [
-                "Frau Schmidt, sind Sie müde?"
+                "Auch ich bin müde."
               ],
               "vocab": [
+                "v_aussi",
+                "v_fatigue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u1_l4",
+          "title": "Woher kommst du? — Origines",
+          "kind": "apply",
+          "grammar": [
+            "de_g_wfragen"
+          ],
+          "newVocab": [
+            "v_allemand",
+            "v_francais_adj"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Un nom sur la sonnette",
+              "context": "Le lendemain, Herr Meier écrit le nom de Marie sur la sonnette.",
+              "passage": "Marie: Guten Tag, Herr Meier!\nHerr Meier: Guten Tag. „Laurent“ … Ist das deutsch?\nMarie: Nein, das ist französisch.\nHerr Meier: Französisch? Woher kommen Sie?\nMarie: Ich komme aus Lyon.\nHerr Meier: Aus Lyon? Oh … Auf Wiedersehen!",
+              "translation": "Bonjour, monsieur Meier !\nBonjour. « Laurent »… C'est allemand ?\nNon, c'est français.\nFrançais ? D'où venez-vous ?\nJe viens de Lyon.\nDe Lyon ? Oh… Au revoir !",
+              "vocab": [
+                "v_allemand",
+                "v_francais_adj"
+              ],
+              "marks": [
+                "Woher",
+                "komme aus"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_allemand",
+                "v_francais_adj"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich komme aus …",
+              "text": "Avec kommen aus, tu dis de quelle ville ou de quel pays tu viens.",
+              "fr": "D'où viens-tu ?\nJe viens de Lyon.",
+              "de": "Woher kommst du?\nIch komme aus Lyon.",
+              "rule": "de_g_heissen"
+            },
+            {
+              "type": "cloze",
+              "text": "Ich komme ___ Lyon.",
+              "answer": "aus",
+              "translation": "Je viens de Lyon.",
+              "choices": [
+                "aus",
+                "in",
+                "hier"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ heißt du?",
+              "answer": "Wie",
+              "translation": "Comment tu t'appelles ?",
+              "vocab": [
+                "v_comment",
+                "v_tu_tappelles"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "D'où viens-tu",
+              "de": "Woher kommst du"
+            },
+            {
+              "type": "tip",
+              "passageTitle": "du ou Sie",
+              "text": "Aux amis, à la famille et aux enfants, tu dis du. Aux adultes que tu ne connais pas, tu dis Sie, toujours avec une majuscule.",
+              "fr": "Comment vous appelez-vous ?\nD'où venez-vous ?",
+              "de": "Wie heißen Sie?\nWoher kommen Sie?",
+              "rule": "de_g_sein"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu veux connaître le nom d'une dame âgée. Que dis-tu ?",
+              "answer": "Wie heißen Sie?",
+              "distractors": [
+                "Wie heißt du?",
+                "Wie heiße ich?"
+              ],
+              "translation": "Comment vous appelez-vous ?",
+              "vocab": [
+                "v_comment",
+                "v_madame"
+              ]
+            },
+            {
+              "type": "reading",
+              "context": "Anna, la sœur de Lena, t'écrit sur le téléphone de Lena. Réponds-lui : tu es Marie.",
+              "passageTitle": "Anna t'écrit",
+              "passage": "Hallo, Marie! Ich heiße Anna.\nIch bin sehr froh: Du bist hier!\nWoher kommst du?\nBist du müde?",
+              "questions": [
+                {
+                  "type": "translate",
+                  "fr": "Salut, Anna ! Oui, je suis là !",
+                  "de": "Hallo, Anna! Ja, ich bin hier!",
+                  "altAnswers": [
+                    "Hallo, Anna! Ich bin hier!",
+                    "Hallo, Anna! Ja, ich bin da!",
+                    "Hallo, Anna! Ich bin da!",
+                    "Hallo, Anna! Ja, hier bin ich!",
+                    "Hallo, Anna! Hier bin ich!",
+                    "Hallo, Anna! Ja, da bin ich!"
+                  ],
+                  "vocab": [
+                    "v_ici",
+                    "v_salut"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Je viens de Lyon.",
+                  "de": "Ich komme aus Lyon.",
+                  "altAnswers": [
+                    "Ich bin aus Lyon."
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Oui, je suis très fatiguée. Et toi ?",
+                  "de": "Ja, ich bin sehr müde. Und du?",
+                  "altAnswers": [
+                    "Ich bin sehr müde. Und du?"
+                  ],
+                  "vocab": [
+                    "v_fatigue",
+                    "v_tres"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_ici",
+                "v_fatigue"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "À la mairie",
+              "context": "Tu dois t'inscrire à la mairie de Berlin. Frau Klein t'attend derrière son ordinateur.",
+              "turns": [
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Bonjour !",
+                    "de": "Guten Tag!"
+                  },
+                  "task": "Salue poliment.",
+                  "options": [
+                    {
+                      "fr": "Bonjour, madame Klein !",
+                      "de": "Guten Tag, Frau Klein!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui, je vous écoute ?",
+                        "de": "Ja, bitte?",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Salut, toi !",
+                      "de": "Hallo, du!",
+                      "reaction": {
+                        "fr": "« Tu » ? Non, « vous » !",
+                        "de": "„Du“? Nein, „Sie“!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Au revoir !",
+                      "de": "Auf Wiedersehen!",
+                      "reaction": {
+                        "fr": "Au revoir ? Oh…",
+                        "de": "Auf Wiedersehen? Oh …",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Comment vous appelez-vous ?",
+                    "de": "Wie heißen Sie?"
+                  },
+                  "task": "Dis ton prénom et ton nom : Marie Laurent.",
+                  "typed": {
+                    "fr": "Je m'appelle Marie Laurent.",
+                    "de": "Ich heiße Marie Laurent.",
+                    "altAnswers": [
+                      "Ich heiße Laurent.",
+                      "Ich bin Marie Laurent.",
+                      "Mein Name ist Marie Laurent.",
+                      "Mein Name ist Laurent.",
+                      "Marie Laurent.",
+                      "Laurent. Marie Laurent."
+                    ],
+                    "reaction": {
+                      "fr": "Laurent ? C'est allemand ?",
+                      "de": "Laurent? Ist das deutsch?",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment vous appelez-vous ?",
+                      "de": "Entschuldigung? Wie heißen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "task": "Dis que c'est français.",
+                  "options": [
+                    {
+                      "fr": "Non, c'est français.",
+                      "de": "Nein, das ist französisch.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah, français !",
+                        "de": "Ah, französisch!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, c'est allemand.",
+                      "de": "Ja, das ist deutsch.",
+                      "reaction": {
+                        "fr": "Oui ? « Laurent » ? Oh…",
+                        "de": "Ja? „Laurent“? Oh …",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Non, merci.",
+                      "de": "Nein, danke.",
+                      "reaction": {
+                        "fr": "« Merci » ? De rien…",
+                        "de": "„Danke“? Bitte …",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Et d'où venez-vous ?",
+                    "de": "Und woher kommen Sie?"
+                  },
+                  "task": "Dis que tu viens de Lyon.",
+                  "typed": {
+                    "fr": "Je viens de Lyon.",
+                    "de": "Ich komme aus Lyon.",
+                    "altAnswers": [
+                      "Aus Lyon.",
+                      "Ich bin aus Lyon."
+                    ],
+                    "reaction": {
+                      "fr": "Ah, de Lyon ! Merci, madame Laurent !",
+                      "de": "Ah, aus Lyon! Danke, Frau Laurent!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? D'où ?",
+                      "de": "Entschuldigung? Woher?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Klein",
+                  "line": {
+                    "fr": "Vous êtes fatiguée, madame Laurent ?",
+                    "de": "Sind Sie müde, Frau Laurent?"
+                  },
+                  "task": "Dis que oui, tu es très fatiguée.",
+                  "options": [
+                    {
+                      "fr": "Oui, je suis très fatiguée.",
+                      "de": "Ja, ich bin sehr müde.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Moi aussi ! Au revoir !",
+                        "de": "Ich auch! Auf Wiedersehen!",
+                        "mood": "wave"
+                      }
+                    },
+                    {
+                      "fr": "Oui, tu es très fatiguée.",
+                      "de": "Ja, du bist sehr müde.",
+                      "reaction": {
+                        "fr": "Moi ? Oh…",
+                        "de": "Ich? Oh …",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, je m'appelle très fatiguée.",
+                      "de": "Ja, ich heiße sehr müde.",
+                      "reaction": {
+                        "fr": "Comment vous appelez-vous ?!",
+                        "de": "Wie heißen Sie?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_bonjour",
+                "v_francais_adj"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_u1_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Un paquet",
+              "context": "Marie est à Berlin depuis une semaine. Un livreur attend devant l'immeuble avec un gros paquet.",
+              "passage": "Der Mann: Guten Tag! Wohnen Sie hier?\nLena: Ja, wir wohnen hier!\nDer Mann: Und wer ist Frau Laurent?\nMarie: Ich! Ich bin Marie Laurent.\nDer Mann: Bitte, Frau Laurent!\nMarie: Danke! Oh, Mama!",
+              "translation": "Bonjour ! Vous habitez ici ?\nOui, nous habitons ici !\nEt qui est madame Laurent ?\nMoi ! Je suis Marie Laurent.\nTenez, madame Laurent !\nMerci ! Oh, maman !"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pour qui est le paquet ?",
+              "answer": "Pour Marie",
+              "distractors": [
+                "Pour Lena",
+                "Pour Herr Meier"
+              ],
+              "vocab": [
+                "v_madame"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Wir ___ hier.",
+              "answer": "wohnen",
+              "translation": "Nous habitons ici.",
+              "vocab": [
+                "v_ici"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Lena und Tom ___ froh.",
+              "answer": "sind",
+              "translation": "Lena et Tom sont contents.",
+              "hint": "sein",
+              "vocab": [
+                "v_etre",
+                "v_content"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich bin heiße Marie.",
+              "answer": "Ich heiße Marie.",
+              "distractors": [
+                "Ich bin heißen Marie.",
+                "Ich heißt Marie."
+              ],
+              "translation": "Je m'appelle Marie.",
+              "vocab": [
+                "v_je_mappelle",
+                "v_etre"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Où habitez-vous",
+              "de": "Wo wohnt ihr"
+            },
+            {
+              "type": "listening",
+              "context": "La mère de Lena est en visite. Dans le couloir, une porte est fermée.",
+              "passageTitle": "Une porte fermée",
+              "audioScript": "Mama: Und wer wohnt hier?\nLena: Marie.\nMama: Woher kommt sie?\nLena: Sie kommt aus Lyon.\nMama: Und wo ist sie?\nLena: Sie ist hier. Sie ist sehr müde!",
+              "questions": [
+                {
+                  "type": "mcSentence",
+                  "question": "Où est Marie ?",
+                  "answer": "Dans sa chambre",
+                  "distractors": [
+                    "À Lyon",
+                    "Chez Tom"
+                  ],
+                  "vocab": [
+                    "v_ici"
+                  ]
+                },
+                {
+                  "type": "dictation",
+                  "fr": "D'où vient-elle ?",
+                  "de": "Woher kommt sie?"
+                }
+              ],
+              "vocab": [
+                "v_ici",
                 "v_fatigue"
               ]
             },
             {
               "type": "translate",
-              "fr": "Je vais bien, merci. Et toi ?",
-              "de": "Mir geht es gut, danke. Und dir?",
-              "altAnswers": [
-                "Mir geht's gut, danke. Und dir?",
-                "Es geht mir gut, danke. Und dir?",
-                "Danke, mir geht es gut. Und dir?",
-                "Danke, mir geht's gut. Und dir?",
-                "Danke, es geht mir gut. Und dir?",
-                "Gut, danke. Und dir?",
-                "Danke, gut. Und dir?"
+              "fr": "Où habites-tu ?",
+              "de": "Wo wohnst du?"
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "On sonne",
+              "context": "Il est neuf heures du soir. Tu ouvres : c'est Herr Meier, une liste à la main. Il vérifie tout, même ce qu'il sait déjà.",
+              "turns": [
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Bonsoir, madame Laurent !",
+                    "de": "Guten Abend, Frau Laurent!"
+                  },
+                  "task": "Salue-le poliment.",
+                  "options": [
+                    {
+                      "fr": "Bonsoir, monsieur Meier !",
+                      "de": "Guten Abend, Herr Meier!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui, oui. Bonsoir.",
+                        "de": "Ja, ja. Guten Abend.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Salut, toi !",
+                      "de": "Hallo, du!",
+                      "reaction": {
+                        "fr": "« Tu » ? Non, madame Laurent. « Vous » !",
+                        "de": "„Du“? Nein, Frau Laurent. „Sie“!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Bonsoir, madame Meier !",
+                      "de": "Guten Abend, Frau Meier!",
+                      "reaction": {
+                        "fr": "Madame Meier ? Non… Monsieur Meier.",
+                        "de": "Frau Meier? Nein … Herr Meier.",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Lena est là ?",
+                    "de": "Ist Lena hier?"
+                  },
+                  "task": "Dis que oui, elle est là.",
+                  "options": [
+                    {
+                      "fr": "Oui, elle est là.",
+                      "de": "Ja, sie ist hier.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Ah. Merci.",
+                        "de": "Ah. Danke.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, il est là.",
+                      "de": "Ja, er ist hier.",
+                      "reaction": {
+                        "fr": "Il ? Qui ça, « il » ?",
+                        "de": "Er? Wer ist „er“?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, tu es là.",
+                      "de": "Ja, du bist hier.",
+                      "reaction": {
+                        "fr": "Moi ? Oui, je suis là…",
+                        "de": "Ich? Ja, ich bin hier …",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et vous ? Vous habitez ici aussi ?",
+                    "de": "Und Sie? Wohnen Sie auch hier?"
+                  },
+                  "task": "Dis que tu habites ici.",
+                  "typed": {
+                    "fr": "J'habite ici.",
+                    "de": "Ich wohne hier.",
+                    "altAnswers": [
+                      "Ich wohne auch hier.",
+                      "Ja, ich wohne hier.",
+                      "Ja, ich wohne auch hier."
+                    ],
+                    "reaction": {
+                      "fr": "Ah oui.",
+                      "de": "Ah ja.",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Comment ?",
+                      "de": "Entschuldigung? Wie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et vous venez de Lyon…",
+                    "de": "Und Sie kommen aus Lyon …"
+                  },
+                  "task": "Dis que oui, tu viens de Lyon.",
+                  "typed": {
+                    "fr": "Oui, je viens de Lyon.",
+                    "de": "Ja, ich komme aus Lyon.",
+                    "altAnswers": [
+                      "Ich komme aus Lyon.",
+                      "Ja, aus Lyon.",
+                      "Aus Lyon.",
+                      "Ja, ich bin aus Lyon.",
+                      "Ich bin aus Lyon."
+                    ],
+                    "reaction": {
+                      "fr": "Ah… Lyon. Au revoir, madame Laurent !",
+                      "de": "Ah … Lyon. Auf Wiedersehen, Frau Laurent!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? D'où ?",
+                      "de": "Entschuldigung? Woher?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
               ],
-              "hint": "aller bien → es geht mir gut",
               "vocab": [
-                "v_ca_va",
-                "v_merci"
+                "v_bonsoir",
+                "v_ici"
               ]
             },
             {
-              "type": "reading",
-              "context": "Le matin, au bureau. Marie arrive, Lena est déjà là.",
-              "passageTitle": "Ein Kaffee?",
-              "passage": "Lena: Hallo, Marie! Wie geht's?\nMarie: Ach, ich bin sehr müde. Und du?\nLena: Mir geht es gut, danke. Ein Kaffee?\nMarie: Ja, bitte!\nHerr Meier: Guten Tag! Wie geht es Ihnen?\nMarie: Danke, gut. Und Ihnen?\nHerr Meier: Sehr gut, danke!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment va Marie ?",
-                  "answer": "Elle est très fatiguée.",
-                  "distractors": [
-                    "Elle est très contente.",
-                    "Elle a faim."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Lena: Mir geht es ___, danke.",
-                  "answer": "gut",
-                  "translation": "Je vais bien, merci.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "mcSentence",
-                  "question": "Que répond Marie à Monsieur Meier ?",
-                  "answer": "Qu'elle va bien.",
-                  "distractors": [
-                    "Qu'elle est très fatiguée.",
-                    "Qu'elle veut un café."
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Le soir, Marie croise Tom, son voisin.",
-              "audioScript": "Guten Abend, Marie! Wie geht es dir? — Sehr gut, danke! Und dir, Tom? — Ach, ich bin sehr müde. Gute Nacht, Marie! — Gute Nacht, Tom!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment va Tom ?",
-                  "answer": "Il est très fatigué.",
-                  "distractors": [
-                    "Il va très bien.",
-                    "Il est content."
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Guten Abend, Marie! Wie geht es dir?",
-                  "fr": "Bonsoir, Marie ! Comment vas-tu ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Sehr gut, danke! Und dir, Tom?",
-                  "fr": "Très bien, merci ! Et toi, Tom ?"
-                }
-              ]
+              "type": "scene",
+              "passageTitle": "Un mot sur la porte",
+              "context": "Marie veut fermer la porte. Dehors, un petit papier est accroché : « Guten Abend, Marie! »",
+              "passage": "Marie: Lena! „Guten Abend, Marie!“\nLena: Ja, guten Abend, Marie!\nMarie: Nein, hier! Warst du das?\nLena: Ich? Nein!\nMarie: Und wer war das?",
+              "translation": "Lena ! « Bonsoir, Marie ! »\nOui, bonsoir, Marie !\nNon, ici ! C'était toi ?\nMoi ? Non !\nC'était qui, alors ?"
             }
-          ],
-          "grammar": [
-            "de_g_sein"
           ]
         }
       ]

@@ -1328,7 +1328,15 @@ enum AnswerChecker {
         // „parles tu“ statt „parles-tu“, „vingt et un“ statt „vingt-et-un“: auf dem
         // Handy ein Tippdetail, kein Sprachfehler — richtig mit Hinweis.
         if unhyphenated(stripDiacritics(a)) == unhyphenated(stripDiacritics(b)) { return .correctWithAccentHint }
+        // „fuenf“ statt „fünf“: die übliche Schreibung ohne deutsche Tastatur.
+        if stripDiacritics(a) == stripDiacritics(spelledOutUmlauts(b)) { return .correctWithAccentHint }
         return .wrong
+    }
+
+    private static func spelledOutUmlauts(_ s: String) -> String {
+        s.replacingOccurrences(of: "ä", with: "ae")
+            .replacingOccurrences(of: "ö", with: "oe")
+            .replacingOccurrences(of: "ü", with: "ue")
     }
 
     /// Womit man die Figur ansprechen darf: ihr Name, dazu „madame" oder „monsieur",

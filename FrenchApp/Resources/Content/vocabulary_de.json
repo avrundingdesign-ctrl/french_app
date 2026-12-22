@@ -1,3 +1,107 @@
 {
-  "updates": {}
+  "updates": {
+    "v_bonjour": {
+      "exampleFR": "Bonjour, monsieur Meier !",
+      "exampleDE": "Guten Tag, Herr Meier!"
+    },
+    "v_monsieur": {
+      "exampleFR": "Merci, monsieur Meier !",
+      "exampleDE": "Danke, Herr Meier!"
+    },
+    "v_madame": {
+      "de": "die Frau",
+      "exampleDE": "Guten Tag, Frau Laurent!",
+      "exampleFR": "Bonjour, madame Laurent !"
+    },
+    "v_oui": {
+      "exampleFR": "Ah oui.",
+      "exampleDE": "Ah ja."
+    },
+    "v_sil_vous_plait": {
+      "de": "bitte"
+    },
+    "v_merci": {
+      "exampleFR": "Merci, Tom !",
+      "exampleDE": "Danke, Tom!"
+    },
+    "v_au_revoir": {
+      "exampleFR": "Au revoir, monsieur Meier !",
+      "exampleDE": "Auf Wiedersehen, Herr Meier!"
+    },
+    "v_bonsoir": {
+      "exampleFR": "Bonsoir, monsieur Meier !",
+      "exampleDE": "Guten Abend, Herr Meier!"
+    },
+    "v_pardon": {
+      "exampleFR": "Pardon, monsieur Meier !",
+      "exampleDE": "Entschuldigung, Herr Meier!"
+    },
+    "v_salut": {
+      "de": "Hallo",
+      "exampleFR": "Salut, Tom !",
+      "exampleDE": "Hallo, Tom!"
+    },
+    "v_je_mappelle": {
+      "exampleFR": "Je m'appelle Marie.",
+      "exampleDE": "Ich heiße Marie."
+    },
+    "v_tu_tappelles": {
+      "exampleFR": "Tu t'appelles Lena.",
+      "exampleDE": "Du heißt Lena."
+    },
+    "v_et": {
+      "exampleFR": "Et Marie ?",
+      "exampleDE": "Und Marie?"
+    },
+    "v_moi": {
+      "de": "ich",
+      "exampleFR": "Moi, c'est Lena.",
+      "exampleDE": "Ich bin Lena."
+    },
+    "v_toi": {
+      "de": "du"
+    },
+    "v_enchante": {
+      "exampleDE": "Sehr erfreut, Lena!",
+      "exampleFR": "Enchantée, Lena !",
+      "fr": "enchanté(e)"
+    },
+    "v_etre": {
+      "exampleFR": "Tu es Lena.",
+      "exampleDE": "Du bist Lena."
+    },
+    "v_ici": {
+      "exampleFR": "Tu es là.",
+      "exampleDE": "Du bist hier."
+    },
+    "v_aussi": {
+      "exampleFR": "Tom est là aussi.",
+      "exampleDE": "Tom ist auch hier."
+    },
+    "v_tres": {
+      "exampleFR": "Je suis très fatiguée.",
+      "exampleDE": "Ich bin sehr müde."
+    },
+    "v_ca_va": {
+      "de": "es geht",
+      "exampleDE": "Ja, es geht mir gut!"
+    },
+    "v_fatigue": {
+      "exampleFR": "Je suis fatiguée.",
+      "exampleDE": "Ich bin müde."
+    },
+    "v_content": {
+      "de": "froh",
+      "exampleDE": "Lena ist sehr froh.",
+      "exampleFR": "Lena est très contente."
+    },
+    "v_allemand": {
+      "exampleFR": "C'est allemand ?",
+      "exampleDE": "Ist das deutsch?"
+    },
+    "v_francais_adj": {
+      "exampleFR": "C'est français.",
+      "exampleDE": "Das ist französisch."
+    }
+  }
 }

@@ -58,15 +58,19 @@ final class GermanCourseTests: XCTestCase {
 
     // MARK: - Kursstruktur
 
-    func testGermanCourseHas92LessonsAcrossA1A2AndB1() {
-        // A1 ausgebaut: 24 alte + 20 Lektionen aus fünf neuen Einheiten.
-        XCTAssertEqual(german.orderedLessons.count, 92)
+    func testGermanCourseHasFourLessonsPerUnitAcrossA1A2AndB1() {
+        // 23 Einheiten mit je vier Lektionen; umgebaute Einheiten haben dazu einen Treffpunkt.
+        XCTAssertEqual(german.units.count, 23)
+        for unit in german.units {
+            XCTAssertEqual(unit.lessons.filter { !$0.isCheckpoint }.count, 4, unit.id)
+            XCTAssertLessThanOrEqual(unit.lessons.filter(\.isCheckpoint).count, 1, unit.id)
+        }
         XCTAssertEqual(german.levels, [.a1, .a2, .b1])
         XCTAssertTrue(german.orderedLessons.allSatisfy { $0.id.hasPrefix("de_") })
         // A1 kommt im Pfad vor A2, A2 vor B1.
-        XCTAssertTrue(german.orderedLessons.prefix(44).allSatisfy { $0.id.hasPrefix("de_a1_") })
-        XCTAssertTrue(german.orderedLessons[44..<68].allSatisfy { $0.id.hasPrefix("de_a2_") })
-        XCTAssertTrue(german.orderedLessons.suffix(24).allSatisfy { $0.id.hasPrefix("de_b1_") })
+        let levels = german.orderedLessons.map { String($0.id.prefix(5)) }
+        XCTAssertEqual(levels, levels.sorted())
+        XCTAssertEqual(Set(levels), ["de_a1", "de_a2", "de_b1"])
         // Kein Überschneiden mit den Lektions-IDs des Französisch-Kurses.
         let frenchIDs = Set(french.orderedLessons.map(\.id))
         XCTAssertTrue(frenchIDs.isDisjoint(with: german.orderedLessons.map(\.id)))
@@ -133,7 +137,9 @@ final class GermanCourseTests: XCTestCase {
     // MARK: - Übungssemantik der Gegenrichtung
 
     func testVocabExercisesUseGermanAsTarget() throws {
-        let lesson = german.orderedLessons[0]
+        let lesson = try XCTUnwrap(german.orderedLessons.first { lesson in
+            lesson.exercises.contains { $0.type == .vocabProd }
+        })
         let factory = ExerciseFactory(content: german)
         let exercises = factory.exercises(for: lesson)
 
@@ -169,6 +175,11 @@ final class GermanCourseTests: XCTestCase {
     func testUmlautCountsAsAccentHint() {
         XCTAssertEqual(AnswerChecker.check(input: "du fahrst", answer: "du fährst"), .correctWithAccentHint)
         XCTAssertEqual(AnswerChecker.check(input: "ich heisse", answer: "ich heiße"), .correctWithAccentHint)
+        // Ohne deutsche Tastatur schreibt man „ue“ statt „ü“.
+        XCTAssertEqual(AnswerChecker.check(input: "fuenf", answer: "fünf"), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "Ich moechte Kaese", answer: "Ich möchte Käse."), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "Bruder", answer: "Brüder"), .correctWithAccentHint)
+        XCTAssertEqual(AnswerChecker.check(input: "neun", answer: "neu"), .wrong)
         XCTAssertEqual(AnswerChecker.check(input: "du fährst", answer: "du fährst"), .correct)
     }
 

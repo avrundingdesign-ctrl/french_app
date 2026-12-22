@@ -22,7 +22,8 @@
       "typicalMistake": "Attention au vouvoiement : **Sie** (avec majuscule) + verbe au pluriel — « Sind Sie Herr Meier? », pas « Bist du Herr Meier? » avec un inconnu.",
       "verbTables": [
         "sein"
-      ]
+      ],
+      "opensAfter": "de_a1_u1_l1"
     },
     {
       "id": "de_g_praesens_schwach",
@@ -73,7 +74,8 @@
       "verbTables": [
         "heißen",
         "kommen"
-      ]
+      ],
+      "opensAfter": "de_a1_u1_l2"
     },
     {
       "id": "de_g_wfragen",
@@ -94,7 +96,8 @@
           "fr": "Que fais-tu aujourd'hui ?"
         }
       ],
-      "typicalMistake": "Ne pas confondre **wer** (qui) et **wo** (où) — c'est trompeur ! « Wer ist das? » = « Qui est-ce ? », « Wo bist du? » = « Où es-tu ? »."
+      "typicalMistake": "Ne pas confondre **wer** (qui) et **wo** (où) — c'est trompeur ! « Wer ist das? » = « Qui est-ce ? », « Wo bist du? » = « Où es-tu ? ».",
+      "opensAfter": "de_a1_u1_l3"
     },
     {
       "id": "de_g_haben",
