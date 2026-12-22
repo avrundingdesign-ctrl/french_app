@@ -99,6 +99,36 @@ final class PronunciationTests: XCTestCase {
 
     // MARK: - Übungspool
 
+    /// Die Spracherkennung schreibt Zahlen als Ziffern, der Zieltext als Wort.
+    func testRecognizedDigitsCountAsNumberWords() {
+        let french: [(target: String, transcript: String)] = [
+            ("Soixante euros !", "60 €"),
+            ("C'est soixante-quinze euros.", "C'est 75 euros"),
+            ("Il est dix heures.", "Il est 10h"),
+            ("Il est dix heures trente.", "il est 10 h 30"),
+            ("Il est une heure.", "Il est 1h"),
+            ("Il a soixante et onze ans.", "Il a 71 ans"),
+            ("Elle a 19 ans.", "Elle a dix-neuf ans"),
+            ("Zéro six, trente-neuf, quatre-vingt-dix-huit", "06 39 98"),
+            ("Zéro six, trente-neuf, quatre-vingt-dix-huit", "063998"),
+            ("Mille euros", "1.000 €"),
+        ]
+        for (target, transcript) in french {
+            let result = PronunciationScorer.assess(target: target, transcript: transcript)
+            XCTAssertEqual(result.score, 1, "\(target) ← \(transcript)")
+            XCTAssertTrue(result.words.allSatisfy(\.matched), "\(target) ← \(transcript)")
+        }
+        for (target, transcript) in [("Es ist zehn Uhr.", "Es ist 10:00 Uhr"), ("Einundzwanzig Euro", "21 €")] {
+            let result = PronunciationScorer.assess(target: target, transcript: transcript, language: "de-DE")
+            XCTAssertEqual(result.score, 1, "\(target) ← \(transcript)")
+        }
+    }
+
+    func testWrongNumberIsStillMarked() {
+        let result = PronunciationScorer.assess(target: "Six croissants", transcript: "10 croissants")
+        XCTAssertEqual(result.words.map(\.matched), [false, true])
+    }
+
     func testWordPoolIsSubstantialAndLevelFiltered() {
         let trainer = PronunciationTrainer(content: content)
         let a1 = trainer.wordItems(upTo: .a1)

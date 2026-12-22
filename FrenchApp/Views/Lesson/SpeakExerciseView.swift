@@ -505,7 +505,7 @@ struct SpeakExerciseView: View {
             let index = shownCount
             service.stopRecording { transcript in
                 guard token == generation, index == shownCount, !finished else { return }
-                handle(PronunciationScorer.assess(target: line.text, transcript: transcript))
+                handle(PronunciationScorer.assess(target: line.text, transcript: transcript, language: language))
             }
         case .idle:
             // Berechtigung erst jetzt anfragen; ist sie erteilt, kommt keine Abfrage mehr.
@@ -534,7 +534,7 @@ struct SpeakExerciseView: View {
         demoRecording = true
         after(1) {
             demoRecording = false
-            handle(PronunciationScorer.assess(target: line.text, transcript: line.text))
+            handle(PronunciationScorer.assess(target: line.text, transcript: line.text, language: language))
         }
     }
 

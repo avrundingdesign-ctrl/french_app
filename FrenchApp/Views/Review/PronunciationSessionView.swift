@@ -259,7 +259,7 @@ struct PronunciationSessionView: View {
         switch service.status {
         case .recording:
             service.stopRecording { transcript in
-                let result = PronunciationScorer.assess(target: item.text, transcript: transcript)
+                let result = PronunciationScorer.assess(target: item.text, transcript: transcript, language: language)
                 assessment = result
                 bestScores[item.id] = max(bestScores[item.id] ?? 0, result.score)
             }

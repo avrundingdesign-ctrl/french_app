@@ -61,9 +61,9 @@ enum PronunciationScorer {
     /// Ab dieser Wort-Ähnlichkeit gilt ein einzelnes Wort als getroffen.
     static let wordMatchThreshold = 0.7
 
-    static func assess(target: String, transcript: String) -> Assessment {
-        let normalizedTarget = normalize(target)
-        let normalizedTranscript = normalize(transcript)
+    static func assess(target: String, transcript: String, language: String = "fr-FR") -> Assessment {
+        let normalizedTarget = spoken(target, language: language)
+        let normalizedTranscript = spoken(transcript, language: language)
 
         let score = normalizedTranscript.isEmpty
             ? 0
@@ -74,19 +74,25 @@ enum PronunciationScorer {
         let targetWords = target.split(separator: " ").map(String.init)
         var remaining = normalizedTranscript.split(separator: " ").map(String.init)
         let words = targetWords.enumerated().map { index, word in
-            let normalizedWord = normalize(word)
+            // „dix-neuf" und „19" bestehen aus mehreren gesprochenen Teilen:
+            // Das Wort sitzt, wenn jeder Teil verstanden wurde.
+            let parts = spoken(word, language: language).split(separator: " ").map(String.init)
             // Reine Satzzeichen-Tokens („—") sind nichts zum Aussprechen.
-            guard !normalizedWord.isEmpty else {
+            guard !parts.isEmpty else {
                 return WordFeedback(word: word, matched: true, index: index)
             }
-            let best = remaining.enumerated()
-                .map { ($0.offset, similarity(normalizedWord, $0.element)) }
-                .max { $0.1 < $1.1 }
-            if let best, best.1 >= wordMatchThreshold {
-                remaining.remove(at: best.0)
-                return WordFeedback(word: word, matched: true, index: index)
+            var rest = remaining
+            for part in parts {
+                let best = rest.enumerated()
+                    .map { ($0.offset, similarity(part, $0.element)) }
+                    .max { $0.1 < $1.1 }
+                guard let best, best.1 >= wordMatchThreshold else {
+                    return WordFeedback(word: word, matched: false, index: index)
+                }
+                rest.remove(at: best.0)
             }
-            return WordFeedback(word: word, matched: false, index: index)
+            remaining = rest
+            return WordFeedback(word: word, matched: true, index: index)
         }
 
         return Assessment(score: score, words: words, transcript: transcript)
@@ -124,6 +130,55 @@ enum PronunciationScorer {
     /// liefert korrekt akzentuierte Wörter, das Ziel trägt sie auch).
     static func normalize(_ s: String) -> String {
         AnswerChecker.normalize(s)
+    }
+
+    /// Vergleichsform: normalisiert, Zahlen als Wörter, ohne Bindestriche.
+    static func spoken(_ s: String, language: String) -> String {
+        normalize(spellingOutNumbers(s, language: language))
+            .replacingOccurrences(of: "-", with: " ")
+            .split(separator: " ")
+            .joined(separator: " ")
+    }
+
+    /// Die Spracherkennung schreibt Zahlen als Ziffern („60 €", „10h30", „06"),
+    /// der Zieltext meist als Wort. Beide Seiten werden darum ausgeschrieben.
+    static func spellingOutNumbers(_ s: String, language: String) -> String {
+        guard s.contains(where: \.isNumber) else { return s }
+        let german = language.hasPrefix("de")
+        let euro = german ? "Euro" : "euros"
+
+        func clock(_ hour: Substring, _ minutes: Substring?) -> String {
+            let minutes = minutes.flatMap { Int($0) == 0 ? nil : " \($0)" } ?? ""
+            if german { return "\(hour) Uhr\(minutes)" }
+            return (Int(hour) == 1 ? "une heure" : "\(hour) heures") + minutes
+        }
+
+        return s
+            // Tausendertrennung: 1.000 oder 1 000 (geschütztes Leerzeichen)
+            .replacing(#/(\d)[.\u{00A0}\u{202F}](\d{3})(?!\d)/#) { "\($0.1)\($0.2)" }
+            .replacing(#/(\d+)[,.](\d{2})\s*€/#) { "\($0.1) \(euro) \($0.2)" }
+            .replacingOccurrences(of: "€", with: " \(euro)")
+            .replacing(#/\b(\d{1,2}):(\d{2})(?:\s?Uhr)?\b/#) { clock($0.1, $0.2) }
+            .replacing(#/\b(\d{1,2})\s?[hH](?:\s?(\d{2}))?\b/#) { clock($0.1, $0.2) }
+            .replacing(#/\d+/#) { numberWords(String($0.0), german: german) }
+    }
+
+    /// „06" wird „zéro six", eine Telefonnummer am Stück wird in Paaren gelesen.
+    private static func numberWords(_ digits: String, german: Bool) -> String {
+        if digits.hasPrefix("0"), digits.count > 1 {
+            if digits.count > 2 {
+                return stride(from: 0, to: digits.count, by: 2)
+                    .map { numberWords(String(digits.dropFirst($0).prefix(2)), german: german) }
+                    .joined(separator: " ")
+            }
+            return numberWords("0", german: german) + " " + numberWords(String(digits.dropFirst()), german: german)
+        }
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .spellOut
+        formatter.locale = Locale(identifier: german ? "de_DE" : "fr_FR")
+        guard let value = Int(digits), let words = formatter.string(from: value as NSNumber) else { return digits }
+        // Im Deutschen setzt das System weiche Trennzeichen zwischen die Wortteile.
+        return words.replacingOccurrences(of: "\u{00AD}", with: "")
     }
 }
 
