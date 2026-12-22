@@ -15,6 +15,28 @@ final class VocabPresentationTests: XCTestCase {
         german = try ContentStore(bundle: Bundle(for: ContentStore.self), direction: .german)
     }
 
+    /// Der Deutschkurs überschreibt Kartentexte, der Französischkurs bleibt unberührt.
+    func testGermanCourseOverridesCardTexts() throws {
+        let shared = VocabItem(
+            id: "v_moi", fr: "moi", de: "ich (betont)", pos: .pronoun, gender: nil,
+            note: "Hinweis zum Französischen", exampleFR: "Moi, je m'appelle Léa.", exampleDE: "Ich heiße Léa."
+        )
+        let plain = shared.forGermanCourse(nil)
+        XCTAssertEqual(plain.de, "ich (betont)")
+        XCTAssertNil(plain.note, "Hinweise der geteilten Liste erklären Französisch")
+
+        let changed = shared.forGermanCourse(
+            VocabOverride(fr: nil, de: "ich", note: nil, exampleFR: "Moi aussi !", exampleDE: "Ich auch!")
+        )
+        XCTAssertEqual(changed.id, "v_moi")
+        XCTAssertEqual(changed.fr, "moi")
+        XCTAssertEqual(changed.de, "ich")
+        XCTAssertEqual(changed.exampleDE, "Ich auch!")
+
+        XCTAssertEqual(french.vocabulary.map(\.id), german.vocabulary.map(\.id))
+        XCTAssertEqual(french.vocabByID["v_moi"]?.de, "ich (betont)")
+    }
+
     /// Vokabel einer Wortkarte (nil für Tabellenkarten und bewertete Übungen).
     private func cardVocab(_ exercise: RuntimeExercise) -> String? {
         guard case .vocabCard(let card) = exercise.kind, card.forms.isEmpty else { return nil }

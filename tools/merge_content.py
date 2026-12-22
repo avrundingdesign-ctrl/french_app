@@ -23,7 +23,8 @@ Schlüssel enthalten (alle optional):
     "packs":           [Paket (+ "after": Paket-ID), …]   Wortschatz-Pakete in packs(_de).json
     "exams":           {Prüfungs-ID: {"durationMinutes"?, "sections"?}}  Prüfung ersetzen/ändern
     "ruleUpdates":     {Regel-ID: {Feld: neuer Wert}}     bestehende Regel korrigieren (auch sections, opensAfter)
-    "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen)
+    "vocabUpdates":    {Vokabel-ID: {Feld: neuer Wert}}   bestehende Vokabel korrigieren (Wert null = Feld löschen);
+                                                          mit "course": "de" nur für den Deutschkurs (vocabulary_de.json)
     "unitUpdates":     {Einheits-ID: {Feld: neuer Wert}}  Einheit ändern (goal, postcard …; null löscht;
                                                           nicht `id` und `lessons`)
     "lessonReplace":   {Lektions-ID: {title, kind, newVocab, exercises, grammar?}}  Lektion ganz ersetzen
@@ -207,9 +208,22 @@ def merge(fragment, files, log):
             raise SystemExit(f"ruleUpdates: Regel {rule_id} fehlt")
         rule.update(fields)
         log.append(f"~ Regel {rule_id}: {', '.join(fields)}")
+    # Im Deutschkurs gehen Korrekturen in vocabulary_de.json: Der Französischkurs bleibt, wie er ist.
+    overrides = files["vocabulary_de"]["updates"]
     for vocab_id, fields in fragment.get("vocabUpdates", {}).items():
         if vocab_id not in by_id:
             raise SystemExit(f"vocabUpdates: Vokabel {vocab_id} fehlt")
+        if sfx:
+            entry = overrides.setdefault(vocab_id, {})
+            for key, value in fields.items():
+                if key not in ("fr", "de", "note", "exampleFR", "exampleDE"):
+                    raise SystemExit(f"vocabUpdates: Feld {key} gibt es im Deutschkurs nicht ({vocab_id})")
+                if value is None:
+                    entry.pop(key, None)
+                else:
+                    entry[key] = value
+            log.append(f"~ Vokabel {vocab_id} (nur Deutschkurs): {', '.join(fields)}")
+            continue
         for key, value in fields.items():
             if value is None:
                 by_id[vocab_id].pop(key, None)
@@ -441,7 +455,7 @@ def print_stats(files, touched):
 
 
 FILES = [
-    "vocabulary", "course", "course_de", "grammar", "grammar_de", "packs", "packs_de",
+    "vocabulary", "vocabulary_de", "course", "course_de", "grammar", "grammar_de", "packs", "packs_de",
     "grammar_practice", "grammar_practice_de", "exams", "exams_de",
 ]
 

@@ -826,6 +826,9 @@ def main() -> int:
 
     vocab = {v["id"] for v in load("vocabulary")["vocabulary"]}
     vocab_list = [v["id"] for v in load("vocabulary")["vocabulary"]]
+    for vocab_id in load("vocabulary_de")["updates"]:
+        if vocab_id not in vocab:
+            errors.append(f"vocabulary_de.json: Vokabel {vocab_id} fehlt in vocabulary.json")
     if len(vocab) != len(vocab_list):
         dupes = {v for v in vocab_list if vocab_list.count(v) > 1}
         errors.append(f"Doppelte Vokabel-IDs: {sorted(dupes)}")

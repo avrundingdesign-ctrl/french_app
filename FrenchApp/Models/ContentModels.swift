@@ -89,10 +89,10 @@ struct LanguagePair {
         direction == .german ? fr : de
     }
 
-    /// Lernhinweise sind auf Deutsch für Deutschsprachige verfasst —
-    /// im Deutsch-Kurs werden sie nicht angezeigt.
+    /// Lernhinweis in der Muttersprache. Im Deutschkurs nur aus `vocabulary_de.json`,
+    /// die geteilte Liste erklärt Französisch.
     func note(_ item: VocabItem) -> String? {
-        direction == .french ? item.note : nil
+        item.note
     }
 
     /// Genus-Anzeige nur im Französisch-Kurs; im Deutschen steckt der
@@ -193,6 +193,32 @@ struct VocabItem: Codable, Identifiable, Hashable {
 
 struct VocabularyFile: Codable {
     let vocabulary: [VocabItem]
+}
+
+/// Kartentexte nur für den Deutschkurs (`vocabulary_de.json`): „ich“ statt
+/// „ich (betont)“, eigene Beispielsätze. Fehlende Felder kommen aus der geteilten Liste.
+struct VocabOverrideFile: Codable {
+    let updates: [String: VocabOverride]
+}
+
+struct VocabOverride: Codable {
+    let fr: String?
+    let de: String?
+    let note: String?
+    let exampleFR: String?
+    let exampleDE: String?
+}
+
+extension VocabItem {
+    /// Die Fassung für den Deutschkurs. Lernhinweise der geteilten Liste erklären
+    /// Französisch und fallen hier weg.
+    func forGermanCourse(_ override: VocabOverride?) -> VocabItem {
+        VocabItem(
+            id: id, fr: override?.fr ?? fr, de: override?.de ?? de, pos: pos, gender: gender,
+            note: override?.note,
+            exampleFR: override?.exampleFR ?? exampleFR, exampleDE: override?.exampleDE ?? exampleDE
+        )
+    }
 }
 
 // MARK: - Verben

@@ -66,6 +66,9 @@ class Course:
         self.rules = {r["id"]: r for r in load(f"grammar{sfx}")["rules"]}
         self.bank = load(f"grammar_practice{sfx}")["exercises"]
         self.vocab = {v["id"]: v for v in load("vocabulary")["vocabulary"]}
+        if target == "de":
+            for vocab_id, fields in load("vocabulary_de")["updates"].items():
+                self.vocab[vocab_id] = {**self.vocab[vocab_id], **fields}
         self.verbs = {v["infinitive"]: v for v in load(f"verbs{sfx}")["verbs"]}
         self.lessons = [l for u in self.course["units"] for l in u["lessons"]]
         self.order = [l["id"] for l in self.lessons]

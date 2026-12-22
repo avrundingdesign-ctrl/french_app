@@ -72,8 +72,15 @@ final class ContentStore {
             return try decoder.decode(T.self, from: data)
         }
 
-        // Vokabeln sind fr/de-Paare und damit richtungsneutral — geteilt.
-        self.vocabulary = try load("vocabulary", as: VocabularyFile.self).vocabulary
+        // Vokabeln sind fr/de-Paare und damit richtungsneutral — geteilt. Der
+        // Deutschkurs überschreibt nur, was auf seinen Karten nicht passt.
+        let shared = try load("vocabulary", as: VocabularyFile.self).vocabulary
+        if direction == .german {
+            let overrides = try load("vocabulary_de", as: VocabOverrideFile.self).updates
+            self.vocabulary = shared.map { $0.forGermanCourse(overrides[$0.id]) }
+        } else {
+            self.vocabulary = shared
+        }
         // Verbdaten sind sprachspezifisch: jede Richtung lädt nur ihre eigenen.
         if direction == .french {
             self.verbs = try load("verbs", as: VerbsFile.self).verbs
