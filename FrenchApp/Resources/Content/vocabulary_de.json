@@ -718,6 +718,196 @@
       "exampleFR": "Le quartier est très calme.",
       "exampleDE": "Das Viertel ist sehr ruhig.",
       "de": "das Viertel"
+    },
+    "v_porter": {
+      "exampleFR": "Lena porte une veste.",
+      "exampleDE": "Lena trägt eine Jacke."
+    },
+    "v_le_t_shirt": {
+      "exampleFR": "Le t-shirt est petit.",
+      "exampleDE": "Das T-Shirt ist klein."
+    },
+    "v_la_chemise": {
+      "exampleFR": "La chemise est grande.",
+      "exampleDE": "Das Hemd ist groß."
+    },
+    "v_le_pull": {
+      "exampleFR": "Où est mon pull ?",
+      "exampleDE": "Wo ist mein Pullover?"
+    },
+    "v_la_veste": {
+      "exampleFR": "Où est ma veste ?",
+      "exampleDE": "Wo ist meine Jacke?"
+    },
+    "v_la_robe": {
+      "exampleFR": "La robe est jolie.",
+      "exampleDE": "Das Kleid ist hübsch."
+    },
+    "v_le_manteau": {
+      "exampleFR": "Tu as besoin d'un manteau.",
+      "exampleDE": "Du brauchst einen Mantel."
+    },
+    "v_le_pantalon": {
+      "exampleFR": "Le pantalon est très grand.",
+      "exampleDE": "Die Hose ist sehr groß."
+    },
+    "v_la_jupe": {
+      "exampleFR": "La jupe est jolie.",
+      "exampleDE": "Der Rock ist hübsch."
+    },
+    "v_les_chaussures": {
+      "exampleFR": "Les chaussures sont très petites.",
+      "exampleDE": "Die Schuhe sind sehr klein."
+    },
+    "v_les_vetements": {
+      "exampleFR": "Où sont tes vêtements ?",
+      "exampleDE": "Wo ist deine Kleidung?"
+    },
+    "v_le_magasin": {
+      "exampleFR": "Il nous faut un magasin.",
+      "exampleDE": "Wir brauchen ein Geschäft."
+    },
+    "v_acheter": {
+      "exampleFR": "Lena veut acheter un pantalon.",
+      "exampleDE": "Lena möchte eine Hose kaufen."
+    },
+    "v_la_couleur": {
+      "exampleFR": "Quelle couleur aimes-tu ?",
+      "exampleDE": "Welche Farbe magst du?"
+    },
+    "v_rouge": {
+      "exampleFR": "Le manteau est rouge.",
+      "exampleDE": "Der Mantel ist rot."
+    },
+    "v_jaune": {
+      "exampleFR": "La veste est jaune.",
+      "exampleDE": "Die Jacke ist gelb."
+    },
+    "v_bleu": {
+      "exampleFR": "Le manteau est bleu.",
+      "exampleDE": "Der Mantel ist blau."
+    },
+    "v_gris": {
+      "exampleFR": "Kaiser est gris.",
+      "exampleDE": "Kaiser ist grau."
+    },
+    "v_vert": {
+      "exampleFR": "La veste est verte.",
+      "exampleDE": "Die Jacke ist grün."
+    },
+    "v_noir": {
+      "exampleFR": "Les chaussures sont noires.",
+      "exampleDE": "Die Schuhe sind schwarz."
+    },
+    "v_blanc": {
+      "exampleFR": "Ma chemise est blanche.",
+      "exampleDE": "Mein Hemd ist weiß."
+    },
+    "v_marron": {
+      "exampleFR": "Le pantalon est marron.",
+      "exampleDE": "Die Hose ist braun."
+    },
+    "v_volontiers": {
+      "de": "gern",
+      "exampleFR": "Lena aime chanter.",
+      "exampleDE": "Lena singt gern."
+    },
+    "v_preferer": {
+      "de": "lieber mögen",
+      "exampleFR": "Nous préférons le thé.",
+      "exampleDE": "Wir mögen lieber Tee."
+    },
+    "v_couter": {
+      "exampleFR": "Combien coûte le manteau ?",
+      "exampleDE": "Was kostet der Mantel?"
+    },
+    "v_le_prix": {
+      "exampleFR": "Le prix est ici.",
+      "exampleDE": "Der Preis ist hier."
+    },
+    "v_cher": {
+      "exampleFR": "C'est cher !",
+      "exampleDE": "Das ist teuer!"
+    },
+    "v_bon_marche": {
+      "de": "billig",
+      "exampleFR": "Le t-shirt est bon marché.",
+      "exampleDE": "Das T-Shirt ist billig."
+    },
+    "v_trop": {
+      "de": "zu",
+      "fr": "trop",
+      "exampleFR": "Le manteau est trop grand.",
+      "exampleDE": "Der Mantel ist zu groß."
+    },
+    "v_la_taille": {
+      "exampleFR": "C'est ma taille.",
+      "exampleDE": "Das ist meine Größe."
+    },
+    "v_essayer": {
+      "de": "anprobieren",
+      "fr": "essayer (un vêtement)",
+      "exampleFR": "Je peux essayer le manteau ?",
+      "exampleDE": "Darf ich den Mantel anprobieren?"
+    },
+    "v_payer": {
+      "exampleFR": "Nous voudrions payer.",
+      "exampleDE": "Wir möchten bezahlen."
+    },
+    "v_la_carte_bancaire": {
+      "exampleFR": "Voici ma carte bancaire.",
+      "exampleDE": "Hier ist meine Bankkarte."
+    },
+    "v_en_especes": {
+      "de": "bar",
+      "exampleFR": "Je paie en espèces.",
+      "exampleDE": "Ich bezahle bar."
+    },
+    "v_le_marche": {
+      "de": "der Markt",
+      "exampleFR": "Marie est au marché.",
+      "exampleDE": "Marie ist auf dem Markt."
+    },
+    "v_la_pomme": {
+      "exampleFR": "Je mange une pomme.",
+      "exampleDE": "Ich esse einen Apfel."
+    },
+    "v_la_banane": {
+      "exampleFR": "La banane est jaune.",
+      "exampleDE": "Die Banane ist gelb."
+    },
+    "v_la_tomate": {
+      "exampleFR": "La tomate est rouge.",
+      "exampleDE": "Die Tomate ist rot."
+    },
+    "v_loeuf": {
+      "exampleFR": "Vous voulez un œuf ?",
+      "exampleDE": "Möchten Sie ein Ei?"
+    },
+    "v_le_beurre": {
+      "exampleFR": "Où est le beurre ?",
+      "exampleDE": "Wo ist die Butter?"
+    },
+    "v_le_kilo": {
+      "exampleFR": "Un kilo de pommes, s'il vous plaît.",
+      "exampleDE": "Ein Kilo Äpfel, bitte."
+    },
+    "v_la_bouteille": {
+      "exampleFR": "Une bouteille d'eau, s'il vous plaît.",
+      "exampleDE": "Eine Flasche Wasser, bitte."
+    },
+    "v_faire_les_courses": {
+      "de": "einkaufen",
+      "exampleFR": "Je voudrais faire les courses.",
+      "exampleDE": "Ich möchte einkaufen."
+    },
+    "v_pour": {
+      "exampleFR": "La banane est pour Kaiser.",
+      "exampleDE": "Die Banane ist für Kaiser."
+    },
+    "v_sans": {
+      "exampleFR": "Je bois du café sans sucre.",
+      "exampleDE": "Ich trinke Kaffee ohne Zucker."
     }
   }
 }

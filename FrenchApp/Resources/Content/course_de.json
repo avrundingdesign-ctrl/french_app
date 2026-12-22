@@ -6541,221 +6541,250 @@
       "title": "Einkaufen — Les courses",
       "level": "A1",
       "icon": "bag",
+      "goal": "Je sais acheter des vêtements et faire les courses au marché.",
+      "postcard": {
+        "motif": "supermarket",
+        "from": "Lena",
+        "fr": "Salut, Marie ! Le bleu, c'est joli, mais je préfère porter du rouge. Et Kaiser aime ton manteau !",
+        "de": "Hallo, Marie! Blau ist hübsch, aber ich trage lieber Rot. Und Kaiser mag deinen Mantel!"
+      },
       "lessons": [
         {
           "id": "de_a1_einkaufen_l1",
           "title": "Was trägst du? — Les vêtements",
-          "grammar": [
-            "de_g_praesens_stark",
-            "de_g_akkusativ"
-          ],
+          "kind": "words",
           "newVocab": [
-            "v_les_vetements",
-            "v_le_pantalon",
-            "v_la_chemise",
+            "v_porter",
             "v_le_t_shirt",
-            "v_la_robe",
-            "v_la_jupe",
+            "v_la_chemise",
             "v_le_pull",
             "v_la_veste",
+            "v_la_robe",
             "v_le_manteau",
+            "v_le_pantalon",
+            "v_la_jupe",
             "v_les_chaussures",
-            "v_porter"
+            "v_les_vetements",
+            "v_le_magasin",
+            "v_acheter"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "La valise de Marie",
+              "context": "Il fait froid à Berlin. Lena regarde Marie, puis sa valise.",
+              "passage": "Lena: Marie, was trägst du?\nMarie: Zwei T-Shirts, ein Hemd und einen Pullover.\nLena: Hast du keine Jacke?\nMarie: Nein. In Lyon trage ich ein Kleid!\nLena: Im Oktober?!\nLena: Marie, du brauchst einen Mantel.",
+              "translation": "Marie, qu'est-ce que tu portes ?\nDeux t-shirts, une chemise et un pull.\nTu n'as pas de veste ?\nNon. À Lyon, je porte une robe !\nEn octobre ?!\nMarie, tu as besoin d'un manteau.",
               "vocab": [
-                "v_les_vetements",
-                "v_le_pantalon",
+                "v_porter",
+                "v_le_t_shirt",
                 "v_la_chemise",
-                "v_porter"
+                "v_le_pull",
+                "v_la_veste",
+                "v_la_robe",
+                "v_le_manteau"
+              ],
+              "marks": [
+                "T-Shirts",
+                "trägst",
+                "trage",
+                "Oktober"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "tragen",
-              "person": 1,
-              "translation": "tu portes",
-              "hint": "tragen : a → ä à la 2e et à la 3e personne du singulier"
-            },
-            {
               "type": "vocabIntro",
               "vocab": [
+                "v_porter",
                 "v_le_t_shirt",
-                "v_la_robe",
-                "v_la_jupe",
+                "v_la_chemise",
                 "v_le_pull"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Paul trägt ___ Hemd und eine Hose.",
-              "answer": "ein",
-              "translation": "Paul porte une chemise et un pantalon.",
-              "hint": "ein, eine ou einen ? — das Hemd est neutre",
-              "vocab": [
-                "v_la_chemise"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich trage heute ___ Rock.",
-              "answer": "einen",
-              "choices": [
-                "einen",
-                "ein",
-                "eine"
-              ],
-              "translation": "Aujourd'hui, je porte une jupe.",
-              "hint": "une jupe = der Rock (masculin) → accusatif",
-              "vocab": [
-                "v_la_jupe"
-              ]
-            },
-            {
               "type": "vocabIntro",
               "vocab": [
                 "v_la_veste",
+                "v_la_robe",
+                "v_le_manteau"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Quel est le problème de Marie ?",
+              "answer": "Elle n'a ni veste ni manteau.",
+              "distractors": [
+                "Elle a perdu sa valise.",
+                "Elle n'aime pas les robes."
+              ],
+              "vocab": [
                 "v_le_manteau",
-                "v_les_chaussures"
+                "v_la_veste"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "ich trage, du trägst",
+              "text": "tragen, c'est « porter » un vêtement. Avec du et er/sie, le a devient ä.",
+              "fr": "Je porte une chemise.\nTu portes un manteau.",
+              "de": "Ich trage ein Hemd.\nDu trägst einen Mantel.",
+              "rule": "de_g_praesens_stark",
+              "vocab": [
+                "v_porter"
               ]
             },
             {
               "type": "cloze",
-              "text": "Heute ___ Lena ein Kleid und eine Jacke.",
+              "text": "Lena ___ eine Jacke.",
               "answer": "trägt",
-              "translation": "Aujourd'hui, Lena porte une robe et une veste.",
-              "hint": "(tragen) — verbe en 2e position",
+              "translation": "Lena porte une veste.",
               "vocab": [
-                "v_porter"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_la_robe",
-                "v_la_jupe",
-                "v_le_pull",
-                "v_la_veste",
-                "v_le_manteau",
-                "v_les_chaussures"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_le_pantalon",
-                "v_la_chemise"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Lena porte une jupe et un t-shirt.",
-              "de": "Lena trägt einen Rock und ein T-Shirt.",
-              "altAnswers": [
-                "Lena trägt ein T-Shirt und einen Rock."
+                "v_porter",
+                "v_la_veste"
               ],
-              "vocab": [
-                "v_la_jupe"
-              ]
+              "hint": "tragen"
             },
             {
-              "type": "translate",
-              "fr": "Qu'est-ce que tu portes aujourd'hui ?",
-              "de": "Was trägst du heute?",
-              "altAnswers": [
-                "Was hast du heute an?",
-                "Was ziehst du heute an?"
-              ],
-              "vocab": [
-                "v_porter"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Du tragst ein T-Shirt.",
-              "answer": "Du trägst ein T-Shirt.",
-              "distractors": [
-                "Du trägt ein T-Shirt.",
-                "Du trägst einen T-Shirt."
-              ],
-              "translation": "Tu portes un t-shirt.",
-              "hint": "tragen : du trägst (a → ä) — das T-Shirt est neutre : ein",
-              "vocab": [
-                "v_le_t_shirt"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Welchen Mantel trägst du?",
-              "fr": "Quel manteau portes-tu ?",
+              "type": "cloze",
+              "text": "Ich brauche einen ___.",
+              "answer": "Mantel",
+              "translation": "J'ai besoin d'un manteau.",
               "vocab": [
                 "v_le_manteau"
               ]
             },
             {
-              "type": "reading",
-              "context": "Marie écrit un message à Lena avant un dîner au restaurant.",
-              "passageTitle": "Was trägst du heute Abend?",
-              "passage": "Hallo Lena!\nHeute Abend essen wir mit Paul im Restaurant. Was trägst du?\nIch möchte mein Kleid tragen, aber es ist kalt.\nIch trage eine Hose, einen Pullover und meinen Mantel.\nUnd Paul? Trägt er ein Hemd?\nBis heute Abend!\nMarie",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Pourquoi Marie ne met-elle pas sa robe ?",
-                  "answer": "Parce qu'il fait froid.",
-                  "distractors": [
-                    "Parce que la robe est sale.",
-                    "Parce qu'elle n'aime pas les robes."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Ich trage eine Hose, einen Pullover und meinen ___.",
-                  "answer": "Mantel",
-                  "translation": "Je porte un pantalon, un pull et mon manteau.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_le_manteau"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Est-ce que Paul porte une chemise ?",
-                  "de": "Trägt Paul ein Hemd?",
-                  "altAnswers": [
-                    "Hat Paul ein Hemd an?"
-                  ],
-                  "vocab": [
-                    "v_la_chemise"
-                  ]
-                }
+              "type": "scene",
+              "passageTitle": "L'armoire de Lena",
+              "context": "Lena ouvre son armoire. Marie peut tout essayer.",
+              "passage": "Lena: Hier sind eine Hose und ein Rock.\nMarie: Die Hose ist sehr groß …\nLena: Und die Schuhe?\nMarie: Sie sind sehr klein!\nLena: Du brauchst Kleidung, und wir brauchen ein Geschäft!\nLena: Und wo ist mein Pullover?\nMarie: Kaiser trägt den Pullover!",
+              "translation": "Voici un pantalon et une jupe.\nLe pantalon est très grand…\nEt les chaussures ?\nElles sont très petites !\nIl te faut des vêtements, et il nous faut un magasin !\nEt où est mon pull ?\nC'est Kaiser qui porte le pull !",
+              "vocab": [
+                "v_le_pantalon",
+                "v_la_jupe",
+                "v_les_chaussures",
+                "v_les_vetements",
+                "v_le_magasin",
+                "v_le_pull"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_pantalon",
+                "v_la_jupe",
+                "v_les_chaussures"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_les_vetements",
+                "v_le_magasin",
+                "v_acheter"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi faut-il un magasin ?",
+              "answer": "Les vêtements de Lena ne vont pas à Marie.",
+              "distractors": [
+                "L'armoire de Lena est vide.",
+                "Kaiser a mangé les chaussures."
+              ],
+              "vocab": [
+                "v_le_magasin",
+                "v_les_vetements"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_le_pantalon",
+                "v_la_chemise",
+                "v_la_jupe",
+                "v_la_robe",
+                "v_les_chaussures"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Der ___ ist sehr hübsch.",
+              "answer": "Rock",
+              "translation": "La jupe est très jolie.",
+              "vocab": [
+                "v_la_jupe"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "sch et st",
+              "text": "sch se prononce comme le « ch » de « chat ». Au début d'un mot, st se dit « cht ».",
+              "fr": "les chaussures\nla chaise",
+              "de": "die Schuhe\nder Stuhl",
+              "vocab": [
+                "v_les_chaussures"
               ]
             },
             {
               "type": "listening",
-              "context": "Tom, le voisin de Marie, est dans un magasin de vêtements.",
-              "audioScript": "Guten Tag! Ich möchte eine Jacke und zwei T-Shirts. Und ich brauche auch Schuhe. Meine Schuhe sind sehr alt.",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Das Hemd ist schmutzig.",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Tom veut acheter ?",
-                  "answer": "une veste, deux t-shirts et des chaussures",
-                  "distractors": [
-                    "un manteau, une chemise et des chaussures",
-                    "une veste, un pull et un pantalon"
+                  "type": "cloze",
+                  "text": "Das Hemd ist ___.",
+                  "answer": "schmutzig",
+                  "translation": "La chemise est sale.",
+                  "vocab": [
+                    "v_la_chemise"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich möchte eine Jacke.",
-                  "fr": "Je voudrais une veste."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Meine Schuhe sind sehr alt.",
-                  "fr": "Mes chaussures sont très vieilles."
                 }
+              ],
+              "vocab": [
+                "v_la_chemise"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "Les chaussures sont au troisième étage.",
+              "de": "Die Schuhe sind im dritten Stock.",
+              "vocab": [
+                "v_les_chaussures"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Lena achète un pantalon et une chemise",
+              "de": "Lena kauft eine Hose und ein Hemd",
+              "altAnswers": [
+                "Lena kauft ein Hemd und eine Hose",
+                "Eine Hose und ein Hemd kauft Lena",
+                "Ein Hemd und eine Hose kauft Lena"
+              ],
+              "vocab": [
+                "v_acheter",
+                "v_le_pantalon"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je porte un pull.",
+              "de": "Ich trage einen Pullover.",
+              "altAnswers": [
+                "Ich trage einen Pulli.",
+                "Ich habe einen Pullover an."
+              ],
+              "vocab": [
+                "v_porter",
+                "v_le_pull"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Où sont mes chaussures ?",
+              "de": "Wo sind meine Schuhe?",
+              "vocab": [
+                "v_les_chaussures"
               ]
             }
           ]
@@ -6763,448 +6792,464 @@
         {
           "id": "de_a1_einkaufen_l2",
           "title": "Ich mag Blau! — Couleurs et goûts",
+          "kind": "sentences",
           "grammar": [
             "de_g_gern"
           ],
           "newVocab": [
             "v_la_couleur",
             "v_rouge",
-            "v_bleu",
-            "v_vert",
             "v_jaune",
+            "v_bleu",
+            "v_gris",
+            "v_vert",
             "v_noir",
             "v_blanc",
-            "v_gris",
             "v_marron",
             "v_volontiers",
             "v_preferer"
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Au grand magasin",
+              "context": "Samedi, dans un grand magasin. Lena aime les couleurs vives. Marie, un peu moins.",
+              "passage": "Lena: Marie! Der Mantel hier ist rot!\nMarie: Rot? Ich trage nicht gern Rot.\nLena: Und der Mantel hier? Er ist gelb!\nMarie: Gelb? Bin ich eine Banane?\nLena: Welche Farbe magst du?\nMarie: Ich mag lieber Blau oder Grau.\nLena: Grau? Kaiser ist auch grau!",
+              "translation": "Marie ! Ce manteau est rouge !\nRouge ? Je n'aime pas porter du rouge.\nEt ce manteau-là ? Il est jaune !\nJaune ? Je suis une banane ?\nQuelle couleur aimes-tu ?\nJe préfère le bleu ou le gris.\nGris ? Kaiser aussi est gris !",
+              "vocab": [
+                "v_la_couleur",
+                "v_rouge",
+                "v_jaune",
+                "v_bleu",
+                "v_gris",
+                "v_volontiers",
+                "v_preferer"
+              ],
+              "marks": [
+                "Banane",
+                "magst",
+                "mag",
+                "lieber"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_la_couleur",
                 "v_rouge",
-                "v_bleu",
+                "v_jaune",
+                "v_bleu"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_gris",
+                "v_vert",
+                "v_noir"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Der Mantel ist ___.",
+              "answer": "blau",
+              "translation": "Le manteau est bleu.",
+              "vocab": [
+                "v_bleu"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "La couleur ne change pas",
+              "text": "Après ist et sind, la couleur garde toujours la même forme.",
+              "fr": "La veste est verte.\nLes chaussures sont noires.",
+              "de": "Die Jacke ist grün.\nDie Schuhe sind schwarz.",
+              "vocab": [
+                "v_la_couleur"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die Jacke ist ___.",
+              "answer": "grün",
+              "translation": "La veste est verte.",
+              "choices": [
+                "grün",
+                "grüne",
+                "grünen"
+              ],
+              "vocab": [
                 "v_vert"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "mögen",
-              "person": 0,
-              "translation": "j'aime (bien)",
-              "hint": "mögen : ö → a au singulier, et pas de -e après ich"
-            },
-            {
               "type": "vocabIntro",
               "vocab": [
-                "v_jaune",
-                "v_noir",
                 "v_blanc",
-                "v_gris"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "mögen",
-              "person": 1,
-              "translation": "tu aimes (bien)"
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
                 "v_marron",
                 "v_volontiers",
                 "v_preferer"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Ich mag Grün, aber ich trage ___ Blau.",
-              "answer": "lieber",
-              "choices": [
-                "lieber",
-                "gerner",
-                "mehr gern"
-              ],
-              "translation": "J'aime le vert, mais je préfère porter du bleu.",
-              "hint": "gern → lieber → am liebsten",
+              "type": "tip",
+              "passageTitle": "gern",
+              "text": "Pour dire que tu aimes faire quelque chose, mets gern après le verbe.",
+              "fr": "J'aime danser.\nJ'aime porter du bleu.\nJe n'aime pas porter du rouge.",
+              "de": "Ich tanze gern.\nIch trage gern Blau.\nIch trage nicht gern Rot.",
+              "rule": "de_g_gern",
               "vocab": [
-                "v_preferer"
+                "v_volontiers"
               ]
             },
             {
               "type": "cloze",
-              "text": "Am liebsten ___ ich Weiß.",
-              "answer": "trage",
-              "translation": "Ce que je préfère porter, c'est le blanc.",
-              "hint": "(tragen) — après « am liebsten », le verbe vient en 2e position",
-              "vocab": [
-                "v_blanc"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_rouge",
-                "v_bleu",
-                "v_jaune",
-                "v_noir",
-                "v_blanc",
-                "v_marron"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_vert",
-                "v_gris"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "J'aime porter du jaune.",
-              "de": "Ich trage gern Gelb.",
+              "text": "Lena singt ___.",
+              "answer": "gern",
+              "translation": "Lena aime chanter.",
               "altAnswers": [
-                "Ich trage gerne Gelb.",
-                "Ich trage Gelb gern.",
-                "Ich trage Gelb gerne.",
-                "Gelb trage ich gern.",
-                "Gelb trage ich gerne."
+                "gerne"
               ],
-              "hint": "avec « gern »",
-              "vocab": [
-                "v_jaune"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Tu aimes le rouge ?",
-              "de": "Magst du Rot?",
-              "altAnswers": [
-                "Magst du die Farbe Rot?"
-              ],
-              "hint": "avec « mögen »",
-              "vocab": [
-                "v_rouge"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich gern trage Rot.",
-              "answer": "Ich trage gern Rot.",
-              "distractors": [
-                "Gern ich trage Rot.",
-                "Ich trage gerner Rot."
-              ],
-              "translation": "J'aime porter du rouge.",
-              "hint": "gern se place après le verbe conjugué.",
               "vocab": [
                 "v_volontiers"
               ]
             },
             {
               "type": "wordOrder",
-              "de": "Was trägst du am liebsten?",
-              "fr": "Qu'est-ce que tu préfères porter ?",
+              "fr": "Lena aime porter du rouge",
+              "de": "Lena trägt gern Rot",
+              "altAnswers": [
+                "Rot trägt Lena gern",
+                "Lena trägt Rot gern",
+                "Gern trägt Lena Rot"
+              ],
+              "vocab": [
+                "v_volontiers",
+                "v_rouge"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "lieber",
+              "text": "Pour dire ce que tu préfères faire, remplace gern par lieber. Pour une chose, sans autre verbe, dis ich mag lieber.",
+              "fr": "Je préfère porter du bleu.\nJe préfère le thé.",
+              "de": "Ich trage lieber Blau.\nIch mag lieber Tee.",
+              "rule": "de_g_gern",
               "vocab": [
                 "v_preferer"
               ]
             },
             {
-              "type": "reading",
-              "context": "Lena et Marie parlent de leurs couleurs préférées.",
-              "passageTitle": "Welche Farbe magst du?",
-              "passage": "Lena: Marie, welche Farbe magst du am liebsten?\nMarie: Ich mag Blau, aber am liebsten trage ich Schwarz.\nLena: Ich trage nicht gern Schwarz. Ich mag Rot und Gelb!\nMarie: Und Paul?\nLena: Paul mag Grün, aber er trägt lieber Grau.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Quelle couleur Marie préfère-t-elle porter ?",
-                  "answer": "le noir",
-                  "distractors": [
-                    "le bleu",
-                    "le rouge"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Lena: Ich trage nicht gern ___.",
-                  "answer": "Schwarz",
-                  "translation": "Lena : Je n'aime pas porter du noir.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_noir"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Paul préfère porter du gris.",
-                  "de": "Paul trägt lieber Grau.",
-                  "altAnswers": [
-                    "Paul trägt Grau lieber.",
-                    "Grau trägt Paul lieber.",
-                    "Lieber trägt Paul Grau."
-                  ],
-                  "hint": "avec « lieber »",
-                  "vocab": [
-                    "v_gris"
-                  ]
-                }
+              "type": "cloze",
+              "text": "Marie isst ___ Fisch.",
+              "answer": "lieber",
+              "translation": "Marie préfère manger du poisson.",
+              "vocab": [
+                "v_preferer"
               ]
             },
             {
-              "type": "listening",
-              "context": "Lena propose un café à Marie.",
-              "audioScript": "Marie, möchtest du einen Kaffee? — Ja, gern! — Mit Milch und Zucker? — Nein, danke. Ich trinke meinen Kaffee lieber schwarz.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Comment Marie prend-elle son café ?",
-                  "answer": "noir, sans lait ni sucre",
-                  "distractors": [
-                    "avec du lait",
-                    "avec du lait et du sucre"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Möchtest du einen Kaffee?",
-                  "fr": "Tu veux un café ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich trinke meinen Kaffee lieber schwarz.",
-                  "fr": "Je préfère boire mon café noir."
-                }
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Je n'aime pas porter du noir. »",
+              "answer": "Ich trage nicht gern Schwarz.",
+              "distractors": [
+                "Ich trage gern nicht Schwarz.",
+                "Ich nicht trage gern Schwarz."
+              ],
+              "vocab": [
+                "v_volontiers",
+                "v_noir"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_rouge",
+                "v_vert",
+                "v_jaune",
+                "v_noir",
+                "v_marron"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Mein Hemd ist ___.",
+              "answer": "weiß",
+              "translation": "Ma chemise est blanche.",
+              "vocab": [
+                "v_blanc"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Au grand magasin",
+              "context": "Samedi, dans un grand magasin. Lena aime les couleurs vives. Marie, un peu moins.",
+              "passage": "Lena: Marie! Der Mantel hier ist rot!\nMarie: Rot? Ich trage nicht gern Rot.\nLena: Und der Mantel hier? Er ist gelb!\nMarie: Gelb? Bin ich eine Banane?\nLena: Welche Farbe magst du?\nMarie: Ich mag lieber Blau oder Grau.\nLena: Grau? Kaiser ist auch grau!",
+              "translation": "Marie ! Ce manteau est rouge !\nRouge ? Je n'aime pas porter du rouge.\nEt ce manteau-là ? Il est jaune !\nJaune ? Je suis une banane ?\nQuelle couleur aimes-tu ?\nJe préfère le bleu ou le gris.\nGris ? Kaiser aussi est gris !",
+              "vocab": [
+                "v_la_couleur",
+                "v_rouge"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Le pantalon est marron.",
+              "de": "Die Hose ist braun.",
+              "vocab": [
+                "v_marron",
+                "v_le_pantalon"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'aime porter du vert.",
+              "de": "Ich trage gern Grün.",
+              "altAnswers": [
+                "Ich trage gerne Grün.",
+                "Grün trage ich gern.",
+                "Grün trage ich gerne.",
+                "Ich trage Grün gern.",
+                "Ich trage Grün gerne."
+              ],
+              "vocab": [
+                "v_vert",
+                "v_volontiers"
               ]
             }
           ]
         },
         {
           "id": "de_a1_einkaufen_l3",
-          "title": "Was kostet das? — Ça coûte combien ?",
-          "grammar": [
-            "de_g_modalverben"
-          ],
+          "title": "Zu groß, zu teuer — Ça coûte combien ?",
+          "kind": "story",
           "newVocab": [
-            "v_le_magasin",
-            "v_le_prix",
             "v_couter",
+            "v_le_prix",
             "v_cher",
             "v_bon_marche",
             "v_trop",
             "v_la_taille",
             "v_essayer",
-            "v_acheter",
             "v_payer",
             "v_la_carte_bancaire",
             "v_en_especes"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Le manteau bleu",
+              "context": "Marie a trouvé un manteau bleu. Une vendeuse arrive.",
+              "passage": "Marie: Was kostet der Mantel?\nVerkäuferin: Der Preis ist hier: neunzig Euro.\nMarie: Oh, das ist teuer! Darf ich ihn anprobieren?\nVerkäuferin: Ja, bitte!\nLena: Marie? Wo bist du?\nMarie: Ich bin hier! Der Mantel ist zu groß.\nVerkäuferin: Oh! Das ist Größe achtundvierzig!",
+              "translation": "Combien coûte le manteau ?\nLe prix est ici : 90 euros.\nOh, c'est cher ! Je peux l'essayer ?\nOui, je vous en prie !\nMarie ? Où es-tu ?\nJe suis ici ! Le manteau est trop grand.\nOh ! C'est une taille 48 !",
               "vocab": [
-                "v_le_magasin",
-                "v_le_prix",
                 "v_couter",
-                "v_cher"
+                "v_le_prix",
+                "v_cher",
+                "v_essayer",
+                "v_trop",
+                "v_la_taille"
+              ],
+              "marks": [
+                "kostet",
+                "ihn"
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "kosten",
-              "person": 2,
-              "translation": "il coûte",
-              "hint": "radical en -t : on ajoute un e avant la terminaison"
+              "type": "vocabIntro",
+              "vocab": [
+                "v_couter",
+                "v_le_prix",
+                "v_cher",
+                "v_bon_marche"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Lena ne voit-elle plus Marie ?",
+              "answer": "Marie disparaît dans le manteau.",
+              "distractors": [
+                "Marie est sortie du magasin.",
+                "Marie cherche la vendeuse."
+              ],
+              "vocab": [
+                "v_la_taille",
+                "v_trop"
+              ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_bon_marche",
                 "v_trop",
                 "v_la_taille",
                 "v_essayer"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Der Mantel kostet 300 Euro. Er ist zu ___!",
-              "answer": "teuer",
-              "translation": "Le manteau coûte 300 euros. Il est trop cher !",
-              "hint": "(cher)",
+              "type": "tip",
+              "passageTitle": "zu groß",
+              "text": "Devant un adjectif, zu veut dire « trop ».",
+              "fr": "Le manteau est trop grand.\nLes chaussures sont trop petites.",
+              "de": "Der Mantel ist zu groß.\nDie Schuhe sind zu klein.",
               "vocab": [
+                "v_trop"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die Hose ist ___ teuer.",
+              "answer": "zu",
+              "translation": "Le pantalon est trop cher.",
+              "choices": [
+                "zu",
+                "viel",
+                "gern"
+              ],
+              "vocab": [
+                "v_trop",
                 "v_cher"
               ]
             },
             {
               "type": "cloze",
-              "text": "Möchten Sie das Kleid ___?",
-              "answer": "anprobieren",
-              "choices": [
-                "anprobieren",
-                "anprobiere",
-                "anprobierst"
-              ],
-              "translation": "Vous voulez essayer la robe ?",
-              "hint": "Avec un modal, l'infinitif va à la fin.",
+              "text": "Was ___ das Hemd?",
+              "answer": "kostet",
+              "translation": "Combien coûte la chemise ?",
               "vocab": [
-                "v_essayer"
+                "v_couter"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_acheter",
                 "v_payer",
                 "v_la_carte_bancaire",
                 "v_en_especes"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Die Schuhe ___ achtzig Euro.",
-              "answer": "kosten",
-              "translation": "Les chaussures coûtent quatre-vingts euros.",
-              "hint": "(kosten) — die Schuhe = pluriel",
-              "vocab": [
-                "v_couter"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_le_magasin",
-                "v_le_prix",
-                "v_cher",
-                "v_bon_marche",
-                "v_la_taille",
-                "v_payer"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_acheter"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Le pull est trop cher.",
-              "de": "Der Pullover ist zu teuer.",
-              "altAnswers": [
-                "Der Pulli ist zu teuer."
-              ],
-              "vocab": [
-                "v_trop"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Je peux payer en espèces ?",
-              "de": "Kann ich bar bezahlen?",
-              "altAnswers": [
-                "Kann ich bar zahlen?",
-                "Kann ich in bar bezahlen?",
-                "Kann ich in bar zahlen?",
-                "Darf ich bar bezahlen?",
-                "Darf ich bar zahlen?"
-              ],
-              "vocab": [
-                "v_en_especes"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich möchte bezahlen mit Karte.",
-              "answer": "Ich möchte mit Karte bezahlen.",
-              "distractors": [
-                "Ich möchte mit Karte bezahle.",
-                "Ich mit Karte möchte bezahlen."
-              ],
-              "translation": "Je voudrais payer par carte.",
-              "hint": "Avec un modal, l'infinitif va à la fin.",
-              "vocab": [
-                "v_la_carte_bancaire"
-              ]
-            },
-            {
               "type": "wordOrder",
-              "de": "Kann ich die Hose anprobieren?",
-              "fr": "Est-ce que je peux essayer le pantalon ?",
+              "fr": "Je peux essayer les chaussures ?",
+              "de": "Darf ich die Schuhe anprobieren",
               "vocab": [
-                "v_essayer"
+                "v_essayer",
+                "v_les_chaussures"
               ]
             },
             {
               "type": "reading",
-              "context": "Marie achète des chaussures dans un magasin à Berlin. Elle parle avec le vendeur (der Verkäufer).",
-              "passageTitle": "Im Schuhgeschäft",
-              "passage": "Verkäufer: Guten Tag! Welche Größe haben Sie?\nMarie: Größe 39. Was kosten die Schuhe in Schwarz?\nVerkäufer: Neunzig Euro.\nMarie: Oh, das ist zu teuer!\nVerkäufer: Die Schuhe in Braun sind billig: fünfundvierzig Euro.\nMarie: Gut, ich kaufe die Schuhe in Braun. Kann ich mit Karte bezahlen?\nVerkäufer: Ja, natürlich!",
+              "context": "Dans un autre magasin, Lena montre une affiche à Marie.",
+              "passageTitle": "Une affiche",
+              "passage": "Heute ist die Kleidung hier billig!\nDas T-Shirt – 5 Euro\nDas Hemd – 10 Euro\nDer Mantel – 40 Euro\nSie brauchen Größe 38? Wir haben Größe 38!\nSie möchten bezahlen? Hier bezahlen Sie bar.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Pourquoi Marie ne prend-elle pas les chaussures noires ?",
-                  "answer": "Elles sont trop chères.",
+                  "question": "Combien coûte un manteau ici ?",
+                  "answer": "40 euros",
                   "distractors": [
-                    "Elles sont trop petites.",
-                    "Elle n'aime pas leur couleur."
+                    "90 euros",
+                    "10 euros"
+                  ],
+                  "vocab": [
+                    "v_couter",
+                    "v_le_manteau"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Comment faut-il payer ?",
+                  "answer": "En espèces",
+                  "distractors": [
+                    "Par carte",
+                    "Comme on veut"
+                  ],
+                  "vocab": [
+                    "v_payer",
+                    "v_en_especes"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Die Schuhe in Braun sind billig: ___ Euro.",
-                  "answer": "fünfundvierzig",
+                  "text": "Das T-Shirt ist sehr ___.",
+                  "answer": "billig",
+                  "translation": "Le t-shirt est très bon marché.",
                   "altAnswers": [
-                    "45"
+                    "günstig"
                   ],
-                  "translation": "Les chaussures marron sont bon marché : quarante-cinq euros.",
-                  "hint": "Regarde dans le texte.",
                   "vocab": [
                     "v_bon_marche"
                   ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Quelle pointure faites-vous ?",
-                  "de": "Welche Größe haben Sie?",
-                  "altAnswers": [
-                    "Welche Schuhgröße haben Sie?"
-                  ],
-                  "hint": "(vouvoiement)",
-                  "vocab": [
-                    "v_la_taille"
-                  ]
                 }
+              ],
+              "vocab": [
+                "v_bon_marche",
+                "v_en_especes"
               ]
             },
             {
               "type": "listening",
-              "context": "Tu es à la caisse d'un magasin de vêtements.",
-              "audioScript": "Das T-Shirt kostet zwölf Euro und die Jacke fünfzig Euro. Das macht zusammen zweiundsechzig Euro. Zahlen Sie bar oder mit Karte?",
+              "context": "Marie a trouvé un manteau bleu à sa taille. Elle n'a pas bien lu l'affiche.",
+              "passageTitle": "À la caisse",
+              "audioScript": "Verkäuferin: Ein Mantel, Größe achtunddreißig. Vierzig Euro, bitte!\nMarie: Hier ist meine Bankkarte.\nVerkäuferin: Entschuldigung, hier bezahlen Sie bar.\nMarie: Oh! Ich habe dreißig Euro. Und du, Lena?\nLena: Ich habe zehn Euro und ein Croissant!\nMarie: Danke, Lena! Das Croissant brauche ich nicht.",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Combien coûte la veste ?",
-                  "answer": "50 €",
+                  "question": "Comment Marie paie-t-elle ?",
+                  "answer": "En espèces, avec l'aide de Lena",
                   "distractors": [
-                    "12 €",
-                    "62 €"
+                    "Avec sa carte bancaire",
+                    "Avec un croissant"
+                  ],
+                  "vocab": [
+                    "v_payer",
+                    "v_en_especes"
                   ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Das macht zusammen zweiundsechzig Euro.",
-                  "fr": "Ça fait soixante-deux euros en tout.",
+                  "type": "cloze",
+                  "text": "Hier ist meine ___.",
+                  "answer": "Bankkarte",
+                  "translation": "Voici ma carte bancaire.",
                   "altAnswers": [
-                    "Das macht zusammen 62 Euro."
+                    "Karte"
+                  ],
+                  "vocab": [
+                    "v_la_carte_bancaire"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Zahlen Sie bar oder mit Karte?",
-                  "fr": "Vous payez en espèces ou par carte ?"
+                  "fr": "J'ai trente euros.",
+                  "de": "Ich habe dreißig Euro.",
+                  "altAnswers": [
+                    "Ich habe 30 Euro."
+                  ],
+                  "vocab": [
+                    "v_payer"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_la_carte_bancaire",
+                "v_payer"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Combien coûte le manteau ?",
+              "de": "Was kostet der Mantel?",
+              "vocab": [
+                "v_couter",
+                "v_le_manteau"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "La veste est trop chère.",
+              "de": "Die Jacke ist zu teuer.",
+              "vocab": [
+                "v_cher",
+                "v_trop"
               ]
             }
           ]
@@ -7212,9 +7257,7 @@
         {
           "id": "de_a1_einkaufen_l4",
           "title": "Auf dem Markt — Au marché",
-          "grammar": [
-            "de_g_gern"
-          ],
+          "kind": "apply",
           "newVocab": [
             "v_le_marche",
             "v_la_pomme",
@@ -7230,6 +7273,29 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Le stand de Frau Yilmaz",
+              "context": "Jeudi, au marché. Frau Yilmaz vend des fruits et des légumes.",
+              "passage": "Frau Yilmaz: Guten Morgen, Frau Laurent! Möchten Sie einkaufen?\nMarie: Ja! Ein Kilo Äpfel, bitte.\nFrau Yilmaz: Hier, bitte. Und Eier?\nMarie: Nein danke, keine Eier.\nFrau Yilmaz: Die Banane hier ist für Kaiser!\nMarie: Kaiser isst Bananen?!\nFrau Yilmaz: Ja. Und Tomaten. Und Butter …",
+              "translation": "Bonjour, madame Laurent ! Vous voulez faire vos courses ?\nOui ! Un kilo de pommes, s'il vous plaît.\nVoilà. Et des œufs ?\nNon merci, pas d'œufs.\nCette banane est pour Kaiser !\nKaiser mange des bananes ?!\nOui. Et des tomates. Et du beurre…",
+              "vocab": [
+                "v_faire_les_courses",
+                "v_le_kilo",
+                "v_la_pomme",
+                "v_loeuf",
+                "v_la_banane",
+                "v_pour",
+                "v_la_tomate",
+                "v_le_beurre"
+              ],
+              "marks": [
+                "Äpfel",
+                "Eier",
+                "Bananen",
+                "Tomaten"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_marche",
@@ -7237,12 +7303,6 @@
                 "v_la_banane",
                 "v_la_tomate"
               ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "mögen",
-              "person": 4,
-              "translation": "vous aimez bien (ihr)"
             },
             {
               "type": "vocabIntro",
@@ -7254,31 +7314,28 @@
               ]
             },
             {
-              "type": "cloze",
-              "text": "Ich ___ zwei Flaschen Wasser, bitte.",
-              "answer": "möchte",
-              "choices": [
-                "möchte",
-                "möchtest",
-                "mögen"
-              ],
-              "translation": "Je voudrais deux bouteilles d'eau, s'il vous plaît.",
-              "hint": "pour demander quelque chose : ich möchte, du möchtest …",
+              "type": "tip",
+              "passageTitle": "ein Kilo Äpfel",
+              "text": "Après une quantité, l'allemand n'a pas de « de » : le nom suit tout de suite.",
+              "fr": "Un kilo de pommes, s'il vous plaît.\nJ'ai besoin d'une bouteille de lait.",
+              "de": "Ein Kilo Äpfel, bitte.\nIch brauche eine Flasche Milch.",
               "vocab": [
+                "v_le_kilo",
                 "v_la_bouteille"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich esse ___ Äpfel, aber ich mag keine Bananen.",
-              "answer": "gern",
-              "altAnswers": [
-                "gerne"
+              "text": "Ich möchte eine Flasche ___.",
+              "answer": "Wasser",
+              "translation": "Je voudrais une bouteille d'eau.",
+              "choices": [
+                "Wasser",
+                "von Wasser",
+                "das Wasser"
               ],
-              "translation": "J'aime manger des pommes, mais je n'aime pas les bananes.",
-              "hint": "(volontiers)",
               "vocab": [
-                "v_la_pomme"
+                "v_la_bouteille"
               ]
             },
             {
@@ -7290,146 +7347,573 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "möchten",
-              "person": 1,
-              "translation": "tu voudrais"
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_la_pomme",
-                "v_la_banane",
-                "v_la_tomate",
-                "v_loeuf",
-                "v_le_beurre",
-                "v_la_bouteille"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_loeuf",
-                "v_pour"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Je n'aime pas les tomates.",
-              "de": "Ich mag keine Tomaten.",
-              "altAnswers": [
-                "Ich mag Tomaten nicht.",
-                "Tomaten mag ich nicht.",
-                "Ich esse nicht gern Tomaten.",
-                "Ich esse nicht gerne Tomaten.",
-                "Ich esse Tomaten nicht gern.",
-                "Ich esse Tomaten nicht gerne.",
-                "Tomaten esse ich nicht gern.",
-                "Tomaten esse ich nicht gerne."
-              ],
-              "vocab": [
-                "v_la_tomate"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Je voudrais un thé sans sucre.",
-              "de": "Ich möchte einen Tee ohne Zucker.",
-              "altAnswers": [
-                "Ich möchte gern einen Tee ohne Zucker.",
-                "Ich möchte gerne einen Tee ohne Zucker.",
-                "Ich hätte gern einen Tee ohne Zucker.",
-                "Ich hätte gerne einen Tee ohne Zucker."
-              ],
+              "type": "cloze",
+              "text": "Ich trinke Kaffee ___ Zucker.",
+              "answer": "ohne",
+              "translation": "Je bois du café sans sucre.",
               "vocab": [
                 "v_sans"
               ]
             },
             {
-              "type": "errorCorrection",
-              "text": "Paul mögt keine Eier.",
-              "answer": "Paul mag keine Eier.",
-              "distractors": [
-                "Paul mag keinen Eier.",
-                "Paul mögen keine Eier."
-              ],
-              "translation": "Paul n'aime pas les œufs.",
-              "hint": "er, sie, Paul → mag ; Eier (pluriel) → keine",
-              "vocab": [
-                "v_loeuf"
-              ]
-            },
-            {
               "type": "wordOrder",
-              "de": "Gehst du gern einkaufen?",
-              "fr": "Tu aimes faire les courses ?",
+              "fr": "Jeudi, je voudrais faire les courses au marché",
+              "de": "Am Donnerstag möchte ich auf dem Markt einkaufen",
+              "altAnswers": [
+                "Ich möchte am Donnerstag auf dem Markt einkaufen",
+                "Auf dem Markt möchte ich am Donnerstag einkaufen",
+                "Einkaufen möchte ich am Donnerstag auf dem Markt",
+                "Auf dem Markt einkaufen möchte ich am Donnerstag",
+                "Ich möchte auf dem Markt am Donnerstag einkaufen"
+              ],
               "vocab": [
-                "v_faire_les_courses"
+                "v_faire_les_courses",
+                "v_le_marche"
               ]
             },
             {
               "type": "reading",
-              "context": "Lena laisse un mot à Paul : c'est lui qui fait les courses aujourd'hui.",
-              "passageTitle": "Für Paul",
-              "passage": "Hallo Paul,\nheute gehst du einkaufen, ja?\nWir brauchen:\n- ein Kilo Äpfel\n- sechs Eier\n- Butter\n- zwei Flaschen Wasser\n- Tomaten für den Salat\nKeine Bananen, bitte! Ich mag keine Bananen.\nDanke!\nLena",
+              "context": "Tu es encore au marché. Lena t'écrit.",
+              "passageTitle": "Lena a oublié quelque chose",
+              "passage": "Hallo, Marie!\nBist du auf dem Markt?\nWir haben keine Eier!\nUnd was kostet der Käse?\nOder möchtest du Fisch?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Pourquoi Paul ne doit-il pas acheter de bananes ?",
-                  "answer": "Lena n'aime pas les bananes.",
-                  "distractors": [
-                    "Les bananes sont trop chères.",
-                    "Paul n'aime pas les bananes."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Wir brauchen zwei ___ Wasser.",
-                  "answer": "Flaschen",
-                  "translation": "Il nous faut deux bouteilles d'eau.",
-                  "hint": "Regarde dans le texte.",
+                  "type": "translate",
+                  "fr": "Oui, je suis au marché.",
+                  "de": "Ja, ich bin auf dem Markt.",
+                  "altAnswers": [
+                    "Ich bin auf dem Markt."
+                  ],
                   "vocab": [
-                    "v_la_bouteille"
+                    "v_le_marche"
                   ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Les tomates sont pour la salade.",
-                  "de": "Die Tomaten sind für den Salat.",
-                  "hint": "für + accusatif",
+                  "fr": "Le fromage est trop cher.",
+                  "de": "Der Käse ist zu teuer.",
+                  "altAnswers": [
+                    "Er ist zu teuer."
+                  ],
                   "vocab": [
-                    "v_pour"
+                    "v_cher",
+                    "v_trop"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Je préfère manger du poisson.",
+                  "de": "Ich esse lieber Fisch.",
+                  "altAnswers": [
+                    "Ich mag lieber Fisch.",
+                    "Ich möchte lieber Fisch essen.",
+                    "Ich möchte lieber Fisch.",
+                    "Fisch esse ich lieber.",
+                    "Ich esse Fisch lieber."
+                  ],
+                  "vocab": [
+                    "v_preferer"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_marche",
+                "v_loeuf"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Finalement, des œufs",
+              "context": "Tu retournes au stand de Frau Yilmaz. Elle sourit déjà.",
+              "turns": [
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Ah, madame Laurent ! De quoi avez-vous besoin ?",
+                    "de": "Ah, Frau Laurent! Was brauchen Sie?"
+                  },
+                  "task": "Demande poliment dix œufs.",
+                  "typed": {
+                    "fr": "Je voudrais dix œufs, s'il vous plaît.",
+                    "de": "Ich möchte zehn Eier, bitte.",
+                    "altAnswers": [
+                      "Ich möchte 10 Eier, bitte.",
+                      "Zehn Eier, bitte.",
+                      "10 Eier, bitte.",
+                      "Ich möchte bitte zehn Eier.",
+                      "Ich möchte bitte 10 Eier.",
+                      "Ich brauche zehn Eier.",
+                      "Ich brauche 10 Eier.",
+                      "Ich brauche zehn Eier, bitte.",
+                      "Ich brauche 10 Eier, bitte.",
+                      "Ich nehme zehn Eier, bitte.",
+                      "Ich nehme 10 Eier, bitte.",
+                      "Ich möchte zehn Eier.",
+                      "Ich möchte 10 Eier.",
+                      "Ich nehme zehn Eier.",
+                      "Ich nehme 10 Eier.",
+                      "Ich brauche bitte zehn Eier.",
+                      "Ich brauche bitte 10 Eier.",
+                      "Ich hätte gern zehn Eier, bitte.",
+                      "Ich hätte gern 10 Eier, bitte.",
+                      "Ich hätte gerne zehn Eier, bitte.",
+                      "Ich hätte gerne 10 Eier, bitte.",
+                      "Ich hätte gern zehn Eier.",
+                      "Ich hätte gern 10 Eier.",
+                      "Ich hätte gerne zehn Eier.",
+                      "Ich hätte gerne 10 Eier."
+                    ],
+                    "reaction": {
+                      "fr": "Des œufs ! Voilà !",
+                      "de": "Eier! Hier, bitte!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? De quoi avez-vous besoin ?",
+                      "de": "Entschuldigung? Was brauchen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Et des tomates ? Elles sont très bon marché, aujourd'hui !",
+                    "de": "Und Tomaten? Sie sind heute sehr billig!"
+                  },
+                  "task": "Accepte et demande un kilo.",
+                  "options": [
+                    {
+                      "fr": "Oui, un kilo, s'il vous plaît.",
+                      "de": "Ja, ein Kilo, bitte.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Un kilo de tomates !",
+                        "de": "Ein Kilo Tomaten!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, une bouteille, s'il vous plaît.",
+                      "de": "Ja, eine Flasche, bitte.",
+                      "reaction": {
+                        "fr": "Une bouteille… de tomates ?",
+                        "de": "Eine Flasche … Tomaten?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, un étage, s'il vous plaît.",
+                      "de": "Ja, einen Stock, bitte.",
+                      "reaction": {
+                        "fr": "Un étage de tomates ?!",
+                        "de": "Einen Stock Tomaten?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Ça fait sept euros.",
+                    "de": "Das macht sieben Euro."
+                  },
+                  "task": "Dis que tu paies en espèces.",
+                  "options": [
+                    {
+                      "fr": "Je paie en espèces.",
+                      "de": "Ich bezahle bar.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Merci ! Je ne prends pas les cartes.",
+                        "de": "Danke! Ich nehme keine Bankkarten.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Je suis en espèces.",
+                      "de": "Ich bin bar.",
+                      "reaction": {
+                        "fr": "Vous êtes… en espèces ? Non, vous êtes madame Laurent !",
+                        "de": "Sie sind … bar? Nein, Sie sind Frau Laurent!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Je n'ai pas un euro.",
+                      "de": "Ich habe keinen Euro.",
+                      "reaction": {
+                        "fr": "Pas un euro ? Et mes œufs ?!",
+                        "de": "Keinen Euro? Und meine Eier?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Cette pomme est pour vous !",
+                    "de": "Der Apfel hier ist für Sie!"
+                  },
+                  "task": "Remercie et dis que tu aimes manger des pommes.",
+                  "typed": {
+                    "fr": "Merci ! J'aime manger des pommes.",
+                    "de": "Danke! Ich esse gern Äpfel.",
+                    "altAnswers": [
+                      "Danke! Ich esse gerne Äpfel.",
+                      "Danke! Ich esse sehr gern Äpfel.",
+                      "Danke! Ich esse sehr gerne Äpfel.",
+                      "Danke! Äpfel esse ich gern.",
+                      "Danke! Äpfel esse ich gerne.",
+                      "Danke schön! Ich esse gern Äpfel.",
+                      "Danke schön! Ich esse gerne Äpfel.",
+                      "Vielen Dank! Ich esse gern Äpfel.",
+                      "Vielen Dank! Ich esse gerne Äpfel.",
+                      "Danke! Ich mag Äpfel.",
+                      "Danke! Ich esse Äpfel gern.",
+                      "Danke! Ich esse Äpfel gerne.",
+                      "Danke! Ich mag gern Äpfel.",
+                      "Danke! Ich mag gerne Äpfel."
+                    ],
+                    "reaction": {
+                      "fr": "Moi aussi ! Au revoir, madame Laurent !",
+                      "de": "Ich auch! Auf Wiedersehen, Frau Laurent!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous ne mangez pas de pommes ?",
+                      "de": "Entschuldigung? Sie essen keine Äpfel?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_loeuf",
+                "v_en_especes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_einkaufen_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Bleu et gris",
+              "context": "Dimanche. Marie cherche son manteau tout neuf.",
+              "passage": "Marie: Tom, wo ist mein Mantel?\nTom: Welche Farbe hat er?\nMarie: Blau! Und er ist neu!\nTom: Hier ist ein Mantel, aber er ist blau … und grau.\nMarie: Kaiser! Das ist kein Bett!\nTom: Er mag Blau.",
+              "translation": "Tom, où est mon manteau ?\nIl est de quelle couleur ?\nBleu ! Et il est neuf !\nIl y a un manteau ici, mais il est bleu… et gris.\nKaiser ! Ce n'est pas un lit !\nIl aime le bleu."
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi le manteau est-il bleu et gris ?",
+              "answer": "Kaiser est couché dessus.",
+              "distractors": [
+                "Il est vieux et sale.",
+                "Marie s'est trompée de couleur."
+              ],
+              "vocab": [
+                "v_le_manteau",
+                "v_gris"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Kaiser isst ___ Fisch.",
+              "answer": "gern",
+              "translation": "Kaiser aime manger du poisson.",
+              "altAnswers": [
+                "gerne"
+              ],
+              "vocab": [
+                "v_volontiers"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Lena trinkt gern Kaffee, aber Marie trinkt ___ Tee.",
+              "answer": "lieber",
+              "translation": "Lena aime le café, mais Marie préfère le thé.",
+              "choices": [
+                "lieber",
+                "mag",
+                "sehr"
+              ],
+              "vocab": [
+                "v_preferer"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die Schuhe sind ___ klein.",
+              "answer": "zu",
+              "translation": "Les chaussures sont trop petites.",
+              "vocab": [
+                "v_trop",
+                "v_les_chaussures"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich gern trage Schwarz.",
+              "answer": "Ich trage gern Schwarz.",
+              "distractors": [
+                "Gern ich trage Schwarz.",
+                "Ich tragen gern Schwarz."
+              ],
+              "translation": "J'aime porter du noir.",
+              "vocab": [
+                "v_volontiers",
+                "v_noir"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "La robe est jolie, mais elle est trop chère",
+              "de": "Das Kleid ist hübsch, aber es ist zu teuer",
+              "vocab": [
+                "v_la_robe",
+                "v_trop"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie fait ses courses au marché.",
-              "audioScript": "Guten Tag! Ich möchte ein Kilo Tomaten und sechs Eier, bitte. — Gern. Möchten Sie auch Äpfel? — Nein, danke. Was kostet das? — Sieben Euro fünfzig.",
+              "context": "Hugo appelle Marie. Il veut faire un cadeau à Emma.",
+              "passageTitle": "Un cadeau pour Emma",
+              "audioScript": "Hugo: Marie, ich möchte ein Kleid für Emma kaufen!\nMarie: Welche Farbe mag sie?\nHugo: Sie trägt gern Rot.\nMarie: Und welche Größe hat sie?\nHugo: Welche Größe? Oh …\nMarie: Hugo, isst Emma gern Croissants?",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Combien Marie paie-t-elle ?",
-                  "answer": "7,50 €",
+                  "question": "Pourquoi Marie parle-t-elle de croissants ?",
+                  "answer": "Hugo ne connaît pas la taille d'Emma.",
                   "distractors": [
-                    "5,70 €",
-                    "17,50 €"
+                    "Emma n'aime pas les robes.",
+                    "La robe est trop chère."
+                  ],
+                  "vocab": [
+                    "v_la_taille"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Emma trägt gern ___.",
+                  "answer": "Rot",
+                  "translation": "Emma aime porter du rouge.",
+                  "vocab": [
+                    "v_rouge"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Ich möchte ein Kilo Tomaten.",
-                  "fr": "Je voudrais un kilo de tomates.",
-                  "altAnswers": [
-                    "Ich möchte 1 Kilo Tomaten."
+                  "fr": "Quelle couleur aime-t-elle ?",
+                  "de": "Welche Farbe mag sie?",
+                  "vocab": [
+                    "v_la_couleur"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Möchten Sie auch Äpfel?",
-                  "fr": "Vous voulez aussi des pommes ?"
                 }
+              ],
+              "vocab": [
+                "v_la_robe",
+                "v_la_taille"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je préfère payer en espèces.",
+              "de": "Ich bezahle lieber bar.",
+              "altAnswers": [
+                "Ich zahle lieber bar.",
+                "Ich möchte lieber bar bezahlen.",
+                "Ich möchte lieber bar zahlen.",
+                "Ich bezahle lieber in bar.",
+                "Ich zahle lieber in bar."
+              ],
+              "vocab": [
+                "v_en_especes",
+                "v_preferer"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Des chaussures",
+              "context": "Lundi, tu retournes au grand magasin. La vendeuse te reconnaît tout de suite.",
+              "turns": [
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Bonjour ! De quoi avez-vous besoin, aujourd'hui ?",
+                    "de": "Guten Tag! Was brauchen Sie heute?"
+                  },
+                  "task": "Il te faut des chaussures.",
+                  "typed": {
+                    "fr": "J'ai besoin de chaussures.",
+                    "de": "Ich brauche Schuhe.",
+                    "altAnswers": [
+                      "Ich brauche Schuhe, bitte.",
+                      "Guten Tag! Ich brauche Schuhe.",
+                      "Schuhe.",
+                      "Schuhe, bitte.",
+                      "Ich möchte Schuhe kaufen.",
+                      "Guten Tag! Ich möchte Schuhe kaufen.",
+                      "Ich möchte Schuhe, bitte.",
+                      "Ich brauche heute Schuhe.",
+                      "Heute brauche ich Schuhe.",
+                      "Ich möchte Schuhe.",
+                      "Ich möchte bitte Schuhe.",
+                      "Guten Tag! Ich brauche Schuhe, bitte.",
+                      "Guten Tag! Ich möchte Schuhe, bitte.",
+                      "Guten Tag! Schuhe, bitte."
+                    ],
+                    "reaction": {
+                      "fr": "Des chaussures ! Pas de problème !",
+                      "de": "Schuhe! Kein Problem!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Un manteau ?",
+                      "de": "Entschuldigung? Einen Mantel?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Quelle couleur aimez-vous ?",
+                    "de": "Welche Farbe mögen Sie?"
+                  },
+                  "task": "Dis que tu préfères le marron.",
+                  "options": [
+                    {
+                      "fr": "Je préfère le marron.",
+                      "de": "Ich mag lieber Braun.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Le marron, c'est très joli !",
+                        "de": "Braun ist sehr hübsch!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Je n'aime pas le marron.",
+                      "de": "Ich mag kein Braun.",
+                      "reaction": {
+                        "fr": "Pas de marron ? Et quelle couleur aimez-vous ?",
+                        "de": "Kein Braun? Und welche Farbe mögen Sie?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Je préfère manger du marron.",
+                      "de": "Ich esse lieber Braun.",
+                      "reaction": {
+                        "fr": "Vous… MANGEZ des chaussures ?!",
+                        "de": "Sie … ESSEN Schuhe?!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Voilà : taille 44 !",
+                    "de": "Hier, bitte: Größe vierundvierzig!"
+                  },
+                  "task": "Dis qu'elles sont trop grandes.",
+                  "options": [
+                    {
+                      "fr": "Elles sont trop grandes !",
+                      "de": "Sie sind zu groß!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oh ! Voici la taille 38.",
+                        "de": "Oh! Hier ist Größe achtunddreißig.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Elles sont trop petites !",
+                      "de": "Sie sind zu klein!",
+                      "reaction": {
+                        "fr": "Trop petites ? Taille 44 ?!",
+                        "de": "Zu klein? Größe VIERUNDVIERZIG?!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "« Il » est trop grand !",
+                      "de": "Er ist zu groß!",
+                      "reaction": {
+                        "fr": "« Er » ? On dit die Schuhe, donc « sie » !",
+                        "de": "„Er“? Die Schuhe: „sie“!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Verkäuferin",
+                  "line": {
+                    "fr": "Les chaussures coûtent trente euros.",
+                    "de": "Die Schuhe kosten dreißig Euro."
+                  },
+                  "task": "Dis que tu prends les chaussures.",
+                  "typed": {
+                    "fr": "Je prends les chaussures.",
+                    "de": "Ich nehme die Schuhe.",
+                    "altAnswers": [
+                      "Ich nehme die Schuhe, bitte.",
+                      "Ich nehme sie.",
+                      "Ja, ich nehme sie.",
+                      "Ja, ich nehme die Schuhe.",
+                      "Ich kaufe die Schuhe.",
+                      "Ich kaufe sie.",
+                      "Ich möchte die Schuhe kaufen.",
+                      "Ich möchte die Schuhe, bitte.",
+                      "Ich möchte die Schuhe.",
+                      "Die Schuhe nehme ich.",
+                      "Ich nehme sie, bitte.",
+                      "Ja, ich nehme sie, bitte.",
+                      "Ja, ich nehme die Schuhe, bitte.",
+                      "Ja, ich kaufe die Schuhe.",
+                      "Ja, ich kaufe sie."
+                    ],
+                    "reaction": {
+                      "fr": "Merci ! Au revoir !",
+                      "de": "Danke! Auf Wiedersehen!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous prenez les chaussures ?",
+                      "de": "Entschuldigung? Nehmen Sie die Schuhe?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_les_chaussures",
+                "v_marron"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Un indice",
+              "context": "Le soir, une vieille tasse est posée devant la porte. Un petit papier est collé dessus.",
+              "passage": "Marie: „Kein Tee ohne Tasse! Für Marie.“\nLena: Und was ist das hier? Haare!\nMarie: Sie sind grau …\nTom: Hallo! Ich mache Fisch. Wer hat Hunger?\nLena: Tom! Dein Pullover ist grau!\nTom: Ja. Ich trage gern Grau. Und?",
+              "translation": "« Pas de thé sans tasse ! Pour Marie. »\nEt ça, qu'est-ce que c'est ? Des poils !\nIls sont gris…\nSalut ! Je fais du poisson. Qui a faim ?\nTom ! Ton pull est gris !\nOui. J'aime porter du gris. Et alors ?",
+              "marks": [
+                "Tasse",
+                "Haare"
               ]
             }
           ]

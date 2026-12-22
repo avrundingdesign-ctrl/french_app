@@ -405,7 +405,8 @@
       "verbTables": [
         "mögen",
         "möchten"
-      ]
+      ],
+      "opensAfter": "de_a1_einkaufen_l1"
     },
     {
       "id": "de_g_praesens_stark",
