@@ -596,7 +596,7 @@
         {"fr": "Il ne se douche pas le matin.", "de": "Er duscht morgens nicht."}
       ],
       "typicalMistake": "Nur ein Teil: *Je ne parle anglais.* — richtig: Je **ne** parle **pas** anglais.\n*Il ne est pas ici.* — vor Vokal: Il **n'est** pas ici.\n*Je n'ai pas un chien.* — nach pas: Je n'ai **pas de** chien.",
-      "opensAfter": "a1_journee_l4",
+      "opensAfter": "a1_journee_treff",
       "sections": [
         {
           "title": "Die Formen",

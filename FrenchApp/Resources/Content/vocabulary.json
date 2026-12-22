@@ -1257,8 +1257,8 @@
       "fr": "faire",
       "de": "machen, tun",
       "pos": "verb",
-      "exampleFR": "Je fais du sport.",
-      "exampleDE": "Ich mache Sport."
+      "exampleFR": "Je fais du café.",
+      "exampleDE": "Ich mache Kaffee."
     },
     {
       "id": "v_le_sport",
@@ -1536,7 +1536,9 @@
       "id": "v_chercher",
       "fr": "chercher",
       "de": "suchen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Tu cherches Max ?",
+      "exampleDE": "Suchst du Max?"
     },
     {
       "id": "v_trouver",
@@ -1737,8 +1739,10 @@
     {
       "id": "v_avant",
       "fr": "avant",
-      "de": "vorher, davor",
-      "pos": "adverb"
+      "de": "vor, vorher",
+      "pos": "adverb",
+      "exampleFR": "Avant le dîner, je travaille.",
+      "exampleDE": "Vor dem Abendessen arbeite ich."
     },
     {
       "id": "v_la_vie",
@@ -1758,19 +1762,25 @@
       "id": "v_souvent",
       "fr": "souvent",
       "de": "oft",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Je mange souvent ici.",
+      "exampleDE": "Ich esse oft hier."
     },
     {
       "id": "v_toujours",
       "fr": "toujours",
       "de": "immer; immer noch",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Il a toujours faim.",
+      "exampleDE": "Er hat immer Hunger."
     },
     {
       "id": "v_maintenant",
       "fr": "maintenant",
       "de": "jetzt",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Je pars maintenant.",
+      "exampleDE": "Ich gehe jetzt los."
     },
     {
       "id": "v_cetait",
@@ -2046,7 +2056,9 @@
       "id": "v_apres",
       "fr": "après",
       "de": "nach, danach",
-      "pos": "preposition"
+      "pos": "preposition",
+      "exampleFR": "Après le café, je travaille.",
+      "exampleDE": "Nach dem Kaffee arbeite ich."
     },
     {
       "id": "v_plus_tard",
@@ -2192,19 +2204,25 @@
       "id": "v_se_coucher",
       "fr": "se coucher",
       "de": "ins Bett gehen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Il se couche à minuit.",
+      "exampleDE": "Er geht um Mitternacht ins Bett."
     },
     {
       "id": "v_se_laver",
       "fr": "se laver",
       "de": "sich waschen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Le chat se lave.",
+      "exampleDE": "Die Katze wäscht sich."
     },
     {
       "id": "v_shabiller",
       "fr": "s'habiller",
       "de": "sich anziehen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je m'habille.",
+      "exampleDE": "Ich ziehe mich an."
     },
     {
       "id": "v_se_reposer",
@@ -2216,37 +2234,49 @@
       "id": "v_se_reveiller",
       "fr": "se réveiller",
       "de": "aufwachen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je me réveille à six heures.",
+      "exampleDE": "Ich wache um sechs Uhr auf."
     },
     {
       "id": "v_se_doucher",
       "fr": "se doucher",
       "de": "duschen",
-      "pos": "verb"
+      "pos": "verb",
+      "exampleFR": "Je me douche le soir.",
+      "exampleDE": "Ich dusche abends."
     },
     {
       "id": "v_tot",
       "fr": "tôt",
       "de": "früh",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Je me couche tôt.",
+      "exampleDE": "Ich gehe früh ins Bett."
     },
     {
       "id": "v_tard",
       "fr": "tard",
       "de": "spät",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Il est tard.",
+      "exampleDE": "Es ist spät."
     },
     {
       "id": "v_dhabitude",
       "fr": "d'habitude",
       "de": "normalerweise",
-      "pos": "phrase"
+      "pos": "phrase",
+      "exampleFR": "D'habitude, je me lève tôt.",
+      "exampleDE": "Normalerweise stehe ich früh auf."
     },
     {
       "id": "v_ensuite",
       "fr": "ensuite",
       "de": "dann, anschließend",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Ensuite, je m'habille.",
+      "exampleDE": "Dann ziehe ich mich an."
     },
     {
       "id": "v_le_petit_dejeuner",
@@ -2254,7 +2284,9 @@
       "de": "das Frühstück",
       "pos": "noun",
       "gender": "m",
-      "note": "Wörtlich: das kleine Mittagessen."
+      "note": "Wörtlich: das kleine Mittagessen.",
+      "exampleFR": "Le petit déjeuner est à huit heures.",
+      "exampleDE": "Frühstück ist um acht Uhr."
     },
     {
       "id": "v_lire",
@@ -2473,10 +2505,10 @@
     {
       "id": "v_partir",
       "fr": "partir",
-      "de": "abfahren, weggehen",
+      "de": "abfahren, losgehen, weggehen",
       "pos": "verb",
-      "exampleFR": "Le train part à huit heures.",
-      "exampleDE": "Der Zug fährt um acht ab."
+      "exampleFR": "Je pars à huit heures.",
+      "exampleDE": "Ich gehe um acht Uhr los."
     },
     {
       "id": "v_le_depart",
@@ -2599,7 +2631,9 @@
       "fr": "la nuit",
       "de": "die Nacht",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Bonne nuit !",
+      "exampleDE": "Gute Nacht!"
     },
     {
       "id": "v_libre",
@@ -3121,19 +3155,25 @@
       "id": "v_dabord",
       "fr": "d'abord",
       "de": "zuerst",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "D'abord, je me lave.",
+      "exampleDE": "Zuerst wasche ich mich."
     },
     {
       "id": "v_puis",
       "fr": "puis",
       "de": "dann, danach",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Je mange, puis je travaille.",
+      "exampleDE": "Ich esse, dann arbeite ich."
     },
     {
       "id": "v_enfin",
       "fr": "enfin",
       "de": "schließlich, endlich",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Enfin, c'est samedi !",
+      "exampleDE": "Endlich ist Samstag!"
     },
     {
       "id": "v_lhistoire",
@@ -6306,8 +6346,8 @@
       "de": "der Haushalt, das Putzen",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "On fait le ménage ensemble.",
-      "exampleDE": "Wir putzen zusammen."
+      "exampleFR": "Je fais le ménage le samedi.",
+      "exampleDE": "Ich putze samstags."
     },
     {
       "id": "v_la_poussiere",
@@ -11847,7 +11887,7 @@
       "pos": "noun",
       "gender": "m",
       "exampleFR": "Je mange à midi.",
-      "exampleDE": "Ich esse um zwölf Uhr zu Mittag.",
+      "exampleDE": "Ich esse um zwölf Uhr.",
       "note": "Ohne Artikel: à midi = um 12 Uhr."
     },
     {
@@ -11865,8 +11905,8 @@
       "de": "der Nachmittag",
       "pos": "noun",
       "gender": "m",
-      "exampleFR": "Je travaille l'après-midi.",
-      "exampleDE": "Ich arbeite nachmittags.",
+      "exampleFR": "L'après-midi, je travaille.",
+      "exampleDE": "Nachmittags arbeite ich.",
       "note": "Ohne Präposition: l'après-midi = nachmittags — wie le matin, le soir."
     },
     {
@@ -11874,16 +11914,16 @@
       "fr": "ouvert(e)",
       "de": "geöffnet, offen",
       "pos": "adjective",
-      "exampleFR": "Le café est ouvert le dimanche.",
-      "exampleDE": "Das Café hat sonntags geöffnet."
+      "exampleFR": "Le café est ouvert.",
+      "exampleDE": "Das Café ist geöffnet."
     },
     {
       "id": "v_ferme",
       "fr": "fermé(e)",
       "de": "geschlossen",
       "pos": "adjective",
-      "exampleFR": "Le café est fermé la nuit.",
-      "exampleDE": "Das Café ist nachts geschlossen."
+      "exampleFR": "La banque est fermée.",
+      "exampleDE": "Die Bank ist geschlossen."
     },
     {
       "id": "v_se_brosser_les_dents",
@@ -11950,8 +11990,8 @@
       "fr": "parfois",
       "de": "manchmal",
       "pos": "adverb",
-      "exampleFR": "Parfois, je mange au restaurant.",
-      "exampleDE": "Manchmal esse ich im Restaurant."
+      "exampleFR": "Parfois, je dors l'après-midi.",
+      "exampleDE": "Manchmal schlafe ich nachmittags."
     },
     {
       "id": "v_tous_les_jours",
@@ -13642,6 +13682,15 @@
       "exampleFR": "Le train pour Vienne part de la voie 6.",
       "exampleDE": "Der Zug nach Wien fährt von Gleis 6 ab.",
       "note": "Am Bahnhof: la voie = das Gleis, le quai = der Bahnsteig."
+    },
+    {
+      "id": "v_le_portefeuille",
+      "fr": "le portefeuille",
+      "de": "der Geldbeutel",
+      "pos": "noun",
+      "gender": "m",
+      "exampleFR": "C'est ton portefeuille ?",
+      "exampleDE": "Ist das dein Geldbeutel?"
     }
   ]
 }
