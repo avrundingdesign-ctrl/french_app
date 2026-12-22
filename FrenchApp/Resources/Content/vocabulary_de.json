@@ -71,8 +71,8 @@
       "exampleDE": "Du bist Lena."
     },
     "v_ici": {
-      "exampleFR": "Tu es là.",
-      "exampleDE": "Du bist hier."
+      "exampleFR": "Je suis ici.",
+      "exampleDE": "Ich bin hier."
     },
     "v_aussi": {
       "exampleFR": "Tom est là aussi.",
@@ -84,7 +84,8 @@
     },
     "v_ca_va": {
       "de": "es geht",
-      "exampleDE": "Ja, es geht mir gut!"
+      "exampleDE": "Wie geht's? – Es geht.",
+      "exampleFR": "Ça va ? – Bof, ça va."
     },
     "v_fatigue": {
       "exampleFR": "Je suis fatiguée.",
@@ -979,8 +980,8 @@
     },
     "v_regarder": {
       "de": "schauen",
-      "exampleFR": "Nous regardons des photos.",
-      "exampleDE": "Wir schauen Fotos."
+      "exampleFR": "Regarde ! C'est Kaiser.",
+      "exampleDE": "Schau! Das ist Kaiser."
     },
     "v_aider": {
       "de": "helfen",
@@ -1133,7 +1134,8 @@
     },
     "v_le_petit_dejeuner": {
       "exampleFR": "Le petit-déjeuner est à huit heures.",
-      "exampleDE": "Das Frühstück ist um acht Uhr."
+      "exampleDE": "Das Frühstück ist um acht Uhr.",
+      "fr": "le petit-déjeuner"
     },
     "v_le_dejeuner": {
       "exampleFR": "Le déjeuner est à midi.",
@@ -1157,8 +1159,8 @@
       "de": "dann"
     },
     "v_tot": {
-      "exampleFR": "Tom se lève tôt.",
-      "exampleDE": "Tom steht früh auf."
+      "exampleFR": "Marie se lève tôt.",
+      "exampleDE": "Marie steht früh auf."
     },
     "v_tard": {
       "exampleFR": "Il est tard.",
@@ -1762,7 +1764,7 @@
     },
     "v_detester": {
       "de": "hassen",
-      "exampleFR": "Herr Meier déteste les fêtes.",
+      "exampleFR": "Monsieur Meier déteste les fêtes.",
       "exampleDE": "Herr Meier hasst Partys."
     },
     "v_dernier": {
@@ -1797,8 +1799,8 @@
     },
     "v_la_montagne": {
       "de": "der Berg",
-      "exampleFR": "La montagne est très grande.",
-      "exampleDE": "Der Berg ist sehr groß."
+      "exampleFR": "La montagne est très belle.",
+      "exampleDE": "Der Berg ist sehr schön."
     },
     "v_le_musee": {
       "de": "das Museum",

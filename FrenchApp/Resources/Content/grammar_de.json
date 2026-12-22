@@ -32,7 +32,7 @@
         },
         {
           "de": "Guten Tag! Sind Sie Herr Meier?",
-          "fr": "Bonjour ! Vous êtes Monsieur Meier ?"
+          "fr": "Bonjour ! Vous êtes monsieur Meier ?"
         }
       ],
       "typicalMistake": "*Wir ist hier.* — chaque personne a sa forme : Wir **sind** hier.\n*Ist sehr müde.* — le pronom ne disparaît jamais : **Sie ist** sehr müde.\n*Bist Sie Herr Meier?* — avec Sie, toujours sind : **Sind Sie** Herr Meier?",
@@ -83,7 +83,7 @@
         },
         {
           "title": "Comment l'utiliser",
-          "text": "- **Qui** : Ich **bin** Marie. (Je suis Marie.)\n- **Comment** : Lena **ist** müde. (Lena est fatiguée.)\n- **Où** : Wir **sind** hier. (Nous sommes ici.)\n- **Avec un nom** : Tom **ist** hier. – Lena und Tom **sind** hier. « Lena et moi », c'est wir : Lena und ich **sind** hier.\n- **Question** : le verbe passe devant : **Bist** du müde? (Tu es fatigué ?) – **Sind** Sie Herr Meier? (Vous êtes Monsieur Meier ?)"
+          "text": "- **Qui** : Ich **bin** Marie. (Je suis Marie.)\n- **Comment** : Lena **ist** müde. (Lena est fatiguée.)\n- **Où** : Wir **sind** hier. (Nous sommes ici.)\n- **Avec un nom** : Tom **ist** hier. – Lena und Tom **sind** hier. « Lena et moi », c'est wir : Lena und ich **sind** hier.\n- **Question** : le verbe passe devant : **Bist** du müde? (Tu es fatigué ?) – **Sind** Sie Herr Meier? (Vous êtes monsieur Meier ?)"
         },
         {
           "title": "Particularités",
@@ -223,7 +223,7 @@
         },
         {
           "de": "Wo wohnen Sie, Herr Meier?",
-          "fr": "Où habitez-vous, Monsieur Meier ?"
+          "fr": "Où habitez-vous, monsieur Meier ?"
         }
       ],
       "typicalMistake": "*Ich mich heiße Marie.* — pas de « me » : **Ich heiße** Marie.\n*Du heißst Tom.* — après ß, seulement -t : Du **heißt** Tom.\n*Ich komme von Frankreich.* — pour l'origine, aus : Ich komme **aus** Frankreich.",
@@ -600,8 +600,8 @@
           "fr": "Je n'ai pas faim."
         },
         {
-          "de": "Lena isst kein Fleisch.",
-          "fr": "Lena ne mange pas de viande."
+          "de": "Marie isst kein Fleisch.",
+          "fr": "Marie ne mange pas de viande."
         },
         {
           "de": "Das ist kein Mann, das ist ein Junge.",
@@ -690,7 +690,7 @@
         },
         {
           "de": "Ist das Ihre Tochter, Frau Yilmaz?",
-          "fr": "C'est votre fille, Madame Yilmaz ?"
+          "fr": "C'est votre fille, madame Yilmaz ?"
         }
       ],
       "typicalMistake": "*Marie und seine Mutter* — Marie est une femme : Marie und **ihre** Mutter.\n*Meine Vater ist müde.* — der Vater est masculin : **Mein** Vater ist müde.\n*Herr Meier, ist das dein Hund?* — tu le vouvoies, donc Ihr : Herr Meier, ist das **Ihr** Hund?",
@@ -1205,7 +1205,7 @@
         },
         {
           "title": "Particularités",
-          "text": "- **Une place peut contenir plusieurs mots** : Um halb acht **kommt** Lena. – Meine Schwester **ist** heute zwanzig.\n- Le verbe s'accorde avec le **sujet**, même quand il est derrière : Morgen **sind** meine Eltern hier. (Demain, mes parents sont ici.)\n- Le jour vient avant l'heure : Am Mittwoch kommt Lena um acht Uhr.\n- Une question sans mot en W, elle, commence par le verbe. (Voir la station « Les questions oui/non ».)"
+          "text": "- **Une place peut contenir plusieurs mots** : Um halb acht **kommt** Lena. – Meine Schwester **kommt** heute um acht Uhr.\n- Le verbe s'accorde avec le **sujet**, même quand il est derrière : Morgen **sind** meine Eltern hier. (Demain, mes parents sont ici.)\n- Le jour vient avant l'heure : Am Mittwoch kommt Lena um acht Uhr.\n- Une question sans mot en W, elle, commence par le verbe. (Voir la station « Les questions oui/non ».)"
         },
         {
           "title": "Différences avec le français",
@@ -1244,7 +1244,7 @@
           "fr": "Vous êtes fatigués ? (à plusieurs amis)"
         }
       ],
-      "typicalMistake": "*Du hast einen Bruder?* — pour une vraie question, le verbe passe devant : **Hast du** einen Bruder?\n*Spielt du Tennis?* — garde la terminaison de du : **Spielst** du Tennis?\n*Trinkst du keinen Tee? – Ja, ich trinke Tee.* — « si » = doch : **Doch**, ich trinke Tee.",
+      "typicalMistake": "*Hat deine Schwester sie ein Kind?* — pas de pronom en plus : **Hat deine Schwester** ein Kind?\n*Spielt du Tennis?* — garde la terminaison de du : **Spielst** du Tennis?\n*Trinkst du keinen Tee? – Ja, ich trinke Tee.* — « si » = doch : **Doch**, ich trinke Tee.",
       "opensAfter": "de_a1_u5_l1",
       "sections": [
         {
@@ -1932,7 +1932,7 @@
         },
         {
           "title": "Comment l'utiliser",
-          "text": "- **À un ami** (du) : **Trink** Wasser! (Bois de l'eau !)\n- **À plusieurs amis** (ihr) : **Esst** den Fisch! (Mangez le poisson !)\n- **À quelqu'un que tu vouvoies** (Sie) : **Kommen Sie**, Frau Yilmaz! (Venez, Madame Yilmaz !)\n- **bitte** rend la phrase polie : Kauf **bitte** Brot! (Achète du pain, s'il te plaît !)\n- **Verbe à particule** : elle va à la fin : Komm bitte **mit**! (Viens avec nous, s'il te plaît !) – Steh **auf**! (Lève-toi !)"
+          "text": "- **À un ami** (du) : **Trink** Wasser! (Bois de l'eau !)\n- **À plusieurs amis** (ihr) : **Esst** den Fisch! (Mangez le poisson !)\n- **À quelqu'un que tu vouvoies** (Sie) : **Kommen Sie**, Frau Yilmaz! (Venez, madame Yilmaz !)\n- **bitte** rend la phrase polie : Kauf **bitte** Brot! (Achète du pain, s'il te plaît !)\n- **Verbe à particule** : elle va à la fin : Komm bitte **mit**! (Viens avec nous, s'il te plaît !) – Steh **auf**! (Lève-toi !)"
         },
         {
           "title": "Particularités",
@@ -2194,7 +2194,7 @@
         },
         {
           "title": "Particularités",
-          "text": "- **Radical en -t ou -d** : on ajoute un e : gearbeit**e**t.\n- **Participes irréguliers** : ils finissent en **-en**, et la voyelle change souvent. À apprendre par cœur : essen → **gegessen**, finden (trouver) → **gefunden**, treffen (rencontrer) → **getroffen**, sehen → **gesehen**, lesen → **gelesen**.\n- **Sans ge-** : les verbes en **-ieren** et ceux en **be-, ver-, er-** : bezahlt (payé), verstanden (compris).\n- Certains verbes prennent sein. (Voir la station « Le parfait avec sein ».)"
+          "text": "- **Radical en -t ou -d** : on ajoute un e : gearbeit**e**t.\n- **Participes irréguliers** : ils finissent presque toujours en **-en**, et la voyelle change souvent. À apprendre par cœur : essen → **gegessen**, finden (trouver) → **gefunden**, treffen (rencontrer) → **getroffen**, sehen → **gesehen**, lesen → **gelesen**. Quelques-uns finissent en **-t** : nachdenken (réfléchir) → **nachgedacht**.\n- **Sans ge-** : les verbes en **-ieren** et ceux en **be-, ver-, er-** : bezahlt (payé), verstanden (compris).\n- Certains verbes prennent sein. (Voir la station « Le parfait avec sein ».)"
         },
         {
           "title": "Différences avec le français",
@@ -2382,7 +2382,7 @@
         },
         {
           "title": "Comment l'utiliser",
-          "text": "- **Où on était** : Gestern **waren** wir in Hamburg. (Hier, nous étions à Hambourg.)\n- **Comment c'était** : Das Fest **war** sehr schön. (La fête était très belle.) – Ich **war** müde. (J'étais fatigué(e).)\n- **Ce qu'on avait** : Lena **hatte** eine Prüfung. (Lena avait un examen.) – Ich **hatte** Hunger. (J'avais faim.)\n- **Question** : **Wart** ihr zu Hause? (Vous étiez à la maison ?) – **Hattest** du einen Hund? (Tu avais un chien ?)\n- **Négation** : Wir **hatten** keine Zeit. (Nous n'avions pas le temps.)"
+          "text": "- **Où on était** : Gestern **waren** wir in Hamburg. (Hier, nous étions à Hambourg.)\n- **Comment c'était** : Die Party **war** sehr schön. (La fête était très belle.) – Ich **war** müde. (J'étais fatigué(e).)\n- **Ce qu'on avait** : Lena **hatte** eine Prüfung. (Lena avait un examen.) – Ich **hatte** Hunger. (J'avais faim.)\n- **Question** : **Wart** ihr zu Hause? (Vous étiez à la maison ?) – **Hattest** du einen Hund? (Tu avais un chien ?)\n- **Négation** : Wir **hatten** keine Zeit. (Nous n'avions pas le temps.)"
         },
         {
           "title": "Particularités",

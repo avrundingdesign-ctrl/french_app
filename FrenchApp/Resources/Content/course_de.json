@@ -325,7 +325,7 @@
             },
             {
               "type": "wordOrder",
-              "fr": "Comment tu t'appelles",
+              "fr": "Comment tu t'appelles ?",
               "de": "Wie heißt du",
               "vocab": [
                 "v_comment",
@@ -764,7 +764,7 @@
             },
             {
               "type": "wordOrder",
-              "fr": "D'où viens-tu",
+              "fr": "D'où viens-tu ?",
               "de": "Woher kommst du"
             },
             {
@@ -1079,7 +1079,7 @@
             },
             {
               "type": "wordOrder",
-              "fr": "Où habitez-vous",
+              "fr": "Où habitez-vous ?",
               "de": "Wo wohnt ihr"
             },
             {
@@ -1513,7 +1513,9 @@
               "fr": "C'est mon frère. Il s'appelle Hugo.",
               "de": "Das ist mein Bruder. Er heißt Hugo.",
               "altAnswers": [
-                "Das ist mein Bruder und er heißt Hugo."
+                "Das ist mein Bruder und er heißt Hugo.",
+                "Er ist mein Bruder. Er heißt Hugo.",
+                "Er ist mein Bruder und er heißt Hugo."
               ],
               "vocab": [
                 "v_le_frere",
@@ -2055,7 +2057,7 @@
             },
             {
               "type": "wordOrder",
-              "fr": "Quel âge ont tes parents",
+              "fr": "Quel âge ont tes parents ?",
               "de": "Wie alt sind deine Eltern",
               "vocab": [
                 "v_tes",
@@ -2092,14 +2094,15 @@
                 },
                 {
                   "type": "translate",
-                  "fr": "Et toi, tu as une sœur ?",
-                  "de": "Und du, hast du eine Schwester?",
+                  "fr": "Comment s'appelle ta sœur ?",
+                  "de": "Wie heißt deine Schwester?",
                   "altAnswers": [
-                    "Und hast du eine Schwester?"
+                    "Und wie heißt deine Schwester?",
+                    "Wie ist der Name deiner Schwester?"
                   ],
                   "vocab": [
                     "v_la_soeur",
-                    "v_avoir"
+                    "v_ta"
                   ]
                 }
               ],
@@ -2242,7 +2245,9 @@
                       "Ja, er hat eine Freundin. Sie heißt Emma.",
                       "Er hat eine Freundin. Sie heißt Emma.",
                       "Ja, er hat eine Freundin und sie heißt Emma.",
-                      "Er hat eine Freundin und sie heißt Emma."
+                      "Er hat eine Freundin und sie heißt Emma.",
+                      "Ja, ihr Name ist Emma.",
+                      "Ihr Name ist Emma."
                     ],
                     "reaction": {
                       "fr": "Hugo et Emma ! Oh !",
@@ -2378,6 +2383,9 @@
               "vocab": [
                 "v_le_frere",
                 "v_avoir"
+              ],
+              "altAnswers": [
+                "Keinen Bruder habe ich"
               ]
             },
             {
@@ -2514,7 +2522,8 @@
                       "Die Katze heißt Kaiser.",
                       "Kaiser.",
                       "Das ist Kaiser.",
-                      "Ihr Name ist Kaiser."
+                      "Ihr Name ist Kaiser.",
+                      "Sein Name ist Kaiser."
                     ],
                     "reaction": {
                       "fr": "Kaiser ?! C'est un monsieur !",
@@ -2843,7 +2852,9 @@
                 "Meine Katze ist 8 Jahre alt.",
                 "Meine Katze ist 8.",
                 "Mein Kater ist acht Jahre alt.",
-                "Mein Kater ist 8 Jahre alt."
+                "Mein Kater ist 8 Jahre alt.",
+                "Mein Kater ist acht.",
+                "Mein Kater ist 8."
               ],
               "vocab": [
                 "v_huit"
@@ -3016,7 +3027,7 @@
             },
             {
               "type": "wordOrder",
-              "fr": "Combien d'amis as-tu",
+              "fr": "Combien d'amis as-tu ?",
               "de": "Wie viele Freunde hast du",
               "vocab": [
                 "v_combien"
@@ -3536,7 +3547,9 @@
                       "Ich bin 25 Jahre alt.",
                       "Ich bin 25.",
                       "25.",
-                      "25 Jahre."
+                      "25 Jahre.",
+                      "Fünfundzwanzig Jahre alt.",
+                      "25 Jahre alt."
                     ],
                     "reaction": {
                       "fr": "Vingt-cinq ans. Merci !",
@@ -3603,7 +3616,10 @@
                       "Ja, am Donnerstag komme ich.",
                       "Am Donnerstag komme ich.",
                       "Ja, am Donnerstag.",
-                      "Ja, ich komme."
+                      "Ja, ich komme.",
+                      "Ja, ich komme Donnerstag.",
+                      "Ich komme Donnerstag.",
+                      "Ja, Donnerstag."
                     ],
                     "reaction": {
                       "fr": "Au revoir, madame Laurent !",
@@ -3890,8 +3906,8 @@
                       "Oh nein, danke!"
                     ],
                     "reaction": {
-                      "fr": "De rien. Bonsoir.",
-                      "de": "Bitte. Guten Abend.",
+                      "fr": "De rien. Au revoir.",
+                      "de": "Bitte. Auf Wiedersehen.",
                       "mood": "wave"
                     },
                     "wrongReaction": {
@@ -4720,7 +4736,9 @@
                     "Hallo, Tom! Ja, ich komme Freitag.",
                     "Hallo, Tom! Ich komme am Freitag.",
                     "Hallo, Tom! Am Freitag komme ich.",
-                    "Hallo, Tom! Ich komme Freitag."
+                    "Hallo, Tom! Ich komme Freitag.",
+                    "Hallo, Tom! Ja, Freitag komme ich.",
+                    "Hallo, Tom! Freitag komme ich."
                   ]
                 },
                 {
@@ -4817,7 +4835,10 @@
                       "Nein danke, kein Fleisch.",
                       "Kein Fleisch, danke.",
                       "Fleisch esse ich nicht.",
-                      "Nein, Fleisch esse ich nicht."
+                      "Nein, Fleisch esse ich nicht.",
+                      "Nein, kein Fleisch.",
+                      "Kein Fleisch, bitte.",
+                      "Nein danke, ich esse nie Fleisch."
                     ],
                     "reaction": {
                       "fr": "Pas de viande ? Bruno est content !",
@@ -4853,7 +4874,25 @@
                       "Ein Wasser, bitte.",
                       "Ich möchte ein Wasser, bitte.",
                       "Ich hätte gern Wasser, bitte.",
-                      "Ich hätte gerne Wasser, bitte."
+                      "Ich hätte gerne Wasser, bitte.",
+                      "Ich möchte ein Wasser.",
+                      "Ich möchte bitte ein Wasser.",
+                      "Ein Wasser.",
+                      "Wasser.",
+                      "Ich möchte gern Wasser.",
+                      "Ich möchte gern Wasser, bitte.",
+                      "Ich möchte gern ein Wasser.",
+                      "Ich möchte gern ein Wasser, bitte.",
+                      "Ich möchte gerne Wasser.",
+                      "Ich möchte gerne Wasser, bitte.",
+                      "Ich möchte gerne ein Wasser.",
+                      "Ich möchte gerne ein Wasser, bitte.",
+                      "Ich hätte gern Wasser.",
+                      "Ich hätte gern ein Wasser.",
+                      "Ich hätte gern ein Wasser, bitte.",
+                      "Ich hätte gerne Wasser.",
+                      "Ich hätte gerne ein Wasser.",
+                      "Ich hätte gerne ein Wasser, bitte."
                     ],
                     "reaction": {
                       "fr": "De l'eau. Et voici du pain, du riz et de la salade !",
@@ -4961,8 +5000,8 @@
               "type": "scene",
               "passageTitle": "Dimanche matin",
               "context": "Neuf heures. Lena est encore au lit. Dans la cuisine, quelqu'un mâche.",
-              "passage": "Marie: Lena, kannst du Kaffee machen?\nLena: Nein, ich kann nicht. Ich bin müde!\nMarie: Wir haben kein Brot und keinen Käse!\nLena: Keinen Käse? Und was isst Kaiser?\nMarie: Kaiser! Das darfst du nicht!",
-              "translation": "Lena, tu peux faire du café ?\nNon, je ne peux pas. Je suis fatiguée !\nNous n'avons ni pain ni fromage !\nPas de fromage ? Et qu'est-ce que Kaiser mange ?\nKaiser ! Tu n'as pas le droit !"
+              "passage": "Marie: Lena, kannst du Kaffee machen?\nLena: Nein, ich kann nicht. Ich bin müde!\nMarie: Wir haben kein Brot und keinen Käse!\nLena: Keinen Käse? Und wo ist Kaiser?\nMarie: Kaiser! Das darfst du nicht!",
+              "translation": "Lena, tu peux faire du café ?\nNon, je ne peux pas. Je suis fatiguée !\nNous n'avons ni pain ni fromage !\nPas de fromage ? Et où est Kaiser ?\nKaiser ! Tu n'as pas le droit !"
             },
             {
               "type": "mcSentence",
@@ -5156,7 +5195,21 @@
                       "Ja, ich nehme zwei Croissants, bitte.",
                       "Ja, ich nehme 2 Croissants, bitte.",
                       "Ja, ich nehme zwei Croissants.",
-                      "Ja, ich nehme 2 Croissants."
+                      "Ja, ich nehme 2 Croissants.",
+                      "Ich möchte bitte zwei Croissants.",
+                      "Ja, ich möchte bitte zwei Croissants.",
+                      "Bitte zwei Croissants.",
+                      "Ich hätte gern zwei Croissants.",
+                      "Ich hätte gern zwei Croissants, bitte.",
+                      "Ich hätte gerne zwei Croissants.",
+                      "Ich hätte gerne zwei Croissants, bitte.",
+                      "Ich möchte bitte 2 Croissants.",
+                      "Ja, ich möchte bitte 2 Croissants.",
+                      "Bitte 2 Croissants.",
+                      "Ich hätte gern 2 Croissants.",
+                      "Ich hätte gern 2 Croissants, bitte.",
+                      "Ich hätte gerne 2 Croissants.",
+                      "Ich hätte gerne 2 Croissants, bitte."
                     ],
                     "reaction": {
                       "fr": "Deux croissants ! Ça fait sept euros.",
@@ -6046,7 +6099,10 @@
                   "fr": "Ma chambre est petite, mais claire.",
                   "de": "Mein Zimmer ist klein, aber hell.",
                   "altAnswers": [
-                    "Mein Zimmer ist klein, aber es ist hell."
+                    "Mein Zimmer ist klein, aber es ist hell.",
+                    "Es ist klein, aber hell.",
+                    "Nein, mein Zimmer ist klein, aber hell.",
+                    "Nein, es ist klein, aber hell."
                   ],
                   "vocab": [
                     "v_petit",
@@ -6058,7 +6114,9 @@
                   "fr": "J'ai un lit, mais je n'ai pas d'armoire.",
                   "de": "Ich habe ein Bett, aber ich habe keinen Schrank.",
                   "altAnswers": [
-                    "Ich habe ein Bett, aber keinen Schrank."
+                    "Ich habe ein Bett, aber keinen Schrank.",
+                    "Ja, ich habe ein Bett, aber keinen Schrank.",
+                    "Ja, ich habe ein Bett, aber ich habe keinen Schrank."
                   ],
                   "vocab": [
                     "v_larmoire",
@@ -6072,6 +6130,9 @@
                   "vocab": [
                     "v_le_quartier",
                     "v_calme"
+                  ],
+                  "altAnswers": [
+                    "Es ist sehr ruhig."
                   ]
                 }
               ],
@@ -6505,7 +6566,20 @@
                       "Ich hätte gern Tee, bitte.",
                       "Ich hätte gerne Tee, bitte.",
                       "Ich hätte gern einen Tee, bitte.",
-                      "Ich hätte gerne einen Tee, bitte."
+                      "Ich hätte gerne einen Tee, bitte.",
+                      "Ich nehme einen Tee.",
+                      "Ich hätte gern Tee.",
+                      "Ich hätte gern einen Tee.",
+                      "Ich hätte gerne Tee.",
+                      "Ich hätte gerne einen Tee.",
+                      "Ich möchte gern Tee.",
+                      "Ich möchte gern Tee, bitte.",
+                      "Ich möchte gern einen Tee.",
+                      "Ich möchte gern einen Tee, bitte.",
+                      "Ich möchte gerne Tee.",
+                      "Ich möchte gerne Tee, bitte.",
+                      "Ich möchte gerne einen Tee.",
+                      "Ich möchte gerne einen Tee, bitte."
                     ],
                     "reaction": {
                       "fr": "Voilà ! Je n'ai pas de café.",
@@ -8635,7 +8709,7 @@
               "passageTitle": "Herr Meier répond",
               "context": "Dans l'entrée, Herr Meier répare la porte. Lena ouvre son carnet.",
               "passage": "Lena: Herr Meier, reisen Sie gern?\nHerr Meier: Nein. Ich bleibe hier.\nLena: Auch dieses Wochenende?\nHerr Meier: Ja. Ordnung muss sein.\nMarie: Sprechen Sie Französisch?\nHerr Meier: Non! … Nein!\nLena: Danke. Keine Fragen!",
-              "translation": "Monsieur Meier, aimez-vous voyager ?\nNon. Je reste ici.\nCe week-end aussi ?\nOui. Il faut de l'ordre.\nVous parlez français ?\nNon !… « Nein » !\nMerci. Pas d'autres questions !",
+              "translation": "Monsieur Meier, aimez-vous voyager ?\nNon. Je reste ici.\nCe week-end aussi ?\nOui. Il faut de l'ordre.\nVous parlez français ?\nNon !… « Nein » !\nMerci. Pas de questions !",
               "vocab": [
                 "v_voyager",
                 "v_rester",
@@ -10006,7 +10080,7 @@
             {
               "type": "tip",
               "passageTitle": "zum Arzt, zur Apotheke",
-              "text": "Chez quelqu'un ou pour une course, dis zum devant un nom en der ou das, zur devant un nom en die. Mais on garde in den Park et ins Kino.",
+              "text": "Chez quelqu'un ou pour une course, dis zum devant un nom en der ou das, zur devant un nom en die. Mais in den Supermarkt, in den Park et ins Kino restent justes.",
               "fr": "Je vais chez le médecin.\nLena va à la pharmacie.",
               "de": "Ich gehe zum Arzt.\nLena geht zur Apotheke.",
               "rule": "de_g_dativ_wendungen",
@@ -10084,7 +10158,11 @@
                     "Ich habe Kopf- und Bauchschmerzen.",
                     "Ich habe Kopfschmerzen und mein Bauch tut weh.",
                     "Der Kopf und der Bauch tun weh.",
-                    "Mein Kopf und mein Bauch tun mir weh."
+                    "Mein Kopf und mein Bauch tun mir weh.",
+                    "Ich habe Bauchschmerzen und Kopfschmerzen.",
+                    "Mir tun der Kopf und der Bauch weh.",
+                    "Der Kopf und der Bauch tun mir weh.",
+                    "Mein Kopf und Bauch tun weh."
                   ],
                   "vocab": [
                     "v_la_tete",
@@ -10759,7 +10837,7 @@
             {
               "type": "tip",
               "passageTitle": "-er à la fin",
-              "text": "À la fin d'un mot, -er se prononce presque comme un petit « a ».",
+              "text": "À la fin d'un mot de deux syllabes ou plus, -er se prononce presque comme un petit « a ». Dans der, on entend encore le e.",
               "fr": "la chambre\nle serveur",
               "de": "das Zimmer\nder Kellner"
             },
@@ -11369,6 +11447,10 @@
               "translation": "Madame Yilmaz est très gentille.",
               "vocab": [
                 "v_gentil"
+              ],
+              "altAnswers": [
+                "freundlich",
+                "lieb"
               ]
             },
             {
@@ -11423,12 +11505,16 @@
                 },
                 {
                   "type": "translate",
-                  "fr": "Herr Meier est vieux, mais gentil.",
+                  "fr": "Monsieur Meier est vieux, mais gentil.",
                   "de": "Herr Meier ist alt, aber nett.",
                   "altAnswers": [
                     "Er ist alt, aber nett.",
                     "Herr Meier ist alt, aber er ist nett.",
-                    "Er ist alt, aber er ist nett."
+                    "Er ist alt, aber er ist nett.",
+                    "Herr Meier ist alt, aber freundlich.",
+                    "Er ist alt, aber freundlich.",
+                    "Herr Meier ist alt, aber lieb.",
+                    "Er ist alt, aber lieb."
                   ],
                   "vocab": [
                     "v_vieux",
@@ -11465,7 +11551,13 @@
                       "Danke! Ich bin sehr glücklich.",
                       "Vielen Dank! Ich bin sehr glücklich.",
                       "Danke schön! Ich bin sehr glücklich.",
-                      "Danke! Ich bin sehr zufrieden."
+                      "Danke! Ich bin sehr zufrieden.",
+                      "Danke! Ich freue mich sehr!",
+                      "Vielen Dank! Ich freue mich sehr!",
+                      "Danke schön! Ich freue mich sehr!",
+                      "Vielen Dank! Ich bin so froh!",
+                      "Vielen Dank! Ich bin sehr zufrieden.",
+                      "Danke schön! Ich bin sehr zufrieden."
                     ],
                     "reaction": {
                       "fr": "Moi aussi !",
@@ -11762,7 +11854,9 @@
                       "Nein, ich suche einen Kater.",
                       "Ich suche einen Kater.",
                       "Guten Tag! Nein, ich suche einen Kater.",
-                      "Nein, ich suche die Katze."
+                      "Nein, ich suche die Katze.",
+                      "Nein danke, ich suche einen Kater.",
+                      "Guten Tag! Ich suche einen Kater."
                     ],
                     "reaction": {
                       "fr": "Un chat ? Ici ?",
@@ -12144,7 +12238,8 @@
               "fr": "Est-ce que tu parles anglais ?",
               "de": "Sprichst du Englisch?",
               "altAnswers": [
-                "Kannst du Englisch?"
+                "Kannst du Englisch?",
+                "Kannst du Englisch sprechen?"
               ],
               "vocab": [
                 "v_langlais"
@@ -12487,7 +12582,7 @@
               "type": "reading",
               "context": "Jenny a accroché son programme dans la salle de cours.",
               "passageTitle": "Le grand voyage de Jenny",
-              "passage": "Ich will reisen!\nZuerst: mit dem Zug nach Belgien.\nDann: mit dem Auto in die Schweiz.\nDann: mit dem Flugzeug nach Japan.\nUnd dann: mit dem Fahrrad nach Kanada!\nWer kommt mit? Jenny",
+              "passage": "Ich will reisen!\nZuerst: mit dem Zug nach Belgien.\nDann: mit dem Auto in die Schweiz.\nDann: mit dem Flugzeug nach Japan.\nUnd dann: mit dem Fahrrad nach Kanada!\nWer kommt mit?\nJenny",
               "questions": [
                 {
                   "type": "mcSentence",
@@ -12692,7 +12787,7 @@
             {
               "type": "tip",
               "passageTitle": "Ich verstehe nur Bahnhof!",
-              "text": "Mot à mot : “Je comprends seulement gare.” Les Allemands le disent quand ils ne comprennent rien du tout !",
+              "text": "Mot à mot : « Je comprends seulement gare. » Les Allemands le disent quand ils ne comprennent rien du tout !",
               "fr": "Je n'y comprends rien !\nTu comprends l'allemand ?",
               "de": "Ich verstehe nur Bahnhof!\nVerstehst du Deutsch?",
               "vocab": [
@@ -12742,7 +12837,24 @@
                     "Um 18.15 Uhr kommt der Zug an.",
                     "Um 6.15 Uhr kommt der Zug an.",
                     "Der Zug kommt um Viertel nach 6 an.",
-                    "Um Viertel nach 6 kommt der Zug an."
+                    "Um Viertel nach 6 kommt der Zug an.",
+                    "Der Zug kommt um 18:15 Uhr an.",
+                    "Der Zug kommt um 18:15 Uhr.",
+                    "Der Zug kommt um 6:15 Uhr an.",
+                    "Der Zug kommt um 6:15 Uhr.",
+                    "Der Zug kommt um 18.15 Uhr.",
+                    "Der Zug kommt um 6.15 Uhr.",
+                    "Der Zug kommt um Viertel nach sechs.",
+                    "Der Zug kommt um sechs Uhr fünfzehn.",
+                    "Der Zug kommt um achtzehn Uhr fünfzehn an.",
+                    "Der Zug kommt um achtzehn Uhr fünfzehn.",
+                    "Um 18:15 Uhr kommt der Zug an.",
+                    "Um 18:15 Uhr kommt der Zug.",
+                    "Um 6:15 Uhr kommt der Zug an.",
+                    "Um 6:15 Uhr kommt der Zug.",
+                    "Um achtzehn Uhr fünfzehn kommt der Zug an.",
+                    "Um achtzehn Uhr fünfzehn kommt der Zug.",
+                    "Um Viertel nach sechs kommt der Zug."
                   ],
                   "vocab": [
                     "v_arriver",
@@ -12906,7 +13018,9 @@
                       "Das ist er!",
                       "Er ist mein Bruder!",
                       "Ja, das ist mein Bruder Hugo!",
-                      "Das ist mein Bruder Hugo!"
+                      "Das ist mein Bruder Hugo!",
+                      "Ja, er ist es!",
+                      "Er ist es!"
                     ],
                     "reaction": {
                       "fr": "Super ! Au revoir !",
@@ -13182,7 +13296,7 @@
                 {
                   "speaker": "Hugo",
                   "line": {
-                    "fr": "Et Herr Meier, il est comment ?",
+                    "fr": "Et monsieur Meier, il est comment ?",
                     "de": "Und wie ist Herr Meier?"
                   },
                   "task": "Décris-le : vieux, mais gentil.",
@@ -14005,7 +14119,7 @@
             {
               "type": "tip",
               "passageTitle": "letztes Jahr",
-              "text": "Avec « dernier », pas de im ni de am. La fin suit l'article : der Monat → letzten Monat, die Woche → letzte Woche, das Jahr → letztes Jahr.",
+              "text": "Avec « dernier », pas de im ni de am. La fin est celle de l'article à l'accusatif : den Monat → letzten Monat, die Woche → letzte Woche, das Jahr → letztes Jahr.",
               "fr": "L'année dernière, j'étais à Lyon.\nLe mois dernier, Marie était malade.",
               "de": "Letztes Jahr war ich in Lyon.\nLetzten Monat war Marie krank.",
               "vocab": [
@@ -14103,7 +14217,12 @@
                     "Herr Meier kommt um sechs Uhr!",
                     "Ja, er kommt um 6 Uhr!",
                     "Er kommt um 6 Uhr!",
-                    "Um 6 Uhr kommt er!"
+                    "Um 6 Uhr kommt er!",
+                    "Ja, er kommt um 18 Uhr!",
+                    "Er kommt um 18 Uhr!",
+                    "Ja, um 6 Uhr kommt er!",
+                    "Ja, Herr Meier kommt um 6 Uhr!",
+                    "Herr Meier kommt um 6 Uhr!"
                   ]
                 }
               ],
