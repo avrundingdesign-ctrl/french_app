@@ -574,151 +574,201 @@
       "id": "v_zero",
       "fr": "zéro",
       "de": "null",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Zéro croissant ! Oh non !",
+      "exampleDE": "Null Croissants! Oh nein!"
     },
     {
       "id": "v_un_num",
       "fr": "un",
       "de": "eins",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Un croissant, s'il vous plaît.",
+      "exampleDE": "Ein Croissant, bitte."
     },
     {
       "id": "v_deux",
       "fr": "deux",
       "de": "zwei",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "J'ai deux chats.",
+      "exampleDE": "Ich habe zwei Katzen."
     },
     {
       "id": "v_trois",
       "fr": "trois",
       "de": "drei",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Minou a trois ans.",
+      "exampleDE": "Minou ist drei Jahre alt."
     },
     {
       "id": "v_quatre",
       "fr": "quatre",
       "de": "vier",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Mon chien a quatre ans.",
+      "exampleDE": "Mein Hund ist vier Jahre alt."
     },
     {
       "id": "v_cinq",
       "fr": "cinq",
       "de": "fünf",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "J'ai cinq amis.",
+      "exampleDE": "Ich habe fünf Freunde."
     },
     {
       "id": "v_six",
       "fr": "six",
       "de": "sechs",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "L'enfant a six ans.",
+      "exampleDE": "Das Kind ist sechs Jahre alt."
     },
     {
       "id": "v_sept",
       "fr": "sept",
       "de": "sieben",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Le chat a sept ans.",
+      "exampleDE": "Die Katze ist sieben Jahre alt."
     },
     {
       "id": "v_huit",
       "fr": "huit",
       "de": "acht",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Le garçon a huit ans.",
+      "exampleDE": "Der Junge ist acht Jahre alt."
     },
     {
       "id": "v_neuf",
       "fr": "neuf",
       "de": "neun",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "La fille a neuf ans.",
+      "exampleDE": "Das Mädchen ist neun Jahre alt."
     },
     {
       "id": "v_dix",
       "fr": "dix",
       "de": "zehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Dix croissants, merci !",
+      "exampleDE": "Zehn Croissants, danke!"
     },
     {
       "id": "v_onze",
       "fr": "onze",
       "de": "elf",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Mon frère a onze ans.",
+      "exampleDE": "Mein Bruder ist elf Jahre alt."
     },
     {
       "id": "v_douze",
       "fr": "douze",
       "de": "zwölf",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Ma sœur a douze ans.",
+      "exampleDE": "Meine Schwester ist zwölf Jahre alt."
     },
     {
       "id": "v_treize",
       "fr": "treize",
       "de": "dreizehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Elle a treize ans.",
+      "exampleDE": "Sie ist dreizehn Jahre alt."
     },
     {
       "id": "v_quatorze",
       "fr": "quatorze",
       "de": "vierzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Il a quatorze ans.",
+      "exampleDE": "Er ist vierzehn Jahre alt."
     },
     {
       "id": "v_quinze",
       "fr": "quinze",
       "de": "fünfzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Mon ami a quinze ans.",
+      "exampleDE": "Mein Freund ist fünfzehn Jahre alt."
     },
     {
       "id": "v_seize",
       "fr": "seize",
       "de": "sechzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Ma sœur a seize ans.",
+      "exampleDE": "Meine Schwester ist sechzehn Jahre alt."
     },
     {
       "id": "v_dix_sept",
       "fr": "dix-sept",
       "de": "siebzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "J'ai dix-sept ans.",
+      "exampleDE": "Ich bin siebzehn Jahre alt."
     },
     {
       "id": "v_dix_huit",
       "fr": "dix-huit",
       "de": "achtzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Le fils a dix-huit ans.",
+      "exampleDE": "Der Sohn ist achtzehn Jahre alt."
     },
     {
       "id": "v_dix_neuf",
       "fr": "dix-neuf",
       "de": "neunzehn",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Nina a dix-neuf ans.",
+      "exampleDE": "Nina ist neunzehn Jahre alt."
     },
     {
       "id": "v_vingt",
       "fr": "vingt",
       "de": "zwanzig",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "C'est vingt euros.",
+      "exampleDE": "Das macht zwanzig Euro."
     },
     {
       "id": "v_trente",
       "fr": "trente",
       "de": "dreißig",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "C'est trente euros.",
+      "exampleDE": "Das macht dreißig Euro."
     },
     {
       "id": "v_quarante",
       "fr": "quarante",
       "de": "vierzig",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Mon père a quarante ans.",
+      "exampleDE": "Mein Vater ist vierzig Jahre alt."
     },
     {
       "id": "v_cinquante",
       "fr": "cinquante",
       "de": "fünfzig",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Ma mère a cinquante ans.",
+      "exampleDE": "Meine Mutter ist fünfzig Jahre alt."
     },
     {
       "id": "v_soixante",
       "fr": "soixante",
       "de": "sechzig",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "C'est soixante euros.",
+      "exampleDE": "Das macht sechzig Euro."
     },
     {
       "id": "v_combien",
@@ -733,137 +783,177 @@
       "fr": "soixante-dix",
       "de": "siebzig",
       "pos": "number",
-      "note": "60 + 10"
+      "note": "60 + 10",
+      "exampleFR": "Elle a soixante-dix ans.",
+      "exampleDE": "Sie ist siebzig Jahre alt."
     },
     {
       "id": "v_soixante_quinze",
       "fr": "soixante-quinze",
       "de": "fünfundsiebzig",
       "pos": "number",
-      "note": "60 + 15"
+      "note": "60 + 15",
+      "exampleFR": "C'est soixante-quinze euros.",
+      "exampleDE": "Das macht 75 Euro."
     },
     {
       "id": "v_quatre_vingts",
       "fr": "quatre-vingts",
       "de": "achtzig",
       "pos": "number",
-      "note": "4 × 20"
+      "note": "4 × 20",
+      "exampleFR": "C'est quatre-vingts euros.",
+      "exampleDE": "Das macht achtzig Euro."
     },
     {
       "id": "v_quatre_vingt_dix",
       "fr": "quatre-vingt-dix",
       "de": "neunzig",
       "pos": "number",
-      "note": "4 × 20 + 10"
+      "note": "4 × 20 + 10",
+      "exampleFR": "Il a quatre-vingt-dix ans.",
+      "exampleDE": "Er ist neunzig Jahre alt."
     },
     {
       "id": "v_cent",
       "fr": "cent",
       "de": "hundert",
-      "pos": "number"
+      "pos": "number",
+      "exampleFR": "Elle a cent ans !",
+      "exampleDE": "Sie ist hundert Jahre alt!"
     },
     {
       "id": "v_mille",
       "fr": "mille",
       "de": "tausend",
       "pos": "number",
-      "note": "Unveränderlich: deux mille."
+      "note": "Unveränderlich: deux mille.",
+      "exampleFR": "Mille mercis !",
+      "exampleDE": "Tausend Dank!"
     },
     {
       "id": "v_le_jour",
       "fr": "le jour",
       "de": "der Tag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est quel jour ?",
+      "exampleDE": "Welcher Tag ist es?"
     },
     {
       "id": "v_la_semaine",
       "fr": "la semaine",
       "de": "die Woche",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Voilà ma semaine.",
+      "exampleDE": "Das ist meine Woche."
     },
     {
       "id": "v_aujourdhui",
       "fr": "aujourd'hui",
       "de": "heute",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "Aujourd'hui, je suis fatigué.",
+      "exampleDE": "Heute bin ich müde."
     },
     {
       "id": "v_demain",
       "fr": "demain",
       "de": "morgen",
-      "pos": "adverb"
+      "pos": "adverb",
+      "exampleFR": "À demain !",
+      "exampleDE": "Bis morgen!"
     },
     {
       "id": "v_le_matin",
       "fr": "le matin",
       "de": "der Morgen",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le matin, j'ai faim.",
+      "exampleDE": "Morgens habe ich Hunger."
     },
     {
       "id": "v_le_soir",
       "fr": "le soir",
       "de": "der Abend",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le soir, je suis ici.",
+      "exampleDE": "Abends bin ich hier."
     },
     {
       "id": "v_lheure",
       "fr": "l'heure",
       "de": "die Uhrzeit; die Stunde",
       "pos": "noun",
-      "gender": "f"
+      "gender": "f",
+      "exampleFR": "Il est dix heures.",
+      "exampleDE": "Es ist zehn Uhr."
     },
     {
       "id": "v_lundi",
       "fr": "lundi",
       "de": "Montag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Lundi, je suis ici.",
+      "exampleDE": "Am Montag bin ich hier."
     },
     {
       "id": "v_mardi",
       "fr": "mardi",
       "de": "Dienstag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Aujourd'hui, c'est mardi.",
+      "exampleDE": "Heute ist Dienstag."
     },
     {
       "id": "v_mercredi",
       "fr": "mercredi",
       "de": "Mittwoch",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Demain, c'est mercredi.",
+      "exampleDE": "Morgen ist Mittwoch."
     },
     {
       "id": "v_jeudi",
       "fr": "jeudi",
       "de": "Donnerstag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "À jeudi !",
+      "exampleDE": "Bis Donnerstag!"
     },
     {
       "id": "v_vendredi",
       "fr": "vendredi",
       "de": "Freitag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "C'est vendredi !",
+      "exampleDE": "Es ist Freitag!"
     },
     {
       "id": "v_samedi",
       "fr": "samedi",
       "de": "Samstag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Samedi, j'ai un rendez-vous.",
+      "exampleDE": "Am Samstag habe ich einen Termin."
     },
     {
       "id": "v_dimanche",
       "fr": "dimanche",
       "de": "Sonntag",
       "pos": "noun",
-      "gender": "m"
+      "gender": "m",
+      "exampleFR": "Le dimanche, je suis fatigué.",
+      "exampleDE": "Sonntags bin ich müde."
     },
     {
       "id": "v_le_pain",

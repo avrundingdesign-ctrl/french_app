@@ -326,7 +326,7 @@
       ],
       "typicalMistake": "*J'habite en Paris.* — vor Städten steht à: **J'habite à Paris.**\n*Je suis à France.* — vor la France steht en: **Je suis en France.**\n*Je viens de Canada.* — de + le wird du: **Je viens du Canada.**",
       "verbTables": ["venir"],
-      "opensAfter": "a1_u3_l4",
+      "opensAfter": "a1_u3_treff",
       "sections": [
         {
           "title": "Die Formen",
