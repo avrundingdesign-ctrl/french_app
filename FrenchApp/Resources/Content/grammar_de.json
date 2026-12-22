@@ -491,7 +491,8 @@
         "einkaufen",
         "anrufen",
         "fernsehen"
-      ]
+      ],
+      "opensAfter": "de_a1_termine_l1"
     },
     {
       "id": "de_g_imperativ",
@@ -576,7 +577,8 @@
           "fr": "Paul va au travail en bus."
         }
       ],
-      "typicalMistake": "« Ich gehe zu Hause » est faux : avec un mouvement (gehen, fahren, kommen), c'est **nach Hause** — « Ich gehe **nach Hause** ». Sans mouvement (sein, bleiben) : « Ich bin **zu Hause** ». Même logique : **zum Arzt** gehen, mais **beim Arzt** sein."
+      "typicalMistake": "« Ich gehe zu Hause » est faux : avec un mouvement (gehen, fahren, kommen), c'est **nach Hause** — « Ich gehe **nach Hause** ». Sans mouvement (sein, bleiben) : « Ich bin **zu Hause** ». Même logique : **zum Arzt** gehen, mais **beim Arzt** sein.",
+      "opensAfter": "de_a1_termine_l3"
     },
     {
       "id": "de_g_perfekt_haben",

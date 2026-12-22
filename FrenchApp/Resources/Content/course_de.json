@@ -9237,14 +9237,18 @@
       "title": "Termine & Gesundheit — Rendez-vous et santé",
       "level": "A1",
       "icon": "calendar",
+      "goal": "Je sais prendre rendez-vous et dire où j'ai mal.",
+      "postcard": {
+        "motif": "pharmacy",
+        "from": "Dr. Weber",
+        "fr": "Bonjour, madame Laurent ! Une infirmière aussi est parfois malade. Buvez du thé tous les jours !",
+        "de": "Guten Tag, Frau Laurent! Eine Krankenpflegerin ist manchmal auch krank. Trinken Sie jeden Tag Tee!"
+      },
       "lessons": [
         {
           "id": "de_a1_termine_l1",
           "title": "Um wie viel Uhr? — Prendre rendez-vous",
-          "grammar": [
-            "de_g_temporal",
-            "de_g_uhrzeit"
-          ],
+          "kind": "words",
           "newVocab": [
             "v_le_rendez_vous",
             "v_a_quelle_heure",
@@ -9260,238 +9264,213 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "La lettre de l'hôpital",
+              "context": "L'hôpital écrit à Marie : il y a peut-être un travail pour elle. Lena sort tout juste du lit.",
+              "passage": "Marie: Lena! Ich habe einen Termin!\nLena: Wann? Um wie viel Uhr?\nMarie: Am Donnerstag, um Viertel nach neun.\nLena: Am Morgen?!\nMarie: Lena, jetzt ist es halb zwölf.\nLena: Ja. Guten Morgen!",
+              "translation": "Lena ! J'ai un rendez-vous !\nQuand ? À quelle heure ?\nJeudi, à neuf heures et quart.\nLe matin ?!\nLena, il est onze heures et demie, là.\nOui. Bonjour !",
+              "vocab": [
+                "v_le_rendez_vous",
+                "v_a_quelle_heure",
+                "v_et_quart",
+                "v_maintenant",
+                "v_et_demie"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_le_rendez_vous",
                 "v_a_quelle_heure",
-                "v_maintenant"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Marie hat ___ Montag einen Termin.",
-              "answer": "am",
-              "translation": "Marie a un rendez-vous lundi.",
-              "hint": "Devant un jour : am, um ou im ?",
-              "vocab": [
-                "v_le_rendez_vous"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "___ wie viel Uhr ist der Termin?",
-              "answer": "Um",
-              "translation": "À quelle heure est le rendez-vous ?",
-              "vocab": [
-                "v_a_quelle_heure"
+                "v_maintenant",
+                "v_et_quart"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_et_quart",
                 "v_et_demie",
-                "v_moins_le_quart",
-                "v_midi"
+                "v_moins_le_quart"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Es ist 7.30 Uhr. Es ist halb ___.",
-              "answer": "acht",
-              "choices": [
-                "acht",
-                "sieben",
-                "neun"
+              "type": "mcSentence",
+              "question": "Pour Lena, onze heures et demie, c'est…",
+              "answer": "l'heure de se lever",
+              "distractors": [
+                "déjà l'après-midi",
+                "l'heure du rendez-vous"
               ],
-              "translation": "Il est sept heures et demie.",
-              "hint": "halb + l'heure qui VIENT",
               "vocab": [
                 "v_et_demie"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Il est neuf heures et quart.",
-              "de": "Es ist Viertel nach neun.",
-              "altAnswers": [
-                "Es ist neun Uhr fünfzehn.",
-                "Es ist 9.15 Uhr.",
-                "Es ist 9 Uhr 15.",
-                "Es ist Viertel zehn."
-              ],
+              "type": "tip",
+              "passageTitle": "nach et vor",
+              "text": "nach, c'est après l'heure. vor, c'est avant l'heure.",
+              "fr": "Il est neuf heures et quart.\nIl est neuf heures moins le quart.",
+              "de": "Es ist Viertel nach neun.\nEs ist Viertel vor neun.",
+              "rule": "de_g_uhrzeit",
               "vocab": [
-                "v_et_quart"
+                "v_et_quart",
+                "v_moins_le_quart"
               ]
             },
             {
               "type": "cloze",
-              "text": "Es ist 8.45 Uhr. Es ist Viertel vor ___.",
-              "answer": "neun",
-              "altAnswers": [
-                "9"
-              ],
-              "translation": "Il est neuf heures moins le quart.",
+              "text": "Es ist Viertel ___ zehn.",
+              "answer": "vor",
+              "translation": "Il est dix heures moins le quart.",
               "vocab": [
                 "v_moins_le_quart"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "cloze",
+              "text": "Es ist ___ halb acht.",
+              "answer": "jetzt",
+              "translation": "Il est maintenant sept heures et demie.",
               "vocab": [
-                "v_minuit",
-                "v_lapres_midi",
-                "v_ouvert",
-                "v_ferme"
+                "v_maintenant",
+                "v_et_demie"
               ]
             },
             {
-              "type": "matching",
+              "type": "scene",
+              "passageTitle": "Les heures de Herr Meier",
+              "context": "La lumière de l'escalier ne marche plus. Marie sonne chez Herr Meier.",
+              "passage": "Marie: Guten Tag, Herr Meier! Die Lampe hier …\nHerr Meier: Es ist Mittag. Ich habe geschlossen.\nMarie: Und am Nachmittag?\nHerr Meier: Um drei Uhr habe ich geöffnet.\nMarie: Aber Lena kommt um Mitternacht!\nHerr Meier: Um Mitternacht ist es hier ruhig!",
+              "translation": "Bonjour, monsieur Meier ! La lampe, ici…\nIl est midi. C'est fermé.\nEt l'après-midi ?\nJ'ouvre à trois heures.\nMais Lena rentre à minuit !\nÀ minuit, ici, c'est calme !",
               "vocab": [
-                "v_et_quart",
-                "v_et_demie",
-                "v_moins_le_quart",
+                "v_midi",
+                "v_ferme",
+                "v_lapres_midi",
+                "v_ouvert",
+                "v_minuit"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
                 "v_midi",
                 "v_minuit",
                 "v_lapres_midi"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Der Supermarkt ist bis ___ geöffnet.",
-              "answer": "Mitternacht",
-              "choices": [
-                "Mitternacht",
-                "Mittag",
-                "Nachmittag"
-              ],
-              "translation": "Le supermarché est ouvert jusqu'à minuit.",
-              "hint": "(24 Uhr)",
+              "type": "vocabIntro",
               "vocab": [
-                "v_minuit",
+                "v_ouvert",
+                "v_ferme"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Quand Marie peut-elle revenir ?",
+              "answer": "À trois heures",
+              "distractors": [
+                "À midi",
+                "À minuit"
+              ],
+              "vocab": [
                 "v_ouvert"
               ]
             },
             {
+              "type": "matching",
+              "vocab": [
+                "v_le_rendez_vous",
+                "v_maintenant",
+                "v_lapres_midi",
+                "v_ouvert",
+                "v_ferme"
+              ]
+            },
+            {
               "type": "cloze",
-              "text": "Das Café ist am Montag ___.",
+              "text": "Am Sonntag ist der Supermarkt ___.",
               "answer": "geschlossen",
+              "translation": "Le dimanche, le supermarché est fermé.",
               "altAnswers": [
                 "zu"
               ],
-              "translation": "Le café est fermé le lundi.",
-              "hint": "(fermé)",
               "vocab": [
                 "v_ferme"
               ]
             },
             {
-              "type": "errorCorrection",
-              "text": "Der Termin ist am halb zehn.",
-              "answer": "Der Termin ist um halb zehn.",
-              "distractors": [
-                "Der Termin ist im halb zehn.",
-                "Der Termin ist halb um zehn."
-              ],
-              "translation": "Le rendez-vous est à neuf heures et demie.",
-              "hint": "Devant une heure : um"
-            },
-            {
-              "type": "translate",
-              "fr": "Mon rendez-vous est à trois heures et demie.",
-              "de": "Mein Termin ist um halb vier.",
-              "altAnswers": [
-                "Um halb vier ist mein Termin.",
-                "Meine Verabredung ist um halb vier.",
-                "Um halb vier ist meine Verabredung."
-              ],
-              "hint": "Utilise « halb » — attention à l'heure !",
+              "type": "tip",
+              "passageTitle": "ö",
+              "text": "ö se prononce ici comme le « eu » de « neuf » : arrondis les lèvres.",
+              "fr": "ouvert\ndouze",
+              "de": "geöffnet\nzwölf",
               "vocab": [
-                "v_et_demie",
-                "v_le_rendez_vous"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Der Termin ist am Freitag um zehn Uhr.",
-              "fr": "Le rendez-vous est vendredi à dix heures.",
-              "vocab": [
-                "v_le_rendez_vous"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie cherche un médecin à Berlin. Elle lit les horaires sur la porte du cabinet.",
-              "passageTitle": "Praxis Dr. Weber",
-              "passage": "Montag bis Freitag: 8.00 bis 12.00 Uhr\nMontag, Dienstag und Donnerstag: auch 15.00 bis 18.00 Uhr\nMittwoch und Freitag: am Nachmittag geschlossen\nSamstag und Sonntag: geschlossen\nBitte machen Sie einen Termin!",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Marie peut-elle venir le mercredi à 16 heures ?",
-                  "answer": "Non, le mercredi après-midi, le cabinet est fermé.",
-                  "distractors": [
-                    "Oui, de 15 heures à 18 heures.",
-                    "Oui, avec un rendez-vous."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Es ist Dienstag, 16 Uhr. Die Praxis ist jetzt ___.",
-                  "answer": "geöffnet",
-                  "altAnswers": [
-                    "offen",
-                    "auf"
-                  ],
-                  "translation": "C'est mardi, il est 16 heures. Le cabinet est ouvert maintenant.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_ouvert",
-                    "v_maintenant"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Le cabinet est fermé le samedi.",
-                  "de": "Die Praxis ist am Samstag geschlossen.",
-                  "altAnswers": [
-                    "Am Samstag ist die Praxis geschlossen.",
-                    "Die Praxis ist samstags geschlossen.",
-                    "Samstags ist die Praxis geschlossen.",
-                    "Die Praxis hat am Samstag geschlossen.",
-                    "Am Samstag hat die Praxis geschlossen.",
-                    "Die Praxis ist am Samstag zu.",
-                    "Am Samstag ist die Praxis zu."
-                  ],
-                  "vocab": [
-                    "v_ferme"
-                  ]
-                }
+                "v_ouvert"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie appelle le cabinet du Dr Weber.",
-              "audioScript": "Praxis Dr. Weber, guten Tag! — Guten Tag! Ich möchte einen Termin, bitte. — Haben Sie am Donnerstag um halb vier Zeit? — Ja, das geht. Danke! — Bis Donnerstag!",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Die Bäckerei ist geöffnet.",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Quand est le rendez-vous de Marie ?",
-                  "answer": "Jeudi à 15 h 30",
-                  "distractors": [
-                    "Jeudi à 16 h 30",
-                    "Mardi à 15 h 30"
+                  "type": "cloze",
+                  "text": "Die Bäckerei ist ___.",
+                  "answer": "geöffnet",
+                  "translation": "La boulangerie est ouverte.",
+                  "vocab": [
+                    "v_ouvert"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich möchte einen Termin, bitte.",
-                  "fr": "Je voudrais un rendez-vous, s'il vous plaît."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Haben Sie am Donnerstag um halb vier Zeit?",
-                  "fr": "Vous êtes disponible jeudi à quinze heures trente ?"
                 }
+              ],
+              "vocab": [
+                "v_ouvert"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "À midi, la boulangerie est ouverte.",
+              "de": "Um zwölf Uhr ist die Bäckerei geöffnet.",
+              "vocab": [
+                "v_ouvert"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Tom vient à huit heures moins le quart",
+              "de": "Um Viertel vor acht kommt Tom",
+              "altAnswers": [
+                "Tom kommt um Viertel vor acht"
+              ],
+              "vocab": [
+                "v_moins_le_quart"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'ai un rendez-vous jeudi.",
+              "de": "Ich habe am Donnerstag einen Termin.",
+              "altAnswers": [
+                "Am Donnerstag habe ich einen Termin.",
+                "Ich habe einen Termin am Donnerstag.",
+                "Ich habe Donnerstag einen Termin.",
+                "Donnerstag habe ich einen Termin."
+              ],
+              "vocab": [
+                "v_le_rendez_vous"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "À quelle heure tu viens ?",
+              "de": "Um wie viel Uhr kommst du?",
+              "altAnswers": [
+                "Wann kommst du?",
+                "Um welche Uhrzeit kommst du?"
+              ],
+              "vocab": [
+                "v_a_quelle_heure"
               ]
             }
           ]
@@ -9499,9 +9478,9 @@
         {
           "id": "de_a1_termine_l2",
           "title": "Von morgens bis abends — Du matin au soir",
+          "kind": "sentences",
           "grammar": [
-            "de_g_temporal",
-            "de_g_dativ_wendungen"
+            "de_g_trennbar"
           ],
           "newVocab": [
             "v_se_reveiller",
@@ -9519,6 +9498,26 @@
           ],
           "exercises": [
             {
+              "type": "scene",
+              "passageTitle": "Le programme de Marie",
+              "context": "Mercredi soir. Demain, Marie a son rendez-vous à l'hôpital.",
+              "passage": "Marie: Morgen stehe ich um sechs Uhr auf.\nLena: Um sechs?! Das ist zu früh!\nMarie: Zuerst dusche ich, dann mache ich das Frühstück.\nMarie: Und wann stehst du auf?\nLena: Spät! Um zehn oder um elf.\nMarie: Aber dein Kurs ist um neun!\nLena: Oh! Welcher Tag ist heute?",
+              "translation": "Demain, je me lève à six heures.\nÀ six heures ?! C'est trop tôt !\nD'abord, je me douche, puis je prépare le petit-déjeuner.\nEt toi, tu te lèves quand ?\nTard ! À dix heures ou à onze heures.\nMais ton cours est à neuf heures !\nOh ! On est quel jour ?",
+              "vocab": [
+                "v_tot",
+                "v_dabord",
+                "v_se_doucher",
+                "v_puis",
+                "v_le_petit_dejeuner",
+                "v_tard"
+              ],
+              "marks": [
+                "stehe",
+                "dusche",
+                "stehst"
+              ]
+            },
+            {
               "type": "vocabIntro",
               "vocab": [
                 "v_se_reveiller",
@@ -9528,20 +9527,27 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "aufwachen",
-              "person": 2,
-              "translation": "il/elle se réveille",
-              "hint": "verbe séparable : auf va à la fin",
+              "type": "tip",
+              "passageTitle": "Ich stehe … auf",
+              "text": "Dans la phrase, aufstehen et aufwachen se coupent en deux : le verbe à sa place, auf à la fin.",
+              "fr": "Je me lève à sept heures.\nTu te lèves quand ?",
+              "de": "Ich stehe um sieben Uhr auf.\nWann stehst du auf?",
+              "rule": "de_g_trennbar",
               "vocab": [
+                "v_se_lever",
                 "v_se_reveiller"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich stehe ___ Viertel nach sechs auf.",
-              "answer": "um",
-              "translation": "Je me lève à six heures et quart.",
+              "text": "Ich stehe um sechs Uhr ___.",
+              "answer": "auf",
+              "translation": "Je me lève à six heures.",
+              "choices": [
+                "auf",
+                "an",
+                "aus"
+              ],
               "vocab": [
                 "v_se_lever"
               ]
@@ -9556,26 +9562,14 @@
               ]
             },
             {
-              "type": "conjugation",
-              "verb": "schlafen",
-              "person": 1,
-              "translation": "tu dors",
-              "hint": "a → ä avec du et er",
+              "type": "cloze",
+              "text": "Kaiser ___ im Schrank.",
+              "answer": "schläft",
+              "translation": "Kaiser dort dans l'armoire.",
               "vocab": [
                 "v_dormir"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Am Abend bin ich ___ Hause.",
-              "answer": "zu",
-              "choices": [
-                "zu",
-                "nach",
-                "zum"
               ],
-              "translation": "Le soir, je suis à la maison.",
-              "hint": "être à la maison ≠ aller à la maison"
+              "hint": "schlafen (a → ä)"
             },
             {
               "type": "vocabIntro",
@@ -9587,138 +9581,133 @@
               ]
             },
             {
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Lena se lève tard. »",
+              "answer": "Lena steht spät auf.",
+              "distractors": [
+                "Lena aufsteht spät.",
+                "Lena steht spät."
+              ],
+              "vocab": [
+                "v_se_lever",
+                "v_tard"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "zuerst, dann",
+              "text": "Après zuerst ou dann, le verbe vient tout de suite, puis le sujet.",
+              "fr": "D'abord, je me douche.\nPuis je vais me coucher.",
+              "de": "Zuerst dusche ich.\nDann gehe ich ins Bett.",
+              "rule": "de_g_verbzweit",
+              "vocab": [
+                "v_dabord",
+                "v_puis"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "___ dusche ich, dann esse ich.",
+              "answer": "Zuerst",
+              "translation": "D'abord, je me douche, puis je mange.",
+              "altAnswers": [
+                "Erst"
+              ],
+              "vocab": [
+                "v_dabord",
+                "v_se_doucher"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Puis je vais me coucher",
+              "de": "Dann gehe ich ins Bett",
+              "altAnswers": [
+                "Ich gehe dann ins Bett",
+                "Ins Bett gehe ich dann"
+              ],
+              "vocab": [
+                "v_puis",
+                "v_se_coucher"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Tom steht nicht ___ auf.",
+              "answer": "früh",
+              "translation": "Tom ne se lève pas tôt.",
+              "vocab": [
+                "v_tot",
+                "v_se_lever"
+              ]
+            },
+            {
               "type": "matching",
               "vocab": [
-                "v_se_reveiller",
-                "v_se_coucher",
-                "v_le_petit_dejeuner",
-                "v_le_diner",
+                "v_se_lever",
+                "v_se_doucher",
+                "v_dormir",
                 "v_tot",
                 "v_tard"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Je me lève tôt.",
-              "de": "Ich stehe früh auf.",
+              "type": "wordOrder",
+              "fr": "Marie doit se lever à six heures",
+              "de": "Marie muss um sechs Uhr aufstehen",
+              "altAnswers": [
+                "Um sechs Uhr muss Marie aufstehen",
+                "Aufstehen muss Marie um sechs Uhr"
+              ],
+              "vocab": [
+                "v_se_lever"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "Le programme de Marie",
+              "context": "Mercredi soir. Demain, Marie a son rendez-vous à l'hôpital.",
+              "passage": "Marie: Morgen stehe ich um sechs Uhr auf.\nLena: Um sechs?! Das ist zu früh!\nMarie: Zuerst dusche ich, dann mache ich das Frühstück.\nMarie: Und wann stehst du auf?\nLena: Spät! Um zehn oder um elf.\nMarie: Aber dein Kurs ist um neun!\nLena: Oh! Welcher Tag ist heute?",
+              "translation": "Demain, je me lève à six heures.\nÀ six heures ?! C'est trop tôt !\nD'abord, je me douche, puis je prépare le petit-déjeuner.\nEt toi, tu te lèves quand ?\nTard ! À dix heures ou à onze heures.\nMais ton cours est à neuf heures !\nOh ! On est quel jour ?",
               "vocab": [
                 "v_se_lever",
-                "v_tot"
+                "v_se_doucher"
               ]
-            },
-            {
-              "type": "cloze",
-              "text": "Lena fährt mit ___ Auto zur Arbeit.",
-              "answer": "dem",
-              "altAnswers": [
-                "ihrem"
-              ],
-              "translation": "Lena va au travail en voiture.",
-              "hint": "en voiture : mit ___ Auto (bloc à retenir)"
             },
             {
               "type": "translate",
-              "fr": "Je rentre tard à la maison.",
-              "de": "Ich komme spät nach Hause.",
+              "fr": "Je me lève à sept heures.",
+              "de": "Ich stehe um sieben Uhr auf.",
               "altAnswers": [
-                "Ich komme spät nachhause."
+                "Ich stehe um sieben auf.",
+                "Um sieben Uhr stehe ich auf.",
+                "Um sieben stehe ich auf.",
+                "Ich stehe um 7 Uhr auf.",
+                "Ich stehe um 7 auf.",
+                "Um 7 Uhr stehe ich auf.",
+                "Um 7 stehe ich auf."
               ],
-              "hint": "(kommen)",
               "vocab": [
+                "v_se_lever"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Le soir, je me couche tard.",
+              "de": "Am Abend gehe ich spät ins Bett.",
+              "altAnswers": [
+                "Ich gehe am Abend spät ins Bett.",
+                "Abends gehe ich spät ins Bett.",
+                "Ich gehe abends spät ins Bett.",
+                "Am Abend gehe ich spät schlafen.",
+                "Ich gehe am Abend spät schlafen.",
+                "Abends gehe ich spät schlafen.",
+                "Ich gehe abends spät schlafen."
+              ],
+              "vocab": [
+                "v_se_coucher",
                 "v_tard"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Um fünf Uhr fährt Lena zu Hause.",
-              "answer": "Um fünf Uhr fährt Lena nach Hause.",
-              "distractors": [
-                "Um fünf Uhr fährt Lena zum Hause.",
-                "Um fünf Uhr Lena fährt nach Hause."
-              ],
-              "translation": "À cinq heures, Lena rentre chez elle.",
-              "hint": "mouvement → nach Hause"
-            },
-            {
-              "type": "wordOrder",
-              "de": "Dann fahre ich mit dem Bus zur Arbeit.",
-              "fr": "Puis je vais au travail en bus.",
-              "vocab": [
-                "v_puis"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Au cours d'allemand, Marie écrit un petit texte sur sa journée.",
-              "passageTitle": "Mein Tag",
-              "passage": "Ich wache um sechs Uhr auf.\nZuerst dusche ich, dann frühstücke ich zu Hause.\nUm halb acht fahre ich mit dem Bus zur Arbeit.\nAm Mittag esse ich mit Lena.\nUm halb sechs komme ich nach Hause.\nAm Abend koche ich, und um elf Uhr gehe ich ins Bett.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "À quelle heure Marie va-t-elle au travail ?",
-                  "answer": "À 7 h 30",
-                  "distractors": [
-                    "À 8 h 30",
-                    "À 6 h 30"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Marie kommt um halb ___ nach Hause.",
-                  "answer": "sechs",
-                  "altAnswers": [
-                    "6"
-                  ],
-                  "translation": "Marie rentre à la maison à cinq heures et demie.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie se couche à onze heures.",
-                  "de": "Marie geht um elf Uhr ins Bett.",
-                  "altAnswers": [
-                    "Um elf Uhr geht Marie ins Bett.",
-                    "Marie geht um elf ins Bett.",
-                    "Um elf geht Marie ins Bett.",
-                    "Marie geht um 11 Uhr ins Bett.",
-                    "Um 11 Uhr geht Marie ins Bett.",
-                    "Marie geht um 11 ins Bett.",
-                    "Um 11 geht Marie ins Bett.",
-                    "Marie geht um elf Uhr schlafen.",
-                    "Um elf Uhr geht Marie schlafen.",
-                    "Marie geht um 11 Uhr schlafen.",
-                    "Um 11 Uhr geht Marie schlafen."
-                  ],
-                  "vocab": [
-                    "v_se_coucher"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Tom, le voisin de Marie, lui parle dans l'escalier.",
-              "audioScript": "Marie, wann stehst du auf? — Um Viertel nach sechs. Ich fahre um halb acht zur Arbeit. Und du, Tom? — Ich stehe spät auf. Ich arbeite am Nachmittag.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "À quelle heure Marie se lève-t-elle ?",
-                  "answer": "À 6 h 15",
-                  "distractors": [
-                    "À 5 h 45",
-                    "À 7 h"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich stehe spät auf.",
-                  "fr": "Je me lève tard."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich fahre um halb acht zur Arbeit.",
-                  "fr": "Je vais au travail à sept heures et demie."
-                }
               ]
             }
           ]
@@ -9726,230 +9715,230 @@
         {
           "id": "de_a1_termine_l3",
           "title": "Was tut weh? — Où as-tu mal ?",
-          "grammar": [
-            "de_g_plural"
-          ],
+          "kind": "story",
           "newVocab": [
             "v_la_tete",
             "v_le_ventre",
             "v_le_dos",
-            "v_la_douleur",
             "v_le_bras",
             "v_la_jambe",
             "v_la_main",
             "v_le_pied",
             "v_loeil",
-            "v_la_dent"
+            "v_la_dent",
+            "v_la_douleur"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Jeudi, sept heures",
+              "context": "Le réveil sonne depuis une heure. Marie est encore au lit.",
+              "passage": "Lena: Marie, steh auf! Du hast einen Termin!\nMarie: Ich kann nicht. Mein Kopf tut weh.\nLena: Und der Bauch?\nMarie: Auch. Der Rücken, die Arme, die Beine …\nLena: Oh, Marie! Was tut nicht weh?\nMarie: Die Zähne.",
+              "translation": "Marie, lève-toi ! Tu as un rendez-vous !\nJe ne peux pas. J'ai mal à la tête.\nEt au ventre ?\nAussi. Au dos, aux bras, aux jambes…\nOh, Marie ! Où est-ce que tu n'as pas mal ?\nAux dents.",
+              "vocab": [
+                "v_la_tete",
+                "v_le_ventre",
+                "v_le_dos"
+              ],
+              "marks": [
+                "tut",
+                "weh",
+                "Arme",
+                "Beine",
+                "Zähne"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_la_tete",
                 "v_le_ventre",
                 "v_le_dos",
-                "v_la_douleur"
+                "v_le_bras",
+                "v_la_jambe"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Ich habe ___.",
-              "answer": "Kopfschmerzen",
-              "altAnswers": [
-                "Kopfweh"
+              "type": "mcSentence",
+              "question": "Pourquoi Marie ne se lève-t-elle pas ?",
+              "answer": "Elle a mal partout, ou presque.",
+              "distractors": [
+                "Elle a oublié son rendez-vous.",
+                "Elle a mal aux dents."
               ],
-              "translation": "J'ai mal à la tête.",
-              "hint": "(mal à la tête) — der Kopf + die Schmerzen = un seul mot",
+              "vocab": [
+                "v_la_tete"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "… tut weh",
+              "text": "Dis d'abord où tu as mal, puis tut weh. Au pluriel : tun weh.",
+              "fr": "J'ai mal à la tête.\nJ'ai mal aux jambes.",
+              "de": "Mein Kopf tut weh.\nMeine Beine tun weh.",
               "vocab": [
                 "v_la_tete",
-                "v_la_douleur"
+                "v_la_jambe"
               ]
             },
             {
               "type": "cloze",
-              "text": "___ Rücken tut weh.",
-              "answer": "Mein",
-              "choices": [
-                "Mein",
-                "Meine",
-                "Meinen"
-              ],
-              "translation": "J'ai mal au dos. (littéralement : mon dos fait mal)",
-              "hint": "der Rücken — sujet de la phrase",
-              "vocab": [
-                "v_le_dos"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "J'ai mal au ventre.",
-              "de": "Ich habe Bauchschmerzen.",
-              "altAnswers": [
-                "Mein Bauch tut weh.",
-                "Ich habe Bauchweh.",
-                "Der Bauch tut weh."
-              ],
-              "vocab": [
-                "v_le_ventre",
-                "v_la_douleur"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_le_bras",
-                "v_la_jambe",
-                "v_la_main"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Meine Arme ___ weh.",
-              "answer": "tun",
-              "translation": "J'ai mal aux bras.",
-              "hint": "wehtun — die Arme = pluriel",
+              "text": "Mein Arm ___ weh.",
+              "answer": "tut",
+              "translation": "J'ai mal au bras.",
               "vocab": [
                 "v_le_bras"
               ]
             },
             {
-              "type": "translate",
-              "fr": "J'ai mal à la main.",
-              "de": "Meine Hand tut weh.",
-              "altAnswers": [
-                "Die Hand tut weh."
-              ],
+              "type": "vocabIntro",
               "vocab": [
-                "v_la_main"
+                "v_la_main",
+                "v_le_pied",
+                "v_loeil",
+                "v_la_dent",
+                "v_la_douleur"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "tip",
+              "passageTitle": "Kopfschmerzen",
+              "text": "Avec Kopf, Bauch, Rücken et Zahn, tu peux aussi coller Schmerzen au mot.",
+              "fr": "J'ai mal à la tête.\nTom a mal aux dents.",
+              "de": "Ich habe Kopfschmerzen.\nTom hat Zahnschmerzen.",
               "vocab": [
-                "v_le_pied",
-                "v_loeil",
-                "v_la_dent"
+                "v_la_douleur",
+                "v_la_tete"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Mein ___ tut weh.",
+              "answer": "Bauch",
+              "translation": "J'ai mal au ventre.",
+              "vocab": [
+                "v_le_ventre"
               ]
             },
             {
               "type": "matching",
               "vocab": [
-                "v_le_ventre",
+                "v_la_tete",
                 "v_le_dos",
-                "v_le_bras",
-                "v_la_jambe",
+                "v_la_main",
                 "v_le_pied",
-                "v_la_dent"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich habe zwei Hände und zwei ___.",
-              "answer": "Füße",
-              "translation": "J'ai deux mains et deux pieds.",
-              "hint": "(le pied, au pluriel)",
-              "vocab": [
-                "v_le_pied",
-                "v_la_main"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Meine ___ sind blau.",
-              "answer": "Augen",
-              "translation": "Mes yeux sont bleus.",
-              "hint": "(l'œil, au pluriel)",
-              "vocab": [
                 "v_loeil"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_la_jambe",
-                "v_loeil"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Meine Zähne tut weh.",
-              "answer": "Meine Zähne tun weh.",
-              "distractors": [
-                "Mein Zähne tun weh.",
-                "Meine Zahn tun weh."
-              ],
-              "translation": "J'ai mal aux dents.",
-              "hint": "die Zähne = pluriel → tun",
-              "vocab": [
-                "v_la_dent"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Am Abend tun meine Beine weh.",
-              "fr": "Le soir, j'ai mal aux jambes.",
-              "vocab": [
-                "v_la_jambe"
               ]
             },
             {
               "type": "reading",
-              "context": "Tom, le voisin de Marie, lui envoie un message.",
-              "passageTitle": "Nachricht von Tom",
-              "passage": "Hallo Marie,\nheute kann ich keinen Sport machen.\nMein Rücken tut weh, und meine Beine tun auch weh.\nIch habe auch Kopfschmerzen.\nIch bleibe heute zu Hause.\nKannst du bitte Brot und Milch kaufen?\nDanke! Tom",
+              "context": "Marie écrit à l'hôpital depuis son lit.",
+              "passageTitle": "Un message pour l'hôpital",
+              "passage": "Guten Morgen!\nIch habe heute um Viertel nach neun einen Termin.\nEntschuldigung, ich kann nicht kommen.\nIch habe Kopfschmerzen und mein Bauch tut weh.\nDarf ich nächste Woche kommen?\nMarie Laurent",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Où Tom a-t-il mal ?",
-                  "answer": "Au dos, aux jambes et à la tête",
+                  "question": "Que demande Marie ?",
+                  "answer": "Un autre rendez-vous",
                   "distractors": [
-                    "Au dos et aux bras",
-                    "Au ventre et à la tête"
+                    "Un médecin",
+                    "Un autre travail"
+                  ],
+                  "vocab": [
+                    "v_le_rendez_vous"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Où Marie a-t-elle mal ?",
+                  "answer": "À la tête et au ventre",
+                  "distractors": [
+                    "Aux dents et au ventre",
+                    "À la tête et aux dents"
+                  ],
+                  "vocab": [
+                    "v_la_tete",
+                    "v_le_ventre"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Tom kann heute keinen ___ machen.",
-                  "answer": "Sport",
-                  "translation": "Tom ne peut pas faire de sport aujourd'hui.",
-                  "hint": "Regarde dans le texte."
-                },
-                {
-                  "type": "translate",
-                  "fr": "Tom reste à la maison aujourd'hui.",
-                  "de": "Tom bleibt heute zu Hause.",
-                  "altAnswers": [
-                    "Heute bleibt Tom zu Hause.",
-                    "Tom bleibt heute zuhause.",
-                    "Heute bleibt Tom zuhause."
+                  "text": "Ich kann heute nicht ___.",
+                  "answer": "kommen",
+                  "translation": "Je ne peux pas venir aujourd'hui.",
+                  "vocab": [
+                    "v_venir"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_rendez_vous",
+                "v_la_tete"
               ]
             },
             {
               "type": "listening",
-              "context": "Lena laisse un message vocal à Marie.",
-              "audioScript": "Hallo Marie, hier ist Lena. Ich komme heute nicht zur Arbeit. Ich habe Bauchschmerzen, und mein Kopf tut weh. Bis morgen!",
+              "context": "Lena téléphone à Dr. Weber.",
+              "passageTitle": "Lena appelle le médecin",
+              "audioScript": "Dr. Weber: Weber, guten Morgen!\nLena: Guten Morgen! Marie Laurent braucht einen Termin.\nDr. Weber: Was tut weh?\nLena: Der Kopf, der Bauch, der Rücken …\nDr. Weber: Kann sie heute um Viertel vor elf kommen?\nLena: Ja, danke! Und mein Kopf tut auch weh. Es ist zu früh!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Pourquoi Lena ne vient-elle pas au travail ?",
-                  "answer": "Elle a mal au ventre et à la tête.",
+                  "question": "Le rendez-vous est à quelle heure ?",
+                  "answer": "À 10 h 45",
                   "distractors": [
-                    "Elle a mal au dos et aux jambes.",
-                    "Elle a mal aux dents."
+                    "À 11 h 15",
+                    "À 11 h 45"
+                  ],
+                  "vocab": [
+                    "v_moins_le_quart"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Marie braucht einen ___.",
+                  "answer": "Termin",
+                  "translation": "Marie a besoin d'un rendez-vous.",
+                  "vocab": [
+                    "v_le_rendez_vous"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Ich komme heute nicht zur Arbeit.",
-                  "fr": "Je ne viens pas au travail aujourd'hui."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Mein Kopf tut weh.",
-                  "fr": "J'ai mal à la tête."
+                  "fr": "Où avez-vous mal ?",
+                  "de": "Was tut weh?",
+                  "vocab": [
+                    "v_la_tete"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_le_rendez_vous",
+                "v_la_tete"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "J'ai mal à la tête.",
+              "de": "Mein Kopf tut weh.",
+              "vocab": [
+                "v_la_tete"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'ai mal au dos.",
+              "de": "Mein Rücken tut weh.",
+              "altAnswers": [
+                "Ich habe Rückenschmerzen.",
+                "Der Rücken tut weh.",
+                "Mir tut der Rücken weh.",
+                "Der Rücken tut mir weh.",
+                "Mein Rücken tut mir weh.",
+                "Ich habe Schmerzen im Rücken."
+              ],
+              "vocab": [
+                "v_le_dos"
               ]
             }
           ]
@@ -9957,6 +9946,7 @@
         {
           "id": "de_a1_termine_l4",
           "title": "Arzt und Apotheke — Médecin et pharmacie",
+          "kind": "apply",
           "grammar": [
             "de_g_dativ_wendungen"
           ],
@@ -9974,219 +9964,616 @@
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Chez Dr. Weber",
+              "context": "Dr. Weber regarde le thermomètre, puis Marie.",
+              "passage": "Dr. Weber: Frau Laurent, Sie haben Fieber.\nMarie: Ich darf nicht krank sein! Ich bin Krankenpflegerin!\nDr. Weber: Ich bin Ärztin, und ich bin manchmal auch krank.\nMarie: Brauche ich Medikamente?\nDr. Weber: Ja, jeden Tag. Und Tee mit Zucker.\nMarie: Tee trinke ich immer!",
+              "translation": "Madame Laurent, vous avez de la fièvre.\nJe n'ai pas le droit d'être malade ! Je suis infirmière !\nJe suis médecin, et moi aussi, je suis parfois malade.\nJ'ai besoin de médicaments ?\nOui, tous les jours. Et du thé avec du sucre.\nDu thé, j'en bois toujours !",
               "vocab": [
-                "v_le_medecin",
+                "v_la_fievre",
                 "v_malade",
-                "v_la_fievre"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich bin krank. Ich gehe ___ Arzt.",
-              "answer": "zum",
-              "translation": "Je suis malade. Je vais chez le médecin.",
-              "hint": "aller chez le médecin (der Arzt)",
-              "vocab": [
                 "v_le_medecin",
-                "v_malade"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Marie ist nicht hier. Sie ist ___ Arzt.",
-              "answer": "beim",
-              "choices": [
-                "beim",
-                "zum",
-                "nach"
-              ],
-              "translation": "Marie n'est pas là. Elle est chez le médecin.",
-              "vocab": [
-                "v_le_medecin"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_la_pharmacie",
-                "v_le_medicament",
-                "v_avec"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Marie geht ___ Lena zur Apotheke.",
-              "answer": "mit",
-              "translation": "Marie va à la pharmacie avec Lena.",
-              "hint": "(avec)",
-              "vocab": [
-                "v_avec",
-                "v_la_pharmacie"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Morgen gehe ich beim Arzt.",
-              "answer": "Morgen gehe ich zum Arzt.",
-              "distractors": [
-                "Morgen gehe ich zu Arzt.",
-                "Morgen ich gehe zum Arzt."
-              ],
-              "translation": "Demain, je vais chez le médecin.",
-              "hint": "aller chez le médecin → zum Arzt",
-              "vocab": [
-                "v_le_medecin"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_toujours",
-                "v_souvent",
                 "v_parfois",
-                "v_tous_les_jours"
+                "v_tous_les_jours",
+                "v_avec",
+                "v_toujours"
+              ],
+              "marks": [
+                "Krankenpflegerin",
+                "Medikamente"
               ]
             },
             {
-              "type": "matching",
+              "type": "vocabIntro",
               "vocab": [
                 "v_le_medecin",
                 "v_malade",
                 "v_la_fievre",
-                "v_toujours",
-                "v_souvent",
-                "v_parfois"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich habe ___ Kopfschmerzen.",
-              "answer": "oft",
-              "altAnswers": [
-                "häufig"
-              ],
-              "translation": "J'ai souvent mal à la tête.",
-              "hint": "(souvent)",
-              "vocab": [
-                "v_souvent"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "nehmen",
-              "person": 2,
-              "translation": "il/elle prend (un médicament)",
-              "hint": "e → i avec du et er",
-              "vocab": [
-                "v_le_medicament"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
                 "v_la_pharmacie",
                 "v_le_medicament"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Je suis malade, je reste à la maison.",
-              "de": "Ich bin krank, ich bleibe zu Hause.",
-              "altAnswers": [
-                "Ich bin krank und bleibe zu Hause.",
-                "Ich bin krank und ich bleibe zu Hause.",
-                "Ich bin krank, ich bleibe zuhause.",
-                "Ich bin krank und bleibe zuhause.",
-                "Ich bin krank und ich bleibe zuhause."
-              ],
+              "type": "vocabIntro",
               "vocab": [
-                "v_malade"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Prenez le médicament tous les jours.",
-              "de": "Nehmen Sie das Medikament jeden Tag.",
-              "altAnswers": [
-                "Nehmen Sie jeden Tag das Medikament.",
-                "Nehmt das Medikament jeden Tag.",
-                "Nehmt jeden Tag das Medikament."
-              ],
-              "vocab": [
-                "v_le_medicament",
+                "v_avec",
+                "v_toujours",
+                "v_souvent",
+                "v_parfois",
                 "v_tous_les_jours"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Manchmal habe ich am Abend Fieber.",
-              "fr": "Parfois, j'ai de la fièvre le soir.",
+              "type": "tip",
+              "passageTitle": "zum Arzt, zur Apotheke",
+              "text": "Chez quelqu'un ou pour une course, dis zum devant un nom en der ou das, zur devant un nom en die. Mais on garde in den Park et ins Kino.",
+              "fr": "Je vais chez le médecin.\nLena va à la pharmacie.",
+              "de": "Ich gehe zum Arzt.\nLena geht zur Apotheke.",
+              "rule": "de_g_dativ_wendungen",
               "vocab": [
-                "v_parfois",
-                "v_la_fievre"
+                "v_le_medecin",
+                "v_la_pharmacie"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Ich gehe ___ Apotheke.",
+              "answer": "zur",
+              "translation": "Je vais à la pharmacie.",
+              "choices": [
+                "zur",
+                "zum",
+                "nach"
+              ],
+              "vocab": [
+                "v_la_pharmacie"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie trinkt Tee ___ Zucker.",
+              "answer": "mit",
+              "translation": "Marie boit du thé avec du sucre.",
+              "vocab": [
+                "v_avec"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Vous devez boire beaucoup d'eau tous les jours",
+              "de": "Sie müssen jeden Tag viel Wasser trinken",
+              "altAnswers": [
+                "Jeden Tag müssen Sie viel Wasser trinken",
+                "Viel Wasser müssen Sie jeden Tag trinken",
+                "Viel Wasser trinken müssen Sie jeden Tag"
+              ],
+              "vocab": [
+                "v_tous_les_jours"
               ]
             },
             {
               "type": "reading",
-              "context": "Marie est malade. Elle est chez le Dr Weber.",
-              "passageTitle": "Beim Arzt",
-              "passage": "Dr. Weber: Guten Tag! Wie geht es Ihnen?\nMarie: Nicht gut. Ich habe Fieber und Kopfschmerzen.\nDr. Weber: Haben Sie oft Kopfschmerzen?\nMarie: Nein, manchmal.\nDr. Weber: Sie sind krank. Bleiben Sie drei Tage zu Hause und trinken Sie viel Wasser. Nehmen Sie das Medikament immer am Morgen und am Abend.\nMarie: Danke, Frau Doktor!",
+              "context": "Hugo t'écrit. À côté de lui, votre mère veut tout savoir.",
+              "passageTitle": "Les questions de maman",
+              "passage": "Hallo, Marie! Mama hat viele Fragen!\nBist du krank? Hast du Fieber?\nWas tut weh?\nUnd trinkst du Tee?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Que doit faire Marie ?",
-                  "answer": "Rester trois jours à la maison et boire beaucoup d'eau",
-                  "distractors": [
-                    "Aller au travail et prendre le médicament",
-                    "Rester une semaine au lit"
+                  "type": "translate",
+                  "fr": "Je suis malade, j'ai de la fièvre.",
+                  "de": "Ich bin krank, ich habe Fieber.",
+                  "altAnswers": [
+                    "Ich bin krank und ich habe Fieber.",
+                    "Ich bin krank und habe Fieber.",
+                    "Ja, ich bin krank, ich habe Fieber.",
+                    "Ja, ich bin krank und ich habe Fieber.",
+                    "Ja, ich bin krank und habe Fieber."
+                  ],
+                  "vocab": [
+                    "v_malade",
+                    "v_la_fievre"
                   ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Marie nimmt das Medikament am Morgen und am ___.",
-                  "answer": "Abend",
-                  "translation": "Marie prend le médicament le matin et le soir.",
-                  "hint": "Regarde dans le texte."
                 },
                 {
                   "type": "translate",
-                  "fr": "Marie a de la fièvre.",
-                  "de": "Marie hat Fieber.",
+                  "fr": "J'ai mal à la tête et au ventre.",
+                  "de": "Mein Kopf und mein Bauch tun weh.",
+                  "altAnswers": [
+                    "Ich habe Kopfschmerzen und Bauchschmerzen.",
+                    "Mein Kopf tut weh und mein Bauch auch.",
+                    "Mein Kopf tut weh und mein Bauch tut weh.",
+                    "Ich habe Kopf- und Bauchschmerzen.",
+                    "Ich habe Kopfschmerzen und mein Bauch tut weh.",
+                    "Der Kopf und der Bauch tun weh.",
+                    "Mein Kopf und mein Bauch tun mir weh."
+                  ],
                   "vocab": [
-                    "v_la_fievre"
+                    "v_la_tete",
+                    "v_le_ventre"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Oui, je bois du thé tous les jours.",
+                  "de": "Ja, ich trinke jeden Tag Tee.",
+                  "altAnswers": [
+                    "Ich trinke jeden Tag Tee.",
+                    "Ja, jeden Tag trinke ich Tee.",
+                    "Ja, ich trinke Tee jeden Tag."
+                  ],
+                  "vocab": [
+                    "v_tous_les_jours",
+                    "v_le_the"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_malade",
+                "v_la_fievre"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "À la pharmacie",
+              "context": "Tu entres dans la pharmacie avec ton écharpe, ton bonnet et 39 de fièvre.",
+              "turns": [
+                {
+                  "speaker": "Apothekerin",
+                  "line": {
+                    "fr": "Bonjour ! De quoi avez-vous besoin ?",
+                    "de": "Guten Tag! Was brauchen Sie?"
+                  },
+                  "task": "Il te faut un médicament.",
+                  "typed": {
+                    "fr": "J'ai besoin d'un médicament.",
+                    "de": "Ich brauche ein Medikament.",
+                    "altAnswers": [
+                      "Ich brauche ein Medikament, bitte.",
+                      "Guten Tag! Ich brauche ein Medikament.",
+                      "Guten Tag! Ich brauche ein Medikament, bitte.",
+                      "Ein Medikament, bitte.",
+                      "Ein Medikament.",
+                      "Ich möchte ein Medikament, bitte.",
+                      "Ich möchte ein Medikament.",
+                      "Ich brauche Medikamente.",
+                      "Ich möchte bitte ein Medikament.",
+                      "Ich brauche bitte ein Medikament.",
+                      "Guten Tag! Ich möchte ein Medikament, bitte.",
+                      "Guten Tag! Ein Medikament, bitte."
+                    ],
+                    "reaction": {
+                      "fr": "Un médicament ? Pas de problème !",
+                      "de": "Ein Medikament? Kein Problem!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? De quoi avez-vous besoin ?",
+                      "de": "Entschuldigung? Was brauchen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Apothekerin",
+                  "line": {
+                    "fr": "Où avez-vous mal ?",
+                    "de": "Was tut weh?"
+                  },
+                  "task": "Tu as mal à la tête.",
+                  "options": [
+                    {
+                      "fr": "J'ai mal à la tête.",
+                      "de": "Mein Kopf tut weh.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oh ! Il vous faut aussi un lit !",
+                        "de": "Oh! Sie brauchen auch ein Bett!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Ma tête « est » mal.",
+                      "de": "Mein Kopf ist weh.",
+                      "reaction": {
+                        "fr": "On dit : Ihr Kopf TUT weh !",
+                        "de": "Ihr Kopf TUT weh!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Ma tête est trop grande.",
+                      "de": "Mein Kopf ist zu groß.",
+                      "reaction": {
+                        "fr": "Trop grande ? Mais non !",
+                        "de": "Zu groß? Nein, nein!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Apothekerin",
+                  "line": {
+                    "fr": "Avez-vous de la fièvre ?",
+                    "de": "Haben Sie Fieber?"
+                  },
+                  "task": "Dis que oui.",
+                  "options": [
+                    {
+                      "fr": "Oui, j'ai de la fièvre.",
+                      "de": "Ja, ich habe Fieber.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Buvez beaucoup d'eau !",
+                        "de": "Trinken Sie viel Wasser!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, je suis fièvre.",
+                      "de": "Ja, ich bin Fieber.",
+                      "reaction": {
+                        "fr": "Vous ÊTES malade. Vous AVEZ de la fièvre.",
+                        "de": "Sie SIND krank. Sie HABEN Fieber.",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, j'ai faim.",
+                      "de": "Ja, ich habe Hunger.",
+                      "reaction": {
+                        "fr": "Faim ? C'est une pharmacie, ici !",
+                        "de": "Hunger? Das ist eine Apotheke!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Apothekerin",
+                  "line": {
+                    "fr": "Voilà ! Tous les jours, le matin et le soir.",
+                    "de": "Hier, bitte! Jeden Tag, am Morgen und am Abend."
+                  },
+                  "task": "Demande : « Avec de l'eau ? »",
+                  "typed": {
+                    "fr": "Avec de l'eau ?",
+                    "de": "Mit Wasser?",
+                    "altAnswers": [
+                      "Und mit Wasser?",
+                      "Danke! Mit Wasser?",
+                      "Mit Wasser, ja?",
+                      "Nehme ich das Medikament mit Wasser?"
+                    ],
+                    "reaction": {
+                      "fr": "Oui, avec de l'eau. Pas avec du café !",
+                      "de": "Ja, mit Wasser. Nicht mit Kaffee!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Avec du café ?",
+                      "de": "Entschuldigung? Mit Kaffee?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_le_medicament",
+                "v_la_fievre"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_termine_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "La soupe de Tom",
+              "context": "Marie est au lit. Tom arrive avec une grande casserole.",
+              "passage": "Tom: Hallo, Marie! Hier ist Suppe!\nMarie: Danke, Tom! Mit Fleisch?\nTom: Nein, mit Gemüse. Und mit Reis.\nMarie: Mit … Reis?\nTom: Ja. Heute ist er weiß!\nMarie: Danke. Ich bleibe zu Hause und esse Suppe.",
+              "translation": "Salut, Marie ! Voici de la soupe !\nMerci, Tom ! Avec de la viande ?\nNon, avec des légumes. Et avec du riz.\nAvec… du riz ?\nOui. Aujourd'hui, il est blanc !\nMerci. Je reste à la maison et je mange de la soupe.",
+              "marks": [
+                "Suppe"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Pourquoi Marie hésite-t-elle quand Tom parle de riz ?",
+              "answer": "Tom a déjà fait brûler du riz.",
+              "distractors": [
+                "Elle préfère la viande.",
+                "Elle n'a plus faim."
+              ],
+              "vocab": [
+                "v_le_riz"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Heute bleibe ich zu ___.",
+              "answer": "Hause",
+              "translation": "Aujourd'hui, je reste à la maison.",
+              "vocab": [
+                "v_la_maison"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Um acht Uhr ___ Tom auf.",
+              "answer": "steht",
+              "translation": "Tom se lève à huit heures.",
+              "choices": [
+                "steht",
+                "aufsteht",
+                "stehen"
+              ],
+              "vocab": [
+                "v_se_lever"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie ist ___ und hat Fieber.",
+              "answer": "krank",
+              "translation": "Marie est malade et a de la fièvre.",
+              "vocab": [
+                "v_malade",
+                "v_la_fievre"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich aufstehe um sieben Uhr.",
+              "answer": "Ich stehe um sieben Uhr auf.",
+              "distractors": [
+                "Ich auf stehe um sieben Uhr.",
+                "Ich stehen um sieben Uhr auf."
+              ],
+              "translation": "Je me lève à sept heures.",
+              "vocab": [
+                "v_se_lever"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Demain, Tom ne va pas au travail",
+              "de": "Morgen geht Tom nicht zur Arbeit",
+              "altAnswers": [
+                "Tom geht morgen nicht zur Arbeit",
+                "Zur Arbeit geht Tom morgen nicht"
+              ],
+              "vocab": [
+                "v_le_travail"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie est à la pharmacie.",
-              "audioScript": "Guten Tag! Ich habe Kopfschmerzen. Haben Sie ein Medikament? — Ja. Nehmen Sie eine Tablette am Mittag und eine am Abend. — Danke! Was kostet das? — Sechs Euro fünfzig.",
+              "context": "Il y a un message de l'hôpital sur le téléphone de Marie. (das Krankenhaus : l'hôpital)",
+              "passageTitle": "Des nouvelles de l'hôpital",
+              "audioScript": "Eine Frau: Guten Tag, Frau Laurent! Hier ist das Krankenhaus.\nEine Frau: Sie sind krank? Kein Problem!\nEine Frau: Ihr Termin ist jetzt am Mittwoch, um Viertel vor zehn.\nEine Frau: Bleiben Sie zu Hause und schlafen Sie viel!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Quand Marie doit-elle prendre les comprimés ?",
-                  "answer": "À midi et le soir",
+                  "question": "Le nouveau rendez-vous, c'est…",
+                  "answer": "mercredi à 9 h 45",
                   "distractors": [
-                    "Le matin et le soir",
-                    "Seulement le soir"
+                    "mercredi à 10 h 15",
+                    "lundi à 9 h 45"
+                  ],
+                  "vocab": [
+                    "v_moins_le_quart"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Ihr ___ ist am Mittwoch.",
+                  "answer": "Termin",
+                  "translation": "Votre rendez-vous est mercredi.",
+                  "vocab": [
+                    "v_le_rendez_vous"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Haben Sie ein Medikament?",
-                  "fr": "Vous avez un médicament ?"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das kostet sechs Euro fünfzig.",
-                  "fr": "Ça coûte six euros cinquante.",
+                  "fr": "Restez à la maison !",
+                  "de": "Bleiben Sie zu Hause!",
                   "altAnswers": [
-                    "Das kostet 6,50 Euro.",
-                    "Das kostet 6 Euro 50."
+                    "Bleiben Sie zuhause!"
+                  ],
+                  "vocab": [
+                    "v_la_maison"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_le_rendez_vous",
+                "v_dormir"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Je vais chez le médecin avec Lena.",
+              "de": "Ich gehe mit Lena zum Arzt.",
+              "altAnswers": [
+                "Ich gehe mit Lena zur Ärztin.",
+                "Mit Lena gehe ich zum Arzt.",
+                "Zum Arzt gehe ich mit Lena.",
+                "Ich gehe zum Arzt mit Lena.",
+                "Mit Lena gehe ich zur Ärztin.",
+                "Zur Ärztin gehe ich mit Lena.",
+                "Ich gehe zur Ärztin mit Lena."
+              ],
+              "vocab": [
+                "v_le_medecin",
+                "v_avec"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Vous allez mieux ?",
+              "context": "Lundi, tu retournes chez Dr. Weber.",
+              "turns": [
+                {
+                  "speaker": "Dr. Weber",
+                  "line": {
+                    "fr": "Bonjour, madame Laurent ! Avez-vous de la fièvre ?",
+                    "de": "Guten Morgen, Frau Laurent! Haben Sie Fieber?"
+                  },
+                  "task": "Dis que non, tu n'as pas de fièvre.",
+                  "typed": {
+                    "fr": "Non, je n'ai pas de fièvre.",
+                    "de": "Nein, ich habe kein Fieber.",
+                    "altAnswers": [
+                      "Ich habe kein Fieber.",
+                      "Nein, kein Fieber.",
+                      "Kein Fieber.",
+                      "Nein, heute habe ich kein Fieber.",
+                      "Nein, ich habe heute kein Fieber.",
+                      "Guten Morgen! Nein, ich habe kein Fieber."
+                    ],
+                    "reaction": {
+                      "fr": "Pas de fièvre ! C'est bien !",
+                      "de": "Kein Fieber! Das ist gut!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous avez de la fièvre ?",
+                      "de": "Entschuldigung? Sie haben Fieber?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Dr. Weber",
+                  "line": {
+                    "fr": "Et quand vous couchez-vous ?",
+                    "de": "Und wann gehen Sie ins Bett?"
+                  },
+                  "task": "Tu te couches tôt.",
+                  "options": [
+                    {
+                      "fr": "Je me couche tôt.",
+                      "de": "Ich gehe früh ins Bett.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oui, c'est super !",
+                        "de": "Ja, das ist super!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Je vais tôt dans l'armoire.",
+                      "de": "Ich gehe früh in den Schrank.",
+                      "reaction": {
+                        "fr": "Dans l'ARMOIRE ?!",
+                        "de": "In den SCHRANK?!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Je me « lève » tôt au lit.",
+                      "de": "Ich stehe früh ins Bett.",
+                      "reaction": {
+                        "fr": "« Stehen » ? On dit : ins Bett GEHEN !",
+                        "de": "Sie STEHEN ins Bett? Sie GEHEN ins Bett!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Dr. Weber",
+                  "line": {
+                    "fr": "Et quand vous levez-vous ?",
+                    "de": "Und wann stehen Sie auf?"
+                  },
+                  "task": "Tu te lèves à huit heures.",
+                  "typed": {
+                    "fr": "Je me lève à huit heures.",
+                    "de": "Ich stehe um acht Uhr auf.",
+                    "altAnswers": [
+                      "Um acht Uhr.",
+                      "Um acht.",
+                      "Um acht Uhr stehe ich auf.",
+                      "Ich stehe um acht auf.",
+                      "Um acht stehe ich auf.",
+                      "Um 8 Uhr.",
+                      "Um 8.",
+                      "Ich stehe um 8 Uhr auf.",
+                      "Um 8 Uhr stehe ich auf.",
+                      "Ich stehe um 8 auf.",
+                      "Um 8 stehe ich auf."
+                    ],
+                    "reaction": {
+                      "fr": "À huit heures. C'est bien !",
+                      "de": "Um acht. Das ist gut!",
+                      "mood": "happy"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? À quelle heure ?",
+                      "de": "Entschuldigung? Um wie viel Uhr?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Dr. Weber",
+                  "line": {
+                    "fr": "Vous buvez souvent du thé ?",
+                    "de": "Trinken Sie oft Tee?"
+                  },
+                  "task": "Dis que oui, tous les jours.",
+                  "options": [
+                    {
+                      "fr": "Oui, tous les jours !",
+                      "de": "Ja, jeden Tag!",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Super ! Au revoir !",
+                        "de": "Super! Auf Wiedersehen!",
+                        "mood": "wave"
+                      }
+                    },
+                    {
+                      "fr": "Oui, jamais !",
+                      "de": "Ja, nie!",
+                      "reaction": {
+                        "fr": "Oui… ou jamais ?",
+                        "de": "Ja … oder nie?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui, à minuit !",
+                      "de": "Ja, um Mitternacht!",
+                      "reaction": {
+                        "fr": "À minuit ? Vous devez dormir !",
+                        "de": "Um Mitternacht? Sie müssen schlafen!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_la_fievre",
+                "v_se_lever"
+              ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Du thé à la porte",
+              "context": "Marie et Lena rentrent. Dans l'entrée, il y a encore la règle que Herr Meier a accrochée jeudi. Au troisième étage, un petit sac pend à leur porte.",
+              "passage": "Lena: Schau: „Keine Musik! Frau Laurent ist krank.“\nMarie: Oh! Und hier ist Tee!\nLena: „Für Marie. Jeden Tag eine Tasse!“\nLena: Tee? Das war Frau Yilmaz!\nMarie: Und ein Haar. Es ist grau …\nLena: Kaiser war hier!\nMarie: Aber Kaiser kauft keinen Tee, Lena.",
+              "translation": "Regarde : « Pas de musique ! Madame Laurent est malade. »\nOh ! Et là, il y a du thé !\n« Pour Marie. Une tasse tous les jours ! »\nDu thé ? C'était madame Yilmaz !\nEt un poil. Il est gris…\nKaiser était là !\nMais Kaiser n'achète pas de thé, Lena.",
+              "marks": [
+                "Haar"
               ]
             }
           ]

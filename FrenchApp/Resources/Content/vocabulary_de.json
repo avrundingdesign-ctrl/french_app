@@ -1066,6 +1066,186 @@
       "de": "kommen",
       "exampleFR": "Vous venez ce soir ?",
       "exampleDE": "Kommen Sie heute Abend?"
+    },
+    "v_le_rendez_vous": {
+      "exampleFR": "J'ai un rendez-vous.",
+      "exampleDE": "Ich habe einen Termin.",
+      "de": "der Termin"
+    },
+    "v_a_quelle_heure": {
+      "exampleFR": "Tu viens à quelle heure ?",
+      "exampleDE": "Um wie viel Uhr kommst du?"
+    },
+    "v_maintenant": {
+      "exampleFR": "Maintenant, il est huit heures.",
+      "exampleDE": "Jetzt ist es acht Uhr."
+    },
+    "v_et_quart": {
+      "exampleFR": "Il est neuf heures et quart.",
+      "exampleDE": "Es ist Viertel nach neun."
+    },
+    "v_et_demie": {
+      "exampleFR": "Il est onze heures et demie.",
+      "exampleDE": "Es ist halb zwölf.",
+      "de": "halb"
+    },
+    "v_moins_le_quart": {
+      "exampleFR": "Il est neuf heures moins le quart.",
+      "exampleDE": "Es ist Viertel vor neun."
+    },
+    "v_midi": {
+      "exampleFR": "Il est midi.",
+      "exampleDE": "Es ist Mittag.",
+      "de": "Mittag"
+    },
+    "v_minuit": {
+      "exampleFR": "Il est minuit.",
+      "exampleDE": "Es ist Mitternacht."
+    },
+    "v_lapres_midi": {
+      "exampleFR": "L'après-midi, Tom vient.",
+      "exampleDE": "Am Nachmittag kommt Tom."
+    },
+    "v_ouvert": {
+      "exampleFR": "La boulangerie est ouverte.",
+      "exampleDE": "Die Bäckerei ist geöffnet.",
+      "de": "geöffnet"
+    },
+    "v_ferme": {
+      "exampleFR": "Le supermarché est fermé.",
+      "exampleDE": "Der Supermarkt ist geschlossen."
+    },
+    "v_se_reveiller": {
+      "exampleFR": "Je me réveille tôt.",
+      "exampleDE": "Ich wache früh auf."
+    },
+    "v_se_lever": {
+      "exampleFR": "Tu te lèves quand ?",
+      "exampleDE": "Wann stehst du auf?"
+    },
+    "v_se_doucher": {
+      "exampleFR": "D'abord, je me douche.",
+      "exampleDE": "Zuerst dusche ich."
+    },
+    "v_se_coucher": {
+      "exampleFR": "Je me couche tard.",
+      "exampleDE": "Ich gehe spät ins Bett."
+    },
+    "v_le_petit_dejeuner": {
+      "exampleFR": "Le petit-déjeuner est à huit heures.",
+      "exampleDE": "Das Frühstück ist um acht Uhr."
+    },
+    "v_le_dejeuner": {
+      "exampleFR": "Le déjeuner est à midi.",
+      "exampleDE": "Das Mittagessen ist um zwölf Uhr."
+    },
+    "v_le_diner": {
+      "exampleFR": "Le dîner est à huit heures.",
+      "exampleDE": "Das Abendessen ist um acht Uhr."
+    },
+    "v_dormir": {
+      "exampleFR": "Kaiser dort dans l'armoire.",
+      "exampleDE": "Kaiser schläft im Schrank."
+    },
+    "v_dabord": {
+      "exampleFR": "D'abord, je mange.",
+      "exampleDE": "Zuerst esse ich."
+    },
+    "v_puis": {
+      "exampleFR": "Puis je vais me coucher.",
+      "exampleDE": "Dann gehe ich ins Bett.",
+      "de": "dann"
+    },
+    "v_tot": {
+      "exampleFR": "Tom se lève tôt.",
+      "exampleDE": "Tom steht früh auf."
+    },
+    "v_tard": {
+      "exampleFR": "Il est tard.",
+      "exampleDE": "Es ist spät."
+    },
+    "v_la_tete": {
+      "exampleFR": "J'ai mal à la tête.",
+      "exampleDE": "Mein Kopf tut weh."
+    },
+    "v_le_ventre": {
+      "exampleFR": "J'ai mal au ventre.",
+      "exampleDE": "Mein Bauch tut weh."
+    },
+    "v_le_dos": {
+      "exampleFR": "J'ai mal au dos.",
+      "exampleDE": "Mein Rücken tut weh."
+    },
+    "v_le_bras": {
+      "exampleFR": "J'ai mal au bras.",
+      "exampleDE": "Mein Arm tut weh."
+    },
+    "v_la_jambe": {
+      "exampleFR": "J'ai mal à la jambe.",
+      "exampleDE": "Mein Bein tut weh."
+    },
+    "v_la_main": {
+      "exampleFR": "J'ai mal à la main.",
+      "exampleDE": "Meine Hand tut weh."
+    },
+    "v_le_pied": {
+      "exampleFR": "J'ai mal au pied.",
+      "exampleDE": "Mein Fuß tut weh."
+    },
+    "v_loeil": {
+      "exampleFR": "J'ai mal à l'œil.",
+      "exampleDE": "Mein Auge tut weh."
+    },
+    "v_la_dent": {
+      "exampleFR": "J'ai mal à une dent.",
+      "exampleDE": "Mein Zahn tut weh."
+    },
+    "v_la_douleur": {
+      "exampleFR": "J'ai mal.",
+      "exampleDE": "Ich habe Schmerzen.",
+      "de": "der Schmerz"
+    },
+    "v_le_medecin": {
+      "exampleFR": "Dr. Weber est médecin.",
+      "exampleDE": "Dr. Weber ist Ärztin."
+    },
+    "v_malade": {
+      "exampleFR": "Marie est malade.",
+      "exampleDE": "Marie ist krank."
+    },
+    "v_la_fievre": {
+      "exampleFR": "Marie a de la fièvre.",
+      "exampleDE": "Marie hat Fieber."
+    },
+    "v_la_pharmacie": {
+      "exampleFR": "Lena va à la pharmacie.",
+      "exampleDE": "Lena geht zur Apotheke."
+    },
+    "v_le_medicament": {
+      "exampleFR": "J'ai besoin d'un médicament.",
+      "exampleDE": "Ich brauche ein Medikament."
+    },
+    "v_avec": {
+      "exampleFR": "Marie boit du thé avec du sucre.",
+      "exampleDE": "Marie trinkt Tee mit Zucker."
+    },
+    "v_toujours": {
+      "exampleFR": "Du thé, j'en bois toujours.",
+      "exampleDE": "Tee trinke ich immer.",
+      "de": "immer",
+      "fr": "toujours"
+    },
+    "v_souvent": {
+      "exampleFR": "Je mange souvent ici.",
+      "exampleDE": "Ich esse oft hier."
+    },
+    "v_parfois": {
+      "exampleFR": "Parfois, Tom arrive tard.",
+      "exampleDE": "Manchmal kommt Tom spät."
+    },
+    "v_tous_les_jours": {
+      "exampleFR": "Je bois du thé tous les jours.",
+      "exampleDE": "Ich trinke jeden Tag Tee."
     }
   }
 }
