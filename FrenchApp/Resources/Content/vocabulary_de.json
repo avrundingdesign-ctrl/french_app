@@ -567,6 +567,157 @@
     "v_le_sport": {
       "exampleFR": "Lena fait du sport.",
       "exampleDE": "Lena macht Sport."
+    },
+    "v_lappartement": {
+      "exampleFR": "Voici l'appartement.",
+      "exampleDE": "Das ist die Wohnung."
+    },
+    "v_la_cuisine": {
+      "exampleFR": "Voici la cuisine.",
+      "exampleDE": "Hier ist die Küche."
+    },
+    "v_la_salle_de_bains": {
+      "exampleFR": "Ça, c'est la salle de bains.",
+      "exampleDE": "Das ist das Badezimmer."
+    },
+    "v_la_chambre": {
+      "exampleFR": "Ça, c'est ma chambre.",
+      "exampleDE": "Das ist mein Zimmer.",
+      "de": "das Zimmer"
+    },
+    "v_le_salon": {
+      "exampleFR": "Où est le salon ?",
+      "exampleDE": "Wo ist das Wohnzimmer?"
+    },
+    "v_les_toilettes": {
+      "exampleFR": "Où sont les toilettes ?",
+      "exampleDE": "Wo ist die Toilette?"
+    },
+    "v_le_balcon": {
+      "exampleFR": "L'appartement a un balcon.",
+      "exampleDE": "Die Wohnung hat einen Balkon."
+    },
+    "v_le_jardin": {
+      "exampleFR": "Voici le jardin.",
+      "exampleDE": "Das ist der Garten."
+    },
+    "v_la_porte": {
+      "exampleFR": "Voici la porte.",
+      "exampleDE": "Das ist die Tür."
+    },
+    "v_la_fenetre": {
+      "exampleFR": "La salle de bains n'a pas de fenêtre.",
+      "exampleDE": "Das Badezimmer hat kein Fenster."
+    },
+    "v_la_piece": {
+      "exampleFR": "La pièce n'a pas de fenêtre.",
+      "exampleDE": "Der Raum hat kein Fenster.",
+      "de": "der Raum"
+    },
+    "v_le_lit": {
+      "exampleFR": "Où est ton lit ?",
+      "exampleDE": "Wo ist dein Bett?"
+    },
+    "v_avoir_besoin_de": {
+      "exampleFR": "Nous avons besoin d'un lit.",
+      "exampleDE": "Wir brauchen ein Bett."
+    },
+    "v_la_chaise": {
+      "exampleFR": "Où est la chaise ?",
+      "exampleDE": "Wo ist der Stuhl?"
+    },
+    "v_larmoire": {
+      "exampleFR": "Où est l'armoire ?",
+      "exampleDE": "Wo ist der Schrank?"
+    },
+    "v_letagere": {
+      "exampleFR": "Tu as aussi besoin d'une étagère ?",
+      "exampleDE": "Brauchst du auch ein Regal?"
+    },
+    "v_le_canape": {
+      "exampleFR": "Qui a besoin d'un canapé ?",
+      "exampleDE": "Wer braucht ein Sofa?"
+    },
+    "v_la_lampe": {
+      "exampleFR": "J'ai besoin d'une lampe.",
+      "exampleDE": "Ich brauche eine Lampe."
+    },
+    "v_le_frigo": {
+      "exampleFR": "Où est le frigo ?",
+      "exampleDE": "Wo ist der Kühlschrank?"
+    },
+    "v_grand": {
+      "exampleFR": "Le jardin est grand.",
+      "exampleDE": "Der Garten ist groß."
+    },
+    "v_petit": {
+      "exampleFR": "Ma chambre est petite.",
+      "exampleDE": "Mein Zimmer ist klein."
+    },
+    "v_nouveau": {
+      "exampleFR": "La chaise est neuve.",
+      "exampleDE": "Der Stuhl ist neu.",
+      "fr": "neuf, nouveau"
+    },
+    "v_moderne": {
+      "exampleFR": "Le lit est moderne.",
+      "exampleDE": "Das Bett ist modern."
+    },
+    "v_confortable": {
+      "exampleFR": "La chaise est très confortable.",
+      "exampleDE": "Der Stuhl ist sehr bequem."
+    },
+    "v_joli": {
+      "exampleFR": "Le lit est joli.",
+      "exampleDE": "Das Bett ist hübsch."
+    },
+    "v_clair": {
+      "exampleFR": "La cuisine est claire.",
+      "exampleDE": "Die Küche ist hell."
+    },
+    "v_calme": {
+      "exampleFR": "Ma chambre est calme.",
+      "exampleDE": "Mein Zimmer ist ruhig."
+    },
+    "v_propre": {
+      "exampleFR": "La salle de bains est propre.",
+      "exampleDE": "Das Badezimmer ist sauber."
+    },
+    "v_sale_2": {
+      "exampleFR": "La chaise est sale.",
+      "exampleDE": "Der Stuhl ist schmutzig."
+    },
+    "v_le_voisin": {
+      "exampleFR": "Monsieur Meier est mon voisin.",
+      "exampleDE": "Herr Meier ist mein Nachbar.",
+      "de": "der Nachbar",
+      "fr": "le voisin"
+    },
+    "v_letage": {
+      "exampleFR": "Tom habite au deuxième étage.",
+      "exampleDE": "Tom wohnt im zweiten Stock.",
+      "de": "der Stock"
+    },
+    "v_seul": {
+      "exampleFR": "Il habite seul ?",
+      "exampleDE": "Wohnt er allein?"
+    },
+    "v_ensemble": {
+      "exampleFR": "Nous habitons ensemble.",
+      "exampleDE": "Wir wohnen zusammen."
+    },
+    "v_le_loyer": {
+      "exampleFR": "Le loyer ? Huit cents euros !",
+      "exampleDE": "Die Miete? Achthundert Euro!"
+    },
+    "v_leuro": {
+      "exampleFR": "Ça fait sept euros.",
+      "exampleDE": "Das macht sieben Euro."
+    },
+    "v_le_quartier": {
+      "exampleFR": "Le quartier est très calme.",
+      "exampleDE": "Das Viertel ist sehr ruhig.",
+      "de": "das Viertel"
     }
   }
 }

@@ -371,7 +371,8 @@
           "fr": "Marie habite à Berlin, et samedi, sa famille vient la voir."
         }
       ],
-      "typicalMistake": "Après **aber** et **denn**, l'ordre ne change pas : « Ich nehme das Zimmer, denn ist es hell » et « …, denn es hell ist » sont faux — on dit « …, **denn es ist** hell ». Attention aussi au pronom : das Zimmer → **es**, der Stuhl → **er**, même si le mot français est féminin (la chambre, la chaise)."
+      "typicalMistake": "Après **aber** et **denn**, l'ordre ne change pas : « Ich nehme das Zimmer, denn ist es hell » et « …, denn es hell ist » sont faux — on dit « …, **denn es ist** hell ». Attention aussi au pronom : das Zimmer → **es**, der Stuhl → **er**, même si le mot français est féminin (la chambre, la chaise).",
+      "opensAfter": "de_a1_wohnen_l1"
     },
     {
       "id": "de_g_gern",

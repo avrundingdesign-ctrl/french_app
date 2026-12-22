@@ -5263,95 +5263,153 @@
       "title": "Zu Hause — Le logement",
       "level": "A1",
       "icon": "house",
+      "goal": "Je sais décrire mon logement et dire de quoi j'ai besoin.",
+      "postcard": {
+        "motif": "townhouse",
+        "from": "Frau Yilmaz",
+        "fr": "Bonjour, madame Laurent ! Votre chambre est petite, mais très jolie. Vous voulez du thé ?",
+        "de": "Hallo, Frau Laurent! Ihr Zimmer ist klein, aber sehr hübsch. Möchten Sie Tee?"
+      },
       "lessons": [
         {
           "id": "de_a1_wohnen_l1",
           "title": "Meine Wohnung — Mon appartement",
-          "grammar": [
-            "de_g_artikel"
-          ],
+          "kind": "words",
           "newVocab": [
             "v_lappartement",
-            "v_la_piece",
-            "v_la_chambre",
             "v_la_cuisine",
             "v_la_salle_de_bains",
+            "v_la_chambre",
             "v_le_salon",
             "v_les_toilettes",
+            "v_le_balcon",
             "v_le_jardin",
-            "v_la_fenetre"
+            "v_la_porte",
+            "v_la_fenetre",
+            "v_la_piece",
+            "v_le_lit"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Visite guidée",
+              "context": "Hugo veut voir l'appartement. Marie lui fait la visite en vidéo, en allemand.",
+              "passage": "Marie: Hallo, Hugo! Das ist die Wohnung.\nMarie: Hier ist die Küche, und das ist Tom.\nHugo: Wohnt Tom auch hier?\nMarie: Nein, er isst hier!\nMarie: Das ist das Badezimmer. Und das ist mein Zimmer.\nHugo: Oh! Wo ist dein Bett?\nMarie: Ich habe kein Bett …",
+              "translation": "Salut, Hugo ! Voici l'appartement.\nVoici la cuisine, et ça, c'est Tom.\nTom habite ici aussi ?\nNon, il mange ici !\nÇa, c'est la salle de bains. Et ça, c'est ma chambre.\nOh ! Où est ton lit ?\nJe n'ai pas de lit…",
+              "vocab": [
+                "v_lappartement",
+                "v_la_cuisine",
+                "v_la_salle_de_bains",
+                "v_la_chambre",
+                "v_le_lit"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_lappartement",
-                "v_la_piece",
-                "v_la_chambre",
+                "v_la_cuisine",
+                "v_la_salle_de_bains",
+                "v_la_chambre"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Que fait Tom dans la cuisine ?",
+              "answer": "Il mange.",
+              "distractors": [
+                "Il habite là.",
+                "Il chante."
+              ],
+              "vocab": [
+                "v_la_cuisine"
+              ]
+            },
+            {
+              "type": "vocabIntro",
+              "vocab": [
+                "v_le_salon",
+                "v_les_toilettes",
+                "v_le_balcon",
+                "v_le_jardin"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Hier ist die ___.",
+              "answer": "Küche",
+              "translation": "Voici la cuisine.",
+              "vocab": [
                 "v_la_cuisine"
               ]
             },
             {
               "type": "cloze",
-              "text": "Wie viele Zimmer hat ___ Wohnung?",
-              "answer": "die",
+              "text": "Das ist ___ Zimmer.",
+              "answer": "mein",
+              "translation": "C'est ma chambre.",
               "choices": [
-                "die",
-                "der",
-                "das"
+                "mein",
+                "meine",
+                "meinen"
               ],
-              "translation": "Combien de pièces a l'appartement ?",
-              "hint": "l'appartement est masculin, mais die Wohnung est féminin.",
-              "vocab": [
-                "v_lappartement"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Die Wohnung hat drei ___.",
-              "answer": "Schlafzimmer",
-              "altAnswers": [
-                "Zimmer"
-              ],
-              "translation": "L'appartement a trois chambres.",
-              "hint": "pluriel de « das Schlafzimmer » : la forme ne change pas !",
               "vocab": [
                 "v_la_chambre"
               ]
             },
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "La pièce de Herr Meier",
+              "context": "Herr Meier montre l'immeuble à Marie, sa liste à la main. Au rez-de-chaussée, il y a une porte fermée à clé.",
+              "passage": "Herr Meier: Das ist der Garten. Keine Hunde!\nHerr Meier: Das ist die Tür. Keine Musik!\nMarie: Und was ist das? Hat der Raum kein Fenster?\nHerr Meier: Nein. Der Raum hat kein Fenster.\nMarie: Darf ich …?\nHerr Meier: Nein! Das ist … mein Raum.",
+              "translation": "Voici le jardin. Pas de chiens !\nVoici la porte. Pas de musique !\nEt ça, qu'est-ce que c'est ? La pièce n'a pas de fenêtre ?\nNon. La pièce n'a pas de fenêtre.\nEst-ce que je peux… ?\nNon ! C'est… ma pièce à moi.",
               "vocab": [
-                "v_la_salle_de_bains",
-                "v_le_salon",
-                "v_les_toilettes",
                 "v_le_jardin",
+                "v_la_porte",
+                "v_la_piece",
                 "v_la_fenetre"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Entschuldigung, wo ist ___ Toilette?",
-              "answer": "die",
-              "choices": [
-                "die",
-                "der",
-                "das"
-              ],
-              "translation": "Pardon, où sont les toilettes ?",
-              "hint": "En allemand, c'est un singulier féminin : die Toilette.",
+              "type": "vocabIntro",
               "vocab": [
-                "v_les_toilettes"
+                "v_la_porte",
+                "v_la_fenetre",
+                "v_la_piece",
+                "v_le_lit"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Que sait-on de la pièce de Herr Meier ?",
+              "answer": "Elle n'a pas de fenêtre.",
+              "distractors": [
+                "Elle est dans le jardin.",
+                "Marie peut y entrer."
+              ],
+              "vocab": [
+                "v_la_piece",
+                "v_la_fenetre"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Le dernier mot décide",
+              "text": "L'allemand colle les noms ensemble. Le dernier donne l'article : das Zimmer, donc das Badezimmer.",
+              "fr": "la chambre\nla salle de bains",
+              "de": "das Zimmer\ndas Badezimmer",
+              "vocab": [
+                "v_la_chambre",
+                "v_la_salle_de_bains"
               ]
             },
             {
               "type": "matching",
               "vocab": [
-                "v_lappartement",
-                "v_la_chambre",
                 "v_la_cuisine",
                 "v_la_salle_de_bains",
-                "v_le_salon",
+                "v_la_porte",
+                "v_la_fenetre",
                 "v_le_jardin"
               ]
             },
@@ -5360,847 +5418,1119 @@
               "text": "Wo ist ___ Wohnzimmer?",
               "answer": "das",
               "translation": "Où est le salon ?",
-              "hint": "Les noms en -zimmer sont tous neutres.",
+              "choices": [
+                "das",
+                "der",
+                "die"
+              ],
               "vocab": [
                 "v_le_salon"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Das ist ___ Küche.",
-              "answer": "meine",
-              "translation": "C'est ma cuisine.",
-              "hint": "possessif de « ich »",
+              "type": "tip",
+              "passageTitle": "w et v",
+              "text": "w se prononce comme le « v » de « vélo ». Dans Vater ou vier, v se prononce « f ».",
+              "fr": "l'appartement\nle père",
+              "de": "die Wohnung\nder Vater",
               "vocab": [
-                "v_la_cuisine"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_la_chambre",
-                "v_les_toilettes"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "wohnen",
-              "person": 4,
-              "translation": "vous habitez (tutoiement, à plusieurs)"
-            },
-            {
-              "type": "translate",
-              "fr": "Mon appartement a un salon.",
-              "de": "Meine Wohnung hat ein Wohnzimmer.",
-              "vocab": [
-                "v_le_salon"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "La salle de bains est ici.",
-              "de": "Das Badezimmer ist hier.",
-              "altAnswers": [
-                "Das Bad ist hier.",
-                "Hier ist das Badezimmer.",
-                "Hier ist das Bad."
-              ],
-              "vocab": [
-                "v_la_salle_de_bains"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Das ist meine Schlafzimmer.",
-              "answer": "Das ist mein Schlafzimmer.",
-              "distractors": [
-                "Das ist meinen Schlafzimmer.",
-                "Das ist meiner Schlafzimmer."
-              ],
-              "translation": "C'est ma chambre.",
-              "hint": "la chambre est féminin, mais das Schlafzimmer est neutre → mein (sans -e).",
-              "vocab": [
-                "v_la_chambre"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Meine Wohnung hat zwei Zimmer und eine Küche.",
-              "fr": "Mon appartement a deux pièces et une cuisine.",
-              "vocab": [
-                "v_la_piece"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie, une Française de Lyon, vient de s'installer à Berlin pour son travail. Elle envoie des photos et un message à sa collègue Lena.",
-              "passageTitle": "Meine Wohnung in Berlin",
-              "passage": "Hallo Lena!\nHier ist meine Wohnung in Berlin.\nSie hat zwei Zimmer: ein Wohnzimmer und ein Schlafzimmer.\nDas Wohnzimmer hat drei Fenster.\nIch habe auch eine Küche, ein Bad und einen Garten!\nAm Samstag kommt meine Familie aus Lyon.\nTschüs!\nMarie",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Combien de pièces a l'appartement de Marie ?",
-                  "answer": "Deux",
-                  "distractors": [
-                    "Trois",
-                    "Quatre"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Marie hat auch einen ___.",
-                  "answer": "Garten",
-                  "translation": "Marie a aussi un jardin.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_le_jardin"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Samedi, ma famille vient de Lyon.",
-                  "de": "Am Samstag kommt meine Familie aus Lyon.",
-                  "altAnswers": [
-                    "Meine Familie kommt am Samstag aus Lyon.",
-                    "Samstag kommt meine Familie aus Lyon.",
-                    "Meine Familie kommt Samstag aus Lyon."
-                  ],
-                  "hint": "Regarde dans le texte : le verbe reste en 2e position."
-                }
+                "v_lappartement"
               ]
             },
             {
               "type": "listening",
-              "context": "Lena montre son appartement à Marie.",
-              "audioScript": "Hallo Marie, das ist meine Wohnung! Hier ist das Wohnzimmer, und hier ist das Schlafzimmer. Die Küche ist hier. Ich habe keinen Garten.",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Die Wohnung hat einen Garten.",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Lena n'a pas ?",
-                  "answer": "Un jardin",
-                  "distractors": [
-                    "Une cuisine",
-                    "Un salon"
+                  "type": "cloze",
+                  "text": "Die ___ hat einen Garten.",
+                  "answer": "Wohnung",
+                  "translation": "L'appartement a un jardin.",
+                  "vocab": [
+                    "v_lappartement"
                   ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das ist meine Wohnung!",
-                  "fr": "Voici mon appartement !"
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich habe keinen Garten.",
-                  "fr": "Je n'ai pas de jardin."
                 }
+              ],
+              "vocab": [
+                "v_lappartement",
+                "v_le_jardin"
+              ]
+            },
+            {
+              "type": "listening",
+              "context": "Tu entends une phrase.",
+              "audioScript": "Kaiser hat vier Familien.",
+              "questions": [
+                {
+                  "type": "cloze",
+                  "text": "Kaiser hat ___ Familien.",
+                  "answer": "vier",
+                  "translation": "Kaiser a quatre familles.",
+                  "altAnswers": [
+                    "4"
+                  ],
+                  "vocab": [
+                    "v_quatre"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_quatre"
+              ]
+            },
+            {
+              "type": "speak",
+              "fr": "Où est le salon ?",
+              "de": "Wo ist das Wohnzimmer?",
+              "vocab": [
+                "v_le_salon"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "La salle de bains n'a pas de fenêtre",
+              "de": "Das Badezimmer hat kein Fenster",
+              "altAnswers": [
+                "Kein Fenster hat das Badezimmer"
+              ],
+              "vocab": [
+                "v_la_salle_de_bains",
+                "v_la_fenetre"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Où sont les toilettes ?",
+              "de": "Wo ist die Toilette?",
+              "altAnswers": [
+                "Wo sind die Toiletten?",
+                "Wo ist das WC?"
+              ],
+              "vocab": [
+                "v_les_toilettes"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "L'appartement a un balcon.",
+              "de": "Die Wohnung hat einen Balkon.",
+              "vocab": [
+                "v_le_balcon",
+                "v_lappartement"
               ]
             }
           ]
         },
         {
           "id": "de_a1_wohnen_l2",
-          "title": "Möbel — Les meubles",
+          "title": "Ich brauche ein Bett — Les meubles",
+          "kind": "sentences",
           "grammar": [
-            "de_g_akkusativ"
+            "de_g_konnektoren"
           ],
           "newVocab": [
             "v_avoir_besoin_de",
-            "v_le_lit",
             "v_la_chaise",
             "v_larmoire",
+            "v_letagere",
             "v_le_canape",
             "v_la_lampe",
             "v_le_frigo",
-            "v_la_porte",
-            "v_letagere"
+            "v_grand",
+            "v_petit"
           ],
           "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "La liste",
+              "context": "Marie dort encore par terre. Lena prend un papier et un stylo.",
+              "passage": "Lena: Was brauchst du?\nMarie: Ich brauche ein Bett, einen Schrank und einen Stuhl.\nLena: Brauchst du auch ein Regal?\nMarie: Ja, aber mein Zimmer ist klein.\nLena: Und ein Sofa?\nMarie: Nein. Wer braucht ein Sofa?\nLena: Kaiser!",
+              "translation": "De quoi as-tu besoin ?\nJ'ai besoin d'un lit, d'une armoire et d'une chaise.\nTu as aussi besoin d'une étagère ?\nOui, mais ma chambre est petite.\nEt un canapé ?\nNon. Qui a besoin d'un canapé ?\nKaiser !",
+              "vocab": [
+                "v_avoir_besoin_de",
+                "v_larmoire",
+                "v_la_chaise",
+                "v_letagere",
+                "v_petit",
+                "v_le_canape"
+              ],
+              "marks": [
+                "brauchst",
+                "braucht",
+                "aber"
+              ]
+            },
             {
               "type": "vocabIntro",
               "vocab": [
                 "v_avoir_besoin_de",
-                "v_le_lit",
+                "v_la_chaise",
+                "v_larmoire",
+                "v_letagere"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "Ich brauche …",
+              "text": "Avec brauchen, tu dis de quoi tu as besoin. Il n'y a pas de « de » : le nom se met à l'accusatif.",
+              "fr": "J'ai besoin d'une chaise.\nJ'ai besoin d'un lit.",
+              "de": "Ich brauche einen Stuhl.\nIch brauche ein Bett.",
+              "rule": "de_g_akkusativ",
+              "vocab": [
+                "v_avoir_besoin_de",
                 "v_la_chaise"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich brauche ___ Stuhl.",
+              "text": "Ich brauche ___ Schrank.",
               "answer": "einen",
+              "translation": "J'ai besoin d'une armoire.",
               "choices": [
                 "einen",
                 "ein",
                 "eine"
               ],
-              "translation": "J'ai besoin d'une chaise.",
-              "hint": "la chaise est féminin, mais der Stuhl est masculin → accusatif : einen.",
-              "vocab": [
-                "v_avoir_besoin_de",
-                "v_la_chaise"
-              ]
-            },
-            {
-              "type": "vocabIntro",
               "vocab": [
                 "v_larmoire",
-                "v_le_canape",
-                "v_la_lampe"
+                "v_avoir_besoin_de"
               ]
             },
             {
               "type": "cloze",
-              "text": "Wir haben ___ Sofa.",
-              "answer": "kein",
-              "choices": [
-                "kein",
-                "keinen",
-                "keine"
-              ],
-              "translation": "Nous n'avons pas de canapé.",
-              "hint": "das Sofa est neutre : kein, sans -en.",
-              "vocab": [
-                "v_le_canape"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Lena kauft ___ Bett.",
-              "answer": "ein",
-              "translation": "Lena achète un lit.",
-              "hint": "ein, eine ou einen ?",
-              "vocab": [
-                "v_le_lit"
-              ]
-            },
-            {
-              "type": "vocabIntro",
-              "vocab": [
-                "v_le_frigo",
-                "v_la_porte",
-                "v_letagere"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_le_lit",
-                "v_la_chaise",
-                "v_larmoire",
-                "v_le_canape",
-                "v_le_frigo",
-                "v_letagere"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Ich nehme ___ Kühlschrank.",
-              "answer": "den",
-              "translation": "Je prends le frigo.",
-              "hint": "article défini à l'accusatif",
-              "vocab": [
-                "v_le_frigo"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Paul hat ___ Schrank.",
-              "answer": "keinen",
-              "translation": "Paul n'a pas d'armoire.",
-              "hint": "négation : kein- à l'accusatif",
-              "vocab": [
-                "v_larmoire"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_avoir_besoin_de",
-                "v_la_porte"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "brauchen",
-              "person": 1,
-              "translation": "tu as besoin (de)",
+              "text": "Was ___ du?",
+              "answer": "brauchst",
+              "translation": "De quoi as-tu besoin ?",
               "vocab": [
                 "v_avoir_besoin_de"
               ]
             },
             {
-              "type": "translate",
-              "fr": "J'ai besoin d'une étagère.",
-              "de": "Ich brauche ein Regal.",
-              "vocab": [
-                "v_letagere",
-                "v_avoir_besoin_de"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Nous avons une table et quatre chaises.",
-              "de": "Wir haben einen Tisch und vier Stühle.",
-              "hint": "der Tisch, der Stuhl → pluriel : die Stühle",
-              "vocab": [
-                "v_la_chaise"
-              ]
-            },
-            {
-              "type": "errorCorrection",
-              "text": "Ich brauche einen Lampe.",
-              "answer": "Ich brauche eine Lampe.",
-              "distractors": [
-                "Ich brauche ein Lampe.",
-                "Ich brauche einer Lampe."
-              ],
-              "translation": "J'ai besoin d'une lampe.",
-              "hint": "die Lampe est féminin : eine. À l'accusatif, seul le masculin change.",
-              "vocab": [
-                "v_la_lampe"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Mein Zimmer hat zwei Fenster und eine Tür.",
-              "fr": "Ma chambre a deux fenêtres et une porte.",
-              "vocab": [
-                "v_la_porte"
-              ]
-            },
-            {
-              "type": "reading",
-              "context": "Marie a besoin de meubles pour son appartement. Elle écrit à Lena.",
-              "passageTitle": "Was brauche ich?",
-              "passage": "Hallo Lena!\nIch habe ein Bett, einen Tisch und zwei Stühle.\nIch brauche einen Schrank und ein Sofa.\nUnd die Küche hat keinen Kühlschrank!\nAm Samstag kaufe ich einen Schrank.\nMarie",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Marie a déjà ?",
-                  "answer": "Un lit, une table et deux chaises",
-                  "distractors": [
-                    "Une armoire et un canapé",
-                    "Un frigo et une lampe"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Die Küche hat keinen ___.",
-                  "answer": "Kühlschrank",
-                  "translation": "La cuisine n'a pas de frigo.",
-                  "hint": "Regarde dans le texte.",
-                  "vocab": [
-                    "v_le_frigo"
-                  ]
-                },
-                {
-                  "type": "translate",
-                  "fr": "Marie a besoin d'un canapé.",
-                  "de": "Marie braucht ein Sofa.",
-                  "altAnswers": [
-                    "Marie braucht eine Couch."
-                  ],
-                  "vocab": [
-                    "v_avoir_besoin_de",
-                    "v_le_canape"
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "listening",
-              "context": "Samedi, Marie est dans un magasin de meubles.",
-              "audioScript": "Guten Tag, ich brauche einen Schrank. — Hier, bitte. Der Schrank kostet zweihundert Euro. — Gut, ich nehme den Schrank. — Und ein Regal? — Nein, danke. Ein Regal habe ich.",
-              "questions": [
-                {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce que Marie achète ?",
-                  "answer": "Une armoire",
-                  "distractors": [
-                    "Une étagère",
-                    "Un canapé"
-                  ]
-                },
-                {
-                  "type": "dictation",
-                  "de": "Ich brauche einen Schrank.",
-                  "fr": "J'ai besoin d'une armoire."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Der Schrank kostet zweihundert Euro.",
-                  "fr": "L'armoire coûte deux cents euros.",
-                  "altAnswers": [
-                    "Der Schrank kostet 200 Euro."
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "de_a1_wohnen_l3",
-          "title": "Wie ist die Wohnung? — Comment est l'appartement ?",
-          "grammar": [
-            "de_g_konnektoren"
-          ],
-          "newVocab": [
-            "v_nouveau",
-            "v_moderne",
-            "v_grand",
-            "v_petit",
-            "v_propre",
-            "v_sale_2",
-            "v_clair",
-            "v_joli",
-            "v_confortable",
-            "v_calme"
-          ],
-          "exercises": [
-            {
               "type": "vocabIntro",
               "vocab": [
-                "v_nouveau",
-                "v_moderne",
+                "v_le_canape",
+                "v_la_lampe",
+                "v_le_frigo",
                 "v_grand",
                 "v_petit"
               ]
             },
             {
               "type": "cloze",
-              "text": "Die Wohnung ist alt, ___ die Küche ist modern.",
-              "answer": "aber",
-              "choices": [
-                "aber",
-                "oder",
-                "denn"
-              ],
-              "translation": "L'appartement est ancien, mais la cuisine est moderne.",
-              "hint": "aber = mais. Après aber, l'ordre des mots ne change pas.",
+              "text": "Mein Zimmer ist ___.",
+              "answer": "klein",
+              "translation": "Ma chambre est petite.",
               "vocab": [
+                "v_petit"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "und, aber, oder",
+              "text": "Avec und (et), aber (mais) et oder (ou), l'ordre des mots ne change pas.",
+              "fr": "La chambre est petite, mais elle a une fenêtre.\nTu as besoin d'une chaise ou d'un canapé ?",
+              "de": "Das Zimmer ist klein, aber es hat ein Fenster.\nBrauchst du einen Stuhl oder ein Sofa?",
+              "rule": "de_g_konnektoren",
+              "vocab": [
+                "v_petit",
+                "v_le_canape"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Die Küche ist klein, ___ sie hat einen Balkon.",
+              "answer": "aber",
+              "translation": "La cuisine est petite, mais elle a un balcon.",
+              "vocab": [
+                "v_petit",
+                "v_le_balcon"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Möchtest du Tee ___ Kaffee?",
+              "answer": "oder",
+              "translation": "Tu veux du thé ou du café ?",
+              "choices": [
+                "oder",
+                "aber",
+                "nicht"
+              ],
+              "vocab": [
+                "v_le_the",
+                "v_le_cafe"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "J'ai besoin d'une lampe et d'une chaise",
+              "de": "Ich brauche eine Lampe und einen Stuhl",
+              "altAnswers": [
+                "Ich brauche einen Stuhl und eine Lampe",
+                "Eine Lampe und einen Stuhl brauche ich",
+                "Einen Stuhl und eine Lampe brauche ich"
+              ],
+              "vocab": [
+                "v_la_lampe",
+                "v_la_chaise"
+              ]
+            },
+            {
+              "type": "mcSentence",
+              "question": "Tu veux dire : « Tom n'a pas besoin de frigo. »",
+              "answer": "Tom braucht keinen Kühlschrank.",
+              "distractors": [
+                "Tom braucht kein Kühlschrank.",
+                "Tom keinen Kühlschrank braucht."
+              ],
+              "vocab": [
+                "v_le_frigo",
+                "v_avoir_besoin_de"
+              ]
+            },
+            {
+              "type": "matching",
+              "vocab": [
+                "v_la_chaise",
+                "v_larmoire",
+                "v_letagere",
+                "v_la_lampe",
+                "v_le_frigo"
+              ]
+            },
+            {
+              "type": "speak",
+              "role": "Marie",
+              "passageTitle": "La liste",
+              "context": "Marie dort encore par terre. Lena prend un papier et un stylo.",
+              "passage": "Lena: Was brauchst du?\nMarie: Ich brauche ein Bett, einen Schrank und einen Stuhl.\nLena: Brauchst du auch ein Regal?\nMarie: Ja, aber mein Zimmer ist klein.\nLena: Und ein Sofa?\nMarie: Nein. Wer braucht ein Sofa?\nLena: Kaiser!",
+              "translation": "De quoi as-tu besoin ?\nJ'ai besoin d'un lit, d'une armoire et d'une chaise.\nTu as aussi besoin d'une étagère ?\nOui, mais ma chambre est petite.\nEt un canapé ?\nNon. Qui a besoin d'un canapé ?\nKaiser !",
+              "vocab": [
+                "v_avoir_besoin_de",
+                "v_petit"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "J'ai besoin d'une lampe.",
+              "de": "Ich brauche eine Lampe.",
+              "vocab": [
+                "v_la_lampe",
+                "v_avoir_besoin_de"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Le balcon est petit, mais le jardin est grand.",
+              "de": "Der Balkon ist klein, aber der Garten ist groß.",
+              "vocab": [
+                "v_petit",
+                "v_grand"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_wohnen_l3",
+          "title": "Alt, aber bequem — Au marché aux puces",
+          "kind": "story",
+          "newVocab": [
+            "v_nouveau",
+            "v_moderne",
+            "v_confortable",
+            "v_joli",
+            "v_clair",
+            "v_calme",
+            "v_propre",
+            "v_sale_2"
+          ],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "Au marché aux puces",
+              "context": "Dimanche, Tom emmène Marie au marché aux puces. Il a déjà trouvé « des choses formidables ».",
+              "passage": "Tom: Marie! Hier ist ein Stuhl! Er ist sehr bequem.\nMarie: Bequem? Er ist schmutzig!\nTom: Ja, aber er ist neu!\nMarie: Neu? Er ist hundert Jahre alt!\nTom: Und das Bett hier? Es ist hübsch und modern.\nMarie: Tom … Das ist ein Sofa.",
+              "translation": "Marie ! Voilà une chaise ! Elle est très confortable.\nConfortable ? Elle est sale !\nOui, mais elle est neuve !\nNeuve ? Elle a cent ans !\nEt ce lit ? Il est joli et moderne.\nTom… C'est un canapé.",
+              "vocab": [
+                "v_confortable",
+                "v_sale_2",
+                "v_nouveau",
+                "v_joli",
                 "v_moderne"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_propre",
-                "v_sale_2",
-                "v_clair"
+                "v_nouveau",
+                "v_moderne",
+                "v_confortable",
+                "v_joli"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Das Wohnzimmer ist groß ___ hell.",
-              "answer": "und",
-              "translation": "Le salon est grand et clair.",
-              "vocab": [
-                "v_grand",
-                "v_clair"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "La salle de bains est propre, mais la cuisine est sale.",
-              "de": "Das Bad ist sauber, aber die Küche ist schmutzig.",
-              "altAnswers": [
-                "Das Badezimmer ist sauber, aber die Küche ist schmutzig."
+              "type": "mcSentence",
+              "question": "Que pense Marie de la chaise ?",
+              "answer": "Elle est vieille et sale.",
+              "distractors": [
+                "Elle est neuve et jolie.",
+                "Elle est trop petite."
               ],
               "vocab": [
-                "v_sale_2"
+                "v_sale_2",
+                "v_la_chaise"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_joli",
-                "v_confortable",
-                "v_calme"
-              ]
-            },
-            {
-              "type": "matching",
-              "vocab": [
-                "v_grand",
-                "v_petit",
-                "v_joli",
-                "v_confortable",
                 "v_clair",
-                "v_calme"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
+                "v_calme",
                 "v_propre",
                 "v_sale_2"
               ]
             },
             {
-              "type": "cloze",
-              "text": "Ich nehme das Zimmer, ___ es ist ruhig.",
-              "answer": "denn",
-              "translation": "Je prends la chambre, car elle est calme.",
+              "type": "tip",
+              "passageTitle": "Der Stuhl? Er …",
+              "text": "Pour reprendre une chose, regarde son article : der devient er, die devient sie, das devient es.",
+              "fr": "La chaise est vieille. Elle est confortable.\nLa lampe est neuve. Elle est jolie.",
+              "de": "Der Stuhl ist alt. Er ist bequem.\nDie Lampe ist neu. Sie ist hübsch.",
+              "rule": "de_g_konnektoren",
               "vocab": [
-                "v_calme"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Lena kauft eine Lampe ___ ein Regal.",
-              "answer": "oder",
-              "translation": "Lena achète une lampe ou une étagère."
-            },
-            {
-              "type": "cloze",
-              "text": "Die Wohnung ist hübsch, aber ___.",
-              "answer": "sie ist nicht ruhig",
-              "choices": [
-                "sie ist nicht ruhig",
-                "ist sie nicht ruhig",
-                "sie nicht ruhig ist"
-              ],
-              "translation": "L'appartement est joli, mais il n'est pas calme.",
-              "hint": "Position zéro : après aber, sujet + verbe comme d'habitude.",
-              "vocab": [
+                "v_confortable",
                 "v_joli"
               ]
             },
             {
-              "type": "translate",
-              "fr": "Paul est content, car le canapé est confortable.",
-              "de": "Paul ist froh, denn das Sofa ist bequem.",
-              "altAnswers": [
-                "Paul ist zufrieden, denn das Sofa ist bequem.",
-                "Paul ist froh, denn die Couch ist bequem.",
-                "Paul ist zufrieden, denn die Couch ist bequem."
+              "type": "cloze",
+              "text": "Die Wohnung ist klein, aber ___ ist hell.",
+              "answer": "sie",
+              "translation": "L'appartement est petit, mais il est clair.",
+              "choices": [
+                "sie",
+                "er",
+                "es"
               ],
               "vocab": [
-                "v_confortable"
+                "v_clair",
+                "v_lappartement"
               ]
             },
             {
-              "type": "errorCorrection",
-              "text": "Marie ist müde, denn die Wohnung nicht ruhig ist.",
-              "answer": "Marie ist müde, denn die Wohnung ist nicht ruhig.",
-              "distractors": [
-                "Marie ist müde, denn ist die Wohnung nicht ruhig.",
-                "Marie ist müde, denn die Wohnung ist ruhig nicht."
-              ],
-              "translation": "Marie est fatiguée, car l'appartement n'est pas calme.",
-              "hint": "denn ne change pas l'ordre : sujet + verbe + reste. (Le verbe à la fin, c'est pour weil — niveau A2.)",
+              "type": "cloze",
+              "text": "Mein Zimmer ist hell und ___.",
+              "answer": "ruhig",
+              "translation": "Ma chambre est claire et calme.",
               "vocab": [
-                "v_calme"
-              ]
-            },
-            {
-              "type": "wordOrder",
-              "de": "Das Schlafzimmer ist hell, aber nicht ruhig.",
-              "fr": "La chambre est claire, mais pas calme.",
-              "vocab": [
+                "v_calme",
                 "v_clair"
               ]
             },
             {
               "type": "reading",
-              "context": "Lena et Paul veulent habiter ensemble. Lena a visité deux appartements et écrit à Marie.",
-              "passageTitle": "Zwei Wohnungen",
-              "passage": "Hallo Marie!\nWohnung 1 ist neu, aber sie ist klein und nicht ruhig.\nWohnung 2 ist alt, aber sie ist groß und hell.\nDie Küche ist modern, und das Bad ist sauber.\nWir nehmen Wohnung 2, denn das Schlafzimmer ist sehr ruhig!\nLena",
+              "context": "Au supermarché, Marie lit une petite annonce.",
+              "passageTitle": "Une petite annonce",
+              "passage": "Ich habe ein Bett!\nEs ist neu und sehr bequem.\nUnd ich habe einen Stuhl. Er ist klein, aber modern.\nDas Bett – 50 Euro\nDer Stuhl – 10 Euro\nFrau Yilmaz, 030 23125 011",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Pourquoi Lena et Paul ne prennent-ils pas l'appartement 1 ?",
-                  "answer": "Il est petit et pas calme.",
+                  "question": "Comment est le lit ?",
+                  "answer": "Neuf et confortable",
                   "distractors": [
-                    "Il est ancien.",
-                    "Il est grand, mais pas propre."
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Wohnung 2 ist alt, aber sie ist ___ und hell.",
-                  "answer": "groß",
-                  "translation": "L'appartement 2 est ancien, mais il est grand et clair.",
-                  "hint": "Regarde dans le texte.",
+                    "Vieux, mais joli",
+                    "Petit et moderne"
+                  ],
                   "vocab": [
-                    "v_grand"
+                    "v_nouveau",
+                    "v_confortable"
+                  ]
+                },
+                {
+                  "type": "mcSentence",
+                  "question": "Marie veut le lit et la chaise. Elle paie combien ?",
+                  "answer": "60 euros",
+                  "distractors": [
+                    "50 euros",
+                    "40 euros"
+                  ],
+                  "vocab": [
+                    "v_le_lit",
+                    "v_la_chaise"
                   ]
                 },
                 {
                   "type": "cloze",
-                  "text": "Lena und Paul nehmen Wohnung 2, ___ das Schlafzimmer ist sehr ruhig.",
-                  "answer": "denn",
-                  "translation": "Lena et Paul prennent l'appartement 2, car la chambre est très calme.",
-                  "hint": "Regarde dans le texte."
+                  "text": "Der Stuhl ist klein, aber ___.",
+                  "answer": "modern",
+                  "translation": "La chaise est petite, mais moderne.",
+                  "vocab": [
+                    "v_moderne",
+                    "v_la_chaise"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_nouveau",
+                "v_moderne"
               ]
             },
             {
               "type": "listening",
-              "context": "Tom, le voisin de Marie, parle de son appartement.",
-              "audioScript": "Hallo, ich bin Tom. Meine Wohnung ist alt, aber sehr hübsch. Das Wohnzimmer ist groß und hell, und das Schlafzimmer ist ruhig. Aber die Küche ist klein.",
+              "context": "Marie appelle le numéro de l'annonce.",
+              "passageTitle": "Quelle surprise !",
+              "audioScript": "Marie: Guten Tag, Frau Yilmaz! Haben Sie ein Bett?\nFrau Yilmaz: Ja! Es ist neu. Wo wohnen Sie?\nMarie: In Berlin, Lindenstraße acht.\nFrau Yilmaz: Lindenstraße acht? Ich auch!\nMarie: Oh! Sie sind die Mutter von Deniz!\nFrau Yilmaz: Ja! Kommen Sie, ich mache Tee!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Qu'est-ce qui est petit chez Tom ?",
-                  "answer": "La cuisine",
+                  "question": "Où habite Frau Yilmaz ?",
+                  "answer": "Dans le même immeuble que Marie",
                   "distractors": [
-                    "Le salon",
-                    "La chambre"
+                    "Dans une autre ville",
+                    "Au marché aux puces"
+                  ],
+                  "vocab": [
+                    "v_lappartement"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Das Bett ist ___.",
+                  "answer": "neu",
+                  "translation": "Le lit est neuf.",
+                  "vocab": [
+                    "v_nouveau",
+                    "v_le_lit"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Meine Wohnung ist alt, aber sehr hübsch.",
-                  "fr": "Mon appartement est ancien, mais très joli."
-                },
-                {
-                  "type": "dictation",
-                  "de": "Das Schlafzimmer ist ruhig.",
-                  "fr": "La chambre est calme."
+                  "fr": "Vous avez un lit ?",
+                  "de": "Haben Sie ein Bett?",
+                  "vocab": [
+                    "v_le_lit"
+                  ]
                 }
+              ],
+              "vocab": [
+                "v_le_lit",
+                "v_nouveau"
+              ]
+            },
+            {
+              "type": "dictation",
+              "fr": "Ma chambre est claire et propre.",
+              "de": "Mein Zimmer ist hell und sauber.",
+              "vocab": [
+                "v_propre",
+                "v_clair"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "La chaise est vieille, mais elle est confortable.",
+              "de": "Der Stuhl ist alt, aber er ist bequem.",
+              "altAnswers": [
+                "Der Stuhl ist alt, aber bequem."
+              ],
+              "vocab": [
+                "v_confortable",
+                "v_la_chaise"
               ]
             }
           ]
         },
         {
           "id": "de_a1_wohnen_l4",
-          "title": "Miete und Nachbarn — Loyer et voisins",
-          "grammar": [
-            "de_g_konnektoren"
-          ],
+          "title": "Die Nachbarn — Les voisins",
+          "kind": "apply",
           "newVocab": [
+            "v_le_voisin",
+            "v_letage",
+            "v_seul",
+            "v_ensemble",
             "v_le_loyer",
             "v_leuro",
-            "v_letage",
-            "v_le_balcon",
-            "v_le_quartier",
-            "v_le_voisin",
-            "v_seul",
-            "v_ensemble"
+            "v_le_quartier"
           ],
           "exercises": [
             {
-              "type": "vocabIntro",
+              "type": "scene",
+              "passageTitle": "Un thé chez Frau Yilmaz",
+              "context": "Frau Yilmaz a fait du thé. Elle sait tout sur l'immeuble.",
+              "passage": "Frau Yilmaz: Sie und Lena wohnen zusammen, ja?\nMarie: Ja, wir wohnen zusammen.\nMarie: Und Herr Meier? Wohnt er allein?\nFrau Yilmaz: Ja. Aber er hat Kaiser.\nMarie: Kaiser wohnt auch im ersten, im zweiten und im dritten Stock!\nFrau Yilmaz: Ja, Kaiser hat viele Nachbarn!",
+              "translation": "Lena et vous, vous habitez ensemble, n'est-ce pas ?\nOui, nous habitons ensemble.\nEt monsieur Meier ? Il habite seul ?\nOui. Mais il a Kaiser.\nKaiser habite aussi au premier, au deuxième et au troisième étage !\nOui, Kaiser a beaucoup de voisins !",
               "vocab": [
-                "v_le_loyer",
-                "v_leuro",
+                "v_ensemble",
+                "v_seul",
                 "v_letage",
-                "v_le_balcon"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Die Wohnung hat keinen Balkon, ___ sie ist sehr hell.",
-              "answer": "aber",
-              "choices": [
-                "aber",
-                "denn",
-                "oder"
+                "v_le_voisin"
               ],
-              "translation": "L'appartement n'a pas de balcon, mais il est très clair.",
-              "hint": "aber = mais",
-              "vocab": [
-                "v_le_balcon"
-              ]
-            },
-            {
-              "type": "vocabProd",
-              "vocab": [
-                "v_letage",
-                "v_le_balcon"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "L'appartement a un balcon, mais pas de jardin.",
-              "de": "Die Wohnung hat einen Balkon, aber keinen Garten.",
-              "altAnswers": [
-                "Die Wohnung hat einen Balkon, aber sie hat keinen Garten."
-              ],
-              "hint": "der Balkon, der Garten → accusatif",
-              "vocab": [
-                "v_le_balcon"
+              "marks": [
+                "ersten",
+                "zweiten",
+                "dritten",
+                "viele"
               ]
             },
             {
               "type": "vocabIntro",
               "vocab": [
-                "v_le_quartier",
                 "v_le_voisin",
+                "v_letage",
                 "v_seul",
                 "v_ensemble"
               ]
             },
             {
-              "type": "matching",
+              "type": "vocabIntro",
               "vocab": [
                 "v_le_loyer",
                 "v_leuro",
-                "v_le_quartier",
-                "v_le_voisin",
-                "v_seul",
-                "v_ensemble"
+                "v_le_quartier"
+              ]
+            },
+            {
+              "type": "tip",
+              "passageTitle": "im dritten Stock",
+              "text": "Pour dire l'étage, tu prends im et tu ajoutes -ten au chiffre : im zweiten, im vierten Stock. À retenir : im ersten, im dritten, im siebten et im achten Stock.",
+              "fr": "J'habite au troisième étage.\nTom habite au deuxième étage.",
+              "de": "Ich wohne im dritten Stock.\nTom wohnt im zweiten Stock.",
+              "vocab": [
+                "v_letage"
               ]
             },
             {
               "type": "cloze",
-              "text": "Lena und Paul wohnen ___.",
+              "text": "Lena und Marie wohnen ___.",
               "answer": "zusammen",
-              "translation": "Lena et Paul habitent ensemble.",
+              "translation": "Lena et Marie habitent ensemble.",
+              "choices": [
+                "zusammen",
+                "allein",
+                "nie"
+              ],
               "vocab": [
                 "v_ensemble"
               ]
             },
             {
               "type": "cloze",
-              "text": "Ich wohne allein, ___ ich habe eine Katze.",
-              "answer": "aber",
-              "translation": "J'habite seul, mais j'ai un chat.",
-              "vocab": [
-                "v_seul"
-              ]
-            },
-            {
-              "type": "cloze",
-              "text": "Mein ___ ist klein, aber sehr hübsch.",
-              "answer": "Viertel",
-              "altAnswers": [
-                "Stadtviertel",
-                "Stadtteil"
-              ],
-              "translation": "Mon quartier est petit, mais très joli.",
-              "vocab": [
-                "v_le_quartier"
-              ]
-            },
-            {
-              "type": "conjugation",
-              "verb": "mieten",
-              "person": 2,
-              "translation": "il loue",
-              "hint": "radical en -t : on ajoute -e- (comme er arbeitet)"
-            },
-            {
-              "type": "cloze",
-              "text": "Ich nehme die Wohnung, ___ das Viertel ist ruhig.",
-              "answer": "denn",
-              "choices": [
-                "denn",
-                "oder",
-                "aber"
-              ],
-              "translation": "Je prends l'appartement, car le quartier est calme.",
-              "hint": "denn = car. Après denn, l'ordre des mots ne change pas.",
-              "vocab": [
-                "v_le_quartier"
-              ]
-            },
-            {
-              "type": "translate",
-              "fr": "Ma voisine habite seule.",
-              "de": "Meine Nachbarin wohnt allein.",
-              "altAnswers": [
-                "Meine Nachbarin wohnt alleine.",
-                "Meine Nachbarin lebt allein.",
-                "Meine Nachbarin lebt alleine."
-              ],
+              "text": "Herr Meier ist mein ___.",
+              "answer": "Nachbar",
+              "translation": "Monsieur Meier est mon voisin.",
               "vocab": [
                 "v_le_voisin"
               ]
             },
             {
-              "type": "errorCorrection",
-              "text": "Paul wohnt allein, aber am Sonntag seine Eltern kommen.",
-              "answer": "Paul wohnt allein, aber am Sonntag kommen seine Eltern.",
-              "distractors": [
-                "Paul wohnt allein, aber kommen am Sonntag seine Eltern.",
-                "Paul wohnt allein, aber am Sonntag kommt seine Eltern."
+              "type": "wordOrder",
+              "fr": "J'habite seul, mais j'ai un chat",
+              "de": "Ich wohne allein, aber ich habe eine Katze",
+              "altAnswers": [
+                "Ich wohne allein, aber eine Katze habe ich"
               ],
-              "translation": "Paul habite seul, mais dimanche, ses parents viennent le voir.",
-              "hint": "aber ne compte pas : « am Sonntag » est en position 1, le verbe vient juste après.",
               "vocab": [
                 "v_seul"
               ]
             },
             {
-              "type": "wordOrder",
-              "de": "Wir möchten eine Wohnung mit Balkon oder Garten.",
-              "fr": "Nous voudrions un appartement avec balcon ou jardin.",
-              "vocab": [
-                "v_le_balcon"
-              ]
-            },
-            {
               "type": "reading",
-              "context": "Lena et Paul vont habiter ensemble. Voici l'annonce de leur nouvel appartement.",
-              "passageTitle": "Wohnung in Berlin-Pankow",
-              "passage": "3 Zimmer, Küche, Bad, Balkon\n4. Stock, 78 m²\nDie Wohnung ist alt, aber die Küche und das Bad sind neu.\nDas Viertel ist ruhig und hübsch.\nMiete: 950 Euro\nKontakt: Frau Schmidt, Tel. 030 2814 7765",
+              "context": "Anna veut des nouvelles de ta chambre. Réponds-lui.",
+              "passageTitle": "Anna est curieuse",
+              "passage": "Hallo, Marie!\nWie ist dein Zimmer? Ist es groß?\nHast du ein Bett und einen Schrank?\nUnd wie ist das Viertel?",
               "questions": [
                 {
-                  "type": "mcSentence",
-                  "question": "Qu'est-ce qui est neuf dans l'appartement ?",
-                  "answer": "La cuisine et la salle de bains",
-                  "distractors": [
-                    "Le balcon et le salon",
-                    "Tout l'appartement"
-                  ]
-                },
-                {
-                  "type": "cloze",
-                  "text": "Die Miete ist ___ Euro.",
-                  "answer": "neunhundertfünfzig",
+                  "type": "translate",
+                  "fr": "Ma chambre est petite, mais claire.",
+                  "de": "Mein Zimmer ist klein, aber hell.",
                   "altAnswers": [
-                    "950"
+                    "Mein Zimmer ist klein, aber es ist hell."
                   ],
-                  "translation": "Le loyer est de 950 euros.",
-                  "hint": "Écris le nombre en lettres si tu peux.",
                   "vocab": [
-                    "v_le_loyer"
+                    "v_petit",
+                    "v_clair"
                   ]
                 },
                 {
                   "type": "translate",
-                  "fr": "Le quartier est calme et joli.",
-                  "de": "Das Viertel ist ruhig und hübsch.",
+                  "fr": "J'ai un lit, mais je n'ai pas d'armoire.",
+                  "de": "Ich habe ein Bett, aber ich habe keinen Schrank.",
                   "altAnswers": [
-                    "Das Viertel ist ruhig und schön.",
-                    "Das Stadtviertel ist ruhig und hübsch.",
-                    "Das Stadtviertel ist ruhig und schön.",
-                    "Der Stadtteil ist ruhig und hübsch.",
-                    "Der Stadtteil ist ruhig und schön."
+                    "Ich habe ein Bett, aber keinen Schrank."
                   ],
-                  "hint": "Regarde dans le texte.",
                   "vocab": [
-                    "v_le_quartier"
+                    "v_larmoire",
+                    "v_le_lit"
+                  ]
+                },
+                {
+                  "type": "translate",
+                  "fr": "Le quartier est très calme.",
+                  "de": "Das Viertel ist sehr ruhig.",
+                  "vocab": [
+                    "v_le_quartier",
+                    "v_calme"
                   ]
                 }
+              ],
+              "vocab": [
+                "v_la_chambre",
+                "v_le_quartier"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Un lit dans l'escalier",
+              "context": "Tom et toi, vous montez le lit de Frau Yilmaz. Tom a posé son côté pour manger une pomme. Herr Meier arrive.",
+              "turns": [
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Madame Laurent ! Qu'est-ce que c'est ?",
+                    "de": "Frau Laurent! Was ist das?"
+                  },
+                  "task": "C'est ton lit. Dis-le.",
+                  "typed": {
+                    "fr": "C'est mon lit.",
+                    "de": "Das ist mein Bett.",
+                    "altAnswers": [
+                      "Mein Bett.",
+                      "Ein Bett.",
+                      "Das ist ein Bett.",
+                      "Es ist mein Bett."
+                    ],
+                    "reaction": {
+                      "fr": "Un lit ? Le soir ?",
+                      "de": "Ein Bett? Am Abend?",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Qu'est-ce que c'est ?",
+                      "de": "Entschuldigung? Was ist das?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Le lit est grand !",
+                    "de": "Das Bett ist groß!"
+                  },
+                  "task": "Réponds : la porte aussi est grande.",
+                  "options": [
+                    {
+                      "fr": "Oui, mais la porte aussi est grande.",
+                      "de": "Ja, aber die Tür ist auch groß.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Hum. Oui.",
+                        "de": "Hm. Ja.",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui, mais la porte est très petite.",
+                      "de": "Ja, aber die Tür ist sehr klein.",
+                      "reaction": {
+                        "fr": "Petite ? C'est un problème !",
+                        "de": "Klein? Das ist ein Problem!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Oui, ou la porte aussi est grande.",
+                      "de": "Ja, oder die Tür ist auch groß.",
+                      "reaction": {
+                        "fr": "« Ou » ? Non : « mais » !",
+                        "de": "„Oder“? Nein: „aber“!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Vous êtes seule ?",
+                    "de": "Sind Sie allein?"
+                  },
+                  "task": "Dis que non, Tom est là aussi.",
+                  "options": [
+                    {
+                      "fr": "Non, Tom est là aussi.",
+                      "de": "Nein, Tom ist auch hier.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Tom ? Il mange !",
+                        "de": "Tom? Tom isst!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Non, Tom est seul.",
+                      "de": "Nein, Tom ist allein.",
+                      "reaction": {
+                        "fr": "Tom est seul ? Et vous ?",
+                        "de": "Tom ist allein? Und Sie?",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Non, je suis ensemble.",
+                      "de": "Nein, ich bin zusammen.",
+                      "reaction": {
+                        "fr": "Vous êtes… « ensemble » ?",
+                        "de": "Sie sind … „zusammen“?",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Herr Meier",
+                  "line": {
+                    "fr": "Et pas de musique le soir !",
+                    "de": "Und keine Musik am Abend!"
+                  },
+                  "task": "Rassure-le : tu ne chantes jamais.",
+                  "typed": {
+                    "fr": "Je ne chante jamais.",
+                    "de": "Ich singe nie.",
+                    "altAnswers": [
+                      "Nein, ich singe nie.",
+                      "Ich singe nie am Abend.",
+                      "Ich singe am Abend nie.",
+                      "Am Abend singe ich nie.",
+                      "Nein, ich singe nie am Abend.",
+                      "Ich singe niemals.",
+                      "Nein, ich singe niemals.",
+                      "Kein Problem, ich singe nie.",
+                      "Nein, nie."
+                    ],
+                    "reaction": {
+                      "fr": "Vous, non. Mais Lena, si !",
+                      "de": "Sie nicht. Aber Lena!",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Vous chantez ?",
+                      "de": "Entschuldigung? Singen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                }
+              ],
+              "vocab": [
+                "v_le_lit",
+                "v_seul"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "de_a1_wohnen_treff",
+          "title": "Treffpunkt",
+          "kind": "checkpoint",
+          "newVocab": [],
+          "exercises": [
+            {
+              "type": "scene",
+              "passageTitle": "La nouvelle chambre",
+              "context": "Marie a tout installé. Elle montre sa chambre à Lena et à Tom.",
+              "passage": "Marie: Das ist mein Zimmer! Es ist klein, aber sehr hübsch.\nLena: Du hast ein Bett, ein Regal und einen Schrank!\nTom: Und wo ist der Stuhl?\nMarie: Der Stuhl ist im Wohnzimmer. Kaiser braucht einen Stuhl.\nMarie: Aber ich habe keine Lampe. Am Abend ist es hier nicht hell.\nTom: Kein Problem! Wir essen in der Küche!",
+              "translation": "Voici ma chambre ! Elle est petite, mais très jolie.\nTu as un lit, une étagère et une armoire !\nEt où est la chaise ?\nLa chaise est dans le salon. Kaiser a besoin d'une chaise.\nMais je n'ai pas de lampe. Le soir, il ne fait pas clair ici.\nPas de problème ! On mange dans la cuisine !"
+            },
+            {
+              "type": "mcSentence",
+              "question": "Qu'est-ce qui manque encore dans la chambre de Marie ?",
+              "answer": "Une lampe",
+              "distractors": [
+                "Un lit",
+                "Une armoire"
+              ],
+              "vocab": [
+                "v_la_lampe"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Mein Zimmer ist klein, ___ hübsch.",
+              "answer": "aber",
+              "translation": "Ma chambre est petite, mais jolie.",
+              "vocab": [
+                "v_petit",
+                "v_joli"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie ___ eine Lampe.",
+              "answer": "braucht",
+              "translation": "Marie a besoin d'une lampe.",
+              "vocab": [
+                "v_avoir_besoin_de",
+                "v_la_lampe"
+              ]
+            },
+            {
+              "type": "cloze",
+              "text": "Marie trinkt Kaffee, ___ sie ist müde.",
+              "answer": "denn",
+              "translation": "Marie boit du café, car elle est fatiguée.",
+              "choices": [
+                "denn",
+                "oder",
+                "wann"
+              ],
+              "vocab": [
+                "v_le_cafe"
+              ]
+            },
+            {
+              "type": "errorCorrection",
+              "text": "Ich brauche ein Stuhl.",
+              "answer": "Ich brauche einen Stuhl.",
+              "distractors": [
+                "Ich brauche eine Stuhl.",
+                "Ich brauchen einen Stuhl."
+              ],
+              "translation": "J'ai besoin d'une chaise.",
+              "vocab": [
+                "v_la_chaise",
+                "v_avoir_besoin_de"
+              ]
+            },
+            {
+              "type": "wordOrder",
+              "fr": "Madame Yilmaz habite au premier étage",
+              "de": "Frau Yilmaz wohnt im ersten Stock",
+              "altAnswers": [
+                "Im ersten Stock wohnt Frau Yilmaz"
+              ],
+              "vocab": [
+                "v_letage"
               ]
             },
             {
               "type": "listening",
-              "context": "Marie parle de son voisin Tom.",
-              "audioScript": "Mein Nachbar heißt Tom. Er kommt aus Hamburg. Er wohnt allein, aber er hat einen Hund. Am Samstag essen wir zusammen.",
+              "context": "Anna appelle pour une petite annonce.",
+              "passageTitle": "Anna cherche un appartement",
+              "audioScript": "Anna: Guten Tag! Ist die Wohnung groß?\nEin Mann: Nein, sie hat zwei Zimmer. Aber sie ist hell.\nAnna: Und die Miete?\nEin Mann: Achthundert Euro.\nAnna: Ist das Viertel ruhig?\nEin Mann: Ruhig? Nein. Aber es ist modern!",
               "questions": [
                 {
                   "type": "mcSentence",
-                  "question": "Que font Marie et Tom samedi ?",
-                  "answer": "Ils mangent ensemble.",
+                  "question": "Le loyer est de combien ?",
+                  "answer": "800 euros",
                   "distractors": [
-                    "Ils cherchent un appartement.",
-                    "Ils achètent un chien."
+                    "80 euros",
+                    "900 euros"
+                  ],
+                  "vocab": [
+                    "v_le_loyer",
+                    "v_leuro"
+                  ]
+                },
+                {
+                  "type": "cloze",
+                  "text": "Die Wohnung ist nicht groß, aber ___.",
+                  "answer": "hell",
+                  "translation": "L'appartement n'est pas grand, mais il est clair.",
+                  "vocab": [
+                    "v_clair",
+                    "v_lappartement"
                   ]
                 },
                 {
                   "type": "dictation",
-                  "de": "Er wohnt allein, aber er hat einen Hund.",
-                  "fr": "Il habite seul, mais il a un chien."
+                  "fr": "Le quartier est calme ?",
+                  "de": "Ist das Viertel ruhig?",
+                  "vocab": [
+                    "v_le_quartier",
+                    "v_calme"
+                  ]
+                }
+              ],
+              "vocab": [
+                "v_le_loyer",
+                "v_le_quartier"
+              ]
+            },
+            {
+              "type": "translate",
+              "fr": "Le salon est grand et moderne.",
+              "de": "Das Wohnzimmer ist groß und modern.",
+              "vocab": [
+                "v_le_salon",
+                "v_moderne"
+              ]
+            },
+            {
+              "type": "roleplay",
+              "role": "Marie",
+              "passageTitle": "Frau Yilmaz passe te voir",
+              "context": "Frau Yilmaz monte au troisième étage, une grosse théière à la main.",
+              "turns": [
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Bonjour ! C'est votre chambre ?",
+                    "de": "Guten Tag! Ist das Ihr Zimmer?"
+                  },
+                  "task": "Dis que oui : elle est petite, mais calme.",
+                  "options": [
+                    {
+                      "fr": "Oui. Elle est petite, mais calme.",
+                      "de": "Ja. Es ist klein, aber ruhig.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Et très jolie !",
+                        "de": "Und sehr hübsch!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Oui. « Il » est petit, mais calme.",
+                      "de": "Ja. Er ist klein, aber ruhig.",
+                      "reaction": {
+                        "fr": "« Er » ? On dit das Zimmer, donc « es » !",
+                        "de": "„Er“? Das Zimmer: „es“!",
+                        "mood": "thinking"
+                      }
+                    },
+                    {
+                      "fr": "Oui. Elle est sale, mais petite.",
+                      "de": "Ja. Es ist schmutzig, aber klein.",
+                      "reaction": {
+                        "fr": "Sale ? Non, elle est très propre !",
+                        "de": "Schmutzig? Nein, es ist sehr sauber!",
+                        "mood": "oops"
+                      }
+                    }
+                  ]
                 },
                 {
-                  "type": "dictation",
-                  "de": "Am Samstag essen wir zusammen.",
-                  "fr": "Samedi, nous mangeons ensemble."
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "De quoi avez-vous besoin ?",
+                    "de": "Was brauchen Sie?"
+                  },
+                  "task": "Tu as besoin d'une lampe.",
+                  "typed": {
+                    "fr": "J'ai besoin d'une lampe.",
+                    "de": "Ich brauche eine Lampe.",
+                    "altAnswers": [
+                      "Eine Lampe.",
+                      "Eine Lampe, bitte.",
+                      "Ich brauche eine Lampe, bitte.",
+                      "Eine Lampe brauche ich."
+                    ],
+                    "reaction": {
+                      "fr": "Une lampe ? Hum…",
+                      "de": "Eine Lampe? Hm …",
+                      "mood": "thinking"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? De quoi avez-vous besoin ?",
+                      "de": "Entschuldigung? Was brauchen Sie?",
+                      "mood": "thinking"
+                    }
+                  }
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Et où est la chaise ?",
+                    "de": "Und wo ist der Stuhl?"
+                  },
+                  "task": "Avoue : c'est Kaiser qui a la chaise.",
+                  "options": [
+                    {
+                      "fr": "C'est Kaiser qui a la chaise.",
+                      "de": "Kaiser hat den Stuhl.",
+                      "correct": true,
+                      "reaction": {
+                        "fr": "Oh non, Kaiser !",
+                        "de": "Oh nein, Kaiser!",
+                        "mood": "happy"
+                      }
+                    },
+                    {
+                      "fr": "Kaiser est la chaise.",
+                      "de": "Kaiser ist der Stuhl.",
+                      "reaction": {
+                        "fr": "Kaiser est… une chaise ?!",
+                        "de": "Kaiser ist … ein Stuhl?!",
+                        "mood": "oops"
+                      }
+                    },
+                    {
+                      "fr": "Kaiser a la chaise.",
+                      "de": "Kaiser hat der Stuhl.",
+                      "reaction": {
+                        "fr": "« Der » Stuhl ? DEN Stuhl !",
+                        "de": "„Der“ Stuhl? DEN Stuhl!",
+                        "mood": "thinking"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "speaker": "Frau Yilmaz",
+                  "line": {
+                    "fr": "Vous voulez du thé ou du café ?",
+                    "de": "Möchten Sie Tee oder Kaffee?"
+                  },
+                  "task": "Demande poliment du thé.",
+                  "typed": {
+                    "fr": "Je voudrais du thé, s'il vous plaît.",
+                    "de": "Ich möchte Tee, bitte.",
+                    "altAnswers": [
+                      "Tee, bitte.",
+                      "Ich möchte bitte Tee.",
+                      "Ich möchte einen Tee, bitte.",
+                      "Einen Tee, bitte.",
+                      "Ich nehme Tee.",
+                      "Ich nehme Tee, bitte.",
+                      "Ich möchte Tee.",
+                      "Ich möchte einen Tee.",
+                      "Ich möchte bitte einen Tee.",
+                      "Ich nehme einen Tee, bitte.",
+                      "Ich nehme bitte Tee.",
+                      "Ich möchte Tee trinken.",
+                      "Ich möchte bitte Tee trinken.",
+                      "Ich hätte gern Tee, bitte.",
+                      "Ich hätte gerne Tee, bitte.",
+                      "Ich hätte gern einen Tee, bitte.",
+                      "Ich hätte gerne einen Tee, bitte."
+                    ],
+                    "reaction": {
+                      "fr": "Voilà ! Je n'ai pas de café.",
+                      "de": "Hier, bitte! Ich habe keinen Kaffee.",
+                      "mood": "wave"
+                    },
+                    "wrongReaction": {
+                      "fr": "Pardon ? Du thé ?",
+                      "de": "Entschuldigung? Tee?",
+                      "mood": "thinking"
+                    }
+                  }
                 }
+              ],
+              "vocab": [
+                "v_la_chambre",
+                "v_la_lampe"
               ]
+            },
+            {
+              "type": "scene",
+              "passageTitle": "Pour Marie",
+              "context": "Le soir, il y a quelque chose devant la porte : une vieille lampe, avec un petit papier.",
+              "passage": "Lena: Marie! Hier ist eine Lampe!\nMarie: Sie ist alt, aber sehr hübsch!\nLena: Und hier: „Für Marie.“\nMarie: Tom! Danke!\nTom: Ich? Nein! Ich brauche auch eine Lampe!\nMarie: Und wer war das?",
+              "translation": "Marie ! Il y a une lampe ici !\nElle est vieille, mais très jolie !\nEt là : « Pour Marie. »\nTom ! Merci !\nMoi ? Non ! Moi aussi, j'ai besoin d'une lampe !\nC'était qui, alors ?"
             }
           ]
         }
