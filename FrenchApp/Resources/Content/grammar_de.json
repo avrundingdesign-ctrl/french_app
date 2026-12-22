@@ -4,431 +4,1574 @@
       "id": "de_g_sein",
       "title": "Le verbe « sein » et les pronoms personnels",
       "level": "A1",
-      "explanation": "**sein** (être) est le verbe le plus important — et le plus irrégulier : **ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie sind**.\n\nLes pronoms : **ich** (je), **du** (tu), **er/sie/es** (il/elle + neutre), **wir** (nous), **ihr** (vous, pluriel familier), **sie/Sie** (ils/elles — et **Sie** avec majuscule : vous de politesse).\n\nContrairement au français, le pronom est **toujours obligatoire** : on dit « ich bin », jamais « bin » tout seul.",
+      "explanation": "**sein** veut dire « être ». C'est le verbe le plus important de l'allemand, et il est complètement irrégulier : apprends ses formes par cœur, comme un tout.\n\nAvec sein, tu dis **qui** est quelqu'un, **comment** il est ou se sent, et **où** il est.",
       "examples": [
         {
-          "de": "Ich bin Anna.",
-          "fr": "Je suis Anna."
+          "de": "Ich bin hier.",
+          "fr": "Je suis ici."
         },
         {
-          "de": "Du bist nett.",
-          "fr": "Tu es gentil."
+          "de": "Bist du müde, Tom?",
+          "fr": "Tu es fatigué, Tom ?"
         },
         {
-          "de": "Wir sind hier.",
-          "fr": "Nous sommes ici."
+          "de": "Sie ist sehr müde.",
+          "fr": "Elle est très fatiguée."
+        },
+        {
+          "de": "Lena und Marie sind hier.",
+          "fr": "Lena et Marie sont ici."
+        },
+        {
+          "de": "Wir sind sehr froh.",
+          "fr": "Nous sommes très contents."
+        },
+        {
+          "de": "Seid ihr müde?",
+          "fr": "Vous êtes fatigués ? (à plusieurs amis)"
+        },
+        {
+          "de": "Guten Tag! Sind Sie Herr Meier?",
+          "fr": "Bonjour ! Vous êtes Monsieur Meier ?"
         }
       ],
-      "typicalMistake": "Attention au vouvoiement : **Sie** (avec majuscule) + verbe au pluriel — « Sind Sie Herr Meier? », pas « Bist du Herr Meier? » avec un inconnu.",
+      "typicalMistake": "*Wir ist hier.* — chaque personne a sa forme : Wir **sind** hier.\n*Ist sehr müde.* — le pronom ne disparaît jamais : **Sie ist** sehr müde.\n*Bist Sie Herr Meier?* — avec Sie, toujours sind : **Sind Sie** Herr Meier?",
       "verbTables": [
         "sein"
       ],
-      "opensAfter": "de_a1_u1_l1"
+      "opensAfter": "de_a1_u1_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Chaque personne a sa forme. Les petits mots devant le verbe (ich, du, er …) s'appellent les **pronoms personnels**.",
+          "table": {
+            "headers": [
+              "Allemand",
+              "Français"
+            ],
+            "rows": [
+              [
+                "ich **bin**",
+                "je suis"
+              ],
+              [
+                "du **bist**",
+                "tu es"
+              ],
+              [
+                "er / sie / es **ist**",
+                "il / elle est"
+              ],
+              [
+                "wir **sind**",
+                "nous sommes"
+              ],
+              [
+                "ihr **seid**",
+                "vous êtes (plusieurs amis)"
+              ],
+              [
+                "sie **sind**",
+                "ils / elles sont"
+              ],
+              [
+                "Sie **sind**",
+                "vous êtes (politesse)"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Qui** : Ich **bin** Marie. (Je suis Marie.)\n- **Comment** : Lena **ist** müde. (Lena est fatiguée.)\n- **Où** : Wir **sind** hier. (Nous sommes ici.)\n- **Avec un nom** : Tom **ist** hier. – Lena und Tom **sind** hier. « Lena et moi », c'est wir : Lena und ich **sind** hier.\n- **Question** : le verbe passe devant : **Bist** du müde? (Tu es fatigué ?) – **Sind** Sie Herr Meier? (Vous êtes Monsieur Meier ?)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **sie a trois sens** : sie ist = elle est ; sie sind = ils / elles sont ; **Sie** sind, avec majuscule = vous êtes.\n- **« Vous » a deux traductions** : **Sie** quand tu vouvoies, **ihr** quand tu parles à plusieurs personnes que tu tutoies : Lena, Tom, **seid** ihr hier?\n- **es** remplace un nom neutre. (Voir la station « der, die, das : le genre des noms ».)\n- Le pronom est obligatoire, comme en français : **Sie** ist müde. (Elle est fatiguée.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Après sein, l'adjectif ne change jamais : Er ist **müde**. – Sie ist **müde**. – Wir sind **müde**. Pas de -e, pas de -s.\n- « Moi, je … » se dit simplement **ich**, et « Et toi ? » **Und du?** : Ich bin Marie. Und du? Seule exception pour l'instant : Wie geht es dir? – Gut. Und **dir**? (Comment vas-tu ? – Bien. Et toi ?)"
+        }
+      ]
     },
     {
       "id": "de_g_praesens_schwach",
       "title": "Le présent des verbes réguliers",
       "level": "A1",
-      "explanation": "On prend le radical (l'infinitif sans **-en**) et on ajoute les terminaisons : **-e, -st, -t, -en, -t, -en**.\n\n*wohnen* → ich wohn**e**, du wohn**st**, er wohn**t**, wir wohn**en**, ihr wohn**t**, sie wohn**en**.\n\nSi le radical se termine par **-t** ou **-d**, on insère un **e** : du arbeit**est**, er arbeit**et**.",
+      "explanation": "La plupart des verbes allemands sont **réguliers** : ils prennent toujours les mêmes terminaisons. Bonne nouvelle : il n'y a qu'une seule série, pas trois groupes comme en français.\n\nAvec le présent, tu dis ce que tu fais **maintenant**, **d'habitude** ou **bientôt**.",
       "examples": [
         {
-          "de": "Ich wohne in Paris.",
-          "fr": "J'habite à Paris."
+          "de": "Marie arbeitet in Berlin.",
+          "fr": "Marie travaille à Berlin."
         },
         {
-          "de": "Du lernst Deutsch.",
-          "fr": "Tu apprends l'allemand."
+          "de": "Mein Bruder wohnt in Lyon.",
+          "fr": "Mon frère habite à Lyon."
         },
         {
-          "de": "Er arbeitet viel.",
-          "fr": "Il travaille beaucoup."
+          "de": "Warum lernst du Deutsch?",
+          "fr": "Pourquoi est-ce que tu apprends l'allemand ?"
+        },
+        {
+          "de": "Spielst du Tennis?",
+          "fr": "Tu joues au tennis ?"
+        },
+        {
+          "de": "Tom kocht heute Fisch.",
+          "fr": "Aujourd'hui, Tom cuisine du poisson."
+        },
+        {
+          "de": "Wir hören Musik.",
+          "fr": "Nous écoutons de la musique."
+        },
+        {
+          "de": "Arbeitet ihr am Samstag?",
+          "fr": "Vous travaillez samedi ? (à plusieurs amis)"
         }
       ],
-      "typicalMistake": "Ne pas oublier le **-t** à la 3e personne : « er wohnt », pas « er wohne ». En français « il habite » n'a pas de consonne finale audible — en allemand, si !",
+      "typicalMistake": "*Er wohne in Lyon.* — avec er, la terminaison est -t : Er **wohnt** in Lyon.\n*Du arbeitst viel.* — après -t, ajoute un e : Du **arbeitest** viel.\n*Ich bin kochen.* — « en train de » ne se traduit pas : Ich **koche**.",
       "verbTables": [
         "wohnen",
         "lernen",
         "arbeiten"
       ],
-      "opensAfter": "de_a1_u4_l1"
+      "opensAfter": "de_a1_u4_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Enlève **-en** à l'infinitif (la forme du dictionnaire). Il reste le **radical** : wohnen → wohn-. Ajoute ensuite la terminaison.",
+          "table": {
+            "headers": [
+              "",
+              "wohnen (habiter)",
+              "arbeiten (travailler)"
+            ],
+            "rows": [
+              [
+                "ich",
+                "wohn**e**",
+                "arbeit**e**"
+              ],
+              [
+                "du",
+                "wohn**st**",
+                "arbeit**est**"
+              ],
+              [
+                "er / sie / es",
+                "wohn**t**",
+                "arbeit**et**"
+              ],
+              [
+                "wir",
+                "wohn**en**",
+                "arbeit**en**"
+              ],
+              [
+                "ihr",
+                "wohn**t**",
+                "arbeit**et**"
+              ],
+              [
+                "sie / Sie",
+                "wohn**en**",
+                "arbeit**en**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Maintenant** : Was **suchst** du? (Qu'est-ce que tu cherches ?)\n- **D'habitude** : Am Abend **lernt** Marie Deutsch. (Le soir, Marie apprend l'allemand.)\n- **Bientôt**, avec un mot de temps : Morgen **arbeite** ich. (Demain, je travaille.)\n- **Avec un nom** : une personne = er / sie, plusieurs = sie : Mein Bruder **wohnt** in Lyon. – Meine Eltern **wohnen** in Lyon.\n- Ces verbes marchent tous ainsi : lernen (apprendre), kochen (cuisiner), hören (écouter), lieben (aimer) → er liebt, suchen (chercher), spielen (jouer)."
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Radical en -t ou -d** : on ajoute un **e**, sinon c'est imprononçable : du arbeit**e**st, er arbeit**e**t, ihr arbeit**e**t.\n- **Radical en -s, -ß ou -z** : avec du, seulement **-t** : du tanz**t** (tu danses), du heiß**t** (tu t'appelles).\n- **er** et **ihr** ont la même terminaison ; **wir**, **sie** et **Sie** ont la forme de l'infinitif.\n- Certains verbes changent aussi de voyelle. (Voir la station « Verbes forts : du fährst, er isst ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Habite », « habites » et « habitent » se prononcent pareil. En allemand, **toutes** les terminaisons s'entendent : prononce bien le -st et le -t.\n- « Je cuisine » et « je suis en train de cuisiner » : une seule forme, Ich **koche**."
+        }
+      ]
     },
     {
       "id": "de_g_heissen",
       "title": "Se présenter : heißen, kommen, wohnen",
       "level": "A1",
-      "explanation": "Trois verbes pour se présenter :\n\n**heißen** (s'appeler) : Ich heiße Paul. Wie heißt du ?\n**kommen aus** (venir de) : Ich komme aus Frankreich.\n**wohnen in** (habiter à) : Ich wohne in Lyon.\n\nAttention : *heißen* se termine en **-ß**, donc du heiß**t** (pas « heißst »).",
+      "explanation": "Avec trois verbes, tu peux déjà te présenter : **heißen** (s'appeler), **kommen** (venir) et **wohnen** (habiter).\n\nTu donnes ton nom, tu dis d'où tu viens et où tu habites, et tu poses les mêmes questions aux autres.",
       "examples": [
         {
           "de": "Wie heißt du?",
           "fr": "Comment t'appelles-tu ?"
         },
         {
-          "de": "Ich komme aus Frankreich.",
-          "fr": "Je viens de France."
+          "de": "Ich heiße Marie.",
+          "fr": "Je m'appelle Marie."
         },
         {
-          "de": "Sie wohnt in Berlin.",
-          "fr": "Elle habite à Berlin."
+          "de": "Woher kommst du?",
+          "fr": "D'où viens-tu ?"
+        },
+        {
+          "de": "Ich komme aus Frankreich, aus Lyon.",
+          "fr": "Je viens de France, de Lyon."
+        },
+        {
+          "de": "Tom und Lena wohnen hier.",
+          "fr": "Tom et Lena habitent ici."
+        },
+        {
+          "de": "Wo wohnen Sie, Herr Meier?",
+          "fr": "Où habitez-vous, Monsieur Meier ?"
         }
       ],
-      "typicalMistake": "En allemand, pas de pronom réfléchi : « ich heiße », littéralement « je m'appelle » **sans** le « me ». Ne pas dire « ich mich heiße ».",
+      "typicalMistake": "*Ich mich heiße Marie.* — pas de « me » : **Ich heiße** Marie.\n*Du heißst Tom.* — après ß, seulement -t : Du **heißt** Tom.\n*Ich komme von Frankreich.* — pour l'origine, aus : Ich komme **aus** Frankreich.",
       "verbTables": [
         "heißen",
         "kommen"
       ],
-      "opensAfter": "de_a1_u1_l2"
+      "opensAfter": "de_a1_u1_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Les trois verbes prennent les mêmes terminaisons. (Voir la station « Le présent des verbes réguliers ».)",
+          "table": {
+            "headers": [
+              "",
+              "heißen",
+              "kommen",
+              "wohnen"
+            ],
+            "rows": [
+              [
+                "ich",
+                "**heiße**",
+                "**komme**",
+                "**wohne**"
+              ],
+              [
+                "du",
+                "**heißt**",
+                "**kommst**",
+                "**wohnst**"
+              ],
+              [
+                "er / sie",
+                "**heißt**",
+                "**kommt**",
+                "**wohnt**"
+              ],
+              [
+                "wir",
+                "**heißen**",
+                "**kommen**",
+                "**wohnen**"
+              ],
+              [
+                "ihr",
+                "**heißt**",
+                "**kommt**",
+                "**wohnt**"
+              ],
+              [
+                "sie / Sie",
+                "**heißen**",
+                "**kommen**",
+                "**wohnen**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Ton nom** : Ich **heiße** Marie. (Je m'appelle Marie.) Question : **Wie** heißt du? (Comment t'appelles-tu ?)\n- **D'où tu viens** : kommen **aus** + ville ou pays : Ich komme **aus** Frankreich. (Je viens de France.) Question : **Woher** kommst du?\n- **Où tu habites** : wohnen **in** + ville : Ich wohne **in** Berlin. (J'habite à Berlin.) Question : **Wo** wohnst du?\n- **Vouvoiement** : Wie heißen **Sie**? – Wo wohnen **Sie**?\n- **Dans la question**, le verbe vient juste après wie, woher ou wo : Wie **heißt** sie? (Comment s'appelle-t-elle ?) – Wo **wohnt** Tom?"
+        },
+        {
+          "title": "Particularités",
+          "text": "- Le radical **heiß-** finit déjà par le son « s ». Avec du, on ajoute donc seulement **-t** : du **heißt**, comme er **heißt**.\n- La lettre **ß** se prononce « ss ». Ce n'est pas un b !\n- Deux informations sur la même personne ? Tu n'as pas besoin de répéter le pronom : Er heißt Tom **und kommt** aus Hamburg.\n- Pour ton nom, tu peux aussi dire : Ich **bin** Marie."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « **Je m'**appelle » a deux pronoms, l'allemand un seul : **ich** heiße. Le « me, te, se » ne se traduit pas.\n- « **à** Berlin » = **in** Berlin, « **de** France » = **aus** Frankreich. La plupart des pays n'ont pas d'article : Frankreich (la France).\n- « Tu t'appelles comment ? » : en allemand, le mot interrogatif se met devant : **Wie** heißt du?"
+        }
+      ]
     },
     {
       "id": "de_g_wfragen",
       "title": "Les questions en W",
       "level": "A1",
-      "explanation": "Les mots interrogatifs commencent presque tous par **W** : **wer** (qui), **was** (que/quoi), **wie** (comment), **wo** (où), **woher** (d'où), **wann** (quand), **warum** (pourquoi), **wie viel** (combien).\n\nStructure : **mot en W + verbe + sujet** — « Wo wohnst du? » (Où habites-tu ?). Le verbe reste en deuxième position.",
+      "explanation": "Pour demander un nom, un lieu ou une raison, tu commences par un **mot interrogatif**. En allemand, ces mots commencent par **W** : wer, was, wo …\n\nEnsuite, un seul ordre à retenir : **mot en W + verbe + sujet**.",
       "examples": [
         {
-          "de": "Wo wohnst du?",
-          "fr": "Où habites-tu ?"
+          "de": "Wer ist das?",
+          "fr": "Qui est-ce ?"
         },
         {
-          "de": "Woher kommen Sie?",
-          "fr": "D'où venez-vous ?"
+          "de": "Was machst du heute Abend?",
+          "fr": "Qu'est-ce que tu fais ce soir ?"
         },
         {
-          "de": "Was machst du heute?",
-          "fr": "Que fais-tu aujourd'hui ?"
+          "de": "Wie heißt deine Mutter?",
+          "fr": "Comment s'appelle ta mère ?"
+        },
+        {
+          "de": "Woher kommst du?",
+          "fr": "D'où viens-tu ?"
+        },
+        {
+          "de": "Wann kommst du nach Hause?",
+          "fr": "Quand est-ce que tu rentres à la maison ?"
+        },
+        {
+          "de": "Warum lernst du Deutsch?",
+          "fr": "Pourquoi est-ce que tu apprends l'allemand ?"
+        },
+        {
+          "de": "Wie viel kostet das?",
+          "fr": "Combien ça coûte ?"
         }
       ],
-      "typicalMistake": "Ne pas confondre **wer** (qui) et **wo** (où) — c'est trompeur ! « Wer ist das? » = « Qui est-ce ? », « Wo bist du? » = « Où es-tu ? ».",
-      "opensAfter": "de_a1_u1_l3"
+      "typicalMistake": "*Wo du wohnst?* — le verbe vient avant le sujet : Wo **wohnst du**?\n*Wer ist Tom? – Er ist hier.* — « où » = wo : **Wo** ist Tom?\n*Wo kommst du?* — « d'où » = woher : **Woher** kommst du?",
+      "opensAfter": "de_a1_u1_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Voici les huit mots à connaître. Le w se prononce « v », comme dans « wagon ».",
+          "table": {
+            "headers": [
+              "Allemand",
+              "Français"
+            ],
+            "rows": [
+              [
+                "**wer?**",
+                "qui ?"
+              ],
+              [
+                "**was?**",
+                "que ? quoi ?"
+              ],
+              [
+                "**wie?**",
+                "comment ?"
+              ],
+              [
+                "**wo?**",
+                "où ?"
+              ],
+              [
+                "**woher?**",
+                "d'où ?"
+              ],
+              [
+                "**wann?**",
+                "quand ?"
+              ],
+              [
+                "**warum?**",
+                "pourquoi ?"
+              ],
+              [
+                "**wie viel?**",
+                "combien ?"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **L'ordre** : Wo **wohnst du**? (Où habites-tu ?) Le verbe s'accorde avec le sujet : Woher **kommt Tom**? – Woher **kommen Lena und Tom**? (D'où viennent Lena et Tom ?)\n- **Vouvoiement** : Wo wohnen **Sie**, Frau Yilmaz?\n- **wer** demande une personne, **was** une chose : **Wer** ist das? (Qui est-ce ?) – **Was** ist das? (Qu'est-ce que c'est ?)\n- **wie alt** demande l'âge : **Wie alt** bist du? (Quel âge as-tu ?)\n- **wie geht es** demande des nouvelles : **Wie geht es** Tom? (Comment va Tom ?)\n- **wie viel** demande une quantité ou un prix : **Wie viel** kostet das? (Combien ça coûte ?)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **wer** = qui, **wo** = où : ne les mélange pas ! Wer ist das? – Das ist Tom. Mais : Wo ist Tom? – Er ist hier.\n- **wo** demande où on est, **woher** d'où on vient : Wo? – **In** Berlin. Woher? – **Aus** Lyon.\n- Quand **wer** est le sujet, le verbe prend la forme de er : Wer **kommt**? (Qui vient ?)\n- **warum** avec une négation : Warum kommst du **nicht**? (Pourquoi tu ne viens pas ?)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le français a trois façons de demander : « Tu habites où ? », « Où est-ce que tu habites ? », « Où habites-tu ? ». L'allemand en a une seule : **Wo wohnst du?**\n- « Est-ce que » ne se traduit pas : « Qu'est-ce que tu fais ? » = **Was** machst du?\n- « Quel âge » se dit « comment vieux » : **wie alt**."
+        }
+      ]
     },
     {
       "id": "de_g_haben",
       "title": "Le verbe « haben »",
       "level": "A1",
-      "explanation": "**haben** (avoir) est irrégulier au singulier : **ich habe, du hast, er/sie/es hat**, wir haben, ihr habt, sie haben.\n\nComme en français, il sert à exprimer la possession — et plus tard à former le passé (Perfekt).\n\nMais attention : pour l'âge, l'allemand utilise **sein** : « Ich **bin** 20 Jahre alt » (j'ai 20 ans, littéralement « je suis vieux de 20 ans »).",
+      "explanation": "**haben** veut dire « avoir ». Avec sein, c'est l'un des deux verbes les plus utiles de l'allemand.\n\nTu l'emploies pour parler de ta **famille**, de tes **affaires**, de la **faim** et de la **soif**. Mais attention : pas pour l'âge !",
       "examples": [
         {
-          "de": "Ich habe einen Hund.",
-          "fr": "J'ai un chien."
+          "de": "Ich habe Hunger.",
+          "fr": "J'ai faim."
         },
         {
-          "de": "Du hast Zeit.",
-          "fr": "Tu as le temps."
+          "de": "Hast du Zeit?",
+          "fr": "Tu as le temps ?"
         },
         {
-          "de": "Ich bin zwanzig Jahre alt.",
-          "fr": "J'ai vingt ans."
+          "de": "Tom hat einen Hund.",
+          "fr": "Tom a un chien."
+        },
+        {
+          "de": "Marie hat einen Bruder.",
+          "fr": "Marie a un frère."
+        },
+        {
+          "de": "Wir haben Hunger und Durst.",
+          "fr": "Nous avons faim et soif."
+        },
+        {
+          "de": "Haben Sie Kinder?",
+          "fr": "Vous avez des enfants ?"
+        },
+        {
+          "de": "Marie ist 25 Jahre alt.",
+          "fr": "Marie a 25 ans."
         }
       ],
-      "typicalMistake": "L'âge se dit avec **sein**, pas avec haben : « Ich bin 30 » et non « Ich habe 30 » — le piège classique pour les francophones.",
+      "typicalMistake": "*Er habt eine Schwester.* — avec er, c'est hat : Er **hat** eine Schwester.\n*Ich habe 25 Jahre.* — l'âge se dit avec sein : Ich **bin** 25 Jahre **alt**.\n*Tom hat ein Hund.* — der Hund est masculin : Tom hat **einen** Hund.",
       "verbTables": [
         "haben"
       ],
-      "opensAfter": "de_a1_u2_l1"
+      "opensAfter": "de_a1_u2_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Avec du et er / sie / es, le **b** disparaît. Les autres formes sont régulières.",
+          "table": {
+            "headers": [
+              "Allemand",
+              "Français"
+            ],
+            "rows": [
+              [
+                "ich **habe**",
+                "j'ai"
+              ],
+              [
+                "du **hast**",
+                "tu as"
+              ],
+              [
+                "er / sie / es **hat**",
+                "il / elle a"
+              ],
+              [
+                "wir **haben**",
+                "nous avons"
+              ],
+              [
+                "ihr **habt**",
+                "vous avez (plusieurs amis)"
+              ],
+              [
+                "sie **haben**",
+                "ils / elles ont"
+              ],
+              [
+                "Sie **haben**",
+                "vous avez (politesse)"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Famille, animaux, affaires** : Lena **hat** eine Schwester. (Lena a une sœur.) – Wir **haben** eine Katze. (Nous avons un chat.)\n- **Faim et soif**, sans article comme en français : Ich **habe** Hunger. (J'ai faim.) – Wir **haben** Durst. (Nous avons soif.)\n- **Question** : le verbe passe devant : **Hast** du Zeit? (Tu as le temps ?) – **Habt** ihr Hunger? (Vous avez faim ?)\n- **Avec un nom** : Tom **hat** Hunger. – Lena und Tom **haben** Hunger."
+        },
+        {
+          "title": "Particularités",
+          "text": "- **« Un » après haben** : un nom masculin (der) prend **einen** : Tom hat **einen** Hund. (Tom a un chien.) Un nom féminin (die) prend **eine**, un nom neutre (das) **ein** : eine Tochter (une fille), ein Kind (un enfant). (Voir la station « L'accusatif ».)\n- **sie hat** = elle a, **sie haben** = ils / elles ont. Le verbe fait la différence.\n- **« Pas de »** : Sie haben **keine** Kinder. (Ils n'ont pas d'enfants.) (Voir la station « ein/eine et la négation kein ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- **L'âge** se dit avec **sein** : Ich **bin** 25 Jahre alt. (J'ai 25 ans.) Mot à mot : « Je suis vieux de 25 ans. » De même : Meine Mutter **ist** 51 Jahre alt. Question : Wie alt **bist** du?\n- « J'ai » a une apostrophe, l'allemand non : à l'écrit, garde **ich habe** en entier."
+        }
+      ]
     },
     {
       "id": "de_g_artikel",
       "title": "der, die, das : le genre des noms",
       "level": "A1",
-      "explanation": "L'allemand a **trois genres** : **der** (masculin), **die** (féminin), **das** (neutre). Le pluriel prend toujours **die**.\n\nLe genre allemand ne correspond pas toujours au français : *la lune* → **der** Mond (masculin !), *le soleil* → **die** Sonne (féminin !), *la fille* → **das** Mädchen (neutre !).\n\nConseil : apprends chaque nom **avec son article**, comme un tout.",
+      "explanation": "En français, un nom est masculin ou féminin. L'allemand a un troisième genre : le **neutre**. Chaque genre a son article : **der**, **die** ou **das**.\n\nLe genre se devine rarement. Apprends donc chaque nom **avec son article**, comme un seul mot : pas « Hund », mais « der Hund ».",
       "examples": [
         {
-          "de": "Der Vater ist groß.",
-          "fr": "Le père est grand."
+          "de": "Der Hund ist alt.",
+          "fr": "Le chien est vieux."
         },
         {
-          "de": "Die Mutter arbeitet.",
-          "fr": "La mère travaille."
+          "de": "Die Familie ist groß.",
+          "fr": "La famille est grande."
         },
         {
-          "de": "Das Kind spielt.",
-          "fr": "L'enfant joue."
+          "de": "Das Kind ist sieben Jahre alt.",
+          "fr": "L'enfant a sept ans."
+        },
+        {
+          "de": "Die Kinder haben Hunger.",
+          "fr": "Les enfants ont faim."
+        },
+        {
+          "de": "Wo ist der Zucker?",
+          "fr": "Où est le sucre ?"
+        },
+        {
+          "de": "Das Wasser ist kalt.",
+          "fr": "L'eau est froide."
+        },
+        {
+          "de": "Das Sofa ist hier.",
+          "fr": "Le canapé est ici."
         }
       ],
-      "typicalMistake": "Deviner le genre d'après le français ne marche pas : « die Sonne » (féminin) mais « le soleil », « der Mond » (masculin) mais « la lune ». Mémorise l'article avec le mot.",
-      "opensAfter": "de_a1_u2_l1"
+      "typicalMistake": "*Der Milch ist hier.* — « le lait », mais die Milch : **Die** Milch ist hier.\n*Die Mädchen heißt Mia.* — une seule fille = neutre : **Das** Mädchen heißt Mia.\n*Das ist der vater.* — majuscule à tous les noms : Das ist der **Vater**.",
+      "opensAfter": "de_a1_u2_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Trois articles au singulier, un seul au pluriel.",
+          "table": {
+            "headers": [
+              "Genre",
+              "Allemand",
+              "Français"
+            ],
+            "rows": [
+              [
+                "masculin",
+                "**der** Vater, **der** Hund",
+                "le père, le chien"
+              ],
+              [
+                "féminin",
+                "**die** Mutter, **die** Katze",
+                "la mère, le chat"
+              ],
+              [
+                "neutre",
+                "**das** Kind, **das** Wasser",
+                "l'enfant, l'eau"
+              ],
+              [
+                "pluriel",
+                "**die** Eltern, **die** Kinder",
+                "les parents, les enfants"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **der, die, das** = le, la, l' : Wo ist **der** Hund? (Où est le chien ?) – **Das** Kind heißt Mia. (L'enfant s'appelle Mia.)\n- **Au pluriel**, c'est toujours **die**, pour les trois genres : das Kind → **die** Kinder.\n- **Les personnes** ont en général le genre que tu attends : **der** Mann (l'homme), **der** Junge (le garçon), **die** Frau (la femme)."
+        },
+        {
+          "title": "Particularités",
+          "text": "- **das Mädchen** (la fille) est neutre, comme tous les noms avec **-chen** au sens de « petit ».\n- Les noms en **-ung** sont presque toujours féminins : **die** Wohnung (l'appartement).\n- Les noms en **-e** sont souvent féminins : **die** Lampe (la lampe), **die** Woche (la semaine). Mais : **der** Käse (le fromage), **der** Junge.\n- **Tous** les noms prennent une majuscule : der **H**und.\n- Après certains verbes, der devient den. (Voir la station « L'accusatif ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le genre change souvent d'une langue à l'autre. Pièges classiques : **die** Milch (le lait), **der** Stuhl (la chaise), **der** Schrank (l'armoire), **das** Sofa (le canapé), **das** Bett (le lit), **das** Fenster (la fenêtre).\n- « L' » n'existe pas. L'article reste entier devant une voyelle : **das** Alter (l'âge)."
+        }
+      ]
     },
     {
       "id": "de_g_kein",
       "title": "ein/eine et la négation kein",
       "level": "A1",
-      "explanation": "L'article indéfini : **ein** (masculin et neutre), **eine** (féminin) — « ein Mann, eine Frau, ein Kind ».\n\nPour nier un nom avec article indéfini (ou sans article), on utilise **kein/keine** : « Ich habe **kein** Auto » (je n'ai pas de voiture), « Das ist **keine** gute Idee ».\n\nkein se décline comme ein.",
+      "explanation": "**ein** et **eine** veulent dire « un » et « une ». Ajoute un **k** devant, et tu as la négation : **kein** et **keine**, « pas un » ou « pas de ».\n\nTu en as besoin pour dire ce que c'est, ce que tu as et ce que tu n'as pas.",
       "examples": [
         {
-          "de": "Das ist ein Hund.",
-          "fr": "C'est un chien."
+          "de": "Das ist eine Katze.",
+          "fr": "C'est un chat."
         },
         {
-          "de": "Ich habe keine Schwester.",
-          "fr": "Je n'ai pas de sœur."
+          "de": "Lena ist eine Freundin von Marie.",
+          "fr": "Lena est une amie de Marie."
         },
         {
-          "de": "Er hat kein Auto.",
-          "fr": "Il n'a pas de voiture."
+          "de": "Marie hat keine Katze.",
+          "fr": "Marie n'a pas de chat."
+        },
+        {
+          "de": "Nein, ich habe keine Kinder.",
+          "fr": "Non, je n'ai pas d'enfants."
+        },
+        {
+          "de": "Ich habe keinen Hunger.",
+          "fr": "Je n'ai pas faim."
+        },
+        {
+          "de": "Lena isst kein Fleisch.",
+          "fr": "Lena ne mange pas de viande."
+        },
+        {
+          "de": "Das ist kein Mann, das ist ein Junge.",
+          "fr": "Ce n'est pas un homme, c'est un garçon."
         }
       ],
-      "typicalMistake": "Ne pas traduire « pas de » par « nicht ein » — l'allemand dit **kein** : « Ich habe kein Geld », jamais « Ich habe nicht ein Geld ».",
-      "opensAfter": "de_a1_u2_l2"
+      "typicalMistake": "*Ich habe nicht ein Kind.* — « pas de » = kein : Ich habe **kein** Kind.\n*Das ist ein Katze.* — die Katze est féminin : Das ist **eine** Katze.\n*Tom ist kein müde.* — müde est un adjectif : Tom ist **nicht** müde.",
+      "opensAfter": "de_a1_u2_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "La forme dépend du genre du nom. Masculin et neutre : pas de terminaison. Féminin et pluriel : **-e**.",
+          "table": {
+            "headers": [
+              "",
+              "un / une",
+              "pas un(e) / pas de"
+            ],
+            "rows": [
+              [
+                "masculin (der)",
+                "**ein** Hund",
+                "**kein** Hund"
+              ],
+              [
+                "féminin (die)",
+                "**eine** Katze",
+                "**keine** Katze"
+              ],
+              [
+                "neutre (das)",
+                "**ein** Kind",
+                "**kein** Kind"
+              ],
+              [
+                "pluriel (die)",
+                "Kinder (des enfants)",
+                "**keine** Kinder"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **ein / eine** : Das ist **ein** Hund. (C'est un chien.) – Tom ist **ein** Freund **von** Lena. (Tom est un ami de Lena.) « De » + prénom = **von**.\n- **kein** remplace ein : Das ist **kein** Hund, das ist eine Katze. (Ce n'est pas un chien, c'est un chat.)\n- **kein** s'emploie aussi quand le nom n'a pas d'article : Das ist **kein** Kaffee. (Ce n'est pas du café.) – Wir haben **keine** Milch. (Nous n'avons pas de lait.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Après haben, essen (manger), trinken (boire)** … un nom masculin prend **einen** ou **keinen** : Ich habe **keinen** Hunger. (Je n'ai pas faim.) Le reste ne change pas : **keine** Milch, **kein** Brot (pas de pain). (Voir la station « L'accusatif ».)\n- **Après sein**, on garde ein et kein : Ich bin **kein** Kind! (Je ne suis pas un enfant !)\n- **Devant un adjectif**, on prend **nicht** : Tom ist **nicht** müde. (Tom n'est pas fatigué.) (Voir la station « La négation avec nicht ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Ne … pas de » a deux morceaux, l'allemand un seul mot : **kein**.\n- « Pas de » ne change jamais. **kein** s'accorde : **kein** Hund, **keine** Katze.\n- « Des » ne se traduit pas : Das sind Kinder. (Ce sont des enfants.)"
+        }
+      ]
     },
     {
       "id": "de_g_possessiv",
       "title": "Les possessifs : mein, dein, sein, ihr",
       "level": "A1",
-      "explanation": "**mein** (mon/ma), **dein** (ton/ta), **sein** (son/sa — possesseur masculin), **ihr** (son/sa — possesseur féminin), **unser** (notre), **euer** (votre).\n\nLa terminaison s'accorde avec le nom possédé, comme ein/eine : « mein Bruder » (m), « mein**e** Schwester » (f), « mein Kind » (n).\n\nGrande différence avec le français : **sein** vs **ihr** dépend du **possesseur**, pas de l'objet — « sein Auto » = sa voiture (à lui), « ihr Auto » = sa voiture (à elle).",
+      "explanation": "Les **possessifs** disent à qui est quelque chose : **mein** Bruder (mon frère), **deine** Schwester (ta sœur).\n\nDeux questions suffisent : **qui possède ?** Tu choisis le mot. **Quel est le genre du nom qui suit ?** Tu choisis la terminaison.",
       "examples": [
         {
-          "de": "Meine Schwester heißt Marie.",
-          "fr": "Ma sœur s'appelle Marie."
+          "de": "Das ist meine Schwester Anna.",
+          "fr": "C'est ma sœur Anna."
         },
         {
-          "de": "Sein Vater ist Lehrer.",
-          "fr": "Son père (à lui) est professeur."
+          "de": "Wie heißt deine Mutter?",
+          "fr": "Comment s'appelle ta mère ?"
         },
         {
-          "de": "Ihre Mutter wohnt hier.",
-          "fr": "Sa mère (à elle) habite ici."
+          "de": "Wie alt ist dein Hund?",
+          "fr": "Quel âge a ton chien ?"
+        },
+        {
+          "de": "Marie und ihr Bruder kommen aus Lyon.",
+          "fr": "Marie et son frère viennent de Lyon."
+        },
+        {
+          "de": "Seine Mutter ist sehr froh.",
+          "fr": "Sa mère (à lui) est très contente."
+        },
+        {
+          "de": "Unsere Eltern sind hier.",
+          "fr": "Nos parents sont ici."
+        },
+        {
+          "de": "Ist das Ihre Tochter, Frau Yilmaz?",
+          "fr": "C'est votre fille, Madame Yilmaz ?"
         }
       ],
-      "typicalMistake": "« sein » ou « ihr » ? En français « son/sa » ne dit pas qui possède — en allemand si : *le frère de Paul* → **sein** Bruder, *le frère de Marie* → **ihr** Bruder.",
-      "opensAfter": "de_a1_u2_l1"
+      "typicalMistake": "*Marie und seine Mutter* — Marie est une femme : Marie und **ihre** Mutter.\n*Meine Vater ist müde.* — der Vater est masculin : **Mein** Vater ist müde.\n*Herr Meier, ist das dein Hund?* — tu le vouvoies, donc Ihr : Herr Meier, ist das **Ihr** Hund?",
+      "opensAfter": "de_a1_u2_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Les terminaisons sont celles de ein / eine : rien devant un nom en der ou das, **-e** devant un nom en die et au pluriel.",
+          "table": {
+            "headers": [
+              "Français",
+              "der / das",
+              "die, pluriel"
+            ],
+            "rows": [
+              [
+                "mon, ma, mes",
+                "**mein**",
+                "**meine**"
+              ],
+              [
+                "ton, ta, tes",
+                "**dein**",
+                "**deine**"
+              ],
+              [
+                "son, sa, ses (à lui)",
+                "**sein**",
+                "**seine**"
+              ],
+              [
+                "son, sa, ses (à elle)",
+                "**ihr**",
+                "**ihre**"
+              ],
+              [
+                "notre, nos",
+                "**unser**",
+                "**unsere**"
+              ],
+              [
+                "votre, vos (plusieurs amis)",
+                "**euer**",
+                "**eure**"
+              ],
+              [
+                "leur, leurs",
+                "**ihr**",
+                "**ihre**"
+              ],
+              [
+                "votre, vos (politesse)",
+                "**Ihr**",
+                "**Ihre**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Masculin ou neutre** : **mein** Vater (mon père), **dein** Kind (ton enfant)\n- **Féminin** : **meine** Mutter (ma mère), **unsere** Katze (notre chat)\n- **Pluriel** : **meine** Brüder (mes frères), **deine** Eltern (tes parents)\n- **À lui ou à elle ?** Tom und **seine** Schwester (Tom et sa sœur) – Marie und **ihre** Freundin (Marie et son amie)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **euer** perd un e devant la terminaison : euer Hund, mais **eure** Mutter.\n- **« Votre »** a deux traductions : **euer** pour plusieurs amis ou enfants, **Ihr** (toujours avec majuscule) quand tu vouvoies : **Ihre** Tochter.\n- **ihr** a plusieurs sens : ihr Bruder = son frère (à elle) ou leur frère ; ihr seid = vous êtes.\n- Après haben et beaucoup d'autres verbes, mein devient **meinen** devant un nom masculin. (Voir la station « L'accusatif ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Son » et « sa » ne disent pas qui possède. L'allemand, si : le frère de Tom = **sein** Bruder, le frère de Marie = **ihr** Bruder.\n- La terminaison, elle, suit le nom, comme en français : sein Bruder, sein**e** Schwester.\n- « Ma » devient « mon » devant une voyelle ; meine ne change pas : **meine** Adresse (mon adresse)."
+        }
+      ]
     },
     {
       "id": "de_g_plural",
       "title": "Le pluriel des noms",
       "level": "A1",
-      "explanation": "Pas de règle unique comme le « -s » français ! Les pluriels allemands se forment de plusieurs façons : **-e** (der Tag → die Tage), **-en/-n** (die Frau → die Frauen), **-er** (das Kind → die Kinder), **-s** (das Auto → die Autos), parfois avec Umlaut (der Vater → die V**ä**ter).\n\nAu pluriel, l'article est toujours **die**.\n\nConseil : apprends le pluriel avec le mot, comme le genre.",
+      "explanation": "En français, on ajoute presque toujours -s. L'allemand a **cinq façons** de former le pluriel, et il faut souvent l'apprendre avec le mot : das Kind, die Kinder.\n\nBonne nouvelle : au pluriel, l'article est toujours **die**.",
       "examples": [
         {
-          "de": "Die Kinder spielen im Park.",
-          "fr": "Les enfants jouent dans le parc."
+          "de": "Die Kinder haben Hunger.",
+          "fr": "Les enfants ont faim."
         },
         {
           "de": "Meine Eltern wohnen in Lyon.",
           "fr": "Mes parents habitent à Lyon."
         },
         {
-          "de": "Die Tage sind lang.",
-          "fr": "Les jours sont longs."
+          "de": "Die Männer und die Frauen sind hier.",
+          "fr": "Les hommes et les femmes sont ici."
+        },
+        {
+          "de": "Meine Brüder wohnen in Hamburg.",
+          "fr": "Mes frères habitent à Hambourg."
+        },
+        {
+          "de": "Die Mädchen sind sehr müde.",
+          "fr": "Les filles sont très fatiguées."
+        },
+        {
+          "de": "Lena und Tom sind Freunde.",
+          "fr": "Lena et Tom sont amis."
         }
       ],
-      "typicalMistake": "Ne pas ajouter automatiquement un « -s » comme en français : « die Kinds » n'existe pas — c'est « die Kinder ».",
-      "opensAfter": "de_a1_u2_l3"
+      "typicalMistake": "*Die Kinds sind hier.* — pas de -s automatique : Die **Kinder** sind hier.\n*Ich habe zwei Bruder.* — n'oublie pas l'Umlaut : Ich habe zwei **Brüder**.\n*Das Kinder haben Hunger.* — au pluriel, toujours die : **Die** Kinder haben Hunger.",
+      "opensAfter": "de_a1_u2_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Souvent, la voyelle change aussi : a, o, u deviennent **ä, ö, ü**. Ces deux points s'appellent l'**Umlaut**.",
+          "table": {
+            "headers": [
+              "Terminaison",
+              "Singulier → pluriel",
+              "Français"
+            ],
+            "rows": [
+              [
+                "-e",
+                "der Freund → die **Freunde**, der Sohn → die **Söhne**",
+                "l'ami, le fils"
+              ],
+              [
+                "-er",
+                "das Kind → die **Kinder**, der Mann → die **Männer**",
+                "l'enfant, l'homme"
+              ],
+              [
+                "-n, -en",
+                "die Katze → die **Katzen**, die Frau → die **Frauen**",
+                "le chat, la femme"
+              ],
+              [
+                "-s",
+                "das Sofa → die **Sofas**",
+                "le canapé"
+              ],
+              [
+                "rien",
+                "das Mädchen → die **Mädchen**, der Bruder → die **Brüder**",
+                "la fille, le frère"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Avec die**, le verbe se met aussi au pluriel : Die Kinder **sind** hier. (Les enfants sont ici.) – Die Kinder **haben** Hunger.\n- **Après un nombre** : zwei **Brüder** (deux frères), drei **Söhne** (trois fils)\n- **Après mein, dein, kein** : la terminaison -e : mein**e** Brüder, kein**e** Kinder"
+        },
+        {
+          "title": "Particularités",
+          "text": "- Quelques repères : les noms en **-e** prennent souvent **-n** (die Lampe → die Lampen) ; les noms en **-chen** ne changent pas ; beaucoup de mots étrangers prennent **-s** (das Café → die Cafés).\n- **Umlaut** : der Vater → die V**ä**ter, die Mutter → die M**ü**tter, die Tochter → die T**ö**chter.\n- **ein** n'a pas de pluriel : Das ist ein Freund. → Das sind Freunde. (Ce sont des amis.)\n- Certains noms n'existent qu'au pluriel : die **Eltern** (les parents), die **Leute** (les gens)."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le -s français ne s'entend pas. En allemand, le pluriel **s'entend** presque toujours : Kind, Kind**er**.\n- Le -s est rare : ne l'ajoute pas par réflexe.\n- Quand le nom ne change pas, l'article t'aide : **das** Mädchen (une seule), **die** Mädchen (plusieurs)."
+        }
+      ]
     },
     {
       "id": "de_g_zahlen",
       "title": "Les nombres",
       "level": "A1",
-      "explanation": "0–12 : null, eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf.\n\n13–19 : chiffre + **zehn** (dreizehn, vierzehn …).\n\nLes dizaines : zwanzig, dreißig, vierzig … Et la particularité allemande : on dit l'unité **avant** la dizaine, reliées par **und** : 21 = **einundzwanzig** (« un-et-vingt »), 45 = **fünfundvierzig**.\n\nBonne nouvelle : pas de « quatre-vingt-dix » : 90 = neunzig, tout simplement.",
+      "explanation": "Avec les **nombres**, tu dis ton âge, un prix ou un numéro. Apprends bien 1 à 12 : presque tout le reste se construit à partir de là.\n\nUne seule surprise, mais une grande : à partir de 21, l'allemand dit **les unités avant les dizaines**.",
       "examples": [
         {
-          "de": "Ich bin einundzwanzig Jahre alt.",
-          "fr": "J'ai vingt-et-un ans."
+          "de": "Marie ist fünfundzwanzig Jahre alt.",
+          "fr": "Marie a vingt-cinq ans."
         },
         {
-          "de": "Das kostet fünfundvierzig Euro.",
-          "fr": "Ça coûte quarante-cinq euros."
+          "de": "Das Kind ist sieben Jahre alt.",
+          "fr": "L'enfant a sept ans."
         },
         {
-          "de": "Wir sind zwölf Personen.",
-          "fr": "Nous sommes douze personnes."
+          "de": "Wir sind fünfzehn Personen.",
+          "fr": "Nous sommes quinze personnes."
+        },
+        {
+          "de": "Das kostet sechs Euro fünfzig.",
+          "fr": "Ça coûte six euros cinquante."
+        },
+        {
+          "de": "Das Taxi kostet vierzig Euro.",
+          "fr": "Le taxi coûte quarante euros."
+        },
+        {
+          "de": "Herr Meier ist achtundsechzig.",
+          "fr": "Monsieur Meier a soixante-huit ans."
         }
       ],
-      "typicalMistake": "L'ordre inversé : 32 = **zweiunddreißig** (deux-et-trente), pas « dreißigzwei ». Il faut lire les nombres « à l'envers » par rapport au français.",
-      "opensAfter": "de_a1_u3_l1"
+      "typicalMistake": "*dreißigzwei* — l'unité d'abord : **zweiunddreißig**.\n*siebenzehn* — sans -en : **siebzehn**.\n*Ich habe zwanzig Jahre.* — l'âge se dit avec sein : Ich **bin** zwanzig Jahre **alt**.",
+      "opensAfter": "de_a1_u3_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "0 = **null**, 100 = **hundert**, 1000 = **tausend**.",
+          "table": {
+            "headers": [
+              "1–9",
+              "11–19",
+              "Dizaines"
+            ],
+            "rows": [
+              [
+                "1 **eins**",
+                "11 **elf**",
+                "10 **zehn**"
+              ],
+              [
+                "2 **zwei**",
+                "12 **zwölf**",
+                "20 **zwanzig**"
+              ],
+              [
+                "3 **drei**",
+                "13 **dreizehn**",
+                "30 **dreißig**"
+              ],
+              [
+                "4 **vier**",
+                "14 **vierzehn**",
+                "40 **vierzig**"
+              ],
+              [
+                "5 **fünf**",
+                "15 **fünfzehn**",
+                "50 **fünfzig**"
+              ],
+              [
+                "6 **sechs**",
+                "16 **sechzehn**",
+                "60 **sechzig**"
+              ],
+              [
+                "7 **sieben**",
+                "17 **siebzehn**",
+                "70 **siebzig**"
+              ],
+              [
+                "8 **acht**",
+                "18 **achtzehn**",
+                "80 **achtzig**"
+              ],
+              [
+                "9 **neun**",
+                "19 **neunzehn**",
+                "90 **neunzig**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **21 à 99** : unité + **und** + dizaine, en un seul mot : 24 = **vierundzwanzig**, 58 = **achtundfünfzig**, 99 = **neunundneunzig**\n- **Après 100** : d'abord les centaines, puis le reste : 365 = **dreihundertfünfundsechzig**\n- **Âge** : sein + nombre + Jahre alt : Ich bin **einunddreißig** Jahre alt. (J'ai 31 ans.)\n- **Prix** : Das kostet drei Euro **fünfzig**. (Ça coûte 3,50 €.) Euro reste sans -s.\n- **Calcul** : Zehn plus sechs **ist** sechzehn. – Hundert minus eins **ist** neunundneunzig."
+        },
+        {
+          "title": "Particularités",
+          "text": "- **-zehn ou -zig ?** drei**zehn** = 13, drei**ßig** = 30.\n- **eins** perd son s devant und : 21 = **ein**undzwanzig.\n- **sechs** et **sieben** raccourcissent : **sech**zehn, **sech**zig, **sieb**zehn, **sieb**zig. Mais : 27 = **sieben**undzwanzig.\n- **dreißig** s'écrit avec ß, les autres dizaines finissent en **-zig**.\n- Devant un nom, on dit ein ou eine, pas eins : **ein** Jahr (un an)."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- 32, c'est « deux-et-trente » : **zweiunddreißig**. Écoute bien la fin du mot avant d'écrire.\n- 70, 80 et 90 sont simples : **siebzig**, **achtzig**, **neunzig**. Pas de « soixante-dix » ni de « quatre-vingts »."
+        }
+      ]
     },
     {
       "id": "de_g_uhrzeit",
       "title": "L'heure",
       "level": "A1",
-      "explanation": "**Wie viel Uhr ist es?** / **Wie spät ist es?** — Quelle heure est-il ?\n\nOfficiel : « Es ist vierzehn Uhr dreißig » (14 h 30).\n\nCourant : **halb** + heure suivante ! « halb drei » = 2 h 30 (littéralement « à moitié vers trois heures ») — le grand piège. **Viertel nach** (et quart), **Viertel vor** (moins le quart) : « Viertel nach acht » = 8 h 15.",
+      "explanation": "Pour demander l'heure, tu as deux questions : **Wie spät ist es?** ou **Wie viel Uhr ist es?** Tu réponds avec **Es ist** …\n\nIl y a deux façons de dire l'heure : celle de tous les jours, et l'heure officielle (gare, radio). Le piège, c'est **halb** : l'allemand compte vers l'heure qui **vient**.",
       "examples": [
         {
-          "de": "Es ist halb drei.",
-          "fr": "Il est deux heures et demie."
+          "de": "Wie spät ist es?",
+          "fr": "Quelle heure est-il ?"
+        },
+        {
+          "de": "Es ist neun Uhr.",
+          "fr": "Il est neuf heures."
         },
         {
           "de": "Es ist Viertel nach acht.",
           "fr": "Il est huit heures et quart."
         },
         {
+          "de": "Es ist halb drei.",
+          "fr": "Il est deux heures et demie."
+        },
+        {
+          "de": "Der Bus kommt um Viertel vor neun.",
+          "fr": "Le bus arrive à neuf heures moins le quart."
+        },
+        {
           "de": "Der Zug kommt um zehn Uhr.",
           "fr": "Le train arrive à dix heures."
         }
       ],
-      "typicalMistake": "**halb drei** = 2 h 30, PAS 3 h 30 ! L'allemand regarde vers l'heure qui vient, le français vers l'heure passée.",
-      "opensAfter": "de_a1_u3_l2"
+      "typicalMistake": "*Es ist 9.30 Uhr. Es ist halb neun.* — compte vers l'heure qui vient : Es ist **halb zehn**.\n*Es ist Viertel nach acht Uhr.* — sans Uhr : Es ist **Viertel nach acht**.",
+      "opensAfter": "de_a1_u3_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "L'heure officielle se lit comme elle s'écrit : heure + Uhr + minutes.",
+          "table": {
+            "headers": [
+              "",
+              "Tous les jours",
+              "Officiel"
+            ],
+            "rows": [
+              [
+                "8 h 00",
+                "**acht Uhr**",
+                "acht Uhr"
+              ],
+              [
+                "8 h 10",
+                "**zehn nach acht**",
+                "acht Uhr zehn"
+              ],
+              [
+                "8 h 15",
+                "**Viertel nach acht**",
+                "acht Uhr fünfzehn"
+              ],
+              [
+                "8 h 30",
+                "**halb neun**",
+                "acht Uhr dreißig"
+              ],
+              [
+                "8 h 45",
+                "**Viertel vor neun**",
+                "acht Uhr fünfundvierzig"
+              ],
+              [
+                "8 h 50",
+                "**zehn vor neun**",
+                "acht Uhr fünfzig"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **nach** = après l'heure : Es ist Viertel **nach** zehn. (Il est dix heures et quart.)\n- **vor** = avant l'heure : Es ist Viertel **vor** zehn. (Il est dix heures moins le quart.)\n- **halb** + l'heure qui vient : Es ist **halb acht**. (Il est sept heures et demie.)\n- **À quelle heure ?** Pour dire « à », utilise **um** : Lena kommt **um** halb sieben. (Lena vient à 6 h 30.) (Voir la station « am, im, um : les indications de temps ».)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- Avec halb, Viertel, nach et vor, on ne dit pas Uhr : halb neun, pas *halb neun Uhr*.\n- **1 h** : Es ist **ein** Uhr. Mais sans Uhr : Es ist **eins**. Et 12 h 30 = halb **eins**.\n- L'heure officielle va jusqu'à 24 : 14 h 30 = **vierzehn Uhr dreißig**. Tous les jours, on dit plutôt halb drei.\n- En chiffres, on écrit 10.15 Uhr ou 10:15 Uhr."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le français regarde l'heure passée (sept heures **et demie**), l'allemand l'heure qui vient : **halb acht**, « à moitié huit ». Astuce : halb = moins une demi-heure.\n- « Heure » a deux traductions : **Uhr** sur l'horloge (drei Uhr = trois heures), **Stunde** pour la durée (drei Stunden = trois heures de temps)."
+        }
+      ]
     },
     {
       "id": "de_g_akkusativ",
       "title": "L'accusatif",
       "level": "A1",
-      "explanation": "Le complément d'objet direct se met à l'**accusatif**. Seul le **masculin** change : **der → den**, **ein → einen**, **kein → keinen**, **mein → meinen**.\n\nFéminin, neutre et pluriel restent identiques.\n\n« Ich sehe **den** Mann » (je vois l'homme), « Ich habe **einen** Bruder » (j'ai un frère). Après *es gibt*, *haben*, *essen*, *trinken*, *kaufen* … : accusatif.",
+      "explanation": "Tom **a** un chien, Lena **achète** le fromage : le chien et le fromage sont des **compléments d'objet direct**. Ils répondent à la question « quoi ? » ou « qui ? » après le verbe.\n\nEn allemand, ce complément se met à l'**accusatif** : l'article change de forme. Mais seulement au **masculin** !",
       "examples": [
         {
-          "de": "Ich habe einen Bruder.",
-          "fr": "J'ai un frère."
+          "de": "Tom hat einen Hund.",
+          "fr": "Tom a un chien."
         },
         {
-          "de": "Er trinkt den Kaffee.",
-          "fr": "Il boit le café."
+          "de": "Er kauft den Käse und das Brot.",
+          "fr": "Il achète le fromage et le pain."
         },
         {
-          "de": "Wir kaufen keinen Wein.",
-          "fr": "Nous n'achetons pas de vin."
+          "de": "Ich trinke einen Kaffee.",
+          "fr": "Je bois un café."
+        },
+        {
+          "de": "Lena hat keinen Tee.",
+          "fr": "Lena n'a pas de thé."
+        },
+        {
+          "de": "Wir haben keine Milch.",
+          "fr": "Nous n'avons pas de lait."
+        },
+        {
+          "de": "Ich nehme den Fisch.",
+          "fr": "Je prends le poisson."
         }
       ],
-      "typicalMistake": "Oublier le **-en** au masculin : « Ich habe ein Bruder » est faux — c'est « Ich habe ein**en** Bruder ». Le français n'a pas de cas, il faut y penser activement.",
-      "opensAfter": "de_a1_u4_l1"
+      "typicalMistake": "*Ich habe ein Bruder.* — der Bruder est masculin : Ich habe **einen** Bruder.\n*Tom kauft der Käse.* — complément masculin : Tom kauft **den** Käse.\n*Tom kauft einen Sofa.* — das Sofa est neutre, rien ne change : Tom kauft **ein** Sofa.",
+      "opensAfter": "de_a1_u4_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "À retenir : der → **den**, ein → **einen**. Tout le reste ne change pas.",
+          "table": {
+            "headers": [
+              "",
+              "Sujet",
+              "Complément"
+            ],
+            "rows": [
+              [
+                "masculin",
+                "der / ein Käse",
+                "**den** / **einen** Käse"
+              ],
+              [
+                "féminin",
+                "die / eine Tomate",
+                "**die** / **eine** Tomate"
+              ],
+              [
+                "neutre",
+                "das / ein Brot",
+                "**das** / **ein** Brot"
+              ],
+              [
+                "pluriel",
+                "die / keine Croissants",
+                "**die** / **keine** Croissants"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Après ces verbes** : haben, kaufen (acheter), nehmen (prendre), essen (manger), trinken (boire), tragen (porter), brauchen (avoir besoin de) : Tom nimmt **den** Fisch. (Tom prend le poisson.) – Wir brauchen **einen** Tisch. (Nous avons besoin d'une table.)\n- **kein** et les possessifs suivent ein : Ich habe **keinen** Tee. (Je n'ai pas de thé.) – Ich suche **meinen** Hund. (Je cherche mon chien.)\n- **Après für (pour)**, toujours l'accusatif : Das ist für **meinen** Bruder. (C'est pour mon frère.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Après sein**, jamais d'accusatif : Das ist **der** Käse. (C'est le fromage.)\n- **Neutre ou féminin ?** Rien ne change : Ich habe **ein** Bett (un lit), **kein** Sofa (pas de canapé) und **eine** Lampe.\n- Dans une liste, chaque nom garde son genre : Lena kauft **einen** Schrank und **eine** Lampe. (Lena achète une armoire et une lampe.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- En français, l'article ne change pas : « le chien dort », « je vois le chien ». En allemand, l'article montre le rôle du nom : **der** Hund schläft, ich sehe **den** Hund.\n- Attention au genre allemand : « une table », mais **der** Tisch, donc **einen** Tisch.\n- « Avoir besoin **de** », mais brauchen sans petit mot : Ich brauche **einen** Stuhl. (J'ai besoin d'une chaise.)"
+        }
+      ]
     },
     {
       "id": "de_g_verbzweit",
       "title": "Le verbe en deuxième position",
       "level": "A1",
-      "explanation": "Règle d'or de la phrase allemande : le verbe conjugué occupe **toujours la deuxième position**.\n\nSi la phrase commence par autre chose que le sujet (un complément de temps par exemple), le sujet passe **après** le verbe : « **Heute** gehe **ich** ins Kino » (Aujourd'hui, je vais au cinéma) — littéralement « Aujourd'hui vais je au cinéma ».",
+      "explanation": "Voici la règle d'or de la phrase allemande : le verbe conjugué est à la **deuxième place**.\n\nTu peux commencer par le sujet, un jour ou une heure : le verbe ne bouge pas. C'est le **sujet** qui se déplace.",
       "examples": [
+        {
+          "de": "Am Freitag kommt Tom.",
+          "fr": "Vendredi, Tom vient."
+        },
         {
           "de": "Heute arbeite ich nicht.",
           "fr": "Aujourd'hui, je ne travaille pas."
         },
         {
-          "de": "Morgen kommt meine Mutter.",
-          "fr": "Demain, ma mère vient."
+          "de": "Am Abend sind wir müde.",
+          "fr": "Le soir, nous sommes fatigués."
         },
         {
-          "de": "Am Abend essen wir zusammen.",
-          "fr": "Le soir, nous mangeons ensemble."
+          "de": "Um halb acht kommt Lena.",
+          "fr": "Lena vient à sept heures et demie."
+        },
+        {
+          "de": "Am Sonntag sind wir zu Hause.",
+          "fr": "Le dimanche, nous sommes à la maison."
+        },
+        {
+          "de": "Am Morgen trinke ich einen Kaffee.",
+          "fr": "Le matin, je bois un café."
         }
       ],
-      "typicalMistake": "Garder l'ordre français : « Heute ich gehe … » est faux. Après un complément en tête de phrase, il faut inverser : « Heute gehe ich … ».",
-      "opensAfter": "de_a1_u3_l3"
+      "typicalMistake": "*Heute ich bin müde.* — le verbe en deuxième place : Heute **bin ich** müde.\n*Am Freitag Tom kommt.* — le sujet passe derrière : Am Freitag **kommt Tom**.",
+      "opensAfter": "de_a1_u3_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Compare : la première place change, le verbe reste au même endroit.",
+          "table": {
+            "headers": [
+              "1re place",
+              "Verbe",
+              "Suite"
+            ],
+            "rows": [
+              [
+                "Lena",
+                "**kommt**",
+                "am Montag."
+              ],
+              [
+                "Am Montag",
+                "**kommt**",
+                "Lena."
+              ],
+              [
+                "Um acht Uhr",
+                "**kommt**",
+                "Lena."
+              ],
+              [
+                "Morgen",
+                "**bin**",
+                "ich in Lyon."
+              ],
+              [
+                "Wo",
+                "**seid**",
+                "ihr am Sonntag?"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Sujet devant** : Ich **bin** morgen in Lyon. (Je suis à Lyon demain.)\n- **Temps devant** : le sujet passe juste après le verbe : Morgen **bin ich** in Lyon. (Demain, je suis à Lyon.) – Am Abend **habe ich** Hunger. (Le soir, j'ai faim.)\n- **Les mots de temps** : heute (aujourd'hui), morgen (demain), **am** + jour : am Montag (lundi), **um** + heure : um acht Uhr (à huit heures)\n- **Question en W** : même règle, le mot en W prend la première place : Wo **seid ihr** am Sonntag? (Où êtes-vous dimanche ?)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Une place peut contenir plusieurs mots** : Um halb acht **kommt** Lena. – Meine Schwester **ist** heute zwanzig.\n- Le verbe s'accorde avec le **sujet**, même quand il est derrière : Morgen **sind** meine Eltern hier. (Demain, mes parents sont ici.)\n- Le jour vient avant l'heure : Am Mittwoch kommt Lena um acht Uhr.\n- Une question sans mot en W, elle, commence par le verbe. (Voir la station « Les questions oui/non ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Demain, **je suis** à Lyon » : le français garde sujet + verbe. L'allemand inverse : Morgen **bin ich** in Lyon.\n- Pas de virgule après le premier élément : Heute kommt Tom. (Aujourd'hui, Tom vient.)\n- « Lundi » et « le lundi » se disent tous les deux **am** Montag."
+        }
+      ]
     },
     {
       "id": "de_g_janein_fragen",
       "title": "Les questions oui/non",
       "level": "A1",
-      "explanation": "Pour une question fermée, le **verbe passe en première position** — pas besoin de « est-ce que » :\n\n« **Kommst** du mit? » (Tu viens ?), « **Hast** du Zeit? » (Tu as le temps ?).\n\nPour répondre à une question négative par l'affirmative, l'allemand a un mot spécial : **doch** — « Hast du keine Zeit? » – « **Doch!** » (Si !).",
+      "explanation": "Certaines questions attendent simplement **oui** ou **non** : Tu viens ? Tu as faim ? En allemand, elles sont très faciles à former.\n\nTu mets le **verbe en première place**, puis le sujet. C'est tout : pas de « est-ce que ».",
       "examples": [
         {
-          "de": "Kommst du mit?",
-          "fr": "Tu viens avec nous ?"
+          "de": "Hast du Zeit?",
+          "fr": "Tu as le temps ?"
         },
         {
-          "de": "Hast du Hunger?",
-          "fr": "Tu as faim ?"
+          "de": "Kommst du heute mit?",
+          "fr": "Tu viens avec nous aujourd'hui ?"
         },
         {
-          "de": "Wohnt sie in Berlin?",
-          "fr": "Est-ce qu'elle habite à Berlin ?"
+          "de": "Spielst du Tennis?",
+          "fr": "Tu joues au tennis ?"
+        },
+        {
+          "de": "Wohnt Lena in Berlin?",
+          "fr": "Est-ce que Lena habite à Berlin ?"
+        },
+        {
+          "de": "Haben Sie Kinder?",
+          "fr": "Vous avez des enfants ?"
+        },
+        {
+          "de": "Seid ihr müde?",
+          "fr": "Vous êtes fatigués ? (à plusieurs amis)"
         }
       ],
-      "typicalMistake": "Chercher un équivalent de « est-ce que » : il n'y en a pas. On inverse simplement : verbe d'abord, sujet ensuite.",
-      "opensAfter": "de_a1_u5_l1"
+      "typicalMistake": "*Du hast einen Bruder?* — pour une vraie question, le verbe passe devant : **Hast du** einen Bruder?\n*Spielt du Tennis?* — garde la terminaison de du : **Spielst** du Tennis?\n*Trinkst du keinen Tee? – Ja, ich trinke Tee.* — « si » = doch : **Doch**, ich trinke Tee.",
+      "opensAfter": "de_a1_u5_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Échange le sujet et le verbe. Le verbe garde sa terminaison.",
+          "table": {
+            "headers": [
+              "Phrase",
+              "Question"
+            ],
+            "rows": [
+              [
+                "Du kommst heute.",
+                "**Kommst du** heute?"
+              ],
+              [
+                "Tom hat einen Hund.",
+                "**Hat Tom** einen Hund?"
+              ],
+              [
+                "Ihr esst Fisch.",
+                "**Esst ihr** Fisch?"
+              ],
+              [
+                "Sie sprechen Deutsch.",
+                "**Sprechen Sie** Deutsch?"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Avec du** : **Bist** du müde? (Tu es fatigué ?) – **Arbeitest** du heute? (Tu travailles aujourd'hui ?)\n- **Avec ihr**, pour plusieurs amis : **Esst** ihr heute Fisch? (Vous mangez du poisson aujourd'hui ?)\n- **Avec Sie**, pour vouvoyer : **Trinken** Sie Tee? (Vous buvez du thé ?)\n- **Avec un nom** : **Kommt** Tom aus Hamburg? (Tom vient de Hambourg ?) – **Hat** deine Schwester ein Kind? (Ta sœur a un enfant ?)\n- **Répondre** : **Ja**, ich habe Zeit. (Oui, j'ai le temps.) – **Nein**, ich bin nicht müde. (Non, je ne suis pas fatigué.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **doch = si** : pour répondre « oui » à une question négative : Trinkst du **keinen** Kaffee? – **Doch**, ich trinke Kaffee. (Tu ne bois pas de café ? – Si, je bois du café.)\n- Si tu appelles quelqu'un, son nom reste à part, avec une virgule : Marie, **arbeitest** du heute?\n- Avec un mot en W, le verbe est en deuxième place : Wo **wohnst** du? (Voir la station « Les questions en W ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Est-ce que » n'a pas de traduction : « Est-ce que Tom a un chien ? » = **Hat Tom** einen Hund?\n- En français, on dit souvent « Tu viens ? » avec la voix qui monte. En allemand, inverse toujours : **Kommst du?** L'ordre Du kommst? exprime plutôt la surprise.\n- Le nom reste à sa place, sans pronom en plus : « Ta sœur a-t-**elle** un enfant ? » = Hat deine Schwester ein Kind?"
+        }
+      ]
     },
     {
       "id": "de_g_nicht",
       "title": "La négation avec nicht",
       "level": "A1",
-      "explanation": "**nicht** nie un verbe, un adjectif ou toute la phrase : « Ich rauche **nicht** » (je ne fume pas), « Das ist **nicht** gut ».\n\nUn seul mot suffit — pas de « ne … pas » en deux parties !\n\nnicht se place généralement **après** le verbe et l'objet : « Ich kaufe das Buch nicht ». Rappel : pour nier un nom indéfini, on utilise **kein**.",
+      "explanation": "Pour dire non en allemand, il te faut deux mots : **nicht** et **kein**. Tu connais déjà kein, qui nie un nom sans article ou avec ein.\n\n**nicht** nie tout le reste : un verbe, un adjectif ou un nom précis.",
       "examples": [
         {
-          "de": "Ich rauche nicht.",
-          "fr": "Je ne fume pas."
+          "de": "Ich tanze nicht.",
+          "fr": "Je ne danse pas."
         },
         {
-          "de": "Er kommt heute nicht.",
-          "fr": "Il ne vient pas aujourd'hui."
+          "de": "Mein Bruder tanzt nicht.",
+          "fr": "Mon frère ne danse pas."
         },
         {
-          "de": "Das ist nicht teuer.",
-          "fr": "Ce n'est pas cher."
+          "de": "Ich kaufe das Brot nicht.",
+          "fr": "Je n'achète pas le pain."
+        },
+        {
+          "de": "Das Wasser ist nicht kalt.",
+          "fr": "L'eau n'est pas froide."
+        },
+        {
+          "de": "Ich trinke am Abend keinen Kaffee.",
+          "fr": "Le soir, je ne bois pas de café."
+        },
+        {
+          "de": "Marie singt nie.",
+          "fr": "Marie ne chante jamais."
         }
       ],
-      "typicalMistake": "nicht vs kein : « Ich habe nicht Zeit » est faux — on dit « Ich habe **keine** Zeit ». nicht pour les verbes et adjectifs, kein pour les noms.",
-      "opensAfter": "de_a1_u4_l3"
+      "typicalMistake": "*Ich nicht tanze.* — nicht vient après le verbe : Ich **tanze nicht**.\n*Ich tanze kein.* — kein nie un nom, pas un verbe : Ich tanze **nicht**.\n*Ich trinke nicht Milch.* — nom sans article : Ich trinke **keine** Milch.",
+      "opensAfter": "de_a1_u4_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "nicht ne change jamais de forme. Demande-toi ce que tu nies :",
+          "table": {
+            "headers": [
+              "On nie …",
+              "Mot",
+              "Exemple"
+            ],
+            "rows": [
+              [
+                "un verbe",
+                "**nicht**",
+                "Ich tanze **nicht**."
+              ],
+              [
+                "un adjectif",
+                "**nicht**",
+                "Das ist **nicht** gut."
+              ],
+              [
+                "un nom avec der, mein …",
+                "**nicht**",
+                "Ich kaufe das Brot **nicht**."
+              ],
+              [
+                "un nom avec ein ou sans article",
+                "**kein**",
+                "Ich trinke **keine** Milch."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Verbe** : nicht va à la fin, même après heute : Tom kommt heute **nicht**. (Tom ne vient pas aujourd'hui.)\n- **Verbe + complément précis** : nicht vient après le complément : Ich esse den Käse **nicht**. (Je ne mange pas le fromage.)\n- **Adjectif** : nicht vient juste devant : Lena ist heute **nicht** müde. (Lena n'est pas fatiguée aujourd'hui.)\n- **Nom après sein** : nicht vient devant : Das ist **nicht** meine Katze. (Ce n'est pas mon chat.)\n- **Lieu** : nicht vient devant : Marie wohnt **nicht** in Hamburg. (Marie n'habite pas à Hambourg.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **kein suit le genre du nom** : **keine** Katze (die), **kein** Brot (das). Après trinken, essen, haben …, un nom en der prend **keinen** : Wir trinken **keinen** Kaffee. (Voir les stations « ein/eine et la négation kein » et « L'accusatif ».)\n- **nie** (jamais) se place comme nicht : Ich tanze **nie**. (Je ne danse jamais.)\n- **nein** répond à une question, **nicht** nie dans la phrase : **Nein**, ich tanze **nicht**. (Non, je ne danse pas.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Ne … pas » entoure le verbe. En allemand, il y a un seul mot, et il vient **après** le verbe conjugué.\n- « Je ne mange pas **le** fromage » = den Käse **nicht**. « Je ne mange pas **de** fromage » = **keinen** Käse."
+        }
+      ]
     },
     {
       "id": "de_g_konnektoren",
       "title": "und, aber, oder, denn : position zéro",
       "level": "A1",
-      "explanation": "**und** (et), **aber** (mais) et **oder** (ou) relient deux mots ou deux phrases ; **denn** (car) relie toujours deux phrases. Aucune ne change **l'ordre des mots** : elles occupent la « position zéro ». Elles ne comptent pas, et la phrase qui suit garde son ordre normal, avec le verbe en **2e position**.\n\n- Die Küche ist neu, **aber** sie ist nicht sauber.\n- Marie ist froh, **denn** die Wohnung ist ruhig.\n- Das Bad ist alt **und** sehr hübsch.\n- Wir kaufen ein Sofa **oder** zwei Stühle.\n\nSi un autre élément ouvre la deuxième phrase, le verbe vient juste après lui : « Ich bin müde, aber **heute kommt** Lena. »\n\n**Virgule** : toujours devant aber et denn ; devant und et oder, elle est facultative entre deux phrases (et absente entre deux mots : hell und ruhig).\n\nPlus tard (A2) : **weil**, **dass** et **wenn** envoient le verbe à la fin de la phrase — und, aber, oder et denn, jamais !",
+      "explanation": "Quatre petits mots relient tes idées : **und** (et), **aber** (mais), **oder** (ou) et **denn** (car).\n\nLe plus pratique : ils ne changent **rien** à l'ordre des mots. On dit qu'ils sont à la « position zéro » : ils ne comptent pas comme première place.",
       "examples": [
         {
-          "de": "Die Wohnung ist alt, aber sie ist sehr hell.",
-          "fr": "L'appartement est ancien, mais il est très clair."
+          "de": "Die Küche ist klein, aber sie ist hell.",
+          "fr": "La cuisine est petite, mais elle est claire."
         },
         {
-          "de": "Wir nehmen die Wohnung, denn sie ist ruhig.",
-          "fr": "Nous prenons l'appartement, car il est calme."
+          "de": "Meine Wohnung ist alt, aber sehr hübsch.",
+          "fr": "Mon appartement est ancien, mais très joli."
         },
         {
-          "de": "Am Abend trinke ich Tee oder Wasser.",
-          "fr": "Le soir, je bois du thé ou de l'eau."
+          "de": "Ich nehme den Stuhl, denn er ist bequem.",
+          "fr": "Je prends la chaise, car elle est confortable."
         },
         {
-          "de": "Das Sofa ist neu und sehr bequem.",
-          "fr": "Le canapé est neuf et très confortable."
+          "de": "Lena braucht einen Schrank oder ein Regal.",
+          "fr": "Lena a besoin d'une armoire ou d'une étagère."
         },
         {
-          "de": "Marie wohnt in Berlin, und am Samstag kommt ihre Familie.",
-          "fr": "Marie habite à Berlin, et samedi, sa famille vient la voir."
+          "de": "Lena und Marie wohnen zusammen.",
+          "fr": "Lena et Marie habitent ensemble."
+        },
+        {
+          "de": "Das Viertel ist ruhig und hübsch.",
+          "fr": "Le quartier est calme et joli."
         }
       ],
-      "typicalMistake": "Après **aber** et **denn**, l'ordre ne change pas : « Ich nehme das Zimmer, denn ist es hell » et « …, denn es hell ist » sont faux — on dit « …, **denn es ist** hell ». Attention aussi au pronom : das Zimmer → **es**, der Stuhl → **er**, même si le mot français est féminin (la chambre, la chaise).",
-      "opensAfter": "de_a1_wohnen_l1"
+      "typicalMistake": "*Ich nehme das Bett, denn es bequem ist.* — l'ordre ne change pas : …, denn **es ist** bequem.\n*Der Stuhl ist neu, aber sie ist klein.* — der Stuhl → er : …, aber **er** ist klein.",
+      "opensAfter": "de_a1_wohnen_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Ces mots ne changent jamais.",
+          "table": {
+            "headers": [
+              "Mot",
+              "Sens",
+              "Exemple"
+            ],
+            "rows": [
+              [
+                "**und**",
+                "et",
+                "hell **und** ruhig (clair et calme)"
+              ],
+              [
+                "**aber**",
+                "mais",
+                "klein, **aber** hell (petit, mais clair)"
+              ],
+              [
+                "**oder**",
+                "ou",
+                "Tee **oder** Kaffee (thé ou café)"
+              ],
+              [
+                "**denn**",
+                "car",
+                "…, **denn** sie ist neu (car elle est neuve)"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **und, aber, oder** relient deux mots ou deux phrases : Ich kaufe einen Stuhl **oder** ein Regal. (J'achète une chaise ou une étagère.)\n- **denn** donne une raison. Il relie toujours deux phrases complètes : Ich nehme das Sofa, **denn** es ist bequem. (Je prends le canapé, car il est confortable.)\n- **L'ordre** : und, aber, oder ou denn + sujet + verbe : Die Küche ist klein, aber **sie ist** neu. (La cuisine est petite, mais elle est neuve.)\n- **Un mot de temps juste après ?** Alors le verbe vient avant le sujet : Marie ist müde, aber heute **macht sie** Sport. (Marie est fatiguée, mais aujourd'hui, elle fait du sport.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Le bon pronom** : pour une chose aussi, regarde l'article. **der** Schrank → **er**, **die** Wohnung → **sie**, **das** Zimmer → **es** : Der Schrank ist alt, aber **er** ist hübsch. (L'armoire est vieille, mais elle est jolie.)\n- **Virgule** : toujours devant aber et denn. Devant und et oder, elle est facultative entre deux phrases, absente entre deux mots.\n- **Même sujet ?** Avec und et aber, tu peux raccourcir : Das Zimmer ist alt, aber sauber. (… mais propre) Avec denn, non."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- L'ordre est le même qu'en français : « car **elle est** calme » = denn **sie ist** ruhig.\n- Attention au genre : « **la** chambre … **elle** », mais **das** Zimmer … **es**."
+        }
+      ]
     },
     {
       "id": "de_g_gern",
       "title": "gern, lieber, am liebsten : dire ce qu'on aime",
       "level": "A1",
-      "explanation": "**gern** (ou **gerne**) + verbe = aimer faire quelque chose. Il se place **après le verbe conjugué** : « Ich trage **gern** Röcke » (j'aime porter des jupes). Négation : « Ich trage **nicht gern** Röcke ».\n\nPour dire ce qu'on préfère : **gern → lieber → am liebsten** (jamais « mehr gern »).\n- « Ich trage **lieber** Hosen » (je préfère porter des pantalons)\n- « **Am liebsten** trinke ich Tee » (ce que je préfère boire, c'est le thé) — le verbe reste en 2e position !\n\n**mögen** + nom = aimer (bien), en général. Il se conjugue comme un modal : ich **mag**, du **magst**, er **mag**, wir **mögen**, ihr **mögt**, sie **mögen**. « Ich **mag** Blau », « Ich mag **keine** Bananen ». « Ich mag Äpfel » = « Ich esse **gern** Äpfel ».\n\n**möchten** (ich möchte = je voudrais) sert à demander quelque chose maintenant : « Ich **möchte** ein Kilo Äpfel ». Pour accepter une offre : « Ja, **gern**! » (oui, volontiers).",
+      "explanation": "Pour dire ce que tu aimes **faire**, l'allemand ajoute un petit mot au verbe : **gern**. Ich trinke gern Tee : j'aime boire du thé.\n\nPour dire que tu aimes **une chose**, il y a le verbe **mögen** : Ich mag Tee.",
       "examples": [
         {
-          "de": "Ich trage gern Röcke.",
-          "fr": "J'aime porter des jupes."
+          "de": "Ich trage gern Rot.",
+          "fr": "J'aime porter du rouge."
         },
         {
-          "de": "Ich trage lieber Hosen.",
-          "fr": "Je préfère porter des pantalons."
+          "de": "Lena mag lieber Äpfel.",
+          "fr": "Lena préfère les pommes."
         },
         {
-          "de": "Am liebsten trinke ich Tee.",
-          "fr": "Ce que je préfère boire, c'est le thé."
+          "de": "Was trägst du am liebsten?",
+          "fr": "Qu'est-ce que tu préfères porter ?"
         },
         {
-          "de": "Ich mag keine Bananen.",
-          "fr": "Je n'aime pas les bananes."
+          "de": "Magst du Bananen?",
+          "fr": "Tu aimes les bananes ?"
         },
         {
-          "de": "Möchtest du einen Kaffee? — Ja, gern!",
-          "fr": "Tu veux un café ? — Oui, volontiers !"
+          "de": "Ich lese nicht gern.",
+          "fr": "Je n'aime pas lire."
+        },
+        {
+          "de": "Ich möchte ein Kilo Tomaten.",
+          "fr": "Je voudrais un kilo de tomates."
         }
       ],
-      "typicalMistake": "Placer gern avant le verbe ou dire « mehr gern » : « Ich gern trage Rot » et « Ich trage mehr gern Blau » sont faux — on dit « Ich trage **gern** Rot », « Ich trage **lieber** Blau ». Et ne pas confondre **ich mag** (j'aime bien) et **ich möchte** (je voudrais) : au marché, on dit « Ich **möchte** ein Kilo Tomaten ».",
+      "typicalMistake": "*Ich trage mehr gern Blau.* — gern devient lieber : Ich trage **lieber** Blau.\n*Ich lese gern nicht.* — nicht vient devant gern : Ich lese **nicht gern**.\n*Am liebsten ich trinke Tee.* — verbe en deuxième place : Am liebsten **trinke ich** Tee.",
       "verbTables": [
         "mögen",
         "möchten"
       ],
-      "opensAfter": "de_a1_einkaufen_l1"
+      "opensAfter": "de_a1_einkaufen_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "gern a trois degrés. On peut aussi dire **gerne**, c'est pareil.",
+          "table": {
+            "headers": [
+              "Mot",
+              "Sens",
+              "Exemple"
+            ],
+            "rows": [
+              [
+                "**gern**",
+                "aimer",
+                "Ich trage **gern** Rot."
+              ],
+              [
+                "**nicht gern**",
+                "ne pas aimer",
+                "Ich trage **nicht gern** Braun."
+              ],
+              [
+                "**lieber**",
+                "préférer",
+                "Ich trage **lieber** Blau."
+              ],
+              [
+                "**am liebsten**",
+                "aimer le plus",
+                "**Am liebsten** trage ich Grün."
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Verbe + gern** : gern vient après le verbe conjugué : Ich gehe **gern** einkaufen. (J'aime faire les courses.) – Lena liest **gern**. (Lena aime lire.)\n- **mögen + nom** : ich / er **mag**, du **magst**, wir / sie / Sie **mögen**, ihr **mögt** : Tom **mag** Äpfel. (Tom aime les pommes.) Pour nier : Ich mag **keine** Bananen.\n- **lieber** et **am liebsten** vont avec tous les verbes, mögen aussi : Ich mag **lieber** Tee. – Ich mag Blau **am liebsten**. (C'est le bleu que je préfère.)\n- **möchten** = vouloir, poliment : ich / er **möchte**, du **möchtest**, wir / sie / Sie **möchten**, ihr **möchtet**. **Möchtest** du einen Tee? – Ja, **gern**! (Oui, volontiers !)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Am liebsten** en tête : le verbe reste en deuxième place : Am liebsten **esse ich** Tomaten.\n- Avec mögen, un nom masculin prend **den** : Ich mag **den** Winter. (J'aime l'hiver.)\n- **ich mag** = j'aime bien, en général. **ich möchte** = je voudrais, maintenant."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Aimer » + infinitif = verbe + **gern** : « j'aime nager » = ich schwimme gern.\n- « J'aime **les** pommes » : au pluriel, pas d'article en allemand : Ich mag Äpfel.\n- « Préférer » : garde le verbe et ajoute **lieber** : « je préfère porter du bleu » = Ich trage **lieber** Blau."
+        }
+      ]
     },
     {
       "id": "de_g_praesens_stark",
       "title": "Verbes forts : du fährst, er isst",
       "level": "A1",
-      "explanation": "Certains verbes changent leur voyelle aux **2e et 3e personnes du singulier** — uniquement là !\n\n**a → ä** : fahren → du f**ä**hrst, er f**ä**hrt. schlafen → du schläfst.\n**e → i** : essen → du **i**sst, er **i**sst. sprechen → du sprichst.\n**e → ie** : sehen → du s**ie**hst, er s**ie**ht. lesen → du liest.\n\nAux autres personnes, tout est régulier : ich fahre, wir fahren.",
+      "explanation": "Certains verbes très courants changent de **voyelle** au présent : ich fahre, mais du f**ä**hrst. Ils font partie des **verbes forts**.\n\nPas de panique : les terminaisons sont normales, et le changement ne touche que **du** et **er / sie / es**.",
       "examples": [
         {
-          "de": "Du fährst nach Berlin.",
-          "fr": "Tu vas à Berlin en train."
+          "de": "Du trägst ein T-Shirt.",
+          "fr": "Tu portes un tee-shirt."
         },
         {
-          "de": "Er isst einen Apfel.",
-          "fr": "Il mange une pomme."
+          "de": "Tom nimmt den Fisch.",
+          "fr": "Tom prend le poisson."
         },
         {
-          "de": "Sie liest ein Buch.",
-          "fr": "Elle lit un livre."
+          "de": "Marie isst einen Salat.",
+          "fr": "Marie mange une salade."
+        },
+        {
+          "de": "Mein Vater isst viel Gemüse.",
+          "fr": "Mon père mange beaucoup de légumes."
+        },
+        {
+          "de": "Wir essen kein Fleisch.",
+          "fr": "Nous ne mangeons pas de viande."
+        },
+        {
+          "de": "Sprichst du Deutsch?",
+          "fr": "Tu parles allemand ?"
+        },
+        {
+          "de": "Wir fahren heute nach Hamburg.",
+          "fr": "Nous allons à Hambourg aujourd'hui."
         }
       ],
-      "typicalMistake": "Appliquer le changement partout : « wir fähren » n'existe pas ! Le changement de voyelle ne touche que **du** et **er/sie/es**.",
+      "typicalMistake": "*Marie esst einen Salat.* — avec er / sie, e devient i : Marie **isst** einen Salat.\n*Wir fähren nach Berlin.* — wir garde le a : Wir **fahren** nach Berlin.\n*Ihr schläft.* — ihr ne change pas de voyelle : Ihr **schlaft**.",
       "verbTables": [
         "fahren",
         "essen",
@@ -436,41 +1579,181 @@
         "lesen",
         "sprechen"
       ],
-      "opensAfter": "de_a1_u4_l2"
+      "opensAfter": "de_a1_u4_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Il y a trois modèles : **a → ä**, **e → i** et **e → ie**.",
+          "table": {
+            "headers": [
+              "",
+              "fahren (aller, rouler)",
+              "essen (manger)",
+              "sehen (voir)"
+            ],
+            "rows": [
+              [
+                "ich",
+                "**fahre**",
+                "**esse**",
+                "**sehe**"
+              ],
+              [
+                "du",
+                "**fährst**",
+                "**isst**",
+                "**siehst**"
+              ],
+              [
+                "er / sie / es",
+                "**fährt**",
+                "**isst**",
+                "**sieht**"
+              ],
+              [
+                "wir",
+                "**fahren**",
+                "**essen**",
+                "**sehen**"
+              ],
+              [
+                "ihr",
+                "**fahrt**",
+                "**esst**",
+                "**seht**"
+              ],
+              [
+                "sie / Sie",
+                "**fahren**",
+                "**essen**",
+                "**sehen**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **a → ä** comme fahren : **schlafen** (dormir) : du schläfst, er schläft ; **tragen** (porter) : du trägst, er trägt\n- **e → i** comme essen : **sprechen** (parler) : du sprichst, er spricht ; **nehmen** (prendre) : du nimmst, er nimmt\n- **e → ie** comme sehen : **lesen** (lire) : du liest, er liest\n- **Avec un nom** au singulier, la voyelle change aussi : Tom **isst** Fisch. (Tom mange du poisson.) – Marie **trägt** eine Jacke. (Marie porte une veste.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **ihr ne change pas** : ihr **schlaft**, ihr **esst**, ihr **fahrt**.\n- **nehmen** change aussi ses consonnes : du ni**mm**st, er ni**mm**t.\n- Radical en **-s** : avec du, seulement -t. Du et er ont alors la même forme : du **isst**, er **isst** ; du **liest**, er **liest**.\n- Beaucoup de verbes en a ou e ne changent pas : du **machst** (tu fais), du **gehst** (tu vas). Apprends donc les autres avec leur forme er : fahren, er fährt."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le français connaît ça : « nous achetons », mais « tu achètes ». En français, je, tu, il et ils changent. En allemand, seulement **du** et **er / sie / es** : ich **fahre**, sie **fahren**.\n- « Aller » a deux traductions : **gehen** à pied, **fahren** en voiture, en bus ou en train."
+        }
+      ]
     },
     {
       "id": "de_g_modalverben",
       "title": "Les verbes modaux",
       "level": "A1",
-      "explanation": "**können** (pouvoir/savoir faire), **müssen** (devoir), **wollen** (vouloir), **möchten** (vouloir poliment), **dürfen** (avoir le droit), **sollen** (devoir/être censé).\n\nParticularité 1 : au singulier, ich et er sont identiques et sans terminaison : ich **kann**, er **kann**.\n\nParticularité 2 : l'infinitif se place **à la fin de la phrase** : « Ich möchte einen Kaffee **trinken** » (je voudrais boire un café) — le deuxième verbe attend à la fin !",
+      "explanation": "Les **verbes modaux** disent ce que tu peux, dois ou veux faire. Ils accompagnent un deuxième verbe, à l'infinitif (la forme du dictionnaire) : Ich **kann** heute **kommen**.\n\nDeux choses à retenir : des formes spéciales au singulier, et l'infinitif **tout à la fin**.",
       "examples": [
         {
-          "de": "Ich kann gut kochen.",
-          "fr": "Je sais bien cuisiner."
+          "de": "Ich möchte einen Tee trinken.",
+          "fr": "Je voudrais boire un thé."
         },
         {
-          "de": "Wir müssen jetzt gehen.",
-          "fr": "Nous devons partir maintenant."
+          "de": "Kannst du heute Abend kommen?",
+          "fr": "Tu peux venir ce soir ?"
         },
         {
-          "de": "Möchtest du einen Tee trinken?",
-          "fr": "Veux-tu boire un thé ?"
+          "de": "Ich muss viel arbeiten.",
+          "fr": "Je dois beaucoup travailler."
+        },
+        {
+          "de": "Möchten Sie mit Karte bezahlen?",
+          "fr": "Vous voulez payer par carte ?"
+        },
+        {
+          "de": "Ich will nach Hause gehen.",
+          "fr": "Je veux rentrer à la maison."
+        },
+        {
+          "de": "Wollen wir ins Kino gehen?",
+          "fr": "On va au cinéma ?"
         }
       ],
-      "typicalMistake": "Placer l'infinitif juste après le modal comme en français : « Ich möchte trinken einen Kaffee » est faux — l'infinitif va **à la fin** : « Ich möchte einen Kaffee trinken ».",
+      "typicalMistake": "*Ich möchte trinken einen Tee.* — l'infinitif va à la fin : Ich möchte einen Tee **trinken**.\n*Er kannt kommen.* — avec er, pas de -t : Er **kann** kommen.\n*Tom muss nach Hause geht.* — le deuxième verbe reste à l'infinitif : Tom muss nach Hause **gehen**.",
       "verbTables": [
         "können",
         "müssen",
         "wollen",
         "möchten"
       ],
-      "opensAfter": "de_a1_u4_l3"
+      "opensAfter": "de_a1_u4_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Les formes de ich et de er / sie / es sont identiques.",
+          "table": {
+            "headers": [
+              "",
+              "ich / er",
+              "du",
+              "wir / sie / Sie"
+            ],
+            "rows": [
+              [
+                "können",
+                "**kann**",
+                "**kannst**",
+                "**können**"
+              ],
+              [
+                "müssen",
+                "**muss**",
+                "**musst**",
+                "**müssen**"
+              ],
+              [
+                "wollen",
+                "**will**",
+                "**willst**",
+                "**wollen**"
+              ],
+              [
+                "möchten",
+                "**möchte**",
+                "**möchtest**",
+                "**möchten**"
+              ],
+              [
+                "dürfen",
+                "**darf**",
+                "**darfst**",
+                "**dürfen**"
+              ],
+              [
+                "sollen",
+                "**soll**",
+                "**sollst**",
+                "**sollen**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **können** : pouvoir, savoir faire : Tom **kann** gut kochen. (Tom sait bien cuisiner.)\n- **müssen** : devoir, être obligé : Ich **muss** heute arbeiten. (Je dois travailler aujourd'hui.)\n- **wollen** : vouloir ; **möchten** : vouloir, en plus poli : Ich **möchte** bezahlen. (Je voudrais payer.)\n- **dürfen** : avoir le droit : **Darf** ich rauchen? (Je peux fumer ?)\n- **sollen** : devoir, parce que quelqu'un le demande : Ich **soll** Brot kaufen. (Je dois acheter du pain.)\n- **Question** : le modal passe devant, l'infinitif reste à la fin : **Kann** ich die Jacke **anprobieren**? (Je peux essayer la veste ?) – Wann **musst** du morgen **arbeiten**? (Quand dois-tu travailler demain ?)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- Avec **ihr** : könnt, müsst, wollt, möchtet, dürft, sollt.\n- Avec ich et er, pas de terminaison : ich **kann**, er **muss**. Seule exception : ich / er möcht**e**.\n- Un verbe comme **ein**kaufen reste entier à la fin : Wir müssen heute **einkaufen**. (Nous devons faire les courses aujourd'hui.)\n- Avec un nom, möchten s'emploie aussi seul : Ich möchte einen Tee. (Je voudrais un thé.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- En français, les deux verbes se suivent : « je **veux acheter** une jupe ». En allemand, ils encadrent la phrase : Ich **will** einen Rock **kaufen**.\n- « Je sais nager » : pour une capacité, l'allemand dit **können**."
+        }
+      ]
     },
     {
       "id": "de_g_trennbar",
       "title": "Les verbes à particule séparable",
       "level": "A1",
-      "explanation": "Beaucoup de verbes ont un préfixe qui **se détache** et part à la fin de la phrase :\n\n**auf**stehen (se lever) → « Ich stehe um sieben Uhr **auf** » (je me lève à sept heures).\n**ein**kaufen (faire les courses) → « Wir kaufen heute **ein** ».\n**fern**sehen (regarder la télé) → « Er sieht abends **fern** ».\n\nAvec un modal, le verbe reste entier à la fin : « Ich muss früh **aufstehen** ».",
+      "explanation": "Beaucoup de verbes allemands ont deux parties : une **particule** et un verbe. **auf**stehen (se lever), c'est **auf** + stehen.\n\nDans la phrase, les deux se séparent : le verbe garde sa place habituelle, la particule part **à la fin**. Ces verbes sont partout quand tu racontes ta journée.",
       "examples": [
         {
           "de": "Ich stehe um sieben Uhr auf.",
@@ -478,241 +1761,799 @@
         },
         {
           "de": "Wir kaufen am Samstag ein.",
-          "fr": "Nous faisons les courses le samedi."
+          "fr": "Nous faisons les courses samedi."
         },
         {
           "de": "Sie ruft ihre Mutter an.",
           "fr": "Elle appelle sa mère."
+        },
+        {
+          "de": "Am Abend sieht er fern.",
+          "fr": "Le soir, il regarde la télé."
+        },
+        {
+          "de": "Gut, ich komme mit!",
+          "fr": "D'accord, je viens avec vous !"
+        },
+        {
+          "de": "Musst du morgen um sechs Uhr aufstehen?",
+          "fr": "Tu dois te lever à six heures demain ?"
         }
       ],
-      "typicalMistake": "Oublier la particule à la fin : « Ich stehe um sieben Uhr » ne veut pas dire « je me lève » ! La particule **auf** est obligatoire : « Ich stehe um sieben Uhr auf ».",
+      "typicalMistake": "*Ich aufstehe um sieben Uhr.* — la particule va à la fin : Ich **stehe** um sieben Uhr **auf**.\n*Wir kaufen am Samstag.* — sans ein, c'est « acheter » : Wir kaufen am Samstag **ein**.\n*Ich muss früh stehen auf.* — après un modal, en un mot : Ich muss früh **aufstehen**.",
       "verbTables": [
         "aufstehen",
         "einkaufen",
         "anrufen",
         "fernsehen"
       ],
-      "opensAfter": "de_a1_termine_l1"
+      "opensAfter": "de_a1_termine_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Tu conjugues le verbe normalement. La particule ne change jamais.",
+          "table": {
+            "headers": [
+              "Infinitif",
+              "Exemple",
+              "Français"
+            ],
+            "rows": [
+              [
+                "**aufstehen**",
+                "Ich **stehe** früh **auf**.",
+                "se lever"
+              ],
+              [
+                "**anrufen**",
+                "Lena **ruft** Tom **an**.",
+                "appeler, téléphoner"
+              ],
+              [
+                "**mitkommen**",
+                "**Kommst** du **mit**?",
+                "venir avec quelqu'un"
+              ],
+              [
+                "**einkaufen**",
+                "Wir **kaufen** heute **ein**.",
+                "faire les courses"
+              ],
+              [
+                "**fernsehen**",
+                "Tom **sieht** **fern**.",
+                "regarder la télé"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Phrase simple** : verbe en deuxième place, particule à la fin : Ich **rufe** meine Mutter **an**. (J'appelle ma mère.)\n- **Question** : Um wie viel Uhr **stehst** du **auf**? (À quelle heure tu te lèves ?) – **Rufst** du Lena **an**? (Tu appelles Lena ?)\n- **Négation** : nicht vient juste devant la particule : Tom **kommt** heute nicht **mit**. (Tom ne vient pas avec nous aujourd'hui.)\n- **Avec un verbe modal**, le verbe reste entier, à la fin : Ich muss um sechs Uhr **aufstehen**. (Je dois me lever à six heures.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Particules fréquentes** : ab-, an-, auf-, aus-, ein-, fern-, mit-, zu-. À l'oral, l'accent est sur elles : **auf**stehen, **ein**kaufen.\n- Les débuts **be-, ver-, er-, ge-** ne se séparent jamais : Ich **bezahle** die Pizza. (Je paie la pizza.)\n- **fernsehen** suit sehen : du siehst fern, er sieht fern."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le français n'a rien de pareil : écoute toujours la phrase **jusqu'au bout**. Ich höre Musik = j'écoute, mais Ich höre **auf** = j'arrête !\n- « **Se** lever » : pas de « me, te, se » avec aufstehen : Ich stehe auf. (Je me lève.)"
+        }
+      ]
     },
     {
       "id": "de_g_imperativ",
       "title": "L'impératif",
       "level": "A1",
-      "explanation": "Trois formes :\n\n**du** : radical sans terminaison — « Komm! » (viens !), « Frag! ». Les verbes en e→i gardent le changement : « Iss! » (mange !), « Lies! ».\n\n**ihr** : comme le présent — « Kommt! », « Esst! ».\n\n**Sie** : infinitif + Sie — « Kommen Sie! », « Nehmen Sie Platz! » (asseyez-vous).",
+      "explanation": "Avec l'**impératif**, tu demandes, conseilles ou donnes un ordre : Komm! (Viens !)\n\nIl y a trois formes, selon la personne à qui tu parles : **du**, **ihr** ou **Sie**.",
       "examples": [
         {
-          "de": "Komm bitte her!",
-          "fr": "Viens ici, s'il te plaît !"
+          "de": "Geh nach Hause!",
+          "fr": "Rentre à la maison !"
         },
         {
-          "de": "Nehmen Sie Platz!",
-          "fr": "Asseyez-vous !"
+          "de": "Kauf bitte Milch!",
+          "fr": "Achète du lait, s'il te plaît !"
         },
         {
-          "de": "Iss dein Brot!",
-          "fr": "Mange ton pain !"
+          "de": "Iss deinen Salat!",
+          "fr": "Mange ta salade !"
+        },
+        {
+          "de": "Sprich bitte Deutsch!",
+          "fr": "Parle allemand, s'il te plaît !"
+        },
+        {
+          "de": "Kommt bitte mit!",
+          "fr": "Venez avec nous, s'il vous plaît ! (à plusieurs amis)"
+        },
+        {
+          "de": "Nehmen Sie den Bus!",
+          "fr": "Prenez le bus !"
         }
       ],
-      "typicalMistake": "Utiliser le pronom : « Komm du! » est inhabituel — l'impératif familier s'emploie **sans** pronom : « Komm! ».",
+      "typicalMistake": "*Nimmst den Bus!* — pas de -st à l'impératif : **Nimm** den Bus!\n*Ess das Brot!* — e devient i avec du : **Iss** das Brot!\n*Warten bitte!* — quand tu vouvoies, Sie reste : Warten **Sie** bitte!",
       "verbTables": [
         "kommen",
         "nehmen",
         "essen"
       ],
-      "opensAfter": "de_a1_u5_l2"
+      "opensAfter": "de_a1_u5_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "du : le radical, sans -st. ihr : comme au présent, sans ihr. Sie : infinitif + Sie.",
+          "table": {
+            "headers": [
+              "",
+              "du",
+              "ihr",
+              "Sie"
+            ],
+            "rows": [
+              [
+                "kommen",
+                "**komm**",
+                "**kommt**",
+                "**kommen Sie**"
+              ],
+              [
+                "kaufen",
+                "**kauf**",
+                "**kauft**",
+                "**kaufen Sie**"
+              ],
+              [
+                "nehmen",
+                "**nimm**",
+                "**nehmt**",
+                "**nehmen Sie**"
+              ],
+              [
+                "essen",
+                "**iss**",
+                "**esst**",
+                "**essen Sie**"
+              ],
+              [
+                "lesen",
+                "**lies**",
+                "**lest**",
+                "**lesen Sie**"
+              ],
+              [
+                "warten (attendre)",
+                "**warte**",
+                "**wartet**",
+                "**warten Sie**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **À un ami** (du) : **Trink** Wasser! (Bois de l'eau !)\n- **À plusieurs amis** (ihr) : **Esst** den Fisch! (Mangez le poisson !)\n- **À quelqu'un que tu vouvoies** (Sie) : **Kommen Sie**, Frau Yilmaz! (Venez, Madame Yilmaz !)\n- **bitte** rend la phrase polie : Kauf **bitte** Brot! (Achète du pain, s'il te plaît !)\n- **Verbe à particule** : elle va à la fin : Komm bitte **mit**! (Viens avec nous, s'il te plaît !) – Steh **auf**! (Lève-toi !)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Les verbes e → i ou ie** changent aussi, mais seulement avec du : sprechen → **sprich**, geben (donner) → **gib**, sehen → **sieh**. Avec ihr : **sprecht**, **gebt**.\n- **Les verbes a → ä** ne changent pas : fahren → **fahr**, schlafen → **schlaf**.\n- **Un -e à la fin** est normal après -t ou -d : **warte**, **arbeite**. Sinon, il est possible, mais rare à l'oral : komm ou komme. Jamais avec nimm, iss, lies.\n- **sein** est irrégulier : **sei** ruhig! (sois calme !), **seid** ruhig!, **seien Sie** ruhig!"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Venez ! » a deux traductions : **kommt** pour des amis, **kommen Sie** pour vouvoyer.\n- Avec du et ihr, le pronom disparaît comme en français. Mais **Sie** reste toujours : Warten **Sie** bitte!"
+        }
+      ]
     },
     {
       "id": "de_g_temporal",
       "title": "am, im, um : les indications de temps",
       "level": "A1",
-      "explanation": "Pour dire **quand**, l'allemand utilise trois petites prépositions :\n\n- **um** + heure précise : « um 8 Uhr », « um halb drei », « um Mitternacht ». Question : **Um wie viel Uhr?**\n- **am** + jour ou moment de la journée : « am Montag », « am Morgen », « am Nachmittag », « am Abend », « am Wochenende ».\n- **im** + mois, saison ou année : « im Mai », « im Winter », « im Jahr 2026 ».\n\nException : « **in der** Nacht » (la nuit).\n\nSans préposition : **heute**, **morgen**, **jetzt**, **jeden Tag** — « Heute arbeite ich nicht. »\n\n**bis** = jusqu'à : « Montag bis Freitag », « bis 18 Uhr ».\n\nOrdre des mots : si l'indication de temps ouvre la phrase, le verbe reste en **2e position** et le sujet passe derrière : « **Am Montag gehe** ich … », « **Um sieben Uhr stehe** ich auf. » Le jour vient avant l'heure : « am Freitag um zehn Uhr ».",
+      "explanation": "Pour dire **quand** quelque chose se passe, l'allemand a trois petits mots : **um**, **am** et **im**. Chacun va avec un type de temps.\n\nTu en as besoin pour un rendez-vous, un anniversaire ou un voyage.",
       "examples": [
         {
-          "de": "Lena kommt um halb acht.",
-          "fr": "Lena arrive à sept heures et demie."
+          "de": "Der Termin ist am Freitag um zehn Uhr.",
+          "fr": "Le rendez-vous est vendredi à dix heures."
         },
         {
-          "de": "Am Samstag gehen wir einkaufen.",
-          "fr": "Samedi, nous faisons les courses."
+          "de": "Hast du am Samstag Zeit?",
+          "fr": "Tu as le temps samedi ?"
         },
         {
-          "de": "Am Abend koche ich.",
-          "fr": "Le soir, je fais la cuisine."
+          "de": "Am Abend gehe ich früh ins Bett.",
+          "fr": "Le soir, je me couche tôt."
         },
         {
-          "de": "Heute arbeite ich bis 18 Uhr.",
-          "fr": "Aujourd'hui, je travaille jusqu'à 18 heures."
+          "de": "Um fünf Uhr fährt Lena nach Hause.",
+          "fr": "À cinq heures, Lena rentre à la maison."
         },
         {
-          "de": "Im Mai ist Marie in Lyon.",
-          "fr": "En mai, Marie est à Lyon."
+          "de": "Im Oktober fährt Marie nach Lyon.",
+          "fr": "En octobre, Marie va à Lyon."
+        },
+        {
+          "de": "Im Sommer ist es warm.",
+          "fr": "En été, il fait chaud."
         }
       ],
-      "typicalMistake": "« le lundi » = **am** Montag, « à 8 heures » = **um** 8 Uhr, « en mai » = **im** Mai — l'allemand met une préposition là où le français n'en a parfois aucune. Et après une indication de temps en tête, le verbe vient tout de suite : « Am Montag ich gehe … » est faux → « Am Montag **gehe ich** … ».",
-      "opensAfter": "de_a1_freizeit_l1"
+      "typicalMistake": "*Ich komme um Montag.* — devant un jour, am : Ich komme **am** Montag.\n*Am Mai fahre ich nach Lyon.* — devant un mois, im : **Im** Mai fahre ich nach Lyon.\n*Am Samstag ich stehe spät auf.* — verbe en deuxième place : Am Samstag **stehe ich** spät auf.",
+      "opensAfter": "de_a1_freizeit_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Choisis d'après ce qui suit : une heure, un jour ou une période plus longue.",
+          "table": {
+            "headers": [
+              "",
+              "Avec …",
+              "Exemples"
+            ],
+            "rows": [
+              [
+                "**um**",
+                "une heure",
+                "**um** acht Uhr, **um** halb eins, **um** Mitternacht (minuit)"
+              ],
+              [
+                "**am**",
+                "un jour, un moment de la journée, une date",
+                "**am** Montag, **am** Abend, **am** Wochenende, **am** ersten Mai"
+              ],
+              [
+                "**im**",
+                "un mois, une saison",
+                "**im** Mai, **im** Winter (en hiver)"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Heure** : Der Bus kommt **um** halb neun. (Le bus arrive à 8 h 30.) Question : **Um wie viel Uhr?** (À quelle heure ?)\n- **Jour ou moment** : **Am** Freitag arbeite ich nicht. (Vendredi, je ne travaille pas.) – **Am** Nachmittag (l'après-midi)\n- **Mois ou saison** : **Im** August fahren wir nach Italien. (En août, nous allons en Italie.)\n- **Date** : le premier = am **ersten** : **am ersten** Mai. En chiffres : am 1. Mai. (Voir la station « Les nombres ordinaux et la date ».)\n- **Anniversaire** : Geburtstag haben : Tom hat **im** August Geburtstag. (L'anniversaire de Tom est en août.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Une exception** : **in der** Nacht (la nuit).\n- **Sans petit mot** : heute, morgen, jetzt (maintenant), jeden Tag (tous les jours).\n- **bis** = jusqu'à : von Montag **bis** Freitag (du lundi au vendredi), **bis** 18 Uhr.\n- Le jour vient avant l'heure : am Freitag **um** zehn Uhr.\n- Si le temps ouvre la phrase, le verbe suit tout de suite : Im Winter **trinke ich** oft Tee. (En hiver, je bois souvent du thé.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Lundi », « le lundi », « le soir » : pas de petit mot en français, mais **am** en allemand.\n- « **Au** printemps », mais « **en** hiver ». En allemand, toujours **im** : im Frühling, im Winter."
+        }
+      ]
     },
     {
       "id": "de_g_dativ_wendungen",
       "title": "zu Hause, zum Arzt, mit dem Bus : expressions toutes faites",
       "level": "A1",
-      "explanation": "Au quotidien, certaines petites expressions reviennent sans cesse. Apprends-les **en bloc**, comme un seul mot :\n\n- **zu Hause** : à la maison, on y **est** — « Ich bin zu Hause. »\n- **nach Hause** : à la maison, on y **va** — « Ich gehe nach Hause. »\n- **beim Arzt** : chez le médecin, on y **est** — « Lena ist beim Arzt. »\n- **zum Arzt** : chez le médecin, on y **va** — « Ich gehe zum Arzt. »\n- **zur Arbeit** : au travail, on y **va** — « Ich fahre zur Arbeit. »\n- **mit dem Bus**, **mit dem Auto**, **mit der Bahn** : en bus, en voiture, en train\n\nAstuce pour « aller à / chez » : **zum** devant un nom en *der* ou *das* (zum Arzt, zum Supermarkt), **zur** devant un nom en *die* (zur Arbeit, zur Apotheke, zur Schule). Devant un nom de personne, simplement **zu** : « Ich gehe zu Dr. Weber. »\n\nCes formes viennent du **datif**, que tu étudieras en A2. Pour l'instant, retiens les blocs !",
+      "explanation": "Aller **au** travail, être **à la** maison, venir **en** bus : tu dis ça tous les jours. En allemand, ces expressions sont des **blocs tout faits**.\n\nApprends-les comme un seul mot. L'explication complète des formes viendra en A2.",
       "examples": [
         {
-          "de": "Ich bin heute zu Hause.",
-          "fr": "Je suis à la maison aujourd'hui."
+          "de": "Morgen gehe ich zum Arzt.",
+          "fr": "Demain, je vais chez le médecin."
         },
         {
-          "de": "Am Abend fahre ich nach Hause.",
-          "fr": "Le soir, je rentre à la maison."
+          "de": "Ich bin beim Arzt.",
+          "fr": "Je suis chez le médecin."
         },
         {
-          "de": "Lena ist heute beim Arzt.",
-          "fr": "Lena est chez le médecin aujourd'hui."
+          "de": "Ich komme spät nach Hause.",
+          "fr": "Je rentre tard à la maison."
         },
         {
-          "de": "Ich gehe zum Arzt und dann zur Apotheke.",
-          "fr": "Je vais chez le médecin, puis à la pharmacie."
+          "de": "Tom bleibt heute zu Hause.",
+          "fr": "Tom reste à la maison aujourd'hui."
         },
         {
-          "de": "Paul fährt mit dem Bus zur Arbeit.",
-          "fr": "Paul va au travail en bus."
+          "de": "Fährst du mit dem Bus nach Hause?",
+          "fr": "Tu rentres à la maison en bus ?"
+        },
+        {
+          "de": "Ich fahre um halb acht zur Arbeit.",
+          "fr": "Je pars au travail à sept heures et demie."
         }
       ],
-      "typicalMistake": "« Ich gehe zu Hause » est faux : avec un mouvement (gehen, fahren, kommen), c'est **nach Hause** — « Ich gehe **nach Hause** ». Sans mouvement (sein, bleiben) : « Ich bin **zu Hause** ». Même logique : **zum Arzt** gehen, mais **beim Arzt** sein.",
-      "opensAfter": "de_a1_termine_l3"
+      "typicalMistake": "*Ich bin nach Hause.* — on y est, sans mouvement : Ich bin **zu Hause**.\n*Ich gehe zu Hause.* — on y va : Ich gehe **nach Hause**.\n*Ich gehe zum Apotheke.* — die Apotheke → zur : Ich gehe **zur** Apotheke.",
+      "opensAfter": "de_a1_termine_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Pose-toi une question : est-ce qu'on **y va** (mouvement) ou est-ce qu'on **y est** ?",
+          "table": {
+            "headers": [
+              "",
+              "On y va",
+              "On y est"
+            ],
+            "rows": [
+              [
+                "la maison",
+                "**nach Hause**",
+                "**zu Hause**"
+              ],
+              [
+                "le médecin",
+                "**zum Arzt**",
+                "**beim Arzt**"
+              ],
+              [
+                "le travail",
+                "**zur Arbeit**",
+                "**bei der Arbeit**"
+              ],
+              [
+                "l'école",
+                "**zur Schule**",
+                "**in der Schule**"
+              ],
+              [
+                "la pharmacie",
+                "**zur Apotheke**",
+                "**in der Apotheke**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **On y va**, avec gehen, fahren, kommen : Ich gehe **nach Hause**. (Je rentre à la maison.) – Lena geht **zur Arbeit**. (Lena va au travail.)\n- **On y est**, avec sein, bleiben (rester), arbeiten : Ich bin **zu Hause**. (Je suis à la maison.) – Heute arbeite ich **zu Hause**.\n- **Le moyen de transport** : **mit dem** + nom en der ou das : mit dem Bus, mit dem Zug (train), mit dem Auto (voiture) ; **mit der** + nom en die : mit der Bahn (train)\n- **Avec quelqu'un** : **mit** + prénom : Ich gehe **mit Lena** zum Arzt. (Je vais chez le médecin avec Lena.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **zum ou zur ?** **zum** devant un nom en der ou das : zum Arzt, zum Supermarkt. **zur** devant un nom en die : zur Schule, zur Apotheke.\n- **Chez quelqu'un**, sans article devant un nom propre : on y va = **zu** Dr. Weber, on y est = **bei** Tom.\n- **À pied** : **zu Fuß**, sans mit.\n- **L'ordre** : d'abord le moyen, puis le lieu : Ich fahre mit dem Auto **zur Arbeit**. (Je vais au travail en voiture.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « À la maison » et « chez le médecin » ne changent pas en français : « je suis **chez** le médecin », « je vais **chez** le médecin ». L'allemand distingue : **beim** Arzt sein, **zum** Arzt gehen.\n- « **En** bus », « **en** voiture » : toujours avec l'article en allemand : mit **dem** Bus."
+        }
+      ]
     },
     {
       "id": "de_g_perfekt_haben",
       "title": "Le parfait avec haben",
       "level": "A1",
-      "explanation": "Le **Perfekt** est le passé de la conversation (comme le passé composé) : **haben** + participe passé **à la fin de la phrase**.\n\nParticipe des verbes réguliers : **ge** + radical + **t** — machen → **ge**mach**t**, kaufen → **ge**kauf**t**.\n\nPas de « ge- » pour les verbes en **-ieren** (studiert, telefoniert) et les préfixes be-, ver-, er- (besucht, verkauft).\n\n« Ich **habe** Pizza **gegessen** » — le participe attend à la fin !",
+      "explanation": "Pour raconter ce que tu as fait hier, tu utilises le **parfait** (Perfekt). Il ressemble au passé composé : **haben** au présent + **participe passé**.\n\n« J'ai acheté » = ich **habe** … **gekauft**. La grande différence : le participe se place **à la fin** de la phrase.",
       "examples": [
         {
-          "de": "Ich habe viel gearbeitet.",
-          "fr": "J'ai beaucoup travaillé."
+          "de": "Was hast du gestern gemacht?",
+          "fr": "Qu'est-ce que tu as fait hier ?"
         },
         {
-          "de": "Wir haben Fußball gespielt.",
-          "fr": "Nous avons joué au football."
+          "de": "Ich habe ein Brot gekauft.",
+          "fr": "J'ai acheté un pain."
         },
         {
-          "de": "Sie hat mit Anna telefoniert.",
-          "fr": "Elle a téléphoné avec Anna."
+          "de": "Tom hat gestern viel gearbeitet.",
+          "fr": "Tom a beaucoup travaillé hier."
+        },
+        {
+          "de": "Ich habe Fußball gespielt.",
+          "fr": "J'ai joué au football."
+        },
+        {
+          "de": "Hast du das Meer gesehen?",
+          "fr": "Tu as vu la mer ?"
+        },
+        {
+          "de": "Lena hat ihre Schwester getroffen.",
+          "fr": "Lena a rencontré sa sœur."
         }
       ],
-      "typicalMistake": "Placer le participe après l'auxiliaire comme en français : « Ich habe gegessen eine Pizza » est faux — le participe va **à la fin** : « Ich habe eine Pizza gegessen ».",
+      "typicalMistake": "*Ich habe gekauft ein Brot.* — le participe va à la fin : Ich habe ein Brot **gekauft**.\n*Marie hat einen Tee getrinkt.* — participe irrégulier : Marie hat einen Tee **getrunken**.\n*Ich habe viel arbeitet.* — n'oublie pas ge- : Ich habe viel **gearbeitet**.",
       "verbTables": [
         "machen",
         "kaufen",
         "arbeiten"
       ],
-      "opensAfter": "de_a1_u6_l2"
+      "opensAfter": "de_a1_u6_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Tu conjugues haben ; le participe ne change pas. Verbes réguliers : **ge-** + radical + **-t**.",
+          "table": {
+            "headers": [
+              "Type",
+              "Infinitif → participe",
+              "Français"
+            ],
+            "rows": [
+              [
+                "ge- … -t",
+                "kaufen → **gekauft**",
+                "acheté"
+              ],
+              [
+                "ge- … -et",
+                "arbeiten → **gearbeitet**",
+                "travaillé"
+              ],
+              [
+                "ge- … -en",
+                "trinken → **getrunken**",
+                "bu"
+              ],
+              [
+                "-iert",
+                "telefonieren → **telefoniert**",
+                "téléphoné"
+              ],
+              [
+                "sans ge-",
+                "besuchen → **besucht**",
+                "rendu visite à"
+              ],
+              [
+                "ge au milieu",
+                "einkaufen → **eingekauft**",
+                "fait les courses"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Phrase** : haben en deuxième place, participe à la fin : Wir **haben** viel **getanzt**. (Nous avons beaucoup dansé.)\n- **Temps devant** : Gestern **hat** Tom Fisch **gekocht**. (Hier, Tom a cuisiné du poisson.)\n- **Question** : **Hast** du schon Brot **gekauft**? (Tu as déjà acheté du pain ?)\n- **Négation** : Ich **habe** gestern nicht **gearbeitet**. (Hier, je n'ai pas travaillé.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Radical en -t ou -d** : on ajoute un e : gearbeit**e**t.\n- **Participes irréguliers** : ils finissent en **-en**, et la voyelle change souvent. À apprendre par cœur : essen → **gegessen**, finden (trouver) → **gefunden**, treffen (rencontrer) → **getroffen**, sehen → **gesehen**, lesen → **gelesen**.\n- **Sans ge-** : les verbes en **-ieren** et ceux en **be-, ver-, er-** : bezahlt (payé), verstanden (compris).\n- Certains verbes prennent sein. (Voir la station « Le parfait avec sein ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- Le français dit « Marie **a bu** un thé », les deux verbes ensemble. L'allemand met tout entre les deux : Marie **hat** einen Tee **getrunken**.\n- Le participe ne s'accorde jamais, même quand le français ajoute -e ou -s.\n- Une seule forme pour « j'ai acheté » et, à l'oral, souvent aussi pour « j'achetais »."
+        }
+      ]
     },
     {
       "id": "de_g_perfekt_sein",
       "title": "Le parfait avec sein",
       "level": "A1",
-      "explanation": "Les verbes de **déplacement** (gehen, kommen, fahren, fliegen) et de **changement d'état** forment leur Perfekt avec **sein** :\n\n« Ich **bin** nach Berlin **gefahren** » (je suis allé à Berlin), « Sie **ist** früh **aufgestanden** ».\n\nC'est proche du français « être » avec les verbes de mouvement — mais la liste n'est pas identique : *bleiben* (rester) prend **sein** : « Ich bin zu Hause geblieben ».",
+      "explanation": "Certains verbes forment leur parfait avec **sein**, pas avec haben : ich **bin** gegangen, « je suis allé(e) ». Le français connaît ça aussi, avec « être ».\n\nCe sont surtout les verbes qui disent qu'on **va d'un endroit à un autre** ou qu'on **change d'état**.",
       "examples": [
         {
-          "de": "Ich bin nach Hause gegangen.",
-          "fr": "Je suis rentré à la maison."
+          "de": "Ich bin nach Berlin gefahren.",
+          "fr": "Je suis allé(e) à Berlin."
         },
         {
-          "de": "Er ist spät gekommen.",
-          "fr": "Il est venu tard."
+          "de": "Wir sind heute ins Kino gegangen.",
+          "fr": "Nous sommes allés au cinéma aujourd'hui."
         },
         {
-          "de": "Wir sind in Paris geblieben.",
-          "fr": "Nous sommes restés à Paris."
+          "de": "Er ist spät nach Hause gekommen.",
+          "fr": "Il est rentré tard à la maison."
+        },
+        {
+          "de": "Ich bin zu Hause geblieben.",
+          "fr": "Je suis resté(e) à la maison."
+        },
+        {
+          "de": "Tom ist um acht Uhr aufgestanden.",
+          "fr": "Tom s'est levé à huit heures."
+        },
+        {
+          "de": "Bist du nach Berlin geflogen?",
+          "fr": "Tu es allé(e) à Berlin en avion ?"
         }
       ],
-      "typicalMistake": "Beaucoup de participes forts sont irréguliers et finissent en **-en** : gegangen, gekommen, gefahren — pas « gegeht » ni « gekommt ».",
+      "typicalMistake": "*Lena hat nach Berlin gefahren.* — déplacement = sein : Lena **ist** nach Berlin gefahren.\n*Ich bin nach Hause gegeht.* — participe irrégulier : Ich bin nach Hause **gegangen**.\n*Wir haben zu Hause geblieben.* — bleiben prend sein : Wir **sind** zu Hause geblieben.",
       "verbTables": [
         "gehen",
         "kommen",
         "fahren",
         "bleiben"
       ],
-      "opensAfter": "de_a1_u6_l3"
+      "opensAfter": "de_a1_u6_l3",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Tu conjugues sein au présent ; le participe va à la fin. Presque tous ces participes sont irréguliers et finissent en **-en**.",
+          "table": {
+            "headers": [
+              "Infinitif",
+              "Parfait",
+              "Français"
+            ],
+            "rows": [
+              [
+                "gehen",
+                "ist **gegangen**",
+                "aller (à pied)"
+              ],
+              [
+                "fahren",
+                "ist **gefahren**",
+                "aller (en véhicule)"
+              ],
+              [
+                "fliegen",
+                "ist **geflogen**",
+                "aller en avion"
+              ],
+              [
+                "kommen",
+                "ist **gekommen**",
+                "venir"
+              ],
+              [
+                "aufstehen",
+                "ist **aufgestanden**",
+                "se lever"
+              ],
+              [
+                "bleiben",
+                "ist **geblieben**",
+                "rester"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Déplacement** : Marie **ist** nach Berlin **gefahren**. (Marie est allée à Berlin.) – **Seid** ihr ins Kino **gegangen**? (Vous êtes allés au cinéma ?)\n- **Changement d'état** : Lena **ist** um sieben Uhr **aufgestanden**. (Lena s'est levée à sept heures.) De même : aufwachen (se réveiller) → **aufgewacht**, wachsen (grandir) → **gewachsen**.\n- **bleiben**, même sans mouvement : Wir **sind** zu Hause **geblieben**. (Nous sommes restés à la maison.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Verbes à particule** : ge vient au milieu : auf**ge**standen, mit**ge**kommen.\n- **Moyen de transport** : il reste avant le lieu : Ich **bin** mit dem Zug nach Hamburg **gefahren**. (Je suis allé(e) à Hambourg en train.)\n- Dans le doute, prends **haben** : la plupart des verbes l'utilisent. (Voir la station « Le parfait avec haben ».)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- **Pas d'accord** : « Marie est allé**e** », « ils sont allé**s** », mais toujours **gegangen**.\n- **La liste n'est pas la même.** « J'**ai** nagé », « j'**ai** voyagé » : en allemand, ce sont des déplacements : Ich **bin** geschwommen. Ich **bin** gereist.\n- « Je me **suis** douché » : les verbes avec « se » ne prennent pas automatiquement sein : Ich **habe** geduscht."
+        }
+      ]
     },
     {
       "id": "de_g_praeteritum_sein_haben",
       "title": "war et hatte : le passé de sein et haben",
       "level": "A1",
-      "explanation": "Pour **sein** et **haben**, on n'utilise presque jamais le Perfekt — on préfère le **Präteritum** (prétérit), même à l'oral :\n\n**sein** : ich **war**, du warst, er war, wir waren, ihr wart, sie waren.\n**haben** : ich **hatte**, du hattest, er hatte, wir hatten, ihr hattet, sie hatten.\n\n« Ich **war** gestern im Kino » (j'étais au cinéma hier), « Wir **hatten** keine Zeit » (nous n'avions pas le temps).",
+      "explanation": "Pour parler du passé avec **sein** et **haben**, l'allemand préfère une forme courte, en un seul mot : ich **war** (j'étais), ich **hatte** (j'avais).\n\nCe temps s'appelle le **prétérit** (Präteritum). Avec ces deux verbes, on l'emploie tout le temps, même à l'oral.",
       "examples": [
         {
-          "de": "Ich war gestern im Kino.",
-          "fr": "J'étais au cinéma hier."
+          "de": "Gestern war ich müde.",
+          "fr": "Hier, j'étais fatigué(e)."
         },
         {
-          "de": "Wir hatten keine Zeit.",
-          "fr": "Nous n'avions pas le temps."
+          "de": "Am Samstag war das Wetter schön.",
+          "fr": "Samedi, il faisait beau."
         },
         {
-          "de": "Das Wetter war schön.",
-          "fr": "Il faisait beau."
+          "de": "Wo wart ihr gestern?",
+          "fr": "Où étiez-vous hier ? (à plusieurs amis)"
+        },
+        {
+          "de": "Marie war am Wochenende in Hamburg.",
+          "fr": "Marie était à Hambourg ce week-end."
+        },
+        {
+          "de": "Wir hatten Hunger und Durst.",
+          "fr": "Nous avions faim et soif."
+        },
+        {
+          "de": "Hatten Sie gestern Zeit?",
+          "fr": "Vous aviez le temps hier ?"
         }
       ],
-      "typicalMistake": "Dire « Ich bin gewesen » pour « j'étais » : c'est correct mais lourd — les Allemands disent simplement « Ich war ».",
+      "typicalMistake": "*Er wart zu Hause.* — avec er, pas de -t : Er **war** zu Hause.\n*Gestern ich war im Park.* — verbe en deuxième place : Gestern **war ich** im Park.\n*Ich war Hunger.* — la faim se dit avec haben : Ich **hatte** Hunger.",
       "verbTables": [
         "sein",
         "haben"
       ],
-      "opensAfter": "de_a1_u6_l2"
+      "opensAfter": "de_a1_u6_l2",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Deux radicaux à retenir : **war-** et **hatt-**.",
+          "table": {
+            "headers": [
+              "",
+              "sein",
+              "haben"
+            ],
+            "rows": [
+              [
+                "ich",
+                "**war**",
+                "**hatte**"
+              ],
+              [
+                "du",
+                "**warst**",
+                "**hattest**"
+              ],
+              [
+                "er / sie / es",
+                "**war**",
+                "**hatte**"
+              ],
+              [
+                "wir",
+                "**waren**",
+                "**hatten**"
+              ],
+              [
+                "ihr",
+                "**wart**",
+                "**hattet**"
+              ],
+              [
+                "sie / Sie",
+                "**waren**",
+                "**hatten**"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Où on était** : Gestern **waren** wir in Hamburg. (Hier, nous étions à Hambourg.)\n- **Comment c'était** : Das Fest **war** sehr schön. (La fête était très belle.) – Ich **war** müde. (J'étais fatigué(e).)\n- **Ce qu'on avait** : Lena **hatte** eine Prüfung. (Lena avait un examen.) – Ich **hatte** Hunger. (J'avais faim.)\n- **Question** : **Wart** ihr zu Hause? (Vous étiez à la maison ?) – **Hattest** du einen Hund? (Tu avais un chien ?)\n- **Négation** : Wir **hatten** keine Zeit. (Nous n'avions pas le temps.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **ich** et **er / sie / es** ont la même forme, sans -t : ich war, er **war**.\n- **hatte** s'écrit avec deux t et sans Umlaut. Avec ä, hätte est une autre forme (« aurais »).\n- Temps en tête : le verbe reste en deuxième place : Gestern **war Tom** im Park. (Hier, Tom était au parc.)\n- Pour les autres verbes, on raconte surtout avec le parfait : Ich **war** müde, ich **habe** viel **gearbeitet**."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « J'étais » et « j'ai été », « j'avais » et « j'ai eu » : l'allemand dit le plus souvent simplement **ich war** et **ich hatte**.\n- Ich bin gewesen existe aussi, mais s'entend surtout dans le sud.\n- « Il **faisait** beau » = Das Wetter **war** schön."
+        }
+      ]
     },
     {
       "id": "de_g_es_gibt",
       "title": "es gibt + accusatif",
       "level": "A1",
-      "explanation": "**es gibt** = « il y a ». Toujours suivi de l'**accusatif** :\n\n« Es gibt **einen** Park » (il y a un parc), « Gibt es hier ein Café? » (y a-t-il un café ici ?).\n\nInvariable : même au pluriel, on dit « es gibt » — « Es gibt viele Restaurants ».",
+      "explanation": "**es gibt** veut dire « il y a ». Tu l'emploies pour dire ce qui existe dans une ville, une rue ou un quartier, ou pour demander ton chemin.\n\nL'expression ne change jamais, mais le nom qui suit se met à l'**accusatif** : au masculin, ein devient **einen**.",
       "examples": [
         {
-          "de": "Es gibt einen Park in der Stadt.",
-          "fr": "Il y a un parc dans la ville."
+          "de": "Gibt es hier eine Bäckerei?",
+          "fr": "Il y a une boulangerie ici ?"
         },
         {
-          "de": "Gibt es hier ein Hotel?",
-          "fr": "Y a-t-il un hôtel ici ?"
+          "de": "Es gibt hier einen Park.",
+          "fr": "Il y a un parc ici."
         },
         {
-          "de": "Es gibt keinen Zug am Sonntag.",
-          "fr": "Il n'y a pas de train le dimanche."
+          "de": "In Berlin gibt es viele Restaurants.",
+          "fr": "À Berlin, il y a beaucoup de restaurants."
+        },
+        {
+          "de": "In der Straße gibt es kein Hotel.",
+          "fr": "Dans la rue, il n'y a pas d'hôtel."
+        },
+        {
+          "de": "Nein, hier gibt es keine U-Bahn.",
+          "fr": "Non, il n'y a pas de métro ici."
+        },
+        {
+          "de": "Gibt es einen Zug nach Hamburg?",
+          "fr": "Il y a un train pour Hambourg ?"
         }
       ],
-      "typicalMistake": "Traduire mot à mot « il y a » : « es hat » n'existe pas — c'est toujours **es gibt**, avec l'objet à l'accusatif : « es gibt ein**en** Park ».",
-      "opensAfter": "de_a1_u6_l1"
+      "typicalMistake": "*Es hat hier einen Park.* — « il y a » ne se traduit pas mot à mot : **Es gibt** hier einen Park.\n*Es gibt ein Supermarkt.* — der Supermarkt est masculin : Es gibt **einen** Supermarkt.\n*Hier es gibt ein Hotel.* — verbe en deuxième place : Hier **gibt es** ein Hotel.",
+      "opensAfter": "de_a1_u6_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Le genre du nom décide de la forme de ein et kein.",
+          "table": {
+            "headers": [
+              "",
+              "Il y a",
+              "Il n'y a pas de"
+            ],
+            "rows": [
+              [
+                "masculin",
+                "es gibt **einen** Park",
+                "es gibt **keinen** Park"
+              ],
+              [
+                "féminin",
+                "es gibt **eine** Bäckerei",
+                "es gibt **keine** Bäckerei"
+              ],
+              [
+                "neutre",
+                "es gibt **ein** Hotel",
+                "es gibt **kein** Hotel"
+              ],
+              [
+                "pluriel",
+                "es gibt Hotels",
+                "es gibt **keine** Hotels"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **Phrase simple** : **Es gibt** hier einen Supermarkt. (Il y a un supermarché ici.)\n- **Lieu devant** : le verbe reste en deuxième place, es passe derrière : In Berlin **gibt es** viele Parks. (À Berlin, il y a beaucoup de parcs.)\n- **Question** : **Gibt es** hier eine U-Bahn? (Il y a un métro ici ?) – Wo **gibt es** ein Café? (Où est-ce qu'il y a un café ?)\n- **Lieux utiles**, à apprendre en bloc : **in der Stadt** (dans la ville), **in der Straße** (dans la rue), **am Bahnhof** (à la gare)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- **Toujours gibt**, même au pluriel : **Es gibt** zwei Hotels. (Il y a deux hôtels.)\n- **viele** = beaucoup de, sans petit mot : **viele** Restaurants.\n- **es** ne disparaît jamais : *Gibt hier ein Kino?* est faux.\n- Pour une personne ou un animal qui se trouve là en ce moment, on dit plutôt sein : In der Küche **ist** eine Katze. (Il y a un chat dans la cuisine.)"
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Il y **a** » contient « avoir », mais pas l'allemand : jamais *es hat*, toujours **es gibt**. Le verbe est geben (donner).\n- « Il n'y a **pas de** gare » : kein prend la forme du nom : **keinen** Bahnhof (der), **keine** U-Bahn (die).\n- « Il y a deux jours » (le temps) ne se dit pas avec es gibt."
+        }
+      ]
     },
     {
       "id": "de_g_lokal",
       "title": "aus, in, nach : d'où ? où ? vers où ?",
       "level": "A1",
-      "explanation": "Avec les villes et la plupart des pays, trois petites prépositions suffisent. Choisis-les d'après la question :\n\n- **Woher?** (d'où ?) → **aus** : « Ich komme **aus** Lyon. »\n- **Wo?** (où ? — on y est) → **in** : « Ich wohne **in** Berlin. »\n- **Wohin?** (où ? — on y va) → **nach** : « Ich fahre **nach** Wien. »\n\nLe français dit « à Berlin » ou « en Autriche » pour *être* comme pour *aller*. L'allemand fait la différence : **in** Berlin sein, mais **nach** Berlin fahren.\n\nLa plupart des pays n'ont pas d'article : Frankreich, Deutschland, Österreich, Italien, Spanien, Kanada, Japan. Quelques-uns en ont un : **die Schweiz**, **die Türkei**, **die USA** (pluriel). Avec eux, jamais *nach* — apprends-les en bloc :\n\n- aus **der** Schweiz · in **der** Schweiz · in **die** Schweiz\n- aus **den** USA · in **den** USA · in **die** USA\n\nÀ retenir aussi : **nach Hause** (on rentre) ≠ **zu Hause** (on y est). Et sur un billet : **von** Berlin **nach** Wien.",
+      "explanation": "Pour les villes et la plupart des pays, trois petits mots suffisent : **aus**, **in** et **nach**.\n\nChoisis d'après la question : **woher?** (d'où ?), **wo?** (où ? on y est) ou **wohin?** (où ? on y va).",
       "examples": [
         {
-          "de": "Marie kommt aus Frankreich.",
-          "fr": "Marie vient de France."
+          "de": "Ich komme aus Frankreich, aus Lyon.",
+          "fr": "Je viens de France, de Lyon."
         },
         {
-          "de": "Jetzt wohnt sie in Berlin.",
-          "fr": "Maintenant, elle habite à Berlin."
+          "de": "Jenny kommt aus den USA.",
+          "fr": "Jenny vient des États-Unis."
         },
         {
-          "de": "Am Freitag fährt sie nach Wien.",
-          "fr": "Vendredi, elle va à Vienne."
+          "de": "Carlos kommt aus Spanien und wohnt in Berlin.",
+          "fr": "Carlos vient d'Espagne et habite à Berlin."
         },
         {
-          "de": "Frau Keller wohnt in der Schweiz.",
-          "fr": "Madame Keller habite en Suisse."
+          "de": "Wann fährst du nach Lyon?",
+          "fr": "Quand vas-tu à Lyon ?"
         },
         {
-          "de": "Morgen fliegt Jenny in die USA.",
-          "fr": "Demain, Jenny prend l'avion pour les États-Unis."
+          "de": "Nächste Woche fliegen wir nach Kanada.",
+          "fr": "La semaine prochaine, nous prenons l'avion pour le Canada."
+        },
+        {
+          "de": "Am Samstag fahren wir in die Schweiz.",
+          "fr": "Samedi, nous allons en Suisse."
         }
       ],
-      "typicalMistake": "« Je vais à Berlin » ne se dit pas « Ich fahre in Berlin » (ça veut dire « je roule dans Berlin ») : pour aller vers une ville ou un pays, c'est **nach** — « Ich fahre **nach** Berlin ». Avec **in**, on y est déjà : « Ich bin **in** Berlin ». Et pour l'origine, « je viens de France », c'est « Ich komme **aus** Frankreich », pas « von Frankreich ».",
-      "opensAfter": "de_a1_leute_l1"
+      "typicalMistake": "*Ich fahre in Berlin.* — ça veut dire « je roule dans Berlin ». On y va : Ich fahre **nach** Berlin.\n*Tom wohnt nach Hamburg.* — on y est : Tom wohnt **in** Hamburg.\n*Ich fahre nach Schweiz.* — pays avec article : Ich fahre **in die** Schweiz.",
+      "opensAfter": "de_a1_leute_l1",
+      "sections": [
+        {
+          "title": "Les formes",
+          "text": "Quelques pays ont un article. Avec eux, on ne dit jamais nach : apprends ces blocs par cœur.",
+          "table": {
+            "headers": [
+              "",
+              "woher?",
+              "wo?",
+              "wohin?"
+            ],
+            "rows": [
+              [
+                "villes, pays",
+                "**aus** Berlin",
+                "**in** Berlin",
+                "**nach** Berlin"
+              ],
+              [
+                "die Schweiz (la Suisse)",
+                "**aus der** Schweiz",
+                "**in der** Schweiz",
+                "**in die** Schweiz"
+              ],
+              [
+                "die USA (les États-Unis)",
+                "**aus den** USA",
+                "**in den** USA",
+                "**in die** USA"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Comment l'utiliser",
+          "text": "- **aus**, avec kommen : Marie kommt **aus** Frankreich. (Marie vient de France.)\n- **in**, avec sein, wohnen, arbeiten : Lena wohnt **in** Berlin. (Lena habite à Berlin.)\n- **nach**, avec fahren et fliegen : Morgen fährt Tom **nach** Hamburg. (Demain, Tom va à Hambourg.) – Wir fliegen **nach** Japan. (Nous prenons l'avion pour le Japon.)\n- **Moyen de transport** : il vient avant le lieu : Wir fahren mit dem Zug **nach** Italien. (Nous allons en Italie en train.)"
+        },
+        {
+          "title": "Particularités",
+          "text": "- La plupart des pays n'ont **pas d'article** : Deutschland, Frankreich, Österreich (l'Autriche), Italien, Spanien, Kanada. Mais **die Türkei** (la Turquie) suit le modèle de die Schweiz.\n- **von … nach** sur un billet : **von** Berlin **nach** Wien (de Berlin à Vienne).\n- **La maison** a ses propres formes : **nach Hause** (on y va), **zu Hause** (on y est). (Voir la station « zu Hause, zum Arzt, mit dem Bus : expressions toutes faites ».)\n- Pour répondre, un bloc suffit : Wohin fährt der Zug? – **Nach** Wien."
+        },
+        {
+          "title": "Différences avec le français",
+          "text": "- « Je suis **à** Berlin », « je vais **à** Berlin » : même mot en français, deux en allemand : **in** Berlin sein, **nach** Berlin fahren.\n- « **En** France », « **au** Japon », « **à** Lyon » : le genre du pays ne compte pas. Trois fois **in**, ou trois fois **nach**."
+        }
+      ]
     },
     {
       "id": "de_g_dativ",

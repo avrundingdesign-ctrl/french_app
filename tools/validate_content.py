@@ -72,15 +72,15 @@ GRAMMAR_REPORT = "--grammar-report" in sys.argv
 # Überarbeitete Niveaus (Grammatik-Ausbau): hier muss jede Regel eine gegliederte
 # Erklärung haben und jede Station schon beim Öffnen eine volle Runde füllen.
 # Kurs-Suffix → Niveaus. Wächst mit jedem überarbeiteten Niveau.
-GRAMMAR_REWORKED_LEVELS = {"": {"A1"}, "_de": set()}
+GRAMMAR_REWORKED_LEVELS = {"": {"A1"}, "_de": {"A1"}}
 GRAMMAR_MIN_EXAMPLES = 6
 # Freitext-Regel (tools/freetext_check.py, KONZEPT.md §2): In diesen Einheiten bzw.
 # Niveaus sind Verstöße Fehler, sonst eine Sammelwarnung. Wächst mit dem Umbau.
-FREETEXT_STRICT = {"": {"A1", "A2", "B1", "B2"}, "_de": set()}
+FREETEXT_STRICT = {"": {"A1", "A2", "B1", "B2"}, "_de": {"A1"}}
 # Randbedingungen B4, E1, E2 (grammatik-ausbau/RANDBEDINGUNGEN.md): In diesen Lektionen
 # (Lektions-IDs oder ganze Niveaus) und den Stationen, deren erste verknüpfte Lektion hier
 # liegt, sind Verstöße Fehler, sonst eine Sammelwarnung je Kurs. Wächst mit dem Umbau.
-RULES_STRICT_LESSONS = {"": {"A1"}, "_de": set()}
+RULES_STRICT_LESSONS = {"": {"A1"}, "_de": {"A1"}}
 # B4: Ganze Sätze tippen (Übersetzen, Diktat — auch als Frage in Lese-/Hörtexten) nur im
 # Schlussteil der Lektion und höchstens 4-mal. Einzelne Wörter (Lücke, Konjugieren) überall.
 SENTENCE_TYPED_TYPES = {"translate", "dictation"}

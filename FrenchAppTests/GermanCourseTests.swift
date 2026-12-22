@@ -218,7 +218,7 @@ final class GermanCourseTests: XCTestCase {
             "Der deutsche Satz-Pool braucht genug A1-Material"
         )
         // Zielseite ist Deutsch: Beispielsatz aus den Grammatikregeln.
-        XCTAssertTrue(trainer.sentences.contains { $0.target == "Ich bin Anna." })
+        XCTAssertTrue(trainer.sentences.contains { $0.target == "Ich bin hier." })
 
         let dictations = trainer.dictationExercises(upTo: .a1, count: 8)
         XCTAssertEqual(dictations.count, 8)

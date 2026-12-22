@@ -184,9 +184,11 @@ final class GrammarProgressTests: XCTestCase {
 
     /// Bugfix: Beispielsätze wurden an der französischen Seite gemessen — im
     /// Deutsch-Kurs fielen dadurch deutsche Sätze mit ≥ 3 Wörtern heraus.
+    /// Beispielsätze üben nur noch die nicht überarbeiteten Regeln (sonst nur die Bank).
     func testGermanExamplesUseTheTargetSentence() throws {
         let german = try ContentStore(bundle: Bundle(for: ContentStore.self), direction: .german)
-        let rule = try XCTUnwrap(german.grammarByID["de_g_artikel"])
+        let rule = try XCTUnwrap(german.grammarByID["de_g_dativ"])
+        XCTAssertFalse(GrammarPractice.usesBankOnly(rule), "Inzwischen überarbeitet — andere Regel wählen")
         let sentences = GrammarPractice(content: german).allExercises(for: rule).compactMap { exercise -> String? in
             guard case .wordOrder(let order) = exercise.kind else { return nil }
             return order.tokens.joined(separator: " ")
