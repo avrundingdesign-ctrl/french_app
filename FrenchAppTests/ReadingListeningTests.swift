@@ -54,6 +54,29 @@ final class ReadingListeningTests: XCTestCase {
         }
     }
 
+    /// „Du hörst einen Satz“: Die Übersetzung verriete das Wort und kommt erst im Feedback.
+    func testSingleSentenceListeningHidesItsTranslation() throws {
+        var checked = 0
+        for content in [french!, german!] {
+            for (lesson, index, spec) in contextSpecs(in: content) where spec.type == .listening {
+                for exercise in built(content, lesson: lesson, index: index) {
+                    let question = try XCTUnwrap(spec.questions?[exercise.ref.subIndex])
+                    guard ExerciseFactory.playsOwnSentence(question, in: spec) else { continue }
+                    switch exercise.kind {
+                    case .textInput(let input):
+                        XCTAssertNil(input.translation, exercise.id)
+                        XCTAssertEqual(input.feedbackNote, question.translation, exercise.id)
+                    case .multipleChoice(let choice):
+                        XCTAssertNil(choice.promptDetail, exercise.id)
+                    default: XCTFail("\(exercise.id): unerwartete Übungsart")
+                    }
+                    checked += 1
+                }
+            }
+        }
+        XCTAssertGreaterThan(checked, 0)
+    }
+
     func testReadingQuestionsShareOneStableContext() throws {
         let (lesson, index, _) = try XCTUnwrap(contextSpecs(in: french).first { $0.spec.type == .reading })
         let keys = Set(built(french, lesson: lesson, index: index).compactMap { $0.context?.key })

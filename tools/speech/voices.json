@@ -1,6 +1,7 @@
 {
   "_hinweis": "Einstellungen für tools/vertonen.sh. Modelle: --list-models. Stimmen: --list-voices (muttersprachliche Bibliothek, IDs wie fr-fr-advisor-1) und --samples zum Anhören. Gemini 3.8 liest den Text wörtlich — Tempo/Ton nur über \"style\". Preise sind Schätzwerte (Stand 2026-12, https://ai.google.dev/gemini-api/docs/pricing) für die Kostengrenze.",
   "_hinweis_dialoge": "Dialoge („Paul : Bonjour !“) liest jede Figur mit eigener Stimme, Namen fallen weg. cast: Figur → Geschlecht f/m, optional feste Stimme (m1 = erste Männerstimme unter voices). Figuren ohne Nummer bekommen die erste freie Stimme ihres Geschlechts. Ein Text gilt als Dialog, wenn mindestens zwei Zeilen mit einer Figur aus cast beginnen. Neue Figur in einem Text → hier eintragen. Alias: \"Der Mann\": \"Ein Mann\" = dieselbe Figur, dieselbe Stimme.",
+  "_hinweis_figuren": "Einzelne Zeilen in Szenen und Gesprächen spricht die Figur mit ihrer eigenen Stimme (Schlüssel „Paul|Bonjour !“). Wiederkehrende Figuren brauchen deshalb eine feste Nummer, sonst klingen sie wie die erste Stimme ihres Geschlechts. Stimmen fr f: 1 Julie, 2 Léa, 3 Madame Martin (61), 4 Yuki (23), 5 Ana (23), 6 Sophie (31), 7 Madame Roux (51), 8 Nina (22), 9 Madame Dupont (59), 10 Madame Petit (62), 11 Dame, 12 Mädchen, 13 Marktfrau; m: 1 Paul, 2 Thomas, 3 Marco (26), 4 Henri Morel (60), 5 fremde Männer.",
   "tts_model": "gemini-3.8-flash-tts",
   "verify_model": "gemini-3.8-flash",
   "bitrate": 32000,
@@ -34,11 +35,25 @@
       "voices": {
         "f": [
           "fr-fr-advisor-6",
-          "fr-fr-tutor-12"
+          "fr-fr-tutor-12",
+          "fr-fr-podcaster-5",
+          "fr-fr-concierge-5",
+          "fr-fr-csagent-5",
+          "fr-fr-assistant-3",
+          "fr-fr-csagent-3",
+          "fr-fr-assistant-12",
+          "fr-fr-csagent-12",
+          "fr-fr-csagent-11",
+          "fr-fr-concierge-3",
+          "fr-fr-concierge-12",
+          "fr-fr-concierge-9"
         ],
         "m": [
           "fr-fr-podcaster-6",
-          "fr-fr-tutor-10"
+          "fr-fr-tutor-10",
+          "fr-fr-concierge-2",
+          "fr-fr-csagent-4",
+          "fr-fr-concierge-4"
         ]
       },
       "say_voices": {
@@ -57,18 +72,32 @@
         "Paul": "m1",
         "Thomas": "m2",
         "La boulangère": "f",
-        "Madame Martin": "f",
+        "Madame Martin": "f3",
         "La vendeuse": "f",
         "La serveuse": "f",
         "Madame": "f",
-        "Ana": "f",
-        "Sophie": "f",
+        "Ana": "f5",
+        "Sophie": "f6",
         "Le serveur": "m",
         "Le vendeur": "m",
         "Le boulanger": "m",
         "Monsieur": "m",
-        "Marco": "m",
-        "Yuki": "m"
+        "Marco": "m3",
+        "Yuki": "f4",
+        "Madame Roux": "f7",
+        "Nina": "f8",
+        "Madame Dupont": "f9",
+        "Madame Petit": "f10",
+        "Dame": "f11",
+        "Junge Frau": "Julie",
+        "Mädchen": "f12",
+        "Marktfrau": "f13",
+        "Alle": "f1",
+        "Henri": "m4",
+        "Monsieur Morel": "Henri",
+        "Alter Herr": "Henri",
+        "Un homme": "m5",
+        "Mann": "m5"
       }
     },
     "de-DE": {

@@ -283,6 +283,16 @@ def assign_voices(speakers: list[str], cast: dict, pools: dict[str, list[str]], 
     return result
 
 
+def speaker_voice(speaker: str, language: str, config: dict, backend: str) -> str | None:
+    """Stimme für eine einzelne Zeile einer Figur — None, wenn sie nicht besetzt ist."""
+    settings = voice_settings(config, language)
+    cast = settings.get("cast") or {}
+    if speaker not in cast:
+        return None
+    pools, main = voice_pools(settings, backend)
+    return assign_voices([speaker], cast, pools, main)[speaker]
+
+
 def dialog_segments(text: str, language: str, config: dict, backend: str) -> list[Segment] | None:
     """Sprechzeilen eines Dialogs mit Stimme — oder None, wenn der Text kein Dialog ist."""
     settings = voice_settings(config, language)
@@ -426,6 +436,13 @@ def write_json(path: Path, data, compact: bool = False) -> None:
     tmp.replace(path)
 
 
+def clip_key(text: str, speaker: str | None = None) -> str:
+    """Schlüssel in state.json und index.json. Zeilen einer Figur bekommen ihren Namen
+    vorangestellt: „Oui !“ klingt bei Paul anders als bei Julie. Gleich gebaut in
+    `SpeechText.clipKey` (Swift)."""
+    return f"{speaker}|{text}" if speaker else text
+
+
 def clip_path(language: str, text: str) -> str:
     """Stabiler Dateiname je (Sprache, Text), relativ zum Audio-Ordner."""
     digest = hashlib.sha256(f"{language}\n{unicodedata.normalize('NFC', text)}".encode()).hexdigest()
@@ -467,7 +484,7 @@ def voice_settings(config: dict, language: str) -> dict:
 
 
 def fingerprint(config: dict, language: str, spoken: str, backend: str,
-                segments: list[Segment] | None = None) -> str:
+                segments: list[Segment] | None = None, voice: str | None = None) -> str:
     settings = voice_settings(config, language)
     payload = {
         "backend": backend,
@@ -482,6 +499,8 @@ def fingerprint(config: dict, language: str, spoken: str, backend: str,
         })
     else:
         payload["voice"] = settings.get("say_voice", "")
+    if voice:
+        payload["voice"] = voice
     if segments:
         # Nur bei Dialogen — die Fingerabdrücke aller anderen Clips bleiben gleich.
         payload["segments"] = [[segment.spoken, segment.voice] for segment in segments]
@@ -803,6 +822,12 @@ class Item:
     reason: str = ""
     rewritten: bool = False
     segments: list[Segment] = field(default_factory=list)  # nur bei Dialogen
+    speaker: str | None = None  # einzelne Zeile einer Figur (Szene, Gespräch)
+    voice: str | None = None    # deren Stimme; None = Hauptstimme
+
+    @property
+    def key(self) -> str:
+        return clip_key(self.text, self.speaker)
 
 
 @dataclass
@@ -834,7 +859,7 @@ def segment_path(item: Item, index: int) -> Path:
 def requests_for(item: Item) -> list[Request]:
     """Was für einen Clip noch zu erzeugen ist (Dialogzeilen, die schon vorliegen, nicht)."""
     if not item.segments:
-        return [Request(item, None, item.spoken, None)]
+        return [Request(item, None, item.spoken, item.voice)]
     return [
         Request(item, index, segment.spoken, segment.voice)
         for index, segment in enumerate(item.segments)
@@ -845,6 +870,8 @@ def requests_for(item: Item) -> list[Request]:
 @dataclass
 class Plan:
     items: list[Item] = field(default_factory=list)
+    # Figuren ohne Eintrag in `cast` — sie sprechen mit der Hauptstimme.
+    unknown_speakers: set[tuple[str, str]] = field(default_factory=set)
 
     def by_action(self, action: str) -> list[Item]:
         return [item for item in self.items if item.action == action]
@@ -860,11 +887,16 @@ def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backen
         language_overrides = overrides.get(language, {})
         language_state = state.get(language, {})
         for entry in entries:
-            text, source = entry["text"], entry.get("source", "")
-            item = Item(language=language, text=text, source=source, file=clip_path(language, text))
-            override = language_overrides.get(text)
+            text, source, speaker = entry["text"], entry.get("source", ""), entry.get("speaker")
+            key = clip_key(text, speaker)
+            item = Item(language=language, text=text, source=source, file=clip_path(language, key), speaker=speaker)
+            override = language_overrides.get(key, language_overrides.get(text))
             segments = None
-            if override is None or override is True:
+            if speaker:
+                item.voice = speaker_voice(speaker, language, config, backend)
+                if item.voice is None:
+                    plan.unknown_speakers.add((language, speaker))
+            elif override is None or override is True:
                 segments = dialog_segments(text, language, config, backend)
             if segments:
                 item.segments = segments
@@ -879,9 +911,9 @@ def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backen
             elif override is None and (suspicion := language_suspicion(text, language)):
                 item.action, item.reason = "skip", f"Sprache? {suspicion}"
             else:
-                item.fingerprint = fingerprint(config, language, item.spoken, backend, item.segments)
-                previous = language_state.get(text, {})
-                redo_this = any(part in text for part in redo or [])
+                item.fingerprint = fingerprint(config, language, item.spoken, backend, item.segments, item.voice)
+                previous = language_state.get(key, {})
+                redo_this = any(part in key for part in redo or [])
                 same = previous.get("fingerprint") == item.fingerprint and not force and not redo_this
                 file_ok = (AUDIO_DIR / item.file).exists()
                 if same and previous.get("status") == "ok" and file_ok:
@@ -942,10 +974,10 @@ class Runner:
 
     def _record(self, item: Item, entry: dict) -> None:
         with self.lock:
-            previous = self.state.get(item.language, {}).get(item.text, {})
+            previous = self.state.get(item.language, {}).get(item.key, {})
             if previous.get("status") == "failed" and entry["status"] == "ok" and previous.get("file"):
                 (SPEECH_DIR / previous["file"]).unlink(missing_ok=True)
-            self.state.setdefault(item.language, {})[item.text] = entry
+            self.state.setdefault(item.language, {})[item.key] = entry
             self.done += 1
             if time.monotonic() - self._last_save > 15:
                 write_json(STATE_PATH, self.state)
@@ -987,7 +1019,7 @@ class Runner:
             "spoken": item.spoken,
             "fingerprint": item.fingerprint,
             "backend": self.backend.name,
-            "voice": self._voice_name(item.language),
+            "voice": item.voice or self._voice_name(item.language),
             "duration": round(pcm_duration(pcm, rate), 2),
             "source": item.source,
             "updated": dt.date.today().isoformat(),
@@ -1242,12 +1274,12 @@ def apply_plan_to_state(plan: Plan, state: dict) -> None:
     for item in plan.items:
         language_state = state.setdefault(item.language, {})
         if item.action == "skip":
-            previous = language_state.get(item.text, {})
+            previous = language_state.get(item.key, {})
             if previous.get("status") == "failed":
                 continue  # bleibt „failed“ mit Grund und Review-Datei
-            language_state[item.text] = {"status": "skipped", "reason": item.reason, "source": item.source}
+            language_state[item.key] = {"status": "skipped", "reason": item.reason, "source": item.source}
         elif item.action == "accept":
-            entry = language_state[item.text]
+            entry = language_state[item.key]
             review_file = SPEECH_DIR / entry["file"]
             target = AUDIO_DIR / item.file
             if review_file.exists():
@@ -1261,7 +1293,7 @@ def prune(plan: Plan, state: dict, languages: set[str]) -> list[str]:
     """Löscht Aufnahmen und Stand zu Texten, die es nicht mehr gibt."""
     removed = []
     for language in languages:
-        wanted = {item.text for item in plan.items if item.language == language}
+        wanted = {item.key for item in plan.items if item.language == language}
         language_state = state.get(language, {})
         for text in list(language_state):
             if text not in wanted:
@@ -1317,11 +1349,27 @@ def print_report(plan: Plan, state: dict, config: dict, verify: bool, details: b
         print(f"  Dialoge mit mehreren Stimmen: {len(dialogs)} ({lines} Zeilen)"
               + ("" if details else " — --report zeigt die Besetzung"))
 
+    lines = [item for item in plan.items if item.speaker]
+    if lines:
+        voices: dict[tuple[str, str], list[str]] = {}
+        for item in lines:
+            voices.setdefault((item.language, item.voice or "Hauptstimme"), [])
+            if item.speaker not in voices[(item.language, item.voice or "Hauptstimme")]:
+                voices[(item.language, item.voice or "Hauptstimme")].append(item.speaker)
+        print(f"  Einzelne Zeilen von Figuren: {len(lines)}"
+              + ("" if details else " — --report zeigt die Besetzung"))
+        if details:
+            for (language, voice), people in sorted(voices.items()):
+                print(f"    [{language}] {voice}: {', '.join(people)}")
+    if plan.unknown_speakers:
+        names = ", ".join(f"{name} [{language}]" for language, name in sorted(plan.unknown_speakers))
+        print(f"  ⚠️  Ohne Eintrag in cast (voices.json), sprechen mit der Hauptstimme: {names}")
+
     skipped = plan.by_action("skip")
     if skipped:
         print(f"\nOhne Aufnahme ({len(skipped)}) — liest die iOS-Stimme. Ändern in tools/speech/overrides.json:")
         for item in skipped[: None if details else 15]:
-            print(f"  [{item.language}] {item.text!r} — {item.reason} ({item.source})")
+            print(f"  [{item.language}] {item.key!r} — {item.reason} ({item.source})")
         if not details and len(skipped) > 15:
             print(f"  … und {len(skipped) - 15} weitere (--report zeigt alle)")
 
@@ -1335,7 +1383,7 @@ def print_report(plan: Plan, state: dict, config: dict, verify: bool, details: b
         rewritten = [item for item in plan.items if item.rewritten and item.action != "skip"]
         print(f"\nUmgeschriebene Sprechformen ({len(rewritten)}) — bitte gegenlesen:")
         for item in rewritten:
-            print(f"  [{item.language}] {item.text!r} → {item.spoken!r}")
+            print(f"  [{item.language}] {item.key!r} → {item.spoken!r}")
         say_clips = [text for entries in state.values() for text, entry in entries.items()
                      if entry.get("backend") == "say" and entry.get("status") == "ok"]
         if say_clips:
@@ -1529,9 +1577,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  neu erzeugt: {runner.done - len(runner.failed)} · Prüfung fehlgeschlagen: {len(runner.failed)} · "
           f"Fehler: {len(runner.errors)} · entfernt: {len(removed)} · Kosten: {runner.spent():.2f} $")
     for item, problem in runner.failed:
-        print(f"  ANHÖREN [{item.language}] {item.text!r}: {problem} → tools/speech/review/{item.file}")
+        print(f"  ANHÖREN [{item.language}] {item.key!r}: {problem} → tools/speech/review/{item.file}")
     for item, error in runner.errors[:20]:
-        print(f"  FEHLER [{item.language}] {item.text!r}: {error}")
+        print(f"  FEHLER [{item.language}] {item.key!r}: {error}")
     if runner.stop_reason:
         print(f"  Gestoppt: {runner.stop_reason}")
     if runner.failed:

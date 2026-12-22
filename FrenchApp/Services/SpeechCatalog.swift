@@ -94,6 +94,8 @@ enum SpeechCatalog {
         struct Entry: Codable {
             let text: String
             let source: String
+            /// Nur bei einzelnen Zeilen einer Figur.
+            var speaker: String?
         }
         /// Pro Sprache (BCP-47, "fr-FR") die Texte, sortiert.
         let languages: [String: [Entry]]
@@ -105,8 +107,8 @@ enum SpeechCatalog {
         for direction in directions {
             let entries = entries(content: try store(direction))
             languages[direction.targetLocaleID] = entries
-                .map { Export.Entry(text: $0.key.text, source: $0.value) }
-                .sorted { $0.text < $1.text }
+                .map { Export.Entry(text: $0.key.text, source: $0.value, speaker: $0.key.speaker) }
+                .sorted { ($0.text, $0.speaker ?? "") < ($1.text, $1.speaker ?? "") }
         }
         return Export(languages: languages)
     }

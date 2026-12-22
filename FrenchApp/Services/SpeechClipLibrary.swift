@@ -10,6 +10,8 @@ import Foundation
 ///       "clips":   { "fr-FR": { "le chien": "fr/3f2a….m4a" }, "de-DE": { … } },
 ///       "skipped": { "fr-FR": [ … ] } }
 ///
+/// Zeilen einer Figur stehen unter „Paul|Bonjour !“ (`SpeechText.clipKey`).
+///
 /// `skipped` listet Texte, die bewusst nicht vertont sind (z. B. gemischte
 /// Sprache) — sie liest weiter die iOS-Stimme vor. Fehlt eine Aufnahme, fällt
 /// `SpeechService` ebenfalls auf die iOS-Stimme zurück.
@@ -26,7 +28,7 @@ final class SpeechClipLibrary: @unchecked Sendable {
 
     /// Ordner mit `index.json` und den Clips; nil, wenn nichts mitgeliefert ist.
     let baseURL: URL?
-    /// Nach Sprachkürzel ("fr") — pro Sprache gibt es genau eine Aufnahme-Stimme.
+    /// Nach Sprachkürzel ("fr"), dann nach `SpeechText.clipKey`.
     private let clipsByLanguage: [String: [String: String]]
     let skipped: [String: Set<String>]
 
@@ -62,12 +64,21 @@ final class SpeechClipLibrary: @unchecked Sendable {
         return baseURL.appendingPathComponent(path)
     }
 
+    /// Aufnahme mit der Stimme der Figur; fehlt sie, liest die Hauptstimme.
+    func url(for speech: SpeechText) -> URL? {
+        url(for: speech.clipKey, language: speech.language) ?? url(for: speech.text, language: speech.language)
+    }
+
     func hasClips(for language: String) -> Bool {
         !(clipsByLanguage[Self.key(for: language)]?.isEmpty ?? true)
     }
 
     func isSkipped(_ text: String, language: String) -> Bool {
         skipped[Self.key(for: language)]?.contains(text) ?? false
+    }
+
+    func isSkipped(_ speech: SpeechText) -> Bool {
+        isSkipped(speech.clipKey, language: speech.language)
     }
 
     var clipCount: Int {

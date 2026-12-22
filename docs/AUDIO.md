@@ -152,6 +152,21 @@ sie weiter.
 - Eine geänderte Besetzung oder Stimme erzeugt nur die betroffenen Dialoge
   neu. In `state.json` steht pro Dialog unter `cast`, wer womit spricht.
 
+## Einzelne Zeilen von Figuren
+
+Szenen („Hör zu und lies mit“), „Rolle sprechen“ und „Du bist Paul“ spielt die App
+Zeile für Zeile ab. Jede Zeile spricht die Figur mit ihrer Stimme aus `cast`:
+
+- Der Katalog nennt dazu die Figur (`speaker`), der Schlüssel in `index.json` und
+  `state.json` ist „Paul|Bonjour !“ (`SpeechText.clipKey` in Swift, `clip_key` im
+  Generator). Derselbe Satz als Vokabel oder Beispiel bleibt ein eigener Clip mit der
+  Hauptstimme.
+- Fehlt die Aufnahme der Figur, liest die Hauptstimme den Satz, sonst die iOS-Stimme.
+- Wiederkehrende Figuren brauchen in `cast` eine **feste Nummer** (`f3`, `m4`). Wer
+  welche Nummer hat, steht in `voices.json` unter `_hinweis_figuren`.
+- Figuren ohne Eintrag meldet jeder Lauf („Ohne Eintrag in cast“), sie sprechen mit
+  der Hauptstimme. `--report` listet alle Figuren je Stimme.
+
 ## Wie die App die Aufnahmen findet
 
 - `SpeechCatalog` (Swift) sammelt alles Vorlesbare. Übungen durchsucht er

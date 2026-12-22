@@ -438,6 +438,31 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(sorted(backend.calls), ["Bonjour ! Un croissant ?", "Bonjour, madame !", "Merci !"])
         self.assertEqual(state["fr-FR"][DIALOG]["cast"]["Paul"], "M9")
 
+    def test_single_lines_speak_with_the_voice_of_their_character(self):
+        speaker = next(name for name, role in CAST.items() if role == "m1")
+        catalog = {"languages": {"fr-FR": [
+            {"text": "Oui !", "source": "Vokabel"},
+            {"text": "Oui !", "source": "Szene", "speaker": speaker},
+            {"text": "Oui !", "source": "Szene", "speaker": "Unbekannt"},
+        ]}}
+        state = {}
+        plan, _, index, backend = self.run_pipeline(catalog, state)
+        self.assertEqual(backend.calls, ["Oui !"] * 3)
+        clips = index["clips"]["fr-FR"]
+        self.assertEqual(set(clips), {"Oui !", f"{speaker}|Oui !", "Unbekannt|Oui !"})
+        self.assertEqual(len(set(clips.values())), 3)
+        entries = state["fr-FR"]
+        self.assertEqual(entries[f"{speaker}|Oui !"]["voice"], POOLS["m"][0])
+        self.assertEqual(entries["Oui !"]["voice"], "F1")
+        self.assertEqual(plan.unknown_speakers, {("fr-FR", "Unbekannt")})
+
+        # Zweiter Lauf: nichts zu tun. Andere Besetzung: nur diese Zeile neu.
+        _, _, _, backend = self.run_pipeline(catalog, state)
+        self.assertEqual(backend.calls, [])
+        self.config["languages"]["fr-FR"]["cast"] = {**CAST, speaker: "m2"}
+        plan, _, _, _ = self.run_pipeline(catalog, state)
+        self.assertEqual([item.key for item in plan.by_action("generate")], [f"{speaker}|Oui !"])
+
     def test_dialog_retries_only_the_wrong_line_then_goes_to_review(self):
         state = {}
         _, runner, index, backend = self.run_pipeline(self.catalog([DIALOG]), state,

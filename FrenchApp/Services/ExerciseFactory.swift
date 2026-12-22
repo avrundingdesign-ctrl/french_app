@@ -349,9 +349,9 @@ struct ExerciseFactory {
 
     /// Macht einen Lernsprachen-Text vorlesbar — nichts mit Lücke ("___"),
     /// das klingt vorgelesen falsch.
-    private func speech(_ text: String?) -> SpeechText? {
+    private func speech(_ text: String?, speaker: String? = nil) -> SpeechText? {
         guard let text, !text.isEmpty, !text.contains("___") else { return nil }
-        return SpeechText(text: text, language: content.direction.targetLocaleID)
+        return SpeechText(text: text, language: content.direction.targetLocaleID, speaker: speaker)
     }
 
     /// Wie `speech`, aber nur, wenn der Text in der Lernsprache steht. Satz-MCs
@@ -660,7 +660,7 @@ struct ExerciseFactory {
             guard let text = pair.targetText(fr: spec.fr, de: spec.de) else { return nil }
             return DialogueLine(
                 speaker: speaker, text: text, translation: pair.nativeText(fr: spec.fr, de: spec.de),
-                audio: speech(text), isLearner: speaker == role, mood: DialogueLine.mood(spec.mood)
+                audio: speech(text, speaker: speaker), isLearner: speaker == role, mood: DialogueLine.mood(spec.mood)
             )
         }
 
@@ -764,7 +764,8 @@ struct ExerciseFactory {
 
         return questions.enumerated().compactMap { sub, question in
             let ref = ExerciseRef(lessonID: lesson.id, exerciseIndex: exerciseIndex, subIndex: sub)
-            guard let built = contextQuestion(question, ref: ref) else { return nil }
+            guard let built = contextQuestion(question, ref: ref, hidesTranslation: Self.playsOwnSentence(question, in: spec))
+            else { return nil }
 
             // Was der Abspielknopf vorliest: beim Diktat der Satz selbst, sonst der
             // Hörtext; ein Lückensatz ohne Hörtext wird vollständig vorgelesen.
@@ -800,15 +801,26 @@ struct ExerciseFactory {
         }
     }
 
+    /// Wird genau der Satz mit der Lücke vorgelesen? Dann verriete seine Übersetzung das
+    /// gehörte Wort. Bei einem längeren Hörtext hilft sie, die richtige Stelle zu finden.
+    static func playsOwnSentence(_ question: ExerciseSpec, in spec: ExerciseSpec) -> Bool {
+        guard spec.type == .listening, question.type == .cloze,
+              let text = question.text, let answer = question.answer else { return false }
+        let sentence = text.replacingOccurrences(of: "___", with: answer)
+        return (spec.audioScript ?? sentence) == sentence
+    }
+
     /// Eine Frage zu einem Lese-/Hörtext.
-    private func contextQuestion(_ question: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise? {
+    private func contextQuestion(_ question: ExerciseSpec, ref: ExerciseRef, hidesTranslation: Bool) -> RuntimeExercise? {
         switch question.type {
         case .mcSentence:
             // Fragen in der Muttersprache liest `targetSpeech` nicht vor.
             return mcSentenceExercise(spec: question, ref: ref)
         case .cloze:
             guard let text = question.text, let answer = question.answer else { return nil }
-            return clozeExercise(text: text, answer: answer, spec: question, ref: ref)
+            return clozeExercise(
+                text: text, answer: answer, spec: question, ref: ref, translationInFeedbackOnly: hidesTranslation
+            )
         case .translate:
             return translateExercise(spec: question, ref: ref)
         case .errorCorrection:
@@ -1119,7 +1131,9 @@ struct ExerciseFactory {
         )
     }
 
-    private func clozeExercise(text: String, answer: String, spec: ExerciseSpec, ref: ExerciseRef) -> RuntimeExercise {
+    private func clozeExercise(
+        text: String, answer: String, spec: ExerciseSpec, ref: ExerciseRef, translationInFeedbackOnly: Bool = false
+    ) -> RuntimeExercise {
         let fullSolution = text.replacingOccurrences(of: "___", with: answer)
 
         if let choices = spec.choices, choices.count >= 2 {
@@ -1130,10 +1144,10 @@ struct ExerciseFactory {
             let exercise = MCExercise(
                 instruction: String(localized: "Was gehört in die Lücke?"),
                 prompt: text,
-                promptDetail: spec.translation,
+                promptDetail: translationInFeedbackOnly ? nil : spec.translation,
                 options: options,
                 correctIndex: correctIndex,
-                explanation: spec.hint,
+                explanation: translationInFeedbackOnly ? spec.translation ?? spec.hint : spec.hint,
                 solutionAudio: speech(fullSolution)
             )
             return RuntimeExercise(
@@ -1153,9 +1167,10 @@ struct ExerciseFactory {
             answer: answer,
             altAnswers: spec.altAnswers ?? [],
             hint: spec.hint,
-            translation: spec.translation,
+            translation: translationInFeedbackOnly ? nil : spec.translation,
             fullSolution: fullSolution,
-            solutionAudio: speech(fullSolution)
+            solutionAudio: speech(fullSolution),
+            feedbackNote: translationInFeedbackOnly ? spec.translation : nil
         )
         return RuntimeExercise(
             ref: ref,
@@ -1338,6 +1353,8 @@ enum AnswerChecker {
         let punctuation = CharacterSet(charactersIn: ".,!?;:…«»\"„“”()")
         let cleaned = s.lowercased()
             .replacingOccurrences(of: "’", with: "'")
+            // Uhrzeiten: „7h30“, „7 h 30“ und „7:30“ sind dieselbe Antwort.
+            .replacingOccurrences(of: "(?<=\\d)(\\s*h\\s*|:)(?=\\d|\\W|$)", with: " h ", options: .regularExpression)
             .components(separatedBy: punctuation)
             .joined()
         return cleaned

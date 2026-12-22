@@ -5,6 +5,13 @@ import os
 struct SpeechText: Hashable {
     let text: String
     let language: String
+    /// Figur, die den Satz sagt (Szene, Gespräch) — sie hat ihre eigene Stimme.
+    /// nil = die Hauptstimme der Sprache.
+    var speaker: String?
+
+    /// Schlüssel der Aufnahme in `index.json`: „Oui !“ klingt bei Paul anders als bei
+    /// Julie. Gleich gebaut in `clip_key` (tools/generate_speech.py).
+    var clipKey: String { speaker.map { "\($0)|\(text)" } ?? text }
 }
 
 /// Sprachausgabe der App: Prüfungs-/Hörverstehen-Audio und die
@@ -54,7 +61,11 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     var isPlayingRecording: Bool { player?.isPlaying ?? false }
 
     /// Liest den Text vor; auf A1/A2 etwas langsamer (wie im Prüfungs-Audio).
-    func speak(_ text: String, level: CEFRLevel, language: String = "fr-FR", onFinish: (() -> Void)? = nil) {
+    func speak(
+        _ text: String, level: CEFRLevel, language: String = "fr-FR", speaker: String? = nil,
+        onFinish: (() -> Void)? = nil
+    ) {
+        let speech = SpeechText(text: text, language: language, speaker: speaker)
         stop()
         self.onFinish = onFinish
 
@@ -62,11 +73,11 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
         try? AVAudioSession.sharedInstance().setActive(true)
 
         if Self.prefersRecordedVoice(for: language) {
-            if let url = clips.url(for: text, language: language), playClip(url, level: level) {
+            if let url = clips.url(for: speech), playClip(url, level: level) {
                 return
             }
             #if DEBUG
-            if clips.hasClips(for: language), !clips.isSkipped(text, language: language) {
+            if clips.hasClips(for: language), !clips.isSkipped(speech) {
                 Self.log.notice("Keine Aufnahme (\(language, privacy: .public)): \(text, privacy: .public)")
             }
             #endif
@@ -81,7 +92,7 @@ final class SpeechService: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerD
     }
 
     func speak(_ speech: SpeechText, level: CEFRLevel = .a2, onFinish: (() -> Void)? = nil) {
-        speak(speech.text, level: level, language: speech.language, onFinish: onFinish)
+        speak(speech.text, level: level, language: speech.language, speaker: speech.speaker, onFinish: onFinish)
     }
 
     func stop() {

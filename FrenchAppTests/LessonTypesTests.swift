@@ -233,6 +233,15 @@ final class LessonTypesTests: XCTestCase {
         XCTAssertEqual(AnswerChecker.addressWords(for: "Thomas"), ["thomas"])
     }
 
+    func testClockTimesMayBeTypedWithoutSpaces() {
+        for input in ["Je pars à 7h30.", "Je pars à 7 h 30", "je pars à 7h 30", "Je pars à 7:30."] {
+            XCTAssertEqual(AnswerChecker.check(input: input, answer: "Je pars à 7 h 30."), .correct, input)
+        }
+        XCTAssertEqual(AnswerChecker.check(input: "Je pars à 8h", answer: "Je pars à 8 h."), .correct)
+        XCTAssertEqual(AnswerChecker.check(input: "Je pars à 8h30", answer: "Je pars à 7 h 30."), .wrong)
+        XCTAssertEqual(AnswerChecker.normalize("8 hommes"), "8 hommes")
+    }
+
     func testWordOrderAcceptsEveryCorrectOrder() throws {
         let lesson = UnitFixtures.lesson("t_l1", exercises: [
             ExerciseSpec(type: .wordOrder, fr: "Comment tu t'appelles", de: "Wie heißt du", altAnswers: ["Tu t'appelles comment"]),

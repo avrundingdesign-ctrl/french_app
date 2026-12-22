@@ -41,17 +41,22 @@ final class SpeechCatalogTests: XCTestCase {
                 )
             }
 
+            func assertContains(_ speech: SpeechText?, _ what: String, file: StaticString = #filePath, line: UInt = #line) {
+                guard let speech else { return }
+                XCTAssertTrue(texts.contains(speech), "\(direction): \(what) fehlt im Katalog: \(speech)", file: file, line: line)
+            }
+
             // Übungen aller Lektionen inkl. Matching-Paaren.
             let factory = ExerciseFactory(content: content)
             for lesson in content.orderedLessons {
                 for exercise in factory.exercises(for: lesson) {
-                    assertContains(exercise.kind.feedbackAudio?.text, "Feedback-Audio \(exercise.id)")
+                    assertContains(exercise.kind.feedbackAudio, "Feedback-Audio \(exercise.id)")
                     if case .multipleChoice(let mc) = exercise.kind {
-                        assertContains(mc.promptAudio?.text, "Prompt-Audio \(exercise.id)")
+                        assertContains(mc.promptAudio, "Prompt-Audio \(exercise.id)")
                     }
                     if case .matching(let matching) = exercise.kind {
                         for pair in matching.pairs {
-                            assertContains(matching.speech(for: pair)?.text, "Matching \(exercise.id)")
+                            assertContains(matching.speech(for: pair), "Matching \(exercise.id)")
                         }
                     }
                 }
@@ -156,9 +161,8 @@ final class SpeechCatalogTests: XCTestCase {
             let language = direction.targetLocaleID
             guard library.hasClips(for: language) else { continue }
             let missing = SpeechCatalog.texts(content: try store(direction))
-                .filter { library.url(for: $0.text, language: language) == nil
-                    && !library.isSkipped($0.text, language: language) }
-                .map(\.text)
+                .filter { library.url(for: $0.clipKey, language: language) == nil && !library.isSkipped($0) }
+                .map(\.clipKey)
                 .sorted()
             XCTAssertTrue(
                 missing.isEmpty,
@@ -201,6 +205,40 @@ final class SpeechCatalogTests: XCTestCase {
         XCTAssertFalse(library.hasClips(for: "it-IT"))
         XCTAssertTrue(library.isSkipped("Wie sagt man « j'ai faim » ?", language: "de-DE"))
         XCTAssertEqual(library.clipCount, 3)
+    }
+
+    func testLinesOfACharacterUseTheirOwnClipFirst() {
+        let library = SpeechClipLibrary(
+            index: .init(
+                clips: ["fr-FR": ["Oui !": "fr/haupt.m4a", "Paul|Oui !": "fr/paul.m4a"]],
+                skipped: ["fr-FR": ["Léa|Euh…"]]
+            ),
+            baseURL: URL(fileURLWithPath: "/tmp/Audio")
+        )
+        func file(_ speaker: String?) -> String? {
+            library.url(for: SpeechText(text: "Oui !", language: "fr-FR", speaker: speaker))?.lastPathComponent
+        }
+        XCTAssertEqual(file("Paul"), "paul.m4a")
+        XCTAssertEqual(file("Julie"), "haupt.m4a", "ohne eigene Aufnahme liest die Hauptstimme")
+        XCTAssertEqual(file(nil), "haupt.m4a")
+        XCTAssertTrue(library.isSkipped(SpeechText(text: "Euh…", language: "fr-FR", speaker: "Léa")))
+        XCTAssertFalse(library.isSkipped(SpeechText(text: "Euh…", language: "fr-FR")))
+    }
+
+    /// Szenen und Gespräche nennen im Katalog ihre Figur, sonst klänge alles gleich.
+    func testCatalogNamesTheSpeakersOfScenes() throws {
+        let content = try store(.french)
+        let texts = SpeechCatalog.texts(content: content)
+        let scenes = content.orderedLessons.flatMap(\.exercises).filter { $0.type == .scene }
+        XCTAssertFalse(scenes.isEmpty)
+        for line in scenes.compactMap(\.passage).flatMap({ $0.components(separatedBy: "\n") }) {
+            let (speaker, text) = DialogueLine.split(line)
+            guard !speaker.isEmpty else { continue }
+            XCTAssertTrue(
+                texts.contains(SpeechText(text: text, language: "fr-FR", speaker: speaker)),
+                "fehlt im Katalog: \(line)"
+            )
+        }
     }
 
     func testEmptyLibraryFindsNothing() {

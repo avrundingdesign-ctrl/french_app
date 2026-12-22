@@ -48,7 +48,7 @@ struct DialogueLine: Hashable {
                 speaker: speaker,
                 text: text,
                 translation: translations.indices.contains(index) ? translations[index] : nil,
-                audio: SpeechText(text: text, language: language),
+                audio: SpeechText(text: text, language: language, speaker: speaker.isEmpty ? nil : speaker),
                 isLearner: role != nil && speaker == role
             )
         }
