@@ -238,6 +238,9 @@ final class LessonTypesTests: XCTestCase {
             XCTAssertEqual(AnswerChecker.check(input: input, answer: "Je pars à 7 h 30."), .correct, input)
         }
         XCTAssertEqual(AnswerChecker.check(input: "Je pars à 8h", answer: "Je pars à 8 h."), .correct)
+        XCTAssertEqual(AnswerChecker.check(input: "Je pars à 8h", answer: "Je pars à 8 heures."), .correct)
+        XCTAssertEqual(AnswerChecker.check(input: "Elle coûte 50€", answer: "Elle coûte 50 €."), .correct)
+        XCTAssertEqual(AnswerChecker.addressWords(for: "Marktfrau"), ["marktfrau", "madame"])
         XCTAssertEqual(AnswerChecker.check(input: "Je pars à 8h30", answer: "Je pars à 7 h 30."), .wrong)
         XCTAssertEqual(AnswerChecker.normalize("8 hommes"), "8 hommes")
     }

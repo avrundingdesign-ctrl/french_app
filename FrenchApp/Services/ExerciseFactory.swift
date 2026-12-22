@@ -1335,8 +1335,10 @@ enum AnswerChecker {
     /// wenn sie als Dame oder Herr auftritt.
     static func addressWords(for speaker: String) -> Set<String> {
         var words = Set(normalize(speaker).split(separator: " ").map(String.init))
-        if !words.isDisjoint(with: ["dame", "frau", "femme", "vendeuse"]) { words.insert("madame") }
-        if !words.isDisjoint(with: ["herr", "mann", "homme", "vendeur"]) { words.insert("monsieur") }
+        // Am Wortende: „Marktfrau“ ist auch eine Frau.
+        func has(_ endings: [String]) -> Bool { words.contains { word in endings.contains { word.hasSuffix($0) } } }
+        if has(["dame", "frau", "femme", "vendeuse"]) { words.insert("madame") }
+        if has(["herr", "mann", "homme", "vendeur"]) { words.insert("monsieur") }
         return words
     }
 
@@ -1353,8 +1355,9 @@ enum AnswerChecker {
         let punctuation = CharacterSet(charactersIn: ".,!?;:…«»\"„“”()")
         let cleaned = s.lowercased()
             .replacingOccurrences(of: "’", with: "'")
-            // Uhrzeiten: „7h30“, „7 h 30“ und „7:30“ sind dieselbe Antwort.
-            .replacingOccurrences(of: "(?<=\\d)(\\s*h\\s*|:)(?=\\d|\\W|$)", with: " h ", options: .regularExpression)
+            // Uhrzeiten: „7h30“, „7 h 30“, „7:30“ sowie „7 h“ und „7 heures“ sind dieselbe Antwort.
+            .replacingOccurrences(of: "(?<=\\d)(\\s*(h|heures?)\\s*|:)(?=\\d|\\W|$)", with: " h ", options: .regularExpression)
+            .replacingOccurrences(of: "€", with: " € ")
             .components(separatedBy: punctuation)
             .joined()
         return cleaned
