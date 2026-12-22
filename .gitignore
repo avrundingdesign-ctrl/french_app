@@ -27,3 +27,4 @@ tools/speech/batches.json
 
 # Python
 __pycache__/
+tools/speech/segments/

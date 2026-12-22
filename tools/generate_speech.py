@@ -13,6 +13,10 @@ Ergebnis:
   FrenchApp/Resources/Audio/fr|de/*.m4a  die Aufnahmen
   tools/speech/state.json                Stand je Text (Sprechform, Stimme, Prüfung)
 
+Dialoge („Paul : Bonjour !“ / „Lena: Hallo!“) werden zeilenweise mit
+verschiedenen Stimmen vertont (Besetzung in voices.json → cast), die Namen
+fallen weg; die Zeilen werden mit kurzen Pausen zu einem Clip zusammengesetzt.
+
 Inkrementell: Erzeugt wird nur, was fehlt oder dessen Sprechform/Stimme sich
 geändert hat. Aufnahmen zu Texten, die es nicht mehr gibt, werden gelöscht.
 
@@ -53,6 +57,7 @@ STATE_PATH = SPEECH_DIR / "state.json"
 CATALOG_PATH = SPEECH_DIR / ".catalog.json"
 REVIEW_DIR = SPEECH_DIR / "review"
 BATCHES_PATH = SPEECH_DIR / "batches.json"  # laufende Batch-Aufträge (Fortsetzen nach Abbruch)
+DIALOG_PAUSE = 0.45  # Sekunden zwischen zwei Dialogzeilen
 AUDIO_DIR = ROOT / "FrenchApp" / "Resources" / "Audio"
 INDEX_PATH = AUDIO_DIR / "index.json"
 KEY_FILE = Path.home() / ".config" / "frenchapp" / "gemini.key"
@@ -186,6 +191,114 @@ def language_suspicion(text: str, language: str) -> str | None:
         if len(hits) >= 2:
             return "französische Wörter: " + ", ".join(hits[:4])
     return None
+
+
+# ---------------------------------------------------------------------------
+# Dialoge: mehrere Stimmen
+# ---------------------------------------------------------------------------
+
+SPEAKER_LINE = re.compile(r"^\s*([^:\n]{1,40}?)\s*:\s+(\S.*)$")
+
+
+@dataclass
+class Segment:
+    """Eine Dialogzeile: wer spricht (None = Erzähler), was, mit welcher Stimme."""
+    speaker: str | None
+    spoken: str
+    voice: str
+
+
+def dialog_lines(text: str, cast: dict) -> list[tuple[str | None, str]] | None:
+    """Zerlegt „Name : Text“-Zeilen. Ein Dialog liegt nur vor, wenn mindestens zwei
+    Zeilen eine Figur aus der Besetzung nennen — Formulare („Nom : Garcia“),
+    Öffnungszeiten („Lundi : fermé“) bleiben so ein normaler Text. Zeilen ohne
+    bekannte Figur („Am Ende sagt Lena: …“) liest der Erzähler."""
+    lines: list[tuple[str | None, str]] = []
+    known = 0
+    for raw in text.split("\n"):
+        if not raw.strip():
+            continue
+        match = SPEAKER_LINE.match(raw)
+        if match and match.group(1) in cast:
+            lines.append((match.group(1), match.group(2).strip()))
+            known += 1
+        else:
+            lines.append((None, raw.strip()))
+    return lines if known >= 2 else None
+
+
+def voice_pools(settings: dict, backend: str) -> tuple[dict[str, list[str]], str]:
+    """Stimmen je Geschlecht („f“/„m“) und die Hauptstimme für dieses Backend."""
+    if backend == "gemini":
+        return settings.get("voices", {}), settings["voice"]
+    main = settings.get("say_voice", "")
+    return settings.get("say_voices", {}), main
+
+
+def canonical_speaker(speaker: str, cast: dict) -> str:
+    """Folgt Aliassen in der Besetzung („Der Kellner“: „Kellner“) bis zur Rolle mit Geschlecht."""
+    seen = {speaker}
+    while cast.get(speaker) in cast and cast[speaker] not in seen:
+        speaker = cast[speaker]
+        seen.add(speaker)
+    return speaker
+
+
+def assign_voices(speakers: list[str], cast: dict, pools: dict[str, list[str]], main: str) -> dict[str | None, str]:
+    """Figur → Stimme für einen Dialog. Feste Rollen („m1“ = erste Männerstimme)
+    zuerst, dann bekommt jede weitere Figur die erste freie Stimme ihres
+    Geschlechts. Doppelt belegt wird nur, wenn der Vorrat nicht reicht. Ein
+    Alias („Der Mann“: „Ein Mann“) spricht wie seine Figur. Der Erzähler (None)
+    liest mit der Hauptstimme, falls die frei ist."""
+    result: dict[str | None, str] = {}
+    used: set[str] = set()
+
+    def pool(gender: str) -> list[str]:
+        return pools.get(gender) or [main]
+
+    # Alias: „Der Mann“: „Ein Mann“ — dieselbe Figur, dieselbe Stimme.
+    canonical = {speaker: canonical_speaker(speaker, cast) for speaker in speakers}
+    people = list(dict.fromkeys(canonical.values()))
+    for person in people:
+        role = cast[person]
+        if len(role) > 1:
+            voices = pool(role[0])
+            result[person] = voices[(int(role[1:]) - 1) % len(voices)]
+            used.add(result[person])
+    for person in people:
+        if person in result:
+            continue
+        voices = pool(cast[person][0])
+        free = [voice for voice in voices if voice not in used]
+        result[person] = free[0] if free else voices[0]
+        used.add(result[person])
+    for speaker in speakers:
+        result[speaker] = result[canonical[speaker]]
+    if main not in used:
+        result[None] = main
+    else:
+        main_gender = next((g for g, voices in pools.items() if main in voices), None)
+        free = [voice for voice in (pools.get(main_gender) or []) if voice not in used]
+        result[None] = free[0] if free else main
+    return result
+
+
+def dialog_segments(text: str, language: str, config: dict, backend: str) -> list[Segment] | None:
+    """Sprechzeilen eines Dialogs mit Stimme — oder None, wenn der Text kein Dialog ist."""
+    settings = voice_settings(config, language)
+    cast = settings.get("cast") or {}
+    lines = dialog_lines(text, cast) if cast else None
+    if not lines:
+        return None
+    speakers = list(dict.fromkeys(speaker for speaker, _ in lines if speaker))
+    pools, main = voice_pools(settings, backend)
+    voices = assign_voices(speakers, cast, pools, main)
+    segments = []
+    for speaker, line in lines:
+        spoken = spoken_form(line, language)
+        if spoken:
+            segments.append(Segment(speaker, spoken, voices[speaker]))
+    return segments or None
 
 
 # ---------------------------------------------------------------------------
@@ -353,7 +466,8 @@ def voice_settings(config: dict, language: str) -> dict:
         raise SystemExit(f"voices.json: keine Einstellungen für {language}")
 
 
-def fingerprint(config: dict, language: str, spoken: str, backend: str) -> str:
+def fingerprint(config: dict, language: str, spoken: str, backend: str,
+                segments: list[Segment] | None = None) -> str:
     settings = voice_settings(config, language)
     payload = {
         "backend": backend,
@@ -368,6 +482,10 @@ def fingerprint(config: dict, language: str, spoken: str, backend: str) -> str:
         })
     else:
         payload["voice"] = settings.get("say_voice", "")
+    if segments:
+        # Nur bei Dialogen — die Fingerabdrücke aller anderen Clips bleiben gleich.
+        payload["segments"] = [[segment.spoken, segment.voice] for segment in segments]
+        payload["pause"] = DIALOG_PAUSE
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -434,8 +552,10 @@ def audio_from_response(response: dict) -> tuple[bytes, int, Usage]:
     return pcm, rate, usage
 
 
-def batch_key(item: "Item") -> str:
-    return f"{item.language}|{item.file}"
+def batch_key(item: "Item | Request") -> str:
+    """Schlüssel einer Batch-Anfrage; Dialogzeilen bekommen „#<Zeile>“ angehängt."""
+    index = getattr(item, "index", None)
+    return f"{item.language}|{item.file}" + (f"#{index}" if index is not None else "")
 
 
 BATCH_DONE_STATES = {
@@ -545,9 +665,9 @@ class GeminiBackend:
 
     # -- Batch (eigenes Kontingent, halber Preis) ---------------------------
 
-    def create_batch(self, items: list["Item"], display_name: str) -> str:
+    def create_batch(self, items: list["Request"], display_name: str) -> str:
         requests = [
-            {"request": self.tts_request(item.spoken, item.language), "metadata": {"key": batch_key(item)}}
+            {"request": self.tts_request(item.spoken, item.language, item.voice), "metadata": {"key": batch_key(item)}}
             for item in items
         ]
         body = {"batch": {"displayName": display_name, "inputConfig": {"requests": {"requests": requests}}}}
@@ -682,6 +802,44 @@ class Item:
     action: str = ""   # keep | generate | skip
     reason: str = ""
     rewritten: bool = False
+    segments: list[Segment] = field(default_factory=list)  # nur bei Dialogen
+
+
+@dataclass
+class Request:
+    """Eine TTS-Anfrage: ein ganzer Clip (index None) oder eine Dialogzeile."""
+    item: Item
+    index: int | None
+    spoken: str
+    voice: str | None
+
+    @property
+    def language(self) -> str:
+        return self.item.language
+
+    @property
+    def file(self) -> str:
+        return self.item.file
+
+
+def segments_dir() -> Path:
+    """Zwischenablage für fertige Dialogzeilen (gitignored) — ein Abbruch verliert nichts."""
+    return SPEECH_DIR / "segments"
+
+
+def segment_path(item: Item, index: int) -> Path:
+    return segments_dir() / f"{item.fingerprint}_{index:02d}.wav"
+
+
+def requests_for(item: Item) -> list[Request]:
+    """Was für einen Clip noch zu erzeugen ist (Dialogzeilen, die schon vorliegen, nicht)."""
+    if not item.segments:
+        return [Request(item, None, item.spoken, None)]
+    return [
+        Request(item, index, segment.spoken, segment.voice)
+        for index, segment in enumerate(item.segments)
+        if not segment_path(item, index).exists()
+    ]
 
 
 @dataclass
@@ -694,7 +852,7 @@ class Plan:
 
 def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backend: str,
                languages: set[str] | None = None, retry_failed: bool = False,
-               force: bool = False) -> Plan:
+               force: bool = False, redo: list[str] | None = None) -> Plan:
     plan = Plan()
     for language, entries in sorted(catalog["languages"].items()):
         if languages and language not in languages:
@@ -705,8 +863,15 @@ def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backen
             text, source = entry["text"], entry.get("source", "")
             item = Item(language=language, text=text, source=source, file=clip_path(language, text))
             override = language_overrides.get(text)
-            item.spoken = override if isinstance(override, str) else spoken_form(text, language)
-            item.rewritten = item.spoken != text
+            segments = None
+            if override is None or override is True:
+                segments = dialog_segments(text, language, config, backend)
+            if segments:
+                item.segments = segments
+                item.spoken = " ".join(segment.spoken for segment in segments)
+            else:
+                item.spoken = override if isinstance(override, str) else spoken_form(text, language)
+            item.rewritten = item.spoken != text and not segments
             if override is False:
                 item.action, item.reason = "skip", "in overrides.json ausgeschlossen"
             elif not item.spoken:
@@ -714,9 +879,10 @@ def build_plan(catalog: dict, state: dict, config: dict, overrides: dict, backen
             elif override is None and (suspicion := language_suspicion(text, language)):
                 item.action, item.reason = "skip", f"Sprache? {suspicion}"
             else:
-                item.fingerprint = fingerprint(config, language, item.spoken, backend)
+                item.fingerprint = fingerprint(config, language, item.spoken, backend, item.segments)
                 previous = language_state.get(text, {})
-                same = previous.get("fingerprint") == item.fingerprint and not force
+                redo_this = any(part in text for part in redo or [])
+                same = previous.get("fingerprint") == item.fingerprint and not force and not redo_this
                 file_ok = (AUDIO_DIR / item.file).exists()
                 if same and previous.get("status") == "ok" and file_ok:
                     item.action = "keep"
@@ -736,15 +902,16 @@ def estimate(items: list[Item], config: dict, verify: bool, batch: bool = False)
     verify_price = config["pricing"]["verify"]
     seconds = cost = 0.0
     for item in items:
-        prompt_chars = len(voice_settings(config, item.language).get("style", "")) + len(item.spoken)
-        clip_seconds = 0.4 + len(item.spoken) / 12.0
-        seconds += clip_seconds
-        factor = BATCH_PRICE_FACTOR if batch else 1.0
-        cost += factor * (prompt_chars / 3.5) * tts["text_in"] / 1e6
-        cost += factor * clip_seconds * AUDIO_TOKENS_PER_SECOND * tts["audio_out"] / 1e6
-        if verify:
-            cost += (clip_seconds * VERIFY_AUDIO_TOKENS_PER_SECOND + 60) * verify_price["audio_in"] / 1e6
-            cost += (len(item.spoken) / 3.5) * verify_price["text_out"] / 1e6
+        for spoken in [segment.spoken for segment in item.segments] or [item.spoken]:
+            prompt_chars = len(voice_settings(config, item.language).get("style", "")) + len(spoken)
+            clip_seconds = 0.4 + len(spoken) / 12.0
+            seconds += clip_seconds
+            factor = BATCH_PRICE_FACTOR if batch else 1.0
+            cost += factor * (prompt_chars / 3.5) * tts["text_in"] / 1e6
+            cost += factor * clip_seconds * AUDIO_TOKENS_PER_SECOND * tts["audio_out"] / 1e6
+            if verify:
+                cost += (clip_seconds * VERIFY_AUDIO_TOKENS_PER_SECOND + 60) * verify_price["audio_in"] / 1e6
+                cost += (len(spoken) / 3.5) * verify_price["text_out"] / 1e6
     return seconds, cost
 
 
@@ -768,6 +935,7 @@ class Runner:
         self.failed: list[tuple[Item, str]] = []
         self.errors: list[tuple[Item, str]] = []
         self._last_save = time.monotonic()
+        self._assembled: set[str] = set()
 
     def spent(self) -> float:
         return self.usage.cost(self.config)
@@ -790,19 +958,19 @@ class Runner:
                 self.stop_reason = f"Kostengrenze {self.max_usd:.2f} $ erreicht"
                 self.stop.set()
 
-    def _check(self, item: Item, raw: bytes, rate: int) -> tuple[bytes, str, str, float | None]:
+    def _check(self, request: Request, raw: bytes, rate: int) -> tuple[bytes, str, str, float | None]:
         """Stille kappen, Dauer prüfen, zurück in Text schreiben lassen und vergleichen."""
         threshold = float(self.config.get("verify_threshold", 0.8))
         pcm = trim_silence(raw, rate)
-        problem = duration_problem(pcm_duration(pcm, rate), item.spoken) or ""
+        problem = duration_problem(pcm_duration(pcm, rate), request.spoken) or ""
         transcript, score = "", None
         if not problem and self.verify:
-            transcript, usage = self.backend.transcribe(pcm, rate, item.language)
+            transcript, usage = self.backend.transcribe(pcm, rate, request.language)
             self._add_usage(usage)
-            score = similarity(transcript, item.spoken)
-            if score < threshold and re.search(r"\d", item.spoken):
+            score = similarity(transcript, request.spoken)
+            if score < threshold and re.search(r"\d", request.spoken):
                 # Ziffern: „25“ wird korrekt „vingt-cinq“ gesprochen — Modell urteilt.
-                ok, answer, usage = self.backend.judge(pcm, rate, item.language, item.spoken)
+                ok, answer, usage = self.backend.judge(pcm, rate, request.language, request.spoken)
                 self._add_usage(usage)
                 if ok:
                     score = 1.0
@@ -824,6 +992,8 @@ class Runner:
             "source": item.source,
             "updated": dt.date.today().isoformat(),
         }
+        if item.segments:
+            entry["cast"] = {segment.speaker or "Erzähler": segment.voice for segment in item.segments}
         if score is not None:
             entry["verify"] = round(score, 3)
             entry["transcript"] = transcript
@@ -859,16 +1029,65 @@ class Runner:
 
         def work():
             attempts = int(self.config.get("attempts", 2))
-            pcm, rate, problem, transcript, score = b"", 24000, "", "", None
-            for _ in range(attempts):
-                raw, rate, usage = self.backend.synthesize(item.spoken, item.language)
-                self._add_usage(usage)
-                pcm, problem, transcript, score = self._check(item, raw, rate)
-                if not problem or self.stop.is_set():
-                    break
-            self._store(item, pcm, rate, problem, transcript, score)
+            for request in requests_for(item):
+                if self.stop.is_set():
+                    return
+                pcm, rate, problem, transcript, score = b"", 24000, "", "", None
+                for _ in range(attempts):
+                    raw, rate, usage = self.backend.synthesize(request.spoken, request.language, voice=request.voice)
+                    self._add_usage(usage)
+                    pcm, problem, transcript, score = self._check(request, raw, rate)
+                    if not problem or self.stop.is_set():
+                        break
+                self._finish(request, pcm, rate, problem, transcript, score)
+            self._assemble_if_complete(item)
 
         self._guard(item, work)
+
+    def _finish(self, request: Request, pcm: bytes, rate: int, problem: str, transcript: str,
+                score: float | None) -> None:
+        """Ganzer Clip → speichern. Dialogzeile → ablegen, bis alle Zeilen da sind."""
+        if request.index is None:
+            self._store(request.item, pcm, rate, problem, transcript, score)
+            return
+        target = segment_path(request.item, request.index)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        meta = {"problem": problem, "transcript": transcript, "score": score}
+        target.with_suffix(".json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
+        tmp = target.with_suffix(".tmp")
+        tmp.write_bytes(wav_bytes(pcm, rate))
+        tmp.replace(target)  # WAV zuletzt: ihr Vorhandensein heißt „Zeile fertig“
+
+    def _assemble_if_complete(self, item: Item) -> None:
+        """Setzt einen Dialog zusammen, sobald alle Zeilen vorliegen."""
+        if not item.segments:
+            return
+        with self.lock:
+            paths = [segment_path(item, index) for index in range(len(item.segments))]
+            if item.fingerprint in self._assembled or not all(path.exists() for path in paths):
+                return
+            self._assembled.add(item.fingerprint)
+        parts, problems, transcripts, scores, rate = [], [], [], [], None
+        for number, path in enumerate(paths, 1):
+            pcm, segment_rate = read_wav(path)
+            if rate is not None and segment_rate != rate:
+                raise ValueError(f"Dialogzeilen mit verschiedenen Abtastraten ({rate}/{segment_rate})")
+            rate = segment_rate
+            meta = load_json(path.with_suffix(".json"), {})
+            if meta.get("problem"):
+                problems.append(f"Zeile {number}: {meta['problem']}")
+            if meta.get("transcript"):
+                transcripts.append(meta["transcript"])
+            if meta.get("score") is not None:
+                scores.append(meta["score"])
+            if parts:
+                parts.append(silence(rate, DIALOG_PAUSE))
+            parts.append(pcm)
+        self._store(item, b"".join(parts), rate or 24000, "; ".join(problems),
+                    " / ".join(transcripts), min(scores) if scores else None)
+        for path in paths:
+            path.unlink(missing_ok=True)
+            path.with_suffix(".json").unlink(missing_ok=True)
 
     # -- Batch -------------------------------------------------------------
 
@@ -879,11 +1098,16 @@ class Runner:
         size = int(self.config.get("batch_size", 200))
         parallel = int(self.config.get("batch_parallel", 4))
         attempts = int(self.config.get("attempts", 2))
-        by_key = {batch_key(item): item for item in items}
+        requests: list[Request] = []
+        for item in items:
+            # Dialoge, deren Zeilen ein früherer Lauf schon komplett abgelegt hat.
+            self._guard(item, lambda item=item: self._assemble_if_complete(item))
+            requests += requests_for(item) if item.fingerprint not in self._assembled else []
+        by_key = {batch_key(request): request for request in requests}
         jobs: dict[str, dict] = load_json(BATCHES_PATH, {})
         # Texte, die schon in einem laufenden Auftrag stecken, nicht doppelt schicken.
         queued = {key for job in jobs.values() for key in job["keys"]}
-        rounds = [[item for item in items if batch_key(item) not in queued]]
+        rounds = [[request for request in requests if batch_key(request) not in queued]]
         attempt_of = {key: job.get("attempt", 1) for job in jobs.values() for key in job["keys"]}
 
         def save_jobs():
@@ -894,7 +1118,7 @@ class Runner:
         while not self.stop.is_set():
             pending = rounds[round_index] if round_index < len(rounds) else []
             chunks = [pending[i:i + size] for i in range(0, len(pending), size)]
-            retry: list[Item] = []
+            retry: list[Request] = []
             while (chunks or jobs) and not self.stop.is_set():
                 # Neue Aufträge abschicken, solange Platz ist.
                 while chunks and len(jobs) < parallel and not self.stop.is_set():
@@ -908,9 +1132,9 @@ class Runner:
                         self.stop.set()
                         break
                     attempt = round_index + 1
-                    jobs[name] = {"keys": [batch_key(item) for item in chunk], "attempt": attempt}
-                    for item in chunk:
-                        attempt_of[batch_key(item)] = attempt
+                    jobs[name] = {"keys": [batch_key(request) for request in chunk], "attempt": attempt}
+                    for request in chunk:
+                        attempt_of[batch_key(request)] = attempt
                     save_jobs()
                     chunks.pop(0)
                     print(f"  Batch {name.split('/')[-1][:10]}… mit {len(chunk)} Texten abgeschickt", flush=True)
@@ -936,7 +1160,7 @@ class Runner:
                     time.sleep(30)
             write_json(STATE_PATH, self.state)
             # Zweite Runde für Clips, die die Prüfung nicht bestanden haben.
-            retry = [item for item in retry if attempt_of.get(batch_key(item), 1) < attempts]
+            retry = [request for request in retry if attempt_of.get(batch_key(request), 1) < attempts]
             if not retry or self.stop.is_set():
                 break
             print(f"  Zweiter Versuch für {len(retry)} Clips …", flush=True)
@@ -944,16 +1168,16 @@ class Runner:
             round_index += 1
 
     def _collect_batch(self, batch: dict, keys: list[str], by_key: dict, attempt_of: dict,
-                       attempts: int, workers: int) -> list[Item]:
-        """Wertet die Antworten eines fertigen Batches aus; gibt Texte für eine neue Runde zurück."""
+                       attempts: int, workers: int) -> list[Request]:
+        """Wertet die Antworten eines fertigen Batches aus; gibt Anfragen für eine neue Runde zurück."""
         responses = inlined_responses(batch)
-        retry: list[Item] = []
+        retry: list[Request] = []
         lock = threading.Lock()
 
         def handle(index_and_key):
             index, key = index_and_key
-            item = by_key.get(key)
-            if item is None:
+            request = by_key.get(key)
+            if request is None:
                 return  # aus einem früheren Lauf, Text gibt es nicht mehr
             entry = responses[index] if index < len(responses) else {}
             meta_key = (entry.get("metadata") or {}).get("key")
@@ -968,16 +1192,17 @@ class Runner:
                 usage.tts_in = int(usage.tts_in * BATCH_PRICE_FACTOR)
                 usage.tts_out = int(usage.tts_out * BATCH_PRICE_FACTOR)
                 self._add_usage(usage)
-                pcm, problem, transcript, score = self._check(item, raw, rate)
+                pcm, problem, transcript, score = self._check(request, raw, rate)
                 if problem and not final:
                     with lock:
-                        retry.append(item)
+                        retry.append(request)
                     return
-                self._store(item, pcm, rate, problem, transcript, score)
+                self._finish(request, pcm, rate, problem, transcript, score)
+                self._assemble_if_complete(request.item)
 
-            if not self._guard(item, work) and not final and not self.stop.is_set():
+            if not self._guard(request.item, work) and not final and not self.stop.is_set():
                 with lock:
-                    retry.append(item)
+                    retry.append(request)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
             list(pool.map(handle, list(enumerate(keys))))
@@ -1050,6 +1275,12 @@ def prune(plan: Plan, state: dict, languages: set[str]) -> list[str]:
             for clip in folder.glob("*.m4a"):
                 if f"{language[:2]}/{clip.name}" not in referenced:
                     clip.unlink()
+    # Abgelegte Dialogzeilen, zu denen es keinen offenen Clip mehr gibt.
+    open_dialogs = {item.fingerprint for item in plan.items if item.segments and item.action == "generate"}
+    if segments_dir().exists():
+        for leftover in segments_dir().iterdir():
+            if leftover.name.split("_")[0] not in open_dialogs:
+                leftover.unlink()
     return removed
 
 
@@ -1080,6 +1311,11 @@ def print_report(plan: Plan, state: dict, config: dict, verify: bool, details: b
     if todo:
         seconds, cost = estimate(todo, config, verify)
         print(f"  Zu erzeugen: {len(todo)} Clips, ~{seconds / 60:.0f} min Audio, geschätzt ~{cost:.2f} $")
+    dialogs = [item for item in plan.items if item.segments]
+    if dialogs:
+        lines = sum(len(item.segments) for item in dialogs)
+        print(f"  Dialoge mit mehreren Stimmen: {len(dialogs)} ({lines} Zeilen)"
+              + ("" if details else " — --report zeigt die Besetzung"))
 
     skipped = plan.by_action("skip")
     if skipped:
@@ -1088,6 +1324,12 @@ def print_report(plan: Plan, state: dict, config: dict, verify: bool, details: b
             print(f"  [{item.language}] {item.text!r} — {item.reason} ({item.source})")
         if not details and len(skipped) > 15:
             print(f"  … und {len(skipped) - 15} weitere (--report zeigt alle)")
+
+    if details and dialogs:
+        print(f"\nDialoge ({len(dialogs)}) — Figur → Stimme, Namen werden nicht mitgelesen:")
+        for item in dialogs:
+            cast = {segment.speaker or "Erzähler": segment.voice for segment in item.segments}
+            print(f"  [{item.language}] {item.source}: " + ", ".join(f"{who} → {voice}" for who, voice in cast.items()))
 
     if details:
         rewritten = [item for item in plan.items if item.rewritten and item.action != "skip"]
@@ -1165,6 +1407,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--no-verify", action="store_true", help="Clips nicht zurück in Text schreiben lassen")
     parser.add_argument("--retry-failed", action="store_true", help="fehlgeschlagene Prüfungen neu versuchen")
     parser.add_argument("--force", action="store_true", help="alles neu erzeugen")
+    parser.add_argument("--redo", action="append", metavar="TEXT",
+                        help="Clips neu erzeugen, deren Text TEXT enthält (z. B. wenn ein Clip falsch klingt), mehrfach möglich")
     parser.add_argument("--force-prune", action="store_true", help="Aufräumen auch bei stark geschrumpftem Katalog")
     parser.add_argument("--yes", action="store_true", help="ohne Rückfrage starten")
     args = parser.parse_args(argv)
@@ -1212,7 +1456,7 @@ def main(argv: list[str] | None = None) -> int:
     verify = not args.no_verify and args.backend == "gemini"
 
     plan = build_plan(catalog, state, config, overrides, args.backend, languages,
-                      retry_failed=args.retry_failed, force=args.force)
+                      retry_failed=args.retry_failed, force=args.force, redo=args.redo)
     print_report(plan, state, config, verify, details=args.report)
     if args.dry_run or args.report:
         return 0
@@ -1229,7 +1473,9 @@ def main(argv: list[str] | None = None) -> int:
         todo = limited
     max_usd = args.max_usd if args.max_usd is not None else float(config.get("default_max_usd", 5))
     pending_batches = load_json(BATCHES_PATH, {}) if args.backend == "gemini" else {}
-    use_batch = args.backend == "gemini" and not args.sync and (args.batch or len(todo) > 50 or bool(pending_batches))
+    # Dialoge brauchen eine Anfrage pro Zeile — gezählt wird, was wirklich an die API geht.
+    request_count = sum(len(item.segments) or 1 for item in todo)
+    use_batch = args.backend == "gemini" and not args.sync and (args.batch or request_count > 50 or bool(pending_batches))
     # Key vor der Rückfrage prüfen — nicht erst nach dem „ja“.
     if args.backend == "gemini":
         backend = gemini_backend(config) if (todo or pending_batches) else None

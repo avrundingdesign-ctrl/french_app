@@ -1,5 +1,6 @@
 {
   "_hinweis": "Einstellungen für tools/vertonen.sh. Modelle: --list-models. Stimmen: --list-voices (muttersprachliche Bibliothek, IDs wie fr-fr-advisor-1) und --samples zum Anhören. Gemini 3.8 liest den Text wörtlich — Tempo/Ton nur über \"style\". Preise sind Schätzwerte (Stand 2026-12, https://ai.google.dev/gemini-api/docs/pricing) für die Kostengrenze.",
+  "_hinweis_dialoge": "Dialoge („Paul : Bonjour !“) liest jede Figur mit eigener Stimme, Namen fallen weg. cast: Figur → Geschlecht f/m, optional feste Stimme (m1 = erste Männerstimme unter voices). Figuren ohne Nummer bekommen die erste freie Stimme ihres Geschlechts. Ein Text gilt als Dialog, wenn mindestens zwei Zeilen mit einer Figur aus cast beginnen. Neue Figur in einem Text → hier eintragen. Alias: \"Der Mann\": \"Ein Mann\" = dieselbe Figur, dieselbe Stimme.",
   "tts_model": "gemini-3.8-flash-tts",
   "verify_model": "gemini-3.8-flash",
   "bitrate": 32000,
@@ -29,12 +30,95 @@
     "fr-FR": {
       "voice": "fr-fr-advisor-6",
       "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
-      "say_voice": "Thomas"
+      "say_voice": "Thomas",
+      "voices": {
+        "f": [
+          "fr-fr-advisor-6",
+          "fr-fr-tutor-12"
+        ],
+        "m": [
+          "fr-fr-podcaster-6",
+          "fr-fr-tutor-10"
+        ]
+      },
+      "say_voices": {
+        "f": [
+          "Shelley (Französisch (Frankreich))",
+          "Sandy (Französisch (Frankreich))"
+        ],
+        "m": [
+          "Thomas",
+          "Jacques"
+        ]
+      },
+      "cast": {
+        "Julie": "f1",
+        "Léa": "f2",
+        "Paul": "m1",
+        "Thomas": "m2",
+        "La boulangère": "f",
+        "Madame Martin": "f",
+        "La vendeuse": "f",
+        "La serveuse": "f",
+        "Madame": "f",
+        "Ana": "f",
+        "Sophie": "f",
+        "Le serveur": "m",
+        "Le vendeur": "m",
+        "Le boulanger": "m",
+        "Monsieur": "m",
+        "Marco": "m",
+        "Yuki": "m"
+      }
     },
     "de-DE": {
       "voice": "de-de-advisor-10",
       "style": "Clear, warm and natural voice for language learners. Calm, unhurried pace with careful, standard pronunciation.",
-      "say_voice": "Anna"
+      "say_voice": "Anna",
+      "voices": {
+        "f": [
+          "de-de-tutor-9",
+          "de-de-csagent-4",
+          "de-de-techagent-9"
+        ],
+        "m": [
+          "de-de-advisor-10",
+          "de-de-advisor-6"
+        ]
+      },
+      "say_voices": {
+        "f": [
+          "Anna",
+          "Sandy (Deutsch (Deutschland))",
+          "Shelley (Deutsch (Deutschland))"
+        ],
+        "m": [
+          "Eddy (Deutsch (Deutschland))",
+          "Reed (Deutsch (Deutschland))"
+        ]
+      },
+      "cast": {
+        "Lena": "f1",
+        "Marie": "f2",
+        "Tom": "m2",
+        "Herr Meier": "m1",
+        "Dr. Weber": "f3",
+        "Frau Yilmaz": "f",
+        "Anna": "f",
+        "Jenny": "f",
+        "Kellnerin": "f",
+        "Verkäuferin": "f",
+        "Eine Frau": "f",
+        "Die Frau": "f",
+        "Kellner": "m",
+        "Der Kellner": "Kellner",
+        "Verkäufer": "m",
+        "Paul": "m",
+        "Herr Schulz": "m",
+        "Carlos": "m",
+        "Ein Mann": "m",
+        "Der Mann": "Ein Mann"
+      }
     }
   },
   "sample_voices": {

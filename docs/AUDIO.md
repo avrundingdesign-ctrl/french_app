@@ -83,6 +83,7 @@ dort weiter.
 | `--batch` / `--sync` | Batch-API erzwingen bzw. einzeln senden (max. 100/Tag) |
 | `--retry-failed` | beiseitegelegte Clips neu versuchen |
 | `--force` | alles neu erzeugen (nach einem Stimmwechsel geschieht das ohnehin automatisch) |
+| `--redo "Text"` | nur Clips neu erzeugen, deren Text das enthält, z. B. wenn ein Clip falsch klingt. Die Prüfung erkennt ein einzelnes vertauschtes Wort („Einen“ statt „Ein“) nicht immer |
 | `--no-verify` | ohne Rück-Transkription (billiger, weniger sicher) |
 | `--skip-export` | letzten Katalog-Export wiederverwenden |
 | `--backend say` | **nur Test:** macOS-Stimme, kostenlos. Ergebnis nie committen |
@@ -120,6 +121,36 @@ Korrekturen in `tools/speech/overrides.json`, pro Sprache:
 - `false` heißt: nicht vertonen, die iOS-Stimme übernimmt.
 - `true` übernimmt den Text trotz Sprach-Verdacht. Einen beiseitegelegten
   Clip übernimmt es, nachdem man ihn angehört hat.
+
+## Dialoge mit mehreren Stimmen
+
+Die Hauptstimme jeder Sprache (`voice`) liest alles. Die einzige Ausnahme
+sind Dialoge: Dort spricht jede Figur mit eigener Stimme. Die Namen werden
+nicht mitgelesen, der Stimmwechsel zeigt, wer spricht. Im Lesetext stehen
+sie weiter.
+
+- **Was ist ein Dialog?** Ein Text, in dem mindestens zwei Zeilen mit einer
+  Figur aus `cast` beginnen („Paul : …“, „Lena: …“). Formulare und
+  Öffnungszeiten („Nom : Garcia“, „Lundi : fermé“) bleiben ein normaler
+  Clip. Zeilen ohne bekannte Figur („Am Ende sagt Lena: …“) liest der
+  Erzähler, mit der Hauptstimme, wenn die im Dialog frei ist.
+- **Besetzung** in `voices.json` pro Sprache:
+  ```json
+  "voices": {"f": ["fr-fr-advisor-6", "…"], "m": ["…", "…"]},
+  "cast": {"Paul": "m1", "Julie": "f1", "La boulangère": "f", "Der Mann": "Ein Mann"}
+  ```
+  - `m1`, `f2` usw. sind feste Stimmen. Wiederkehrende Figuren klingen so im ganzen Kurs gleich.
+  - `f`/`m` heißt: die erste Stimme dieses Geschlechts, die im Dialog noch frei ist.
+  - Ein Figurenname als Wert ist ein Alias: dieselbe Figur, dieselbe Stimme.
+- **Neue Figur in einem Text:** in `cast` eintragen. Sonst wird die Zeile
+  mitsamt Namen vom Erzähler gelesen. `--report` listet alle erkannten
+  Dialoge mit der Zuordnung Figur → Stimme.
+- Vertont wird **zeilenweise**, jede Zeile einzeln geprüft. Eine fehlerhafte
+  Zeile wird allein wiederholt. Dann werden die Zeilen mit 0,45 s Pause zu
+  einem Clip zusammengesetzt. Fertige Zeilen liegen bis dahin in
+  `tools/speech/segments/` (gitignored), ein Abbruch verliert also nichts.
+- Eine geänderte Besetzung oder Stimme erzeugt nur die betroffenen Dialoge
+  neu. In `state.json` steht pro Dialog unter `cast`, wer womit spricht.
 
 ## Wie die App die Aufnahmen findet
 
