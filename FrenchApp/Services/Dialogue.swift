@@ -1,13 +1,14 @@
 import Foundation
 
-/// Die Figuren der Geschichte und wer sie auf dem Bildschirm spielt. Namen ohne Eintrag
-/// (die eigene Rolle, Nebenfiguren) bekommen einen Kreis mit Anfangsbuchstaben.
+/// Die Figuren beider Geschichten (Paris und Berlin) und wer sie auf dem Bildschirm
+/// spielt. Namen ohne Eintrag (die eigene Rolle, Nebenfiguren) bekommen einen Kreis
+/// mit Anfangsbuchstaben.
 enum StoryCast {
     static func member(named name: String) -> CastMember? {
         switch name {
-        case "Léa": return .mimi
-        case "Thomas": return .gaston
-        case "Madame Martin": return .plume
+        case "Léa", "Lena": return .mimi
+        case "Thomas", "Tom": return .gaston
+        case "Madame Martin", "Herr Meier": return .plume
         case "Filou": return .filou
         case "Praline": return .praline
         default: return nil
